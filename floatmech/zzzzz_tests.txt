@@ -133,30 +133,26 @@
 === RUN   TestNumericSignType_IsValid/PositiveValue
 === RUN   TestNumericSignType_IsValid/invalid_value_less_than_negative
 === RUN   TestNumericSignType_IsValid/invalid_value_greater_than_positive
-    zzzt_numericSignType_0001000_test.go:160: IsValid() = true, want false
---- FAIL: TestNumericSignType_IsValid (0.00s)
+--- PASS: TestNumericSignType_IsValid (0.00s)
     --- PASS: TestNumericSignType_IsValid/NegativeValue (0.00s)
     --- PASS: TestNumericSignType_IsValid/PositiveValue (0.00s)
     --- PASS: TestNumericSignType_IsValid/invalid_value_less_than_negative (0.00s)
-    --- FAIL: TestNumericSignType_IsValid/invalid_value_greater_than_positive (0.00s)
+    --- PASS: TestNumericSignType_IsValid/invalid_value_greater_than_positive (0.00s)
 === RUN   TestNumericSignType_SetPositive
 --- PASS: TestNumericSignType_SetPositive (0.00s)
 === RUN   TestNumericSignTypeNames
-    zzzt_numericSignType_0001000_test.go:181: NumericSignTypeNames[0] = "Invalid Sign", want "Negative"
-    zzzt_numericSignType_0001000_test.go:181: NumericSignTypeNames[1] = "Negative", want "Zero"
---- FAIL: TestNumericSignTypeNames (0.00s)
+--- PASS: TestNumericSignTypeNames (0.00s)
 === RUN   TestNumericValueType_String
 === RUN   TestNumericValueType_String/IntegerValue
 === RUN   TestNumericValueType_String/FloatingPointValue
 === RUN   TestNumericValueType_String/invalid_zero_value
 === RUN   TestNumericValueType_String/invalid_value_greater_than_floating_point
-    zzzt_numericValueType_0001000_test.go:43: String() = "ScientificNotation", want "INVALID"
 === RUN   TestNumericValueType_String/invalid_negative_value
---- FAIL: TestNumericValueType_String (0.00s)
+--- PASS: TestNumericValueType_String (0.00s)
     --- PASS: TestNumericValueType_String/IntegerValue (0.00s)
     --- PASS: TestNumericValueType_String/FloatingPointValue (0.00s)
     --- PASS: TestNumericValueType_String/invalid_zero_value (0.00s)
-    --- FAIL: TestNumericValueType_String/invalid_value_greater_than_floating_point (0.00s)
+    --- PASS: TestNumericValueType_String/invalid_value_greater_than_floating_point (0.00s)
     --- PASS: TestNumericValueType_String/invalid_negative_value (0.00s)
 === RUN   TestNumericValueType_IsInteger
 === RUN   TestNumericValueType_IsInteger/IntegerValue
@@ -177,14 +173,15 @@
 === RUN   TestNumericValueType_IsValid
 === RUN   TestNumericValueType_IsValid/IntegerValue
 === RUN   TestNumericValueType_IsValid/FloatingPointValue
+=== RUN   TestNumericValueType_IsValid/ScientificNotation
 === RUN   TestNumericValueType_IsValid/invalid_zero_value
 === RUN   TestNumericValueType_IsValid/invalid_value_greater_than_floating_point
-    zzzt_numericValueType_0001000_test.go:147: IsValid() = true, want false
---- FAIL: TestNumericValueType_IsValid (0.00s)
+--- PASS: TestNumericValueType_IsValid (0.00s)
     --- PASS: TestNumericValueType_IsValid/IntegerValue (0.00s)
     --- PASS: TestNumericValueType_IsValid/FloatingPointValue (0.00s)
+    --- PASS: TestNumericValueType_IsValid/ScientificNotation (0.00s)
     --- PASS: TestNumericValueType_IsValid/invalid_zero_value (0.00s)
-    --- FAIL: TestNumericValueType_IsValid/invalid_value_greater_than_floating_point (0.00s)
+    --- PASS: TestNumericValueType_IsValid/invalid_value_greater_than_floating_point (0.00s)
 === RUN   TestNumericValueType_SetInteger
 --- PASS: TestNumericValueType_SetInteger (0.00s)
 === RUN   TestNumericValueType_SetFloatingPoint
@@ -192,8 +189,6 @@
 === RUN   TestNumericValueType_Values
 --- PASS: TestNumericValueType_Values (0.00s)
 === RUN   TestNumericValueTypeNames
-    zzzt_numericValueType_0001000_test.go:181: len(NumericValueTypeNames) = 4, want 3
---- FAIL: TestNumericValueTypeNames (0.00s)
-FAIL
-exit status 1
-FAIL	github.com/MikeAustin71/floatmechops/floatmech	0.195s
+--- PASS: TestNumericValueTypeNames (0.00s)
+PASS
+ok  	github.com/MikeAustin71/floatmechops/floatmech	0.182s
