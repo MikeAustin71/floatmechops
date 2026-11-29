@@ -90,7 +90,7 @@ func (df3 *decimalFloatUtil030) calcPrecisionSafe(
 				totalFinalBits, big.MaxPrec))
 	}
 
-	return uint(totalProjectedDigits), nil
+	return uint(totalBaseBits), nil
 }
 
 func (df3 *decimalFloatUtil030) powFloat(base *big.Float, exp uint, prec uint) *big.Float {

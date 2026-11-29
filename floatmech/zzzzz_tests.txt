@@ -109,9 +109,9 @@
         Source File: decimalFloat_0005000.go
         This Function Type: decimalFloatUtil050
         This Function: getDecFloatFromNumStrDto()
-        Parameter: Input numStrFloatStatus.NumType.IsFloatingPoint() == false
-        Error Context: numStrFloatStatus is NOT a floating point number.
-        Error Message: Error: Input Parameter 'numStrFloatStatus' MUST BE a floating point number.
+        Parameter: if decFloat.mode != Input mode
+        Error Context: decFloat.mode = 'ToNearestEven' Input mode = 'ToNearestAway'
+        Error Message: Error: Decimal Float rounding mode conversion failed!
 --- FAIL: TestDecimalFloat_NewFromFloatNumStr_00010 (0.00s)
 === RUN   TestNumericSignType_String
 === RUN   TestNumericSignType_String/NegativeValue
@@ -241,4 +241,4 @@
 --- FAIL: TestNumericValueTypeNames (0.00s)
 FAIL
 exit status 1
-FAIL	github.com/MikeAustin71/floatmechops/floatmech	0.201s
+FAIL	github.com/MikeAustin71/floatmechops/floatmech	0.191s

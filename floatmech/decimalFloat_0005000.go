@@ -51,7 +51,7 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 	decFloat := new(DecimalFloat)
 	var ok bool
 
-	decFloat.val, ok = new(big.Float).SetPrec(totalPrecisionBits).SetString(numFloatStr)
+	decFloat.val, ok = new(big.Float).SetPrec(totalPrecisionBits).SetMode(mode).SetString(numFloatStr)
 
 	if !ok {
 		return &DecimalFloat{}, errGenericCfg.GetErrorNativeToFunction(
@@ -65,8 +65,8 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 
 	decFloat.targetFractionalDigits = targetFractionalDigits
 
-	// Returns Big Float Rounding Mode
-	decFloat.mode = decFloat.val.Mode()
+	// Store the caller-requested rounding Mode
+	decFloat.mode = mode
 
 	if decFloat.mode != mode {
 		bFloatHlpr := new(bigFloatHelper0020)
@@ -105,14 +105,28 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 
 	actualFloatStr := decFloat.val.Text('f', int(targetFractionalDigits))
 
-	if actualFloatStr != numFloatStr {
+	expectedFracRunes := make([]rune, targetFractionalDigits)
+	copy(expectedFracRunes, numStrFloatStatus.FractionalRunes)
+	for i := range expectedFracRunes {
+		if int(i) >= len(numStrFloatStatus.FractionalRunes) {
+			expectedFracRunes[i] = '0'
+		}
+	}
+
+	signPrefix := ""
+	if numStrFloatStatus.NumericSign.IsNegative() {
+		signPrefix = "-"
+	}
+	expectedFloatStr := signPrefix + string(numStrFloatStatus.IntegerRunes) + "." + string(expectedFracRunes)
+
+	if actualFloatStr != expectedFloatStr {
 
 		return &DecimalFloat{}, errGenericCfg.GetErrorNativeToFunction(
-			"if actualFloatStr != numFloatStr",
+			"if actualFloatStr != expectedFloatStr",
 			"",
 			"",
 			"",
-			fmt.Sprintf("actualFloatStr = '%s' Input FloatStr = '%s'", actualFloatStr, numFloatStr),
+			fmt.Sprintf("actualFloatStr = '%s' Expected FloatStr = '%s'", actualFloatStr, expectedFloatStr),
 			"Error: Decimal Float value to string conversion failed!")
 
 	}
