@@ -25,7 +25,7 @@ func TestNumericValueType_String(t *testing.T) {
 		},
 		{
 			name:  "invalid_value_greater_than_floating_point",
-			value: 3,
+			value: 4,
 			want:  "INVALID",
 		},
 		{
@@ -129,13 +129,18 @@ func TestNumericValueType_IsValid(t *testing.T) {
 			want:  true,
 		},
 		{
+			name:  "ScientificNotation",
+			value: ScientificNotationValue,
+			want:  true,
+		},
+		{
 			name:  "invalid_zero_value",
 			value: 0,
 			want:  false,
 		},
 		{
 			name:  "invalid_value_greater_than_floating_point",
-			value: 3,
+			value: 4,
 			want:  false,
 		},
 	}
@@ -176,7 +181,7 @@ func TestNumericValueType_Values(t *testing.T) {
 }
 
 func TestNumericValueTypeNames(t *testing.T) {
-	want := [...]string{"INVALID", "IntegerValue", "FloatingPointValue"}
+	want := [...]string{"INVALID", "IntegerValue", "FloatingPointValue", "ScientificNotation"}
 	if len(NumericValueTypeNames) != len(want) {
 		t.Fatalf("len(NumericValueTypeNames) = %d, want %d", len(NumericValueTypeNames), len(want))
 	}
