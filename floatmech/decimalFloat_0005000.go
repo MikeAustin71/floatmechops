@@ -9,8 +9,42 @@ import (
 
 type decimalFloatUtil050 struct{}
 
-// getDecFloatFromNumStrDto constructs and returns a
-// new, fully populated, DecimalFloat object.
+// getDecFloatFromNumStrDto constructs a DecimalFloat value from a
+// parsed NumStrFloatDto, using the target fractional digit count and
+// a caller-specified rounding mode. It calculates the required
+// precision bits (with 5 safety digits), parses the combined
+// integer/fractional string into a big.Float, applies the sign,
+// and performs round-trip string validation to confirm the value
+// was parsed correctly.
+//
+// Input Parameters
+// ----------------
+//
+// numStrFloatStatus NumStrFloatDto
+// A pre-parsed numeric string DTO containing the integer runes,
+// fractional runes, numeric sign, integer digit count, and
+// fractional digit count. Must represent a floating point number.
+//
+// targetFractionalDigits uint
+// The desired number of fractional digits in the resulting
+// DecimalFloat. If greater than the DTO's existing fractional
+// digit count, the precision calculation is raised to match.
+//
+// mode big.RoundingMode
+// The rounding mode applied to the underlying big.Float value.
+//
+// Return Parameters
+// -----------------
+//
+// *DecimalFloat
+// Returns a DecimalFloat containing the big.Float value, target
+// fractional digits, rounding mode, and actual precision bits.
+//
+// error
+// Returns an error if the input is not a floating point number,
+// precision exceeds big.MaxPrec, the big.Float parse fails, the
+// rounding mode or precision is not preserved, or the round-trip
+// string validation fails.
 func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 	numStrFloatStatus NumStrFloatDto,
 	targetFractionalDigits uint,
