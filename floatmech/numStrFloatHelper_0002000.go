@@ -181,5 +181,15 @@ func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr st
 		numStrStatus.ValueIsOne = true
 	}
 
+	if len(numStrStatus.IntegerRunes) > 0 && len(numStrStatus.FractionalRunes) > 0 {
+
+		numStrStatus.NumIntegerDigits = uint(len(numStrStatus.IntegerRunes))
+
+		numStrStatus.NumFractionalDigits = uint(len(numStrStatus.FractionalRunes))
+
+		numStrStatus.NumType.SetFloatingPoint()
+
+	}
+
 	return numStrStatus, nil
 }
