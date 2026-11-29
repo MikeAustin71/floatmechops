@@ -1,17 +1,19 @@
 package floatmech
 
-// SciNotationNum
+// SciNotationNumDto encapsulates the elements necessary to
+// generate a numeric value expressed in Scientific Notation.
 //
-// # Example Scientific Notation
+// FYI: 'Dto' = Data Transfer Object
 //
-//	 2.652e+8
+// Example Scientific Notation
 //
-//	 significand 		= '2.652'
-//	 significand integer digits = '2'
-//		mantissa				= significand factional digits = '.652'
-//	 exponent    		= '8'  (10^8)
-//		mantissaLength	= length of fractional digits displayed in scientific notation.
-type SciNotationNum struct {
+//	2.652e+8
+//
+//	significand 		= '2.652'
+//	significand integer digits = '2'
+//	mantissa				= significand factional digits = '.652'
+//	exponent    		= '8'  (10^8)
+type SciNotationNumDto struct {
 	significand NumStrFloatDto // The significand consists of the leading integer and
 	//	fractional digits of the scientific notation.
 	exponent            NumStrIntDto           // The exponent portion of the scientific notation string
