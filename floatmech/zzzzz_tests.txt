@@ -99,96 +99,51 @@
     --- PASS: TestPowDecimal_00010/tier2_sci_notation (0.00s)
     --- PASS: TestPowDecimal_00010/tier2_5500_digits (0.00s)
 === RUN   TestDecimalFloat_NewFromFloatNumStr_00010
-    zzzt_decimalFloat_0001010_test.go:26: df.NewFromFloatNumStr() failed: 
-        Source File: decimalFloat_0001000.go
-        This Function Type: DecimalFloat
-        This Function: NewFromFloatNumStr()
-        Called Function Type: decimalFloatUtil050
-        Called Function: getDecFloatFromNumStrDto()
-        : 
-        Source File: decimalFloat_0005000.go
-        This Function Type: decimalFloatUtil050
-        This Function: getDecFloatFromNumStrDto()
-        Parameter: if decFloat.mode != Input mode
-        Error Context: decFloat.mode = 'ToNearestEven' Input mode = 'ToNearestAway'
-        Error Message: Error: Decimal Float rounding mode conversion failed!
---- FAIL: TestDecimalFloat_NewFromFloatNumStr_00010 (0.00s)
+--- PASS: TestDecimalFloat_NewFromFloatNumStr_00010 (0.00s)
 === RUN   TestNumericSignType_String
 === RUN   TestNumericSignType_String/NegativeValue
-=== RUN   TestNumericSignType_String/ZeroValue
 === RUN   TestNumericSignType_String/PositiveValue
 === RUN   TestNumericSignType_String/invalid_value_less_than_negative
-    zzzt_numericSignType_0001000_test.go:43: String() = "None - INVALID", want "NOT SET - INVALID"
 === RUN   TestNumericSignType_String/invalid_value_greater_than_positive
-    zzzt_numericSignType_0001000_test.go:43: String() = "None - INVALID", want "NOT SET - INVALID"
---- FAIL: TestNumericSignType_String (0.00s)
+--- PASS: TestNumericSignType_String (0.00s)
     --- PASS: TestNumericSignType_String/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_String/ZeroValue (0.00s)
     --- PASS: TestNumericSignType_String/PositiveValue (0.00s)
-    --- FAIL: TestNumericSignType_String/invalid_value_less_than_negative (0.00s)
-    --- FAIL: TestNumericSignType_String/invalid_value_greater_than_positive (0.00s)
+    --- PASS: TestNumericSignType_String/invalid_value_less_than_negative (0.00s)
+    --- PASS: TestNumericSignType_String/invalid_value_greater_than_positive (0.00s)
 === RUN   TestNumericSignType_IsNegative
 === RUN   TestNumericSignType_IsNegative/NegativeValue
-=== RUN   TestNumericSignType_IsNegative/ZeroValue
 === RUN   TestNumericSignType_IsNegative/PositiveValue
 --- PASS: TestNumericSignType_IsNegative (0.00s)
     --- PASS: TestNumericSignType_IsNegative/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_IsNegative/ZeroValue (0.00s)
     --- PASS: TestNumericSignType_IsNegative/PositiveValue (0.00s)
 === RUN   TestNumericSignType_IsPositive
 === RUN   TestNumericSignType_IsPositive/NegativeValue
-=== RUN   TestNumericSignType_IsPositive/ZeroValue
 === RUN   TestNumericSignType_IsPositive/PositiveValue
 --- PASS: TestNumericSignType_IsPositive (0.00s)
     --- PASS: TestNumericSignType_IsPositive/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_IsPositive/ZeroValue (0.00s)
     --- PASS: TestNumericSignType_IsPositive/PositiveValue (0.00s)
-=== RUN   TestNumericSignType_IsZero
-=== RUN   TestNumericSignType_IsZero/NegativeValue
-=== RUN   TestNumericSignType_IsZero/ZeroValue
-=== RUN   TestNumericSignType_IsZero/PositiveValue
---- PASS: TestNumericSignType_IsZero (0.00s)
-    --- PASS: TestNumericSignType_IsZero/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_IsZero/ZeroValue (0.00s)
-    --- PASS: TestNumericSignType_IsZero/PositiveValue (0.00s)
 === RUN   TestNumericSignType_IsNegativeOrZero
 === RUN   TestNumericSignType_IsNegativeOrZero/NegativeValue
-=== RUN   TestNumericSignType_IsNegativeOrZero/ZeroValue
 === RUN   TestNumericSignType_IsNegativeOrZero/PositiveValue
 --- PASS: TestNumericSignType_IsNegativeOrZero (0.00s)
     --- PASS: TestNumericSignType_IsNegativeOrZero/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_IsNegativeOrZero/ZeroValue (0.00s)
     --- PASS: TestNumericSignType_IsNegativeOrZero/PositiveValue (0.00s)
-=== RUN   TestNumericSignType_IsPositiveOrZero
-=== RUN   TestNumericSignType_IsPositiveOrZero/NegativeValue
-=== RUN   TestNumericSignType_IsPositiveOrZero/ZeroValue
-=== RUN   TestNumericSignType_IsPositiveOrZero/PositiveValue
---- PASS: TestNumericSignType_IsPositiveOrZero (0.00s)
-    --- PASS: TestNumericSignType_IsPositiveOrZero/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_IsPositiveOrZero/ZeroValue (0.00s)
-    --- PASS: TestNumericSignType_IsPositiveOrZero/PositiveValue (0.00s)
 === RUN   TestNumericSignType_IsValid
 === RUN   TestNumericSignType_IsValid/NegativeValue
-=== RUN   TestNumericSignType_IsValid/ZeroValue
 === RUN   TestNumericSignType_IsValid/PositiveValue
 === RUN   TestNumericSignType_IsValid/invalid_value_less_than_negative
 === RUN   TestNumericSignType_IsValid/invalid_value_greater_than_positive
---- PASS: TestNumericSignType_IsValid (0.00s)
+    zzzt_numericSignType_0001000_test.go:160: IsValid() = true, want false
+--- FAIL: TestNumericSignType_IsValid (0.00s)
     --- PASS: TestNumericSignType_IsValid/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_IsValid/ZeroValue (0.00s)
     --- PASS: TestNumericSignType_IsValid/PositiveValue (0.00s)
     --- PASS: TestNumericSignType_IsValid/invalid_value_less_than_negative (0.00s)
-    --- PASS: TestNumericSignType_IsValid/invalid_value_greater_than_positive (0.00s)
+    --- FAIL: TestNumericSignType_IsValid/invalid_value_greater_than_positive (0.00s)
 === RUN   TestNumericSignType_SetPositive
 --- PASS: TestNumericSignType_SetPositive (0.00s)
-=== RUN   TestNumericSignType_SetZero
---- PASS: TestNumericSignType_SetZero (0.00s)
-=== RUN   TestNumericSignType_SetNegative
---- PASS: TestNumericSignType_SetNegative (0.00s)
-=== RUN   TestNumericSignType_Values
---- PASS: TestNumericSignType_Values (0.00s)
 === RUN   TestNumericSignTypeNames
-    zzzt_numericSignType_0001000_test.go:296: len(NumericSignTypeNames) = 4, want 3
+    zzzt_numericSignType_0001000_test.go:181: NumericSignTypeNames[0] = "Invalid Sign", want "Negative"
+    zzzt_numericSignType_0001000_test.go:181: NumericSignTypeNames[1] = "Negative", want "Zero"
 --- FAIL: TestNumericSignTypeNames (0.00s)
 === RUN   TestNumericValueType_String
 === RUN   TestNumericValueType_String/IntegerValue
@@ -241,4 +196,4 @@
 --- FAIL: TestNumericValueTypeNames (0.00s)
 FAIL
 exit status 1
-FAIL	github.com/MikeAustin71/floatmechops/floatmech	0.191s
+FAIL	github.com/MikeAustin71/floatmechops/floatmech	0.195s
