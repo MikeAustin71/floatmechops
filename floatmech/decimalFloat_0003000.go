@@ -12,6 +12,31 @@ import (
 type decimalFloatUtil030 struct {
 }
 
+// calcBits calculates the total number of precision bits required
+// for a big.Float operation based on integer bits, fractional decimal
+// digit count, and an exponent-derived guard margin.
+//
+// Input Parameters
+// ----------------
+//
+// intBits uint
+// The number of bits required for the integer portion of the value.
+//
+// reqFracDigits uint
+// The number of decimal fractional digits required to the right of
+// the decimal point.
+//
+// exp uint
+// The exponent magnitude used to derive a guard-bit margin that
+// accounts for rounding during big.Float arithmetic.
+//
+// Return Parameters
+// -----------------
+//
+// uint
+// Returns the total number of precision bits, which is the sum of
+// intBits, the fractional-digit-to-bits conversion, and the guard
+// bit margin.
 func (df3 *decimalFloatUtil030) calcBits(
 	intBits uint, reqFracDigits uint, exp uint) uint {
 
@@ -22,6 +47,35 @@ func (df3 *decimalFloatUtil030) calcBits(
 	return intBits + fracBits + guardBits
 }
 
+// calcBitsSafe calculates the total number of precision bits required
+// for a big.Float operation, and validates that the result does not
+// exceed big.MaxPrec. Returns an error if the required precision
+// exceeds the maximum supported by the math/big package.
+//
+// Input Parameters
+// ----------------
+//
+// intBits uint64
+// The number of bits required for the integer portion of the value.
+//
+// reqFracDigits uint
+// The number of decimal fractional digits required to the right of
+// the decimal point.
+//
+// exp uint
+// The exponent magnitude used to derive a guard-bit margin that
+// accounts for rounding during big.Float arithmetic.
+//
+// Return Parameters
+// -----------------
+//
+// uint
+// Returns the total number of precision bits, or zero if the
+// precision exceeds big.MaxPrec.
+//
+// error
+// Returns an error if the total precision bits exceed big.MaxPrec;
+// otherwise returns nil.
 func (df3 *decimalFloatUtil030) calcBitsSafe(
 	intBits uint64, reqFracDigits uint, exp uint) (uint, error) {
 
@@ -93,6 +147,35 @@ func (df3 *decimalFloatUtil030) calcPrecisionSafe(
 	return uint(totalBaseBits), nil
 }
 
+// powFloat raises a big.Float base to an unsigned integer exponent
+// using binary exponentiation (square-and-multiply), achieving O(log exp)
+// multiplications. All intermediate values are computed at the specified
+// precision.
+//
+// This method is typically called for TIER 1 exponentiation:
+//
+// TIER 1: Exact Rational Math for moderate exponents & fractional precision
+// exponent <= 250 && Required Fractional Digits <= 1000
+//
+// Input Parameters
+// ----------------
+//
+// base *big.Float
+// The base value to be raised to the power of 'exp'.
+//
+// exp uint
+// The non-negative integer exponent. A value of zero returns 1.
+//
+// prec uint
+// The precision (in bits) applied to all intermediate big.Float
+// operations and the final result.
+//
+// Return Parameters
+// -----------------
+//
+// *big.Float
+// Returns the result of base raised to the power of exp, computed
+// at the specified precision.
 func (df3 *decimalFloatUtil030) powFloat(base *big.Float, exp uint, prec uint) *big.Float {
 
 	result := new(big.Float).SetPrec(prec).SetFloat64(1)
@@ -117,6 +200,25 @@ func (df3 *decimalFloatUtil030) powFloat(base *big.Float, exp uint, prec uint) *
 	return result
 }
 
+// powRat raises a big.Rat base to an unsigned integer exponent using
+// binary exponentiation (square-and-multiply), achieving O(log exp)
+// multiplications. Since big.Rat represents exact rational numbers,
+// no precision parameter is required.
+//
+// Input Parameters
+// ----------------
+//
+// base *big.Rat
+// The exact rational base value to be raised to the power of 'exp'.
+//
+// exp uint
+// The non-negative integer exponent. A value of zero returns 1/1.
+//
+// Return Parameters
+// -----------------
+//
+// *big.Rat
+// Returns the exact rational result of base raised to the power of exp.
 func (df3 *decimalFloatUtil030) powRat(
 	base *big.Rat, exp uint) *big.Rat {
 
