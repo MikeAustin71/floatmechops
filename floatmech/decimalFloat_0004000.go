@@ -11,6 +11,30 @@ import (
 type decimalFloatUtil040 struct {
 }
 
+//	validateFloatNumStr validates the structural format of a decimal
+//	number string and classifies it as either a FloatingPointValue or a
+//	ScientificNotationValue. It rejects empty strings, leading or trailing
+//	whitespace, misplaced minus signs, and scientific notation exponents
+//	outside the range [-maxSciExp, maxSciExp].
+//
+//	Input Parameters
+//	----------------
+//
+//	floatNumStr string
+//	The numeric string to validate. Must be a non-empty decimal number
+//	without surrounding whitespace. A minus sign, if present, may only
+//	appear at the first position of the mantissa.
+//
+//	Return Parameters
+//	-----------------
+//
+//	NumericValueType
+//	Returns FloatingPointValue or ScientificNotationValue indicating the
+//	classified numeric type of the validated string.
+//
+//	error
+//	Returns an error if the string fails any validation check; otherwise
+//	returns nil.
 func (df4 *decimalFloatUtil040) validateFloatNumStr(
 	floatNumStr string) (NumericValueType, error) {
 
