@@ -174,7 +174,6 @@ func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr st
 
 	if string(numStrStatus.IntegerRunes) == "0" && string(numStrStatus.FractionalRunes) == "0" {
 		numStrStatus.ValueIsZero = true
-		numStrStatus.NumericSign.SetZero()
 	}
 
 	if string(numStrStatus.IntegerRunes) == "1" && string(numStrStatus.FractionalRunes) == "0" {
