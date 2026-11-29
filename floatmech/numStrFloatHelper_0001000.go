@@ -6,18 +6,6 @@ import (
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
-type NumStrFloatDto struct {
-	FractionalRunes     []rune
-	DecimalSeparator    []rune
-	NumType             NumericValueType
-	NumIntegerDigits    uint
-	IntegerRunes        []rune
-	NumFractionalDigits uint
-	NumericSign         NumericSignType
-	ValueIsZero         bool
-	ValueIsOne          bool
-}
-
 // NumStrFloatHelper encapsulates methods supporting number
 // strings comprised of floating point numerical values.
 type NumStrFloatHelper struct {
