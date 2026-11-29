@@ -9,20 +9,18 @@ type NumericSignType int
 //
 // Enumerated constants representing the possible sign states of a numeric value.
 const (
-	NegativeValue NumericSignType = iota - 1
-	ZeroValue
+	InvalidSign NumericSignType = iota
+	NegativeValue
 	PositiveValue
-	InvalidSign
 )
 
 // NumericSignTypeNames
 //
 // Maps NumericSignType values to their string representations.
 var NumericSignTypeNames = [...]string{
-	"Negative",
-	"Zero",
-	"Positive",
 	"Invalid Sign",
+	"Negative",
+	"Positive",
 }
 
 // String
@@ -44,13 +42,10 @@ func (nst *NumericSignType) String() string {
 
 	switch *nst {
 
-	case -1:
+	case 1:
 		return "Negative"
 
-	case 0:
-		return "Zero"
-
-	case 1:
+	case 2:
 		return "Positive"
 
 	default:
@@ -107,30 +102,6 @@ func (nst *NumericSignType) IsPositive() bool {
 	return false
 }
 
-// IsZero
-//
-// Returns true if the NumericSignType value is ZeroValue.
-//
-// Input Parameters
-// ----------------
-//
-// # None
-//
-// Return Parameters
-// -----------------
-//
-// bool
-//
-//	Returns true if the value is ZeroValue, otherwise false.
-func (nst *NumericSignType) IsZero() bool {
-
-	if *nst == ZeroValue {
-		return true
-	}
-
-	return false
-}
-
 // IsNegativeOrZero
 //
 // Returns true if the NumericSignType value is NegativeValue or ZeroValue.
@@ -148,29 +119,7 @@ func (nst *NumericSignType) IsZero() bool {
 //	Returns true if the value is NegativeValue or ZeroValue, otherwise false.
 func (nst *NumericSignType) IsNegativeOrZero() bool {
 
-	if *nst == NegativeValue || *nst == ZeroValue {
-		return true
-	}
-	return false
-}
-
-// IsPositiveOrZero
-//
-// Returns true if the NumericSignType value is PositiveValue or ZeroValue.
-//
-// Input Parameters
-// ----------------
-//
-// # None
-//
-// Return Parameters
-// -----------------
-//
-// bool
-//
-//	Returns true if the value is PositiveValue or ZeroValue, otherwise false.
-func (nst *NumericSignType) IsPositiveOrZero() bool {
-	if *nst == PositiveValue || *nst == ZeroValue {
+	if *nst == NegativeValue {
 		return true
 	}
 	return false
@@ -198,17 +147,13 @@ func (nst *NumericSignType) IsValid() bool {
 	case NegativeValue:
 		return true
 
-	case ZeroValue:
-		return true
-
 	case PositiveValue:
 		return true
 
 	default:
-
+		return false
 	}
 
-	return false
 }
 
 // SetPositive
@@ -226,23 +171,6 @@ func (nst *NumericSignType) IsValid() bool {
 // None
 func (nst *NumericSignType) SetPositive() {
 	*nst = PositiveValue
-}
-
-// SetZero
-//
-// Sets the NumericSignType value to ZeroValue.
-//
-// Input Parameters
-// ----------------
-//
-// # None
-//
-// Return Parameters
-// -----------------
-//
-// None
-func (nst *NumericSignType) SetZero() {
-	*nst = ZeroValue
 }
 
 // SetNegative
