@@ -7,7 +7,7 @@ import (
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
-type numStrFloatUtil020 struct {
+type numStrFloatHelperUtil020 struct {
 }
 
 //	 analyzeNumStrFloat subjects a floating point number string
@@ -40,7 +40,7 @@ type numStrFloatUtil020 struct {
 //	   number of integer and fractional digits in floatNumStr.
 //
 //		err error
-func (nStr *numStrFloatUtil020) analyzeNumStrFloat(floatNumStr string, targetFractionalDigits uint) (
+func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr string, targetFractionalDigits uint) (
 	numStrStatus NumStrFloatDto, err error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(

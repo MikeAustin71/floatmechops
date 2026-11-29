@@ -165,7 +165,7 @@ func (df *DecimalFloat) NewFromFloatNumStr(
 
 	if numValueType.IsFloatingPoint() {
 
-		numStrStatus, err := new(numStrFloatUtil020).analyzeNumStrFloat(floatNumStr, targetFractionalDigits)
+		numStrStatus, err := new(numStrFloatHelperUtil020).analyzeNumStrFloat(floatNumStr, targetFractionalDigits)
 
 		if err != nil {
 

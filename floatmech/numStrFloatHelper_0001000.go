@@ -18,9 +18,9 @@ type NumStrFloatDto struct {
 	ValueIsOne          bool
 }
 
-// NumStrFloat encapsulates methods supporting number
+// NumStrFloatHelper encapsulates methods supporting number
 // strings comprised of floating point numerical values.
-type NumStrFloat struct {
+type NumStrFloatHelper struct {
 	mu sync.Mutex
 }
 
@@ -54,7 +54,7 @@ type NumStrFloat struct {
 //	   number of integer and fractional digits in floatNumStr.
 //
 //		err error
-func (nsf *NumStrFloat) AnalyzeNumStrFloat(floatNumStr string, targetFractionalDigits uint) (numStrStatus NumStrFloatDto, err error) {
+func (nsf *NumStrFloatHelper) AnalyzeNumStrFloat(floatNumStr string, targetFractionalDigits uint) (numStrStatus NumStrFloatDto, err error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"floatmech/numstrFloat_0001000.go", // sourceFile
@@ -88,7 +88,7 @@ func (nsf *NumStrFloat) AnalyzeNumStrFloat(floatNumStr string, targetFractionalD
 
 	defer nsf.mu.Unlock()
 
-	numStrStatus, err = new(numStrFloatUtil020).analyzeNumStrFloat(floatNumStr, targetFractionalDigits)
+	numStrStatus, err = new(numStrFloatHelperUtil020).analyzeNumStrFloat(floatNumStr, targetFractionalDigits)
 
 	if err != nil {
 		return NumStrFloatDto{}, errGenericCfg.GetErrorFromFunctionCall(
