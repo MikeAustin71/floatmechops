@@ -233,9 +233,8 @@ func (df *DecimalFloat) NewFromFloatNumStr(
 			"Error: Pointer Receiver 'd' is a nil pointer")
 	}
 
-	df.mu.Lock()
-
-	defer df.mu.Unlock()
+	// Mutex Locking Removed - No df fields are accessed by this method.
+	// Locking serves no useful purpose.
 
 	if targetFractionalDigits > maxFracDigits {
 
