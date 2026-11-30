@@ -21,15 +21,19 @@
 
 -- Writing or modifying ***go*** functions, methods, types, interfaces or packages -> load skill `go-coding-style-source-code-comments`
 
+-- Creating or modifying project file names or directory locations or creating ***go*** project directory structures -> `go-project-structure`
+
+-- Creating, naming or modifying directories and/or files in the project directory  -> load skill `go-file-naming-conventions`
+
 -- Writing or modifying ***go*** stand alone functions -> load skill `go-coding-style-stand-alone-functions`
+
+-- Writing or modifying ***go*** methods **CopyIn()**, **CopyOut()** and **Clone()** -> `go-copy-methods`
 
 -- Creating or modifying temporary files -> load skill `go-coding-style-temporary-files`
 
 -- Writing or modifying ***go*** tests functions or test files -> load skill `go-coding-test-guidelines`
 
- -- Creating, naming or modifying directories and/or files in the project directory  -> load skill `go-file-naming-conventions`
-
--- Writing, modifying or executing ***python*** scripts -> load skill `python-operations`
+ -- Writing, modifying or executing ***python*** scripts -> load skill `python-operations`
 
 
 
