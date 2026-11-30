@@ -12,34 +12,35 @@ type NumStrFloatHelper struct {
 	mu sync.Mutex
 }
 
-//		AnalyzeNumStrFloat subjects a floating point number string
-//		to analysis and validation.
+// AnalyzeNumStrFloat subjects a floating point number string
+// to analysis and validation.
 //
-//	 If successful, the number of integer numerical digits and
-//	 fractional numeric digits are returned in a NumStrFloatDto
-//	 object.
+// If successful, the number of integer numerical digits and
+// fractional numeric digits are returned in a NumStrFloatDto
+// object.
 //
-//	 If the floating point number string is found to be invalid,
-//	 an error is returned.
+// If the floating point number string is found to be invalid,
+// an error is returned.
 //
-//	 Input Parameters
-//	 ----------------
+// Input Parameters
+// ----------------
 //
-//	 floatNumStr  string
-//	   This parameter must be formatted as a number string containing one or
+// floatNumStr  string
+//
+//	  This parameter must be formatted as a number string containing one or
 //		  more numeric digits. An included decimal point ('.') is optional.
 //
 //		  If any characters other than numeric digits or a single decimal point
 //		  ('.') are identified in floatNumStr, an error will be returned.
 //
-//	 Return Parameters
-//	 -----------------
+// Return Parameters
+// -----------------
 //
 //		numStrStatus NumStrFloatDto
-//	   If successful, this method returns a NumStrStatusDto object
-//	   encapsulating detailed information on the floating point value
-//	   passed as input parameter floatNumStr. This information includes
-//	   number of integer and fractional digits in floatNumStr.
+//	  If successful, this method returns a NumStrStatusDto object
+//	  encapsulating detailed information on the floating point value
+//	  passed as input parameter floatNumStr. This information includes
+//	  number of integer and fractional digits in floatNumStr.
 //
 //		err error
 func (nsf *NumStrFloatHelper) AnalyzeNumStrFloat(floatNumStr string, targetFractionalDigits uint) (numStrStatus NumStrFloatDto, err error) {
