@@ -95,10 +95,6 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 			"Error: Pointer Receiver 'df' is a nil pointer")
 	}
 
-	df.mu.Lock()
-
-	defer df.mu.Unlock()
-
 	if copySource == nil {
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
@@ -110,7 +106,22 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 			"Error: Input parameter 'copySource' is a nil pointer")
 	}
 
+	if copySource == df {
+
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"copySource == df",
+			"",
+			"",
+			"",
+			"Self-copy is not permitted",
+			"Error: 'copySource' and host 'df' are the same pointer; self-copy would deadlock")
+	}
+
+	copySource.mu.Lock()
+
 	if copySource.val == nil {
+
+		copySource.mu.Unlock()
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"copySource.val == nil",
@@ -121,13 +132,27 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 			"Error: Input parameter 'copySource' member variable 'val' is a nil pointer")
 	}
 
-	df.val = new(big.Float).SetPrec(copySource.prec).SetMode(copySource.val.Mode()).Set(copySource.val)
+	srcVal := new(big.Float).SetPrec(copySource.prec).SetMode(copySource.val.Mode()).Set(copySource.val)
 
-	df.targetFractionalDigits = copySource.targetFractionalDigits
+	srcFracDigits := copySource.targetFractionalDigits
 
-	df.prec = copySource.prec
+	srcPrec := copySource.prec
 
-	df.mode = copySource.mode
+	srcMode := copySource.mode
+
+	copySource.mu.Unlock()
+
+	df.mu.Lock()
+
+	defer df.mu.Unlock()
+
+	df.val = srcVal
+
+	df.targetFractionalDigits = srcFracDigits
+
+	df.prec = srcPrec
+
+	df.mode = srcMode
 
 	return nil
 }
