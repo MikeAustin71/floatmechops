@@ -137,40 +137,5 @@
       "top_p": 0.9,
       "steps": 20
     }
-  },
-
-  "permission": {
-    // Crucial for allowing tool access to the external knowledge base
-    "external_directory": {
-      "F:/Go_Knowledge/**": "allow",
-      "*": "ask"
-    },
-    "read": {
-      "*": "allow",
-      "F:/Go_Knowledge/**": "allow",
-      "*.env": "ask",
-      "*.env.*": "ask",
-      "*.env.example": "allow",
-      "**/.idea/**": "deny",
-      ".idea/**": "deny"
-    },
-    "edit": "allow",
-    "bash": {
-      "*": "ask",
-      "cd *": "allow",
-      "grep *": "allow",
-      "git status *": "allow",
-      "git diff *": "allow"
-    },
-    "glob": "allow",
-    "grep": "allow",
-    "list": "allow",
-    "todowrite": "allow",
-    "todoread": "allow",
-    "lsp": "allow",
-    "skill": "allow",
-    "webfetch": "ask",
-    "websearch": "ask",
-    "task": "ask"
   }
-}
+ }
