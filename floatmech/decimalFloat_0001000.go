@@ -40,6 +40,98 @@ func (df *DecimalFloat) IsValid() bool {
 	return df.val != nil
 }
 
+// CopyIn receives an incoming 'DecimalFloat' object (copySource)
+// and copies those structure member variable values into the
+// structure member variables of the host, or receiving,
+// 'DecimalFloat' object.
+//
+// Input Parameters
+// ----------------
+//
+// copySource *DecimalFloat
+// 'Member variable values from this DecimalFloat object will
+// be copied into the corresponding member variables of the
+// host, or receiving, DecimalFloat object.'
+//
+// Return Parameters
+// -----------------
+//
+// error
+func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
+
+	// NewErrorGenericConfig()
+	//
+	// func (egc *ErrorGenericFactory) NewErrorGenericConfig(
+	//    sourceFile string,
+	//    parentType string,
+	//    thisFunction string) *ErrorGenericFactory
+	//
+	// Add identification information for this function
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"decimalFloat_0001000.go",
+		"DecimalFloat",
+		"CopyIn()")
+
+	if df == nil {
+
+		// GetErrorInputParameterNilPointer()
+		//
+		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
+		//    parameter string,
+		//    path string,
+		//    fileName string,
+		//    url string,
+		//    errorContext string,
+		//    errorMessage string) error
+		//
+		// Formats error message and error context for when nil pointers
+		// are passed as Function input parameters.
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"df == nil",
+			"",
+			"",
+			"",
+			"Invalid Pointer Receiver",
+			"Error: Pointer Receiver 'df' is a nil pointer")
+	}
+
+	df.mu.Lock()
+
+	defer df.mu.Unlock()
+
+	if copySource == nil {
+
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"copySource == nil",
+			"",
+			"",
+			"",
+			"copySource is a nil pointer",
+			"Error: Input parameter 'copySource' is a nil pointer")
+	}
+
+	if copySource.val == nil {
+
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"copySource.val == nil",
+			"",
+			"",
+			"",
+			"copySource member variable 'val' is a nil pointer",
+			"Error: Input parameter 'copySource' member variable 'val' is a nil pointer")
+	}
+
+	df.val = new(big.Float).SetPrec(copySource.prec).SetMode(copySource.val.Mode()).Set(copySource.val)
+
+	df.targetFractionalDigits = copySource.targetFractionalDigits
+
+	df.prec = copySource.prec
+
+	df.mode = copySource.mode
+
+	return nil
+}
+
 // NewFromFloatNumStr constructs an immutable Decimal sized to
 // preserve at least targetFractionalDigits decimal places for
 // the value's magnitude.
