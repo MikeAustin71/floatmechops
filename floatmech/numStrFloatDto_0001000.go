@@ -3,6 +3,7 @@ package floatmech
 import (
 	"errors"
 	"fmt"
+	"strings"
 	"sync"
 )
 
@@ -291,6 +292,15 @@ func (nsFloat *NumStrFloatDto) IsNegativeValue() (bool, error) {
 	return nsFloat.numericSign.IsNegative(), nil
 }
 
+func (nsFloat *NumStrFloatDto) NewNumStrFloatDto() *NumStrFloatDto {
+
+	newNumStrFloatDto := new(NumStrFloatDto)
+	newNumStrFloatDto.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+	newNumStrFloatDto.intElement = new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+
+	return newNumStrFloatDto
+}
+
 func (nsFloat *NumStrFloatDto) NumIntegerDigits() (uint, error) {
 
 	if nsFloat == nil {
@@ -420,6 +430,50 @@ func (nsFloat *NumStrFloatDto) SetIntegerPart(integerPart *IntStrElementFloatDto
 
 		nsFloat.isValid, _ = new(numStrFloatUtil020).isValidNumStrFloatDto(nsFloat)
 
+	}
+
+	return nil
+}
+
+func (nsFloat *NumStrFloatDto) SetNumStrFloat(baseStr string, decimalSeparatorStr string) error {
+
+	if nsFloat == nil {
+		return errors.New("nil NumStrFloatDto")
+	}
+
+	nsFloat.mu.Lock()
+
+	defer nsFloat.mu.Unlock()
+
+	strComponents := strings.Split(baseStr, decimalSeparatorStr)
+
+	if len(strComponents) != 2 {
+		return fmt.Errorf("error: 'baseStr' is invalid\n"+
+			"'baseStr': %s\n", baseStr)
+	}
+
+	if nsFloat.intElement == nil {
+		nsFloat.intElement = new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+	}
+
+	if nsFloat.fracElement == nil {
+		nsFloat.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+	}
+
+	err := nsFloat.intElement.SetPureIntDigits(strComponents[0])
+
+	if err != nil {
+		return fmt.Errorf("error: 'base integer string' is invalid\n"+
+			"'baseStr': %s\n"+
+			"Error from 'intElement': %v", baseStr, err.Error())
+	}
+
+	err = nsFloat.fracElement.SetPureFracDigits(strComponents[1])
+
+	if err != nil {
+		return fmt.Errorf("error: 'base frac string' is invalid\n"+
+			"'baseStr': %s\n"+
+			"Error from 'fracElement': %v", baseStr, err.Error())
 	}
 
 	return nil

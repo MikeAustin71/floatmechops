@@ -99,124 +99,26 @@
     --- PASS: TestPowDecimal_00010/tier2_sci_notation (0.00s)
     --- PASS: TestPowDecimal_00010/tier2_5500_digits (0.00s)
 === RUN   TestDecimalFloat_NewFromFloatNumStr_00010
---- PASS: TestDecimalFloat_NewFromFloatNumStr_00010 (0.00s)
-=== RUN   TestDecimalFloat_CopyIn_00010
---- PASS: TestDecimalFloat_CopyIn_00010 (0.00s)
-=== RUN   TestDecimalFloat_CopyIn_00020
---- PASS: TestDecimalFloat_CopyIn_00020 (0.00s)
-=== RUN   TestDecimalFloat_CopyIn_00030
---- PASS: TestDecimalFloat_CopyIn_00030 (0.00s)
-=== RUN   TestDecimalFloat_CopyIn_00040
---- PASS: TestDecimalFloat_CopyIn_00040 (0.00s)
-=== RUN   TestDecimalFloat_CopyIn_00050
---- PASS: TestDecimalFloat_CopyIn_00050 (0.00s)
-=== RUN   TestDecimalFloat_CopyIn_00060
---- PASS: TestDecimalFloat_CopyIn_00060 (0.00s)
-=== RUN   TestDecimalFloat_Clone_00010
---- PASS: TestDecimalFloat_Clone_00010 (0.00s)
-=== RUN   TestDecimalFloat_Clone_00020
---- PASS: TestDecimalFloat_Clone_00020 (0.00s)
-=== RUN   TestDecimalFloat_Clone_00030
---- PASS: TestDecimalFloat_Clone_00030 (0.00s)
-=== RUN   TestDecimalFloat_Clone_00040
---- PASS: TestDecimalFloat_Clone_00040 (0.00s)
-=== RUN   TestDecimalFloat_Clone_00050
---- PASS: TestDecimalFloat_Clone_00050 (0.00s)
-=== RUN   TestDecimalFloat_Clone_00060
---- PASS: TestDecimalFloat_Clone_00060 (0.00s)
-=== RUN   TestDecimalFloat_Clone_00070
---- PASS: TestDecimalFloat_Clone_00070 (0.00s)
-=== RUN   TestDecimalFloat_Clone_00080
---- PASS: TestDecimalFloat_Clone_00080 (0.00s)
-=== RUN   TestNumericSignType_String
-=== RUN   TestNumericSignType_String/NegativeValue
-=== RUN   TestNumericSignType_String/PositiveValue
-=== RUN   TestNumericSignType_String/invalid_value_less_than_negative
-=== RUN   TestNumericSignType_String/invalid_value_greater_than_positive
---- PASS: TestNumericSignType_String (0.00s)
-    --- PASS: TestNumericSignType_String/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_String/PositiveValue (0.00s)
-    --- PASS: TestNumericSignType_String/invalid_value_less_than_negative (0.00s)
-    --- PASS: TestNumericSignType_String/invalid_value_greater_than_positive (0.00s)
-=== RUN   TestNumericSignType_IsNegative
-=== RUN   TestNumericSignType_IsNegative/NegativeValue
-=== RUN   TestNumericSignType_IsNegative/PositiveValue
---- PASS: TestNumericSignType_IsNegative (0.00s)
-    --- PASS: TestNumericSignType_IsNegative/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_IsNegative/PositiveValue (0.00s)
-=== RUN   TestNumericSignType_IsPositive
-=== RUN   TestNumericSignType_IsPositive/NegativeValue
-=== RUN   TestNumericSignType_IsPositive/PositiveValue
---- PASS: TestNumericSignType_IsPositive (0.00s)
-    --- PASS: TestNumericSignType_IsPositive/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_IsPositive/PositiveValue (0.00s)
-=== RUN   TestNumericSignType_IsNegativeOrZero
-=== RUN   TestNumericSignType_IsNegativeOrZero/NegativeValue
-=== RUN   TestNumericSignType_IsNegativeOrZero/PositiveValue
---- PASS: TestNumericSignType_IsNegativeOrZero (0.00s)
-    --- PASS: TestNumericSignType_IsNegativeOrZero/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_IsNegativeOrZero/PositiveValue (0.00s)
-=== RUN   TestNumericSignType_IsValid
-=== RUN   TestNumericSignType_IsValid/NegativeValue
-=== RUN   TestNumericSignType_IsValid/PositiveValue
-=== RUN   TestNumericSignType_IsValid/invalid_value_less_than_negative
-=== RUN   TestNumericSignType_IsValid/invalid_value_greater_than_positive
---- PASS: TestNumericSignType_IsValid (0.00s)
-    --- PASS: TestNumericSignType_IsValid/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_IsValid/PositiveValue (0.00s)
-    --- PASS: TestNumericSignType_IsValid/invalid_value_less_than_negative (0.00s)
-    --- PASS: TestNumericSignType_IsValid/invalid_value_greater_than_positive (0.00s)
-=== RUN   TestNumericSignType_SetPositive
---- PASS: TestNumericSignType_SetPositive (0.00s)
-=== RUN   TestNumericSignTypeNames
---- PASS: TestNumericSignTypeNames (0.00s)
-=== RUN   TestNumericValueType_String
-=== RUN   TestNumericValueType_String/IntegerValue
-=== RUN   TestNumericValueType_String/FloatingPointValue
-=== RUN   TestNumericValueType_String/invalid_zero_value
-=== RUN   TestNumericValueType_String/invalid_value_greater_than_floating_point
-=== RUN   TestNumericValueType_String/invalid_negative_value
---- PASS: TestNumericValueType_String (0.00s)
-    --- PASS: TestNumericValueType_String/IntegerValue (0.00s)
-    --- PASS: TestNumericValueType_String/FloatingPointValue (0.00s)
-    --- PASS: TestNumericValueType_String/invalid_zero_value (0.00s)
-    --- PASS: TestNumericValueType_String/invalid_value_greater_than_floating_point (0.00s)
-    --- PASS: TestNumericValueType_String/invalid_negative_value (0.00s)
-=== RUN   TestNumericValueType_IsInteger
-=== RUN   TestNumericValueType_IsInteger/IntegerValue
-=== RUN   TestNumericValueType_IsInteger/FloatingPointValue
-=== RUN   TestNumericValueType_IsInteger/invalid_zero_value
---- PASS: TestNumericValueType_IsInteger (0.00s)
-    --- PASS: TestNumericValueType_IsInteger/IntegerValue (0.00s)
-    --- PASS: TestNumericValueType_IsInteger/FloatingPointValue (0.00s)
-    --- PASS: TestNumericValueType_IsInteger/invalid_zero_value (0.00s)
-=== RUN   TestNumericValueType_IsFloatingPoint
-=== RUN   TestNumericValueType_IsFloatingPoint/IntegerValue
-=== RUN   TestNumericValueType_IsFloatingPoint/FloatingPointValue
-=== RUN   TestNumericValueType_IsFloatingPoint/invalid_zero_value
---- PASS: TestNumericValueType_IsFloatingPoint (0.00s)
-    --- PASS: TestNumericValueType_IsFloatingPoint/IntegerValue (0.00s)
-    --- PASS: TestNumericValueType_IsFloatingPoint/FloatingPointValue (0.00s)
-    --- PASS: TestNumericValueType_IsFloatingPoint/invalid_zero_value (0.00s)
-=== RUN   TestNumericValueType_IsValid
-=== RUN   TestNumericValueType_IsValid/IntegerValue
-=== RUN   TestNumericValueType_IsValid/FloatingPointValue
-=== RUN   TestNumericValueType_IsValid/ScientificNotation
-=== RUN   TestNumericValueType_IsValid/invalid_zero_value
-=== RUN   TestNumericValueType_IsValid/invalid_value_greater_than_floating_point
---- PASS: TestNumericValueType_IsValid (0.00s)
-    --- PASS: TestNumericValueType_IsValid/IntegerValue (0.00s)
-    --- PASS: TestNumericValueType_IsValid/FloatingPointValue (0.00s)
-    --- PASS: TestNumericValueType_IsValid/ScientificNotation (0.00s)
-    --- PASS: TestNumericValueType_IsValid/invalid_zero_value (0.00s)
-    --- PASS: TestNumericValueType_IsValid/invalid_value_greater_than_floating_point (0.00s)
-=== RUN   TestNumericValueType_SetInteger
---- PASS: TestNumericValueType_SetInteger (0.00s)
-=== RUN   TestNumericValueType_SetFloatingPoint
---- PASS: TestNumericValueType_SetFloatingPoint (0.00s)
-=== RUN   TestNumericValueType_Values
---- PASS: TestNumericValueType_Values (0.00s)
-=== RUN   TestNumericValueTypeNames
---- PASS: TestNumericValueTypeNames (0.00s)
-PASS
-ok  	github.com/MikeAustin71/floatmechops/floatmech	0.258s
+--- FAIL: TestDecimalFloat_NewFromFloatNumStr_00010 (0.00s)
+panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
+[signal 0xc0000005 code=0x0 addr=0x28 pc=0x7ff757eeab39]
+
+goroutine 83 [running]:
+testing.tRunner.func1.2({0x7ff7580cf5a0, 0x7ff75810d8b0})
+	C:/Program Files/Go/src/testing/testing.go:2125 +0x239
+testing.tRunner.func1()
+	C:/Program Files/Go/src/testing/testing.go:2128 +0x329
+panic({0x7ff7580cf5a0?, 0x7ff75810d8b0?})
+	C:/Program Files/Go/src/runtime/panic.go:859 +0x125
+github.com/MikeAustin71/floatmechops/floatmech.(*numStrFloatHelperUtil020).analyzeNumStrFloat(0x0?, {0x7ff757f02a14, 0x7}, 0x8)
+	D:/GoProjects/MikeAustin71/floatmechops/floatmech/numStrFloatHelper_0002000.go:133 +0x3f9
+github.com/MikeAustin71/floatmechops/floatmech.(*DecimalFloat).NewFromFloatNumStr(0xc5bae20d0e0?, {0x7ff757f02a14, 0x7}, 0x8, 0x1)
+	D:/GoProjects/MikeAustin71/floatmechops/floatmech/decimalFloat_0001000.go:284 +0x645
+github.com/MikeAustin71/floatmechops/floatmech.TestDecimalFloat_NewFromFloatNumStr_00010(0xc5bae3dc600)
+	D:/GoProjects/MikeAustin71/floatmechops/floatmech/zzzt_decimalFloat_0001010_test.go:23 +0x50
+testing.tRunner(0xc5bae3dc600, 0x7ff7580f2508)
+	C:/Program Files/Go/src/testing/testing.go:2195 +0xc3
+created by testing.(*T).Run in goroutine 1
+	C:/Program Files/Go/src/testing/testing.go:2260 +0x4b4
+exit status 2
+FAIL	github.com/MikeAustin71/floatmechops/floatmech	0.216s

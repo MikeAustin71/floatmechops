@@ -46,7 +46,7 @@ type decimalFloatUtil050 struct{}
 // rounding mode or precision is not preserved, or the round-trip
 // string validation fails.
 func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
-	numStrFloatStatus NumStrFloatDto,
+	numStrFloatStatus *NumStrFloatDto,
 	targetFractionalDigits uint,
 	mode big.RoundingMode) (*DecimalFloat, error) {
 
@@ -55,7 +55,7 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 		"decimalFloatUtil050",        // parentType (leave "" if none)
 		"getDecFloatFromNumStrDto()") // thisFunction
 
-	if !numStrFloatStatus.NumType.IsFloatingPoint() {
+	if !numStrFloatStatus.numType.IsFloatingPoint() {
 
 		return &DecimalFloat{}, errGenericCfg.GetErrorNativeToFunction(
 			"Input numStrFloatStatus.NumType.IsFloatingPoint() == false",
@@ -66,10 +66,12 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 			"Error: Input Parameter 'numStrFloatStatus' MUST BE a floating point number.")
 	}
 
-	numStrFloatStatus.NumFractionalDigits = max(targetFractionalDigits, numStrFloatStatus.NumFractionalDigits)
+	// TODO - fix target digits -> actual digits
+	numStrFloatStatus.fracElement.numFractionalDigits = max(targetFractionalDigits,
+		numStrFloatStatus.fracElement.numFractionalDigits)
 
 	totalPrecisionBits, err := new(decimalFloatUtil030).calcPrecisionSafe(
-		numStrFloatStatus.NumIntegerDigits, numStrFloatStatus.NumFractionalDigits, uint(5))
+		numStrFloatStatus.intElement.numIntegerDigits, numStrFloatStatus.fracElement.numFractionalDigits, uint(5))
 
 	if err != nil {
 		return &DecimalFloat{}, errGenericCfg.GetErrorFromFunctionCall(
@@ -80,7 +82,8 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 			err)
 	}
 
-	numFloatStr := string(numStrFloatStatus.IntegerRunes) + "." + string(numStrFloatStatus.FractionalRunes)
+	numFloatStr := string(numStrFloatStatus.intElement.intDigitsAbsValue) + "." +
+		string(numStrFloatStatus.fracElement.fracDigitsAbsValue)
 
 	decFloat := new(DecimalFloat)
 	var ok bool
@@ -118,7 +121,7 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 	}
 
 	// Set negative if required
-	if numStrFloatStatus.NumericSign.IsNegative() {
+	if numStrFloatStatus.numericSign.IsNegative() {
 		decFloat.val.Neg(decFloat.val)
 		numFloatStr = "-" + numFloatStr
 	}
@@ -140,18 +143,19 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 	actualFloatStr := decFloat.val.Text('f', int(targetFractionalDigits))
 
 	expectedFracRunes := make([]rune, targetFractionalDigits)
-	copy(expectedFracRunes, numStrFloatStatus.FractionalRunes)
+	copy(expectedFracRunes, numStrFloatStatus.fracElement.fracDigitsAbsValue)
 	for i := range expectedFracRunes {
-		if int(i) >= len(numStrFloatStatus.FractionalRunes) {
+		if int(i) >= len(numStrFloatStatus.fracElement.fracDigitsAbsValue) {
 			expectedFracRunes[i] = '0'
 		}
 	}
 
 	signPrefix := ""
-	if numStrFloatStatus.NumericSign.IsNegative() {
+	if numStrFloatStatus.numericSign.IsNegative() {
 		signPrefix = "-"
 	}
-	expectedFloatStr := signPrefix + string(numStrFloatStatus.IntegerRunes) + "." + string(expectedFracRunes)
+	expectedFloatStr := signPrefix + string(numStrFloatStatus.intElement.intDigitsAbsValue) + "." +
+		string(expectedFracRunes)
 
 	if actualFloatStr != expectedFloatStr {
 

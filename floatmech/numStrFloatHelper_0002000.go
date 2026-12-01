@@ -1,9 +1,6 @@
 package floatmech
 
 import (
-	"fmt"
-	"strings"
-
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
@@ -41,7 +38,11 @@ type numStrFloatHelperUtil020 struct {
 //
 //		err error
 func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr string, targetFractionalDigits uint) (
-	numStrStatus NumStrFloatDto, err error) {
+	numStrStatus *NumStrFloatDto, err error) {
+
+	numStrStatus = new(NumStrFloatDto).NewNumStrFloatDto()
+
+	// TODO - Refactor and send number string to numStrStatus
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"floatmech/numstrFloat_0002000.go", // sourceFile
@@ -50,7 +51,7 @@ func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr st
 
 	if len(floatNumStr) == 0 {
 
-		return numStrStatus,
+		return &NumStrFloatDto{},
 			errGenericCfg.GetErrorInputParameterOutOfRange(
 				"floatNumStr",
 				"",
@@ -60,135 +61,7 @@ func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr st
 				"ERROR: Input parameter 'floatNumStr' is an empty string")
 	}
 
-	foundDecimal := false
-
-	for i, char := range floatNumStr {
-
-		if i == 0 {
-
-			if char == '-' {
-
-				numStrStatus.NumericSign.SetNegative()
-
-				continue
-
-			} else {
-
-				numStrStatus.NumericSign.SetPositive()
-			}
-
-		} else {
-			// i != 0
-			if char == '-' {
-				return numStrStatus,
-					errGenericCfg.GetErrorNativeToFunction(
-						fmt.Sprintf("floatNumStr= %s", floatNumStr),
-						"",
-						"",
-						"",
-						"'floatNumStr' contains a minus sign (-), but NOT at the beginning of the number string.",
-						"ERROR: Input parameter 'floatNumStr' contains an invalid minus sign (-).")
-			}
-		}
-
-		if char == '.' {
-
-			if foundDecimal == true {
-
-				return numStrStatus,
-					errGenericCfg.GetErrorNativeToFunction(
-						fmt.Sprintf("floatNumStr= %s", floatNumStr),
-						"",
-						"",
-						"",
-						"Input parameter 'floatNumStr' contains more than one decimal point ('.')",
-						"ERROR: Input parameter 'floatNumStr' contains invalid characters")
-
-			}
-
-			foundDecimal = true
-
-			continue
-		}
-
-		if char >= '0' && char <= '9' {
-
-			if foundDecimal {
-
-				numStrStatus.FractionalRunes = append(numStrStatus.FractionalRunes, char)
-
-				numStrStatus.NumFractionalDigits++
-
-			} else {
-
-				// Strip off leading integer zeros
-				if char == '0' && len(numStrStatus.IntegerRunes) == 0 {
-					continue
-				}
-
-				numStrStatus.IntegerRunes = append(numStrStatus.IntegerRunes, char)
-
-				numStrStatus.NumIntegerDigits++
-			}
-
-			continue
-		}
-
-		return NumStrFloatDto{},
-			errGenericCfg.GetErrorNativeToFunction(
-				fmt.Sprintf("floatNumStr= %s", floatNumStr),
-				"",
-				"",
-				"",
-				"Input parameter 'floatNumStr' contains non-numeric characters",
-				"ERROR: Input parameter 'floatNumStr' contains invalid characters")
-	}
-
-	if len(numStrStatus.IntegerRunes) == 0 &&
-		len(numStrStatus.FractionalRunes) == 0 {
-
-		return NumStrFloatDto{},
-			errGenericCfg.GetErrorNativeToFunction(
-				fmt.Sprintf("floatNumStr= %s", floatNumStr),
-				"",
-				"",
-				"",
-				"No valid numerical digits were found in 'floatNumStr'",
-				"ERROR: Input parameter 'floatNumStr' contains invalid characters")
-	}
-
-	if len(numStrStatus.IntegerRunes) == 0 && len(numStrStatus.FractionalRunes) > 0 {
-
-		numStrStatus.IntegerRunes = []rune("0")
-
-		numStrStatus.NumIntegerDigits = 1
-	}
-
-	if len(numStrStatus.IntegerRunes) > 0 && len(numStrStatus.FractionalRunes) == 0 {
-
-		numStrStatus.FractionalRunes = []rune(strings.Repeat("0", int(targetFractionalDigits)))
-
-		numStrStatus.NumFractionalDigits = targetFractionalDigits
-
-	}
-
-	if string(numStrStatus.IntegerRunes) == "0" && string(numStrStatus.FractionalRunes) == "0" {
-		numStrStatus.ValueIsZero = true
-	}
-
-	if string(numStrStatus.IntegerRunes) == "1" && string(numStrStatus.FractionalRunes) == "0" {
-		numStrStatus.ValueIsOne = true
-	}
-
-	if len(numStrStatus.IntegerRunes) > 0 && len(numStrStatus.FractionalRunes) > 0 {
-
-		numStrStatus.NumIntegerDigits = uint(len(numStrStatus.IntegerRunes))
-
-		numStrStatus.NumFractionalDigits = uint(len(numStrStatus.FractionalRunes))
-
-		numStrStatus.NumType.SetFloatingPoint()
-
-	}
+	err = numStrStatus.SetNumStrFloat(floatNumStr, ".")
 
 	return numStrStatus, nil
 }
