@@ -66,24 +66,61 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 			"Error: Input Parameter 'numStrFloatStatus' MUST BE a floating point number.")
 	}
 
-	// TODO - fix target digits -> actual digits
-	numStrFloatStatus.fracElement.numFractionalDigits = max(targetFractionalDigits,
-		numStrFloatStatus.fracElement.numFractionalDigits)
+	newFracElementDto := numStrFloatStatus.GetFracElementFloatDto()
+
+	numFractionalDigits, err := newFracElementDto.GetNumberOfFracDigits()
+
+	if err != nil {
+
+		return &DecimalFloat{}, errGenericCfg.GetErrorFromFunctionCall(
+			"FracStrElementFloatDto",
+			"GetNumberOfFracDigits()",
+			"numFractionalDigits, err := newFracElementDto.GetNumberOfFracDigits()",
+			"",
+			err)
+
+	}
+
+	numFractionalDigits = max(targetFractionalDigits,
+		numFractionalDigits)
+
+	numOfIntDigits, err := numStrFloatStatus.GetNumIntegerDigits()
+
+	if err != nil {
+
+		return &DecimalFloat{}, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrFloatDto",
+			"numStrFloatStatus.GetNumIntegerDigits()",
+			"",
+			"",
+			err)
+
+	}
+
+	safetyDigits := uint(5)
 
 	totalPrecisionBits, err := new(decimalFloatUtil030).calcPrecisionSafe(
-		numStrFloatStatus.intElement.numIntegerDigits, numStrFloatStatus.fracElement.numFractionalDigits, uint(5))
+		numOfIntDigits, numFractionalDigits, safetyDigits)
 
 	if err != nil {
 		return &DecimalFloat{}, errGenericCfg.GetErrorFromFunctionCall(
 			"decimalFloatUtil030",
 			"calcPrecisionSafe",
-			"",
+			fmt.Sprintf("numOfIntDigits= %d numFractionalDigits= %d safetyDigits= %d", numOfIntDigits, numFractionalDigits, safetyDigits),
 			"",
 			err)
 	}
 
-	numFloatStr := string(numStrFloatStatus.intElement.intDigitsAbsValue) + "." +
-		string(numStrFloatStatus.fracElement.fracDigitsAbsValue)
+	numFloatStr, err := numStrFloatStatus.GetAbsValFloatNumStr()
+
+	if err != nil {
+		return &DecimalFloat{}, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrFloatDto",
+			"GetAbsValFloatNumStr()",
+			"",
+			"",
+			err)
+	}
 
 	decFloat := new(DecimalFloat)
 	var ok bool

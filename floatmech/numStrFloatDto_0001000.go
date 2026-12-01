@@ -26,6 +26,80 @@ type NumStrFloatDto struct {
 	hasLeadingAndTrailingParenSigns bool
 }
 
+func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
+
+	if nsFloat.intElement == nil {
+		nsFloat.intElement = new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+	}
+
+	if nsFloat.fracElement == nil {
+		nsFloat.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+	}
+
+	newNumStrFloatDto := new(NumStrFloatDto).NewNumStrFloatDto()
+
+	newNumStrFloatDto.intElement = nsFloat.intElement.Clone()
+
+	newNumStrFloatDto.fracElement = nsFloat.fracElement.Clone()
+
+	newNumStrFloatDto.isValid = nsFloat.isValid
+
+	newNumStrFloatDto.numType = nsFloat.numType
+
+	newNumStrFloatDto.numericSign = nsFloat.numericSign
+
+	lenRuneArray := len(nsFloat.decimalSeparator)
+
+	newNumStrFloatDto.decimalSeparator = make([]rune, lenRuneArray)
+
+	for i := range nsFloat.decimalSeparator {
+		newNumStrFloatDto.decimalSeparator[i] = nsFloat.decimalSeparator[i]
+	}
+
+	lenRuneArray = len(nsFloat.thousandsSeparator)
+
+	newNumStrFloatDto.thousandsSeparator = make([]rune, lenRuneArray)
+
+	for i := range nsFloat.thousandsSeparator {
+		newNumStrFloatDto.thousandsSeparator[i] = nsFloat.thousandsSeparator[i]
+	}
+
+	newNumStrFloatDto.valueIsZero = nsFloat.valueIsZero
+
+	newNumStrFloatDto.valueIsPlusOne = nsFloat.valueIsPlusOne
+
+	newNumStrFloatDto.valueIsMinusOne = nsFloat.valueIsMinusOne
+
+	newNumStrFloatDto.hasLeadingMinusSign = nsFloat.hasLeadingMinusSign
+
+	newNumStrFloatDto.hasLeadingAndTrailingParenSigns = nsFloat.hasLeadingAndTrailingParenSigns
+
+	return newNumStrFloatDto
+}
+
+func (nsFloat *NumStrFloatDto) ExtendFracDigitsWithZero(deltaExtension uint) error {
+
+	if nsFloat == nil {
+		return errors.New("nil NumStrFloatDto")
+	}
+
+	nsFloat.mu.Lock()
+
+	defer nsFloat.mu.Unlock()
+
+	if nsFloat.fracElement == nil {
+		nsFloat.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+	}
+
+	err := nsFloat.fracElement.ExtendFracDigitsWithZero(deltaExtension)
+
+	if err != nil {
+		return fmt.Errorf("NumStrFloatDto ExtendFracDigitsWithZero:\n %w", err)
+	}
+
+	return nil
+}
+
 func (nsFloat *NumStrFloatDto) GetAbsValFloatNumStr() (string, error) {
 
 	if nsFloat == nil {
@@ -93,6 +167,88 @@ func (nsFloat *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRunes, 
 	}
 
 	return intRunes, decSepRunes, decSepRunes, nil
+}
+
+func (nsFloat *NumStrFloatDto) GetFracElementFloatDto() *FracStrElementFloatDto {
+
+	if nsFloat == nil {
+		return new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+	}
+
+	nsFloat.mu.Lock()
+
+	defer nsFloat.mu.Unlock()
+
+	if nsFloat.fracElement == nil {
+
+		nsFloat.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+
+		return new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+	}
+
+	return nsFloat.fracElement.Clone()
+}
+
+func (nsFloat *NumStrFloatDto) GetIntElementFloatDto() *IntStrElementFloatDto {
+
+	if nsFloat == nil {
+		return new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+	}
+
+	nsFloat.mu.Lock()
+
+	defer nsFloat.mu.Unlock()
+
+	if nsFloat.intElement == nil {
+
+		nsFloat.intElement = new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+
+		return new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+	}
+
+	return nsFloat.intElement.Clone()
+}
+
+func (nsFloat *NumStrFloatDto) GetNumFractionalDigits() (uint, error) {
+
+	if nsFloat == nil {
+		return 0, errors.New("nil NumStrFloatDto")
+	}
+
+	nsFloat.mu.Lock()
+
+	defer nsFloat.mu.Unlock()
+
+	var err error
+
+	nsFloat.isValid, err = new(numStrFloatUtil020).isValidNumStrFloatDto(nsFloat)
+
+	if err != nil {
+		return 0, err
+	}
+
+	return nsFloat.fracElement.numFractionalDigits, nil
+}
+
+func (nsFloat *NumStrFloatDto) GetNumIntegerDigits() (uint, error) {
+
+	if nsFloat == nil {
+		return 0, errors.New("nil NumStrFloatDto")
+	}
+
+	nsFloat.mu.Lock()
+
+	defer nsFloat.mu.Unlock()
+
+	var err error
+
+	nsFloat.isValid, err = new(numStrFloatUtil020).isValidNumStrFloatDto(nsFloat)
+
+	if err != nil {
+		return 0, err
+	}
+
+	return nsFloat.intElement.numIntegerDigits, nil
 }
 
 func (nsFloat *NumStrFloatDto) GetSignedFloatNumStr() (string, error) {
@@ -320,27 +476,6 @@ func (nsFloat *NumStrFloatDto) NumIntegerDigits() (uint, error) {
 	}
 
 	return nsFloat.intElement.numIntegerDigits, nil
-}
-
-func (nsFloat *NumStrFloatDto) NumFractionalDigits() (uint, error) {
-
-	if nsFloat == nil {
-		return 0, errors.New("nil NumStrFloatDto")
-	}
-
-	nsFloat.mu.Lock()
-
-	defer nsFloat.mu.Unlock()
-
-	var err error
-
-	nsFloat.isValid, err = new(numStrFloatUtil020).isValidNumStrFloatDto(nsFloat)
-
-	if err != nil {
-		return 0, err
-	}
-
-	return nsFloat.fracElement.numFractionalDigits, nil
 }
 
 func (nsFloat *NumStrFloatDto) SetDecimalSeparator(decimalSeparatorStr string) error {

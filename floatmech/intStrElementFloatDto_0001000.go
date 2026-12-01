@@ -7,14 +7,47 @@ import (
 )
 
 type IntStrElementFloatDto struct {
-	mu                  sync.Mutex
-	isValid             bool
-	numIntegerDigits    uint
-	intDigitsAbsValue   []rune
-	valueIsZero         bool
-	valueIsOne          bool
-	hasLeadingMinusSign bool
-	hasLeadingParenSign bool
+	mu                   sync.Mutex
+	isValid              bool
+	numIntegerDigits     uint
+	intDigitsAbsValue    []rune
+	valueIsZero          bool
+	valueIsOne           bool
+	hasLeadingMinusSign  bool
+	hasLeadingParenSign  bool
+	hasTrailingParenSign bool
+}
+
+func (iseFloat *IntStrElementFloatDto) Clone() *IntStrElementFloatDto {
+
+	newIntStrDto := new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+
+	if iseFloat == nil {
+		return newIntStrDto
+	}
+
+	if iseFloat.intDigitsAbsValue == nil {
+		iseFloat.intDigitsAbsValue = make([]rune, 0)
+	}
+
+	lenRuneArray := len(iseFloat.intDigitsAbsValue)
+
+	newIntStrDto.intDigitsAbsValue = make([]rune, lenRuneArray)
+
+	for i := range iseFloat.intDigitsAbsValue {
+
+		newIntStrDto.intDigitsAbsValue[i] = iseFloat.intDigitsAbsValue[i]
+	}
+
+	newIntStrDto.isValid = iseFloat.isValid
+	newIntStrDto.numIntegerDigits = iseFloat.numIntegerDigits
+	newIntStrDto.valueIsZero = iseFloat.valueIsZero
+	newIntStrDto.valueIsOne = iseFloat.valueIsOne
+	newIntStrDto.hasLeadingMinusSign = iseFloat.hasLeadingMinusSign
+	newIntStrDto.hasLeadingParenSign = iseFloat.hasLeadingParenSign
+	newIntStrDto.hasTrailingParenSign = iseFloat.hasTrailingParenSign
+
+	return newIntStrDto
 }
 
 func (iseFloat *IntStrElementFloatDto) GetHasLeadingMinusSign() (bool, error) {
@@ -53,6 +86,25 @@ func (iseFloat *IntStrElementFloatDto) GetHasLeadingParenSign() (bool, error) {
 	}
 
 	return iseFloat.hasLeadingParenSign, nil
+}
+
+func (iseFloat *IntStrElementFloatDto) GetHasTrailingParenSign() (bool, error) {
+
+	if iseFloat == nil {
+		return false, errors.New("nil NumStrFloatDto")
+	}
+
+	iseFloat.mu.Lock()
+
+	defer iseFloat.mu.Unlock()
+
+	_, err := new(intStrElementFloatUtil020).isValidIntStrElement(iseFloat)
+
+	if err != nil {
+		return false, err
+	}
+
+	return iseFloat.hasTrailingParenSign, nil
 }
 
 func (iseFloat *IntStrElementFloatDto) GetNumIntegerDigits() (uint, error) {
