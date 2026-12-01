@@ -254,15 +254,13 @@ func (iseFloat *IntStrElementFloatDto) SetPureIntDigits(pureIntDigitsStr string)
 	iseFloat.valueIsOne = false
 	iseFloat.valueIsZero = true
 
-	if lenPureIntDigitsStr == 0 {
+	iseFloat.intDigitsAbsValue = make([]rune, 0)
 
-		iseFloat.intDigitsAbsValue = make([]rune, 0)
+	if lenPureIntDigitsStr == 0 {
 
 		return errors.New("error: Input parameter 'pureIntDigits' is empty an empty string")
 
 	}
-
-	iseFloat.intDigitsAbsValue = make([]rune, lenPureIntDigitsStr)
 
 	isFirstNonZeroDigit := false
 

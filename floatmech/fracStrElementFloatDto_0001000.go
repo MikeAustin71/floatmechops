@@ -224,9 +224,9 @@ func (fseFloat *FracStrElementFloatDto) SetPureFracDigits(pureFracDigits string)
 	runes := []rune(pureFracDigits)
 	lenRunes := len(runes)
 
-	if pureFracDigits == "" {
+	fseFloat.fracDigitsAbsValue = make([]rune, 0)
 
-		fseFloat.fracDigitsAbsValue = make([]rune, 0)
+	if pureFracDigits == "" {
 
 		err = errors.New("pureFracDigits is an empty string")
 
@@ -236,8 +236,6 @@ func (fseFloat *FracStrElementFloatDto) SetPureFracDigits(pureFracDigits string)
 	if lenRunes == 0 {
 		return errors.New("error: pureFracDigits is an empty string")
 	}
-
-	fseFloat.fracDigitsAbsValue = make([]rune, lenRunes)
 
 	lastIdx = lenRunes - 1
 
