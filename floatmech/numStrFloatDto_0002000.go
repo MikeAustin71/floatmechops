@@ -9,9 +9,16 @@ type numStrFloatUtil020 struct{}
 
 func (nsfU20 *numStrFloatUtil020) isValidNumStrFloatDto(nsFloat *NumStrFloatDto) (bool, error) {
 
+	if nsfU20 == nil {
+		return false, errors.New("nil numStrFloatUtil020")
+	}
+
 	nsFloat.isValid = false
 
 	if nsFloat.intElement == nil || nsFloat.fracElement == nil {
+
+		nsFloat.intElement = nil
+		nsFloat.fracElement = nil
 
 		return false, errors.New("error: NumStrFloatDto object is invalid")
 	}
@@ -54,15 +61,15 @@ func (nsfU20 *numStrFloatUtil020) isValidNumStrFloatDto(nsFloat *NumStrFloatDto)
 
 		if nsFloat.numericSign.IsPositive() {
 
-			nsFloat.valueIsPlusOne = true
 			nsFloat.valueIsZero = false
+			nsFloat.valueIsPlusOne = true
 			nsFloat.valueIsMinusOne = false
 
 		} else {
 			// numericSign.IsNegative()
 
-			nsFloat.valueIsPlusOne = false
 			nsFloat.valueIsZero = false
+			nsFloat.valueIsPlusOne = false
 			nsFloat.valueIsMinusOne = true
 
 		} // End of if-else statement
@@ -73,10 +80,9 @@ func (nsfU20 *numStrFloatUtil020) isValidNumStrFloatDto(nsFloat *NumStrFloatDto)
 
 		nsFloat.valueIsZero = true
 		nsFloat.valueIsPlusOne = false
-		nsFloat.valueIsMinusOne = true
+		nsFloat.valueIsMinusOne = false
 
 	}
 
 	return nsFloat.isValid, nil
-
 }

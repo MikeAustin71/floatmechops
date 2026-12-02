@@ -43,7 +43,7 @@ type NumStrFloatHelper struct {
 //	  number of integer and fractional digits in floatNumStr.
 //
 //		err error
-func (nsf *NumStrFloatHelper) AnalyzeNumStrFloat(floatNumStr string, targetFractionalDigits uint) (numStrStatus *NumStrFloatDto, err error) {
+func (nsf *NumStrFloatHelper) AnalyzeNumStrFloat(floatNumStr string) (numStrStatus *NumStrFloatDto, err error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"floatmech/numstrFloat_0001000.go", // sourceFile
@@ -77,7 +77,7 @@ func (nsf *NumStrFloatHelper) AnalyzeNumStrFloat(floatNumStr string, targetFract
 
 	defer nsf.mu.Unlock()
 
-	numStrStatus, err = new(numStrFloatHelperUtil020).analyzeNumStrFloat(floatNumStr, targetFractionalDigits)
+	numStrStatus, err = new(numStrFloatHelperUtil020).analyzeNumStrFloat(floatNumStr)
 
 	if err != nil {
 		return &NumStrFloatDto{}, errGenericCfg.GetErrorFromFunctionCall(

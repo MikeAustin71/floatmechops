@@ -281,12 +281,12 @@ func (df *DecimalFloat) NewFromFloatNumStr(
 
 	if numValueType.IsFloatingPoint() {
 
-		numStrStatus, err := new(numStrFloatHelperUtil020).analyzeNumStrFloat(floatNumStr, targetFractionalDigits)
+		numStrStatus, err := new(numStrFloatHelperUtil020).analyzeNumStrFloat(floatNumStr)
 
 		if err != nil {
 
 			return &DecimalFloat{}, errGenericCfg.GetErrorFromFunctionCall(
-				"numStrFloatF0002000",
+				"numStrFloatHelperUtil020",
 				"analyzeNumStrFloat()",
 				"",
 				"",

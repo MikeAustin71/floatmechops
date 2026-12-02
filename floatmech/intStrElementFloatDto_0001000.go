@@ -305,8 +305,15 @@ func (iseFloat *IntStrElementFloatDto) SetPureIntDigits(pureIntDigitsStr string)
 
 			if isFirstNonZeroDigit == true {
 				iseFloat.intDigitsAbsValue = append(iseFloat.intDigitsAbsValue, char)
+				continue
 			}
-			// else skip leading zeros
+
+			// We have no integer digits and no zeros
+			if len(iseFloat.intDigitsAbsValue) == 0 {
+
+				iseFloat.intDigitsAbsValue = append(iseFloat.intDigitsAbsValue, char)
+			}
+
 			continue
 
 		}

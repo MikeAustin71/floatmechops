@@ -21,6 +21,8 @@ func (iseU20 *intStrElementFloatUtil020) isValidIntStrElement(iseFloat *IntStrEl
 
 	lenIntDigits := len(iseFloat.intDigitsAbsValue)
 
+	// We should have at least one digit, even if
+	// that digit is a zero.
 	if lenIntDigits == 0 {
 
 		iseFloat.isValid = false

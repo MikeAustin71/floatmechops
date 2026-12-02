@@ -125,6 +125,7 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 	decFloat := new(DecimalFloat)
 	var ok bool
 
+	// decFloat.val = absolute value of the number string
 	decFloat.val, ok = new(big.Float).SetPrec(totalPrecisionBits).SetMode(mode).SetString(numFloatStr)
 
 	if !ok {
@@ -141,21 +142,6 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 
 	// Store the caller-requested rounding Mode
 	decFloat.mode = mode
-
-	if decFloat.mode != mode {
-		bFloatHlpr := new(bigFloatHelper0020)
-
-		decFloatMode := bFloatHlpr.getRoundingModeToStr(decFloat.mode)
-		inputMode := bFloatHlpr.getRoundingModeToStr(mode)
-
-		return &DecimalFloat{}, errGenericCfg.GetErrorNativeToFunction(
-			"if decFloat.mode != Input mode",
-			"",
-			"",
-			"",
-			fmt.Sprintf("decFloat.mode = '%s' Input mode = '%s'", decFloatMode, inputMode),
-			"Error: Decimal Float rounding mode conversion failed!")
-	}
 
 	// Set negative if required
 	if numStrFloatStatus.numericSign.IsNegative() {
@@ -175,35 +161,6 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 			"",
 			fmt.Sprintf("decFloat.prec = '%d' Calculated Precision Bits = '%d'", decFloat.prec, totalPrecisionBits),
 			"Error: Decimal Float precision conversion failed!")
-	}
-
-	actualFloatStr := decFloat.val.Text('f', int(targetFractionalDigits))
-
-	expectedFracRunes := make([]rune, targetFractionalDigits)
-	copy(expectedFracRunes, numStrFloatStatus.fracElement.fracDigitsAbsValue)
-	for i := range expectedFracRunes {
-		if int(i) >= len(numStrFloatStatus.fracElement.fracDigitsAbsValue) {
-			expectedFracRunes[i] = '0'
-		}
-	}
-
-	signPrefix := ""
-	if numStrFloatStatus.numericSign.IsNegative() {
-		signPrefix = "-"
-	}
-	expectedFloatStr := signPrefix + string(numStrFloatStatus.intElement.intDigitsAbsValue) + "." +
-		string(expectedFracRunes)
-
-	if actualFloatStr != expectedFloatStr {
-
-		return &DecimalFloat{}, errGenericCfg.GetErrorNativeToFunction(
-			"if actualFloatStr != expectedFloatStr",
-			"",
-			"",
-			"",
-			fmt.Sprintf("actualFloatStr = '%s' Expected FloatStr = '%s'", actualFloatStr, expectedFloatStr),
-			"Error: Decimal Float value to string conversion failed!")
-
 	}
 
 	return decFloat, nil

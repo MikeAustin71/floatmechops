@@ -10,7 +10,8 @@ type NumericValueType int
 //
 // Enumerated constants representing the possible kinds of a numeric value.
 const (
-	IntegerValue NumericValueType = iota + 1
+	NotValid NumericValueType = iota
+	IntegerValue
 	FloatingPointValue
 	ScientificNotationValue
 )
@@ -98,6 +99,15 @@ func (nvt *NumericValueType) IsFloatingPoint() bool {
 	return false
 }
 
+func (nvt *NumericValueType) IsNotValid() bool {
+
+	if int(*nvt) < 1 || int(*nvt) >= len(NumericValueTypeNames) {
+		return true
+	}
+
+	return false
+}
+
 func (nvt *NumericValueType) IsScientificNotation() bool {
 
 	if *nvt == ScientificNotationValue {
@@ -173,6 +183,10 @@ func (nvt *NumericValueType) SetInteger() {
 // None
 func (nvt *NumericValueType) SetFloatingPoint() {
 	*nvt = FloatingPointValue
+}
+
+func (nvt *NumericValueType) SetInvalid() {
+	*nvt = NotValid
 }
 
 //		SetScientificNotation sets the NumericValueType value to

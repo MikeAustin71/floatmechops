@@ -1,6 +1,8 @@
 package floatmech
 
 import (
+	"fmt"
+
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
@@ -37,7 +39,7 @@ type numStrFloatHelperUtil020 struct {
 //	   number of integer and fractional digits in floatNumStr.
 //
 //		err error
-func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr string, targetFractionalDigits uint) (
+func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr string) (
 	numStrStatus *NumStrFloatDto, err error) {
 
 	numStrStatus = new(NumStrFloatDto).NewNumStrFloatDto()
@@ -62,6 +64,18 @@ func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr st
 	}
 
 	err = numStrStatus.SetNumStrFloat(floatNumStr, ".")
+
+	if err != nil {
+
+		return &NumStrFloatDto{},
+			errGenericCfg.GetErrorFromFunctionCall(
+				"NumStrFloatDto",
+				"SetNumStrFloat",
+				"err = numStrStatus.SetNumStrFloat(floatNumStr, \".\")",
+				fmt.Sprintf("floatNumStr= %s", floatNumStr),
+				err)
+
+	}
 
 	return numStrStatus, nil
 }
