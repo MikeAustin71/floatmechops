@@ -19,6 +19,7 @@ type NumStrIntDto struct {
 	hasLeadingMinusSign  bool
 	hasLeadingParenSign  bool
 	hasTrailingParenSign bool
+	hasLeadingPlusSign   bool
 }
 
 func (nsIntDto *NumStrIntDto) GetHasLeadingMinusSign() (bool, error) {
@@ -46,7 +47,31 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingMinusSign() (bool, error) {
 	return nsIntDto.hasLeadingMinusSign, nil
 }
 
-func (nsIntDto *NumStrIntDto) GetHasLeadingPrenSign() (bool, error) {
+func (nsIntDto *NumStrIntDto) GetHasLeadingPlusSign() (bool, error) {
+
+	if nsIntDto == nil {
+		return false, errors.New("nil NumStrFloatDto")
+	}
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	var err, err2 error
+
+	nsIntDto.isValid, err2 = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+
+	if err2 != nil {
+
+		err = fmt.Errorf("Error returned by IsValid.\n"+
+			"Error: %v", err2)
+
+		return false, err
+	}
+
+	return nsIntDto.hasLeadingPlusSign, nil
+}
+
+func (nsIntDto *NumStrIntDto) GetHasLeadingParenSign() (bool, error) {
 
 	if nsIntDto == nil {
 		return false, errors.New("nil NumStrFloatDto")
@@ -100,7 +125,7 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingTrailingParenSigns() (bool, error) {
 	return false, nil
 }
 
-func (nsIntDto *NumStrIntDto) GetHasTrailingPrenSign() (bool, error) {
+func (nsIntDto *NumStrIntDto) GetHasTrailingParenSign() (bool, error) {
 
 	if nsIntDto == nil {
 		return false, errors.New("nil NumStrFloatDto")
@@ -430,6 +455,15 @@ func (nsIntDto *NumStrIntDto) GetValueIsZero() (bool, error) {
 	return nsIntDto.valueIsZero, nil
 }
 
+func (nsIntDto *NumStrIntDto) NewNumStrIntDto() *NumStrIntDto {
+
+	newNumStrIntDto := new(NumStrIntDto)
+
+	newNumStrIntDto.intDigitsAbsValue = make([]rune, 0)
+
+	return newNumStrIntDto
+}
+
 func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 
 	if nsIntDto == nil {
@@ -449,6 +483,7 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 	nsIntDto.hasLeadingMinusSign = false
 	nsIntDto.hasLeadingParenSign = false
 	nsIntDto.hasTrailingParenSign = false
+	nsIntDto.hasLeadingPlusSign = false
 	nsIntDto.intDigitsAbsValue = make([]rune, 0)
 
 	var err, err2 error
@@ -465,11 +500,30 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 
 	for _, char := range inputRunes {
 
+		if char == '+' {
+
+			if !isFirstNonZeroDigit {
+
+				nsIntDto.hasLeadingPlusSign = true
+				nsIntDto.numericSign.SetPositive()
+
+				continue
+			}
+
+			err = errors.New(fmt.Sprintf("error: Input parameter 'pureIntDigits' contains an invalid plus ('+') sign."+
+				"Leading Plus Signs MUST be in the first number string position.\n"+
+				"The value of 'pureIntDigits' is '%s'", pureIntDigitsStr))
+
+			goto errExit
+		}
+
 		if char == '-' {
 
 			if !isFirstNonZeroDigit && nsIntDto.hasLeadingParenSign == false {
 
 				nsIntDto.hasLeadingMinusSign = true
+
+				nsIntDto.numericSign.SetNegative()
 
 				continue
 
@@ -499,20 +553,17 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 		}
 
 		if char == ')' {
+
 			if isFirstNonZeroDigit && nsIntDto.hasLeadingParenSign == true {
 				nsIntDto.hasTrailingParenSign = true
+				nsIntDto.numericSign.SetNegative()
 			}
+
 		}
 
 		if char == '0' {
 
 			if isFirstNonZeroDigit == true {
-				nsIntDto.intDigitsAbsValue = append(nsIntDto.intDigitsAbsValue, char)
-			}
-
-			// We have no integer digits and no zeros
-			if len(nsIntDto.intDigitsAbsValue) == 0 {
-
 				nsIntDto.intDigitsAbsValue = append(nsIntDto.intDigitsAbsValue, char)
 			}
 
@@ -543,12 +594,21 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 		goto errExit
 	}
 
+	if len(nsIntDto.intDigitsAbsValue) == 0 {
+		nsIntDto.numericSign.SetPositive()
+		nsIntDto.intDigitsAbsValue = append(nsIntDto.intDigitsAbsValue, '0')
+	}
+
 	nsIntDto.isValid, err2 = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err2 != nil {
 		err = fmt.Errorf("Error returned by IsValid.\n"+
 			"Error: %v", err2)
 		goto errExit
+	}
+
+	if !nsIntDto.numericSign.IsNegative() {
+		nsIntDto.numericSign.SetPositive()
 	}
 
 	return nil
@@ -564,6 +624,7 @@ errExit:
 	nsIntDto.hasLeadingMinusSign = false
 	nsIntDto.hasLeadingParenSign = false
 	nsIntDto.hasTrailingParenSign = false
+	nsIntDto.hasLeadingPlusSign = false
 	nsIntDto.intDigitsAbsValue = make([]rune, 0)
 
 	return err

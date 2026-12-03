@@ -156,6 +156,15 @@ func (nst *NumericSignType) IsValid() bool {
 
 }
 
+func (nst *NumericSignType) IsEqual(guestValue *NumericSignType) bool {
+
+	if int(*nst) == int(*guestValue) {
+		return true
+	}
+
+	return false
+}
+
 // SetPositive
 //
 // Sets the NumericSignType value to PositiveValue.
