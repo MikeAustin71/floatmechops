@@ -570,6 +570,42 @@ func (nsFloat *NumStrFloatDto) SetIntegerPart(integerPart *IntStrElementFloatDto
 	return nil
 }
 
+func (nsFloat *NumStrFloatDto) SetIntegerFractionalParts(integerPart *IntStrElementFloatDto, fractionalPart *FracStrElementFloatDto) error {
+
+	if nsFloat == nil {
+		return errors.New("nil NumStrFloatDto")
+	}
+
+	nsFloat.mu.Lock()
+
+	defer nsFloat.mu.Unlock()
+
+	if integerPart == nil {
+		return errors.New("error: integerPart	object is invalid\n" +
+			"integerPart is a nil pointer\n")
+	}
+
+	if fractionalPart == nil {
+		return errors.New("error: fractionalPart	object is invalid.\n" +
+			"fractionalPart is a nil pointer\n")
+	}
+
+	_, err := integerPart.IsValid()
+
+	if err != nil {
+		return fmt.Errorf("error: integerPart object is invalid\n"+
+			"integerPart Error: %s\n", err)
+	}
+
+	nsFloat.intElement = integerPart
+
+	nsFloat.fracElement = fractionalPart
+
+	_, err = new(numStrFloatUtil020).isValidNumStrFloatDto(nsFloat)
+
+	return err
+}
+
 func (nsFloat *NumStrFloatDto) SetNumStrFloat(baseStr string, decimalSeparatorStr string) error {
 
 	if nsFloat == nil {
