@@ -271,7 +271,7 @@ func (nsIntDto *NumStrIntDto) GetIsPositiveValue() (bool, error) {
 func (nsIntDto *NumStrIntDto) GetNumericSignType() (NumericSignType, error) {
 
 	if nsIntDto == nil {
-		return NumericSignType(InvalidSign), errors.New("nil NumStrFloatDto")
+		return InvalidSign, errors.New("nil NumStrFloatDto")
 	}
 
 	nsIntDto.mu.Lock()
@@ -287,7 +287,7 @@ func (nsIntDto *NumStrIntDto) GetNumericSignType() (NumericSignType, error) {
 		err = fmt.Errorf("Error returned by IsValid.\n"+
 			"Error: %v", err2)
 
-		return NumericSignType(InvalidSign), err
+		return InvalidSign, err
 	}
 
 	return nsIntDto.numericSign, nil
