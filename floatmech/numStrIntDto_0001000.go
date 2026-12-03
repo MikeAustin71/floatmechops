@@ -449,6 +449,7 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 	nsIntDto.hasLeadingMinusSign = false
 	nsIntDto.hasLeadingParenSign = false
 	nsIntDto.hasTrailingParenSign = false
+	nsIntDto.intDigitsAbsValue = make([]rune, 0)
 
 	var err, err2 error
 
@@ -456,13 +457,11 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 
 	inputRunes := []rune(pureIntDigitsStr)
 
-	lenPureIntDigitsStr := len(inputRunes)
+	lenInputIntDigitsRune := len(inputRunes)
 
-	if lenPureIntDigitsStr == 0 {
+	if lenInputIntDigitsRune == 0 {
 		return errors.New("error: NumStrFloatDto object is invalid. 'pureIntDigitsStr' is an empty string")
 	}
-
-	nsIntDto.intDigitsAbsValue = make([]rune, lenPureIntDigitsStr)
 
 	for _, char := range inputRunes {
 
@@ -485,7 +484,7 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 
 		if char == '(' {
 
-			if !isFirstNonZeroDigit && nsIntDto.hasLeadingMinusSign == false {
+			if !isFirstNonZeroDigit && !nsIntDto.hasLeadingMinusSign {
 
 				nsIntDto.hasLeadingParenSign = true
 
@@ -510,9 +509,14 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 			if isFirstNonZeroDigit == true {
 				nsIntDto.intDigitsAbsValue = append(nsIntDto.intDigitsAbsValue, char)
 			}
-			// else skip leading zeros
-			continue
 
+			// We have no integer digits and no zeros
+			if len(nsIntDto.intDigitsAbsValue) == 0 {
+
+				nsIntDto.intDigitsAbsValue = append(nsIntDto.intDigitsAbsValue, char)
+			}
+
+			continue
 		}
 
 		if char >= '1' && char <= '9' {
@@ -555,11 +559,12 @@ errExit:
 	nsIntDto.valueIsZero = false
 	nsIntDto.valueIsPlusOne = false
 	nsIntDto.valueIsMinusOne = false
-	nsIntDto.numType.SetInteger()
+	nsIntDto.numType.SetInvalid()
 	nsIntDto.numericSign.SetInvalid()
 	nsIntDto.hasLeadingMinusSign = false
 	nsIntDto.hasLeadingParenSign = false
 	nsIntDto.hasTrailingParenSign = false
+	nsIntDto.intDigitsAbsValue = make([]rune, 0)
 
 	return err
 }
