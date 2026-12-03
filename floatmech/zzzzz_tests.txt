@@ -83,7 +83,7 @@
 === RUN   TestPowDecimal_00010/tier2_neg_exp_1001
 === RUN   TestPowDecimal_00010/tier2_sci_notation
 === RUN   TestPowDecimal_00010/tier2_5500_digits
---- PASS: TestPowDecimal_00010 (0.01s)
+--- PASS: TestPowDecimal_00010 (0.04s)
     --- PASS: TestPowDecimal_00010/zero_to_zero (0.00s)
     --- PASS: TestPowDecimal_00010/neg_to_zero (0.00s)
     --- PASS: TestPowDecimal_00010/sci_to_zero (0.00s)
@@ -219,4 +219,4 @@
 === RUN   TestNumericValueTypeNames
 --- PASS: TestNumericValueTypeNames (0.00s)
 PASS
-ok  	github.com/MikeAustin71/floatmechops/floatmech	0.465s
+ok  	github.com/MikeAustin71/floatmechops/floatmech	0.102s
