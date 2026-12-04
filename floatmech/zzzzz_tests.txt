@@ -58,6 +58,8 @@
 --- PASS: TestDecimalFloat_Clone_00070 (0.00s)
 === RUN   TestDecimalFloat_Clone_00080
 --- PASS: TestDecimalFloat_Clone_00080 (0.00s)
+=== RUN   TestDecimalFloat_CopyOut_00010
+--- PASS: TestDecimalFloat_CopyOut_00010 (0.00s)
 === RUN   TestNumStrFloatDto_00010
 --- PASS: TestNumStrFloatDto_00010 (0.00s)
 === RUN   TestNumericStrIntDto_SetPureIntDigits_010
@@ -231,4 +233,4 @@
 === RUN   TestRoundingType_AllValidValuesRoundTrip
 --- PASS: TestRoundingType_AllValidValuesRoundTrip (0.00s)
 PASS
-ok  	github.com/MikeAustin71/floatmechops/floatmech	0.061s
+ok  	github.com/MikeAustin71/floatmechops/floatmech	0.158s
