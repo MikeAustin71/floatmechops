@@ -112,6 +112,25 @@ func (fseFloat *FracStrElementFloatDto) ExtendFracDigitsWithZero(deltaExtension 
 	return err
 }
 
+// GetHasTrailingParenSignFlag reports whether the fractional digits
+// component ends with a trailing parenthesis sign, the accounting
+// convention used to denote a negative value. It exists so callers can
+// detect the sign convention carried by the fractional element.
+// Requires a non-nil, valid receiver; locks the receiver while reading.
+//
+// Input Parameters
+// ----------------
+//
+// none
+//
+// Return Parameters
+// -----------------
+//
+// bool
+// True when the fractional digits carry a trailing parenthesis sign.
+//
+// error
+// Returns an error when the receiver is nil or invalid, else nil.
 func (fseFloat *FracStrElementFloatDto) GetHasTrailingParenSignFlag() (bool, error) {
 
 	if fseFloat == nil {
