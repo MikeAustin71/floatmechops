@@ -95,6 +95,10 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 			"Error: Pointer Receiver 'df' is a nil pointer")
 	}
 
+	df.mu.Lock()
+
+	defer df.mu.Unlock()
+
 	if copySource == nil {
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
@@ -142,10 +146,6 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 
 	copySource.mu.Unlock()
 
-	df.mu.Lock()
-
-	defer df.mu.Unlock()
-
 	df.val = srcVal
 
 	df.targetFractionalDigits = srcFracDigits
@@ -153,6 +153,98 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 	df.prec = srcPrec
 
 	df.mode = srcMode
+
+	return nil
+}
+
+// CopyOut receives an outgoing 'DecimalFloat' object (copyDestination)
+// and copies the host Decimal structure member variable values into
+// the structure member variables of this copyDestination 'DecimalFloat'
+// object.
+//
+// Input Parameters
+// ----------------
+//
+//	copyDestination *DecimalFloat
+//	  Member variable values from the host (source) DecimalFloat
+//	  object will be copied into corresponding member variables
+//	  of the copyDestination DecimalFloat object.
+//
+// Return Parameters
+// -----------------
+//
+//	error
+func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
+
+	// NewErrorGenericConfig()
+	//
+	// func (egc *ErrorGenericFactory) NewErrorGenericConfig(
+	//    sourceFile string,
+	//    parentType string,
+	//    thisFunction string) *ErrorGenericFactory
+	//
+	// Add identification information for this function
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"decimal_0001000.go",
+		"DecimalFloat",
+		"CopyOut()")
+
+	if df == nil {
+
+		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
+		//    parameter string,
+		//    path string,
+		//    fileName string,
+		//    url string,
+		//    errorContext string,
+		//    errorMessage string) error
+		//
+		// Formats erorr message and error context for nil pointers
+		// passed as Function input parameters.
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"df == nil",
+			"",
+			"",
+			"",
+			"Invalid Pointer Receiver",
+			"Error: Pointer Receiver 'df' is a nil pointer")
+
+	}
+
+	df.mu.Lock()
+
+	defer df.mu.Unlock()
+
+	if copyDestination == nil {
+
+		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
+		//    parameter string,
+		//    path string,
+		//    fileName string,
+		//    url string,
+		//    errorContext string,
+		//    errorMessage string) error
+		//
+		// Formats error message and error context for when nil pointers
+		// are passed as Function input parameters.
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"copyDestination == nil",
+			"",
+			"",
+			"",
+			"copyDestination is a nil pointer",
+			"Error: Input parameter 'copyDestination' is a nil pointer")
+	}
+
+	copyDestination = new(DecimalFloat)
+
+	copyDestination.val = new(big.Float).SetPrec(df.val.Prec()).SetMode(df.val.Mode()).Set(df.val)
+
+	copyDestination.targetFractionalDigits = df.targetFractionalDigits
+
+	copyDestination.prec = df.prec
+
+	copyDestination.mode = df.mode
 
 	return nil
 }
