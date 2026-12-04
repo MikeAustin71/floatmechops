@@ -3,6 +3,7 @@ package floatmech
 import (
 	"errors"
 	"fmt"
+	"strings"
 	"sync"
 )
 
@@ -18,6 +19,23 @@ type FracStrElementFloatDto struct {
 	hasTrailingParenSign bool
 }
 
+// Clone returns an independent deep copy of the receiver, allocating a
+// new fractional digit slice so the clone shares no backing array with
+// the original. It exists so callers can snapshot the fractional
+// digits component without risk of later mutation affecting the copy.
+// A nil receiver returns a freshly initialized, empty instance.
+//
+// Input Parameters
+// ----------------
+//
+// none
+//
+// Return Parameters
+// -----------------
+//
+// *FracStrElementFloatDto
+// Returns a deep copy of the receiver, or a freshly initialized
+// instance when the receiver is nil.
 func (fseFloat *FracStrElementFloatDto) Clone() *FracStrElementFloatDto {
 
 	newFracStrDto := new(FracStrElementFloatDto).NewFracStrElementFloatDto()
@@ -51,6 +69,24 @@ func (fseFloat *FracStrElementFloatDto) Clone() *FracStrElementFloatDto {
 	return newFracStrDto
 }
 
+// ExtendFracDigitsWithZero appends deltaExtension zero digits to the
+// receiver's fractional digits, lengthening the fractional component
+// without changing its value. It exists to scale a fractional value by
+// powers of ten so digits can be aligned for arithmetic or comparison.
+// Requires a non-nil receiver; appends to an empty or nil slice and
+// locks the receiver for the duration of the operation.
+//
+// Input Parameters
+// ----------------
+//
+// deltaExtension uint
+// The number of zero digits to append to the fractional digits.
+//
+// Return Parameters
+// -----------------
+//
+// error
+// Returns nil on success, or an error when the receiver is nil.
 func (fseFloat *FracStrElementFloatDto) ExtendFracDigitsWithZero(deltaExtension uint) error {
 
 	if fseFloat == nil {
@@ -61,24 +97,19 @@ func (fseFloat *FracStrElementFloatDto) ExtendFracDigitsWithZero(deltaExtension 
 
 	defer fseFloat.mu.Unlock()
 
-	intDeltaExtension := int(deltaExtension)
-
-	newRunes := make([]rune, intDeltaExtension)
-
-	for i := range intDeltaExtension {
-		newRunes[i] = '0'
+	if fseFloat.fracDigitsAbsValue == nil {
+		fseFloat.fracDigitsAbsValue = make([]rune, 0)
 	}
 
-	if fseFloat.fracDigitsAbsValue == nil || len(fseFloat.fracDigitsAbsValue) == 0 {
+	zeroExtensionStr := strings.Repeat("0", int(deltaExtension))
 
-		fseFloat.fracDigitsAbsValue = newRunes
+	zeroExtensionRunes := []rune(zeroExtensionStr)
 
-		return nil
-	}
+	fseFloat.fracDigitsAbsValue = append(fseFloat.fracDigitsAbsValue, zeroExtensionRunes...)
 
-	fseFloat.fracDigitsAbsValue = append(fseFloat.fracDigitsAbsValue, newRunes...)
+	_, err := new(fracStrEleFloatUtil020).isValidFracStrElementFloatDto(fseFloat)
 
-	return nil
+	return err
 }
 
 func (fseFloat *FracStrElementFloatDto) GetHasTrailingParenSignFlag() (bool, error) {
