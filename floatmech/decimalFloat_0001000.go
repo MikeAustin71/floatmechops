@@ -40,6 +40,95 @@ func (df *DecimalFloat) IsValid() bool {
 	return df.val != nil
 }
 
+// Clone returns a newly created *DecimalFloat object which is an
+// exact clone of the host DecimalFloat object.
+//
+// The clone's 'val' is a deep copy of the host's 'big.Float',
+// created under the host's mutex so concurrent readers and
+// writers of the host never observe a partially-copied value.
+// The returned clone is a brand-new object owned exclusively by
+// the caller and is not locked.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// *DecimalFloat
+// Pointer to a newly created DecimalFloat object containing
+// duplicate member variable values to those in the host
+// DecimalFloat object.
+//
+// error
+func (df *DecimalFloat) Clone() (*DecimalFloat, error) {
+
+	// NewErrorGenericConfig()
+	//
+	// func (egc *ErrorGenericFactory) NewErrorGenericConfig(
+	//    sourceFile string,
+	//    parentType string,
+	//    thisFunction string) *ErrorGenericFactory
+	//
+	// Add identification information for this function
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"decimalFloat_0001000.go",
+		"DecimalFloat",
+		"Clone()")
+
+	if df == nil {
+
+		// GetErrorInputParameterNilPointer()
+		//
+		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
+		//    parameter string,
+		//    path string,
+		//    fileName string,
+		//    url string,
+		//    errorContext string,
+		//    errorMessage string) error
+		//
+		// Formats error message and error context for when nil pointers
+		// are passed as Function input parameters.
+		return &DecimalFloat{}, errGenericCfg.GetErrorInputParameterNilPointer(
+			"df == nil",
+			"",
+			"",
+			"",
+			"Invalid Pointer Receiver",
+			"Error: Pointer Receiver 'df' is a nil pointer")
+	}
+
+	df.mu.Lock()
+
+	defer df.mu.Unlock()
+
+	cloned := new(DecimalFloat)
+
+	if df.val == nil {
+
+		return cloned, errGenericCfg.GetErrorInputParameterNilPointer(
+			"df.val == nil",
+			"",
+			"",
+			"",
+			"host member variable 'val' is a nil pointer",
+			"Error: host 'df' member variable 'val' is a nil pointer")
+	}
+
+	cloned.val = new(big.Float).SetPrec(df.prec).SetMode(df.val.Mode()).Set(df.val)
+
+	cloned.targetFractionalDigits = df.targetFractionalDigits
+
+	cloned.prec = df.prec
+
+	cloned.mode = df.mode
+
+	return cloned, nil
+}
+
 // CopyIn receives an incoming 'DecimalFloat' object (copySource)
 // and copies those structure member variable values into the
 // structure member variables of the host, or receiving,
@@ -215,6 +304,17 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 
 	defer df.mu.Unlock()
 
+	if df.val == nil {
+
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"df.val == nil",
+			"",
+			"",
+			"",
+			"host member variable 'val' is a nil pointer",
+			"Error: host 'df' member variable 'val' is a nil pointer.\n'host' is invalid")
+	}
+
 	if copyDestination == nil {
 
 		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
@@ -236,7 +336,7 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 			"Error: Input parameter 'copyDestination' is a nil pointer")
 	}
 
-	copyDestination = new(DecimalFloat)
+	copyDestination.mu.Lock()
 
 	copyDestination.val = new(big.Float).SetPrec(df.val.Prec()).SetMode(df.val.Mode()).Set(df.val)
 
@@ -245,6 +345,8 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 	copyDestination.prec = df.prec
 
 	copyDestination.mode = df.mode
+
+	copyDestination.mu.Unlock()
 
 	return nil
 }
@@ -746,93 +848,4 @@ func (df *DecimalFloat) String() string {
 	}
 
 	return df.val.Text('f', int(df.targetFractionalDigits))
-}
-
-// Clone returns a newly created *DecimalFloat object which is an
-// exact clone of the host DecimalFloat object.
-//
-// The clone's 'val' is a deep copy of the host's 'big.Float',
-// created under the host's mutex so concurrent readers and
-// writers of the host never observe a partially-copied value.
-// The returned clone is a brand-new object owned exclusively by
-// the caller and is not locked.
-//
-// Input Parameters
-// ----------------
-//
-// # None
-//
-// Return Parameters
-// -----------------
-//
-// *DecimalFloat
-// Pointer to a newly created DecimalFloat object containing
-// duplicate member variable values to those in the host
-// DecimalFloat object.
-//
-// error
-func (df *DecimalFloat) Clone() (*DecimalFloat, error) {
-
-	// NewErrorGenericConfig()
-	//
-	// func (egc *ErrorGenericFactory) NewErrorGenericConfig(
-	//    sourceFile string,
-	//    parentType string,
-	//    thisFunction string) *ErrorGenericFactory
-	//
-	// Add identification information for this function
-	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"decimalFloat_0001000.go",
-		"DecimalFloat",
-		"Clone()")
-
-	if df == nil {
-
-		// GetErrorInputParameterNilPointer()
-		//
-		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
-		//    parameter string,
-		//    path string,
-		//    fileName string,
-		//    url string,
-		//    errorContext string,
-		//    errorMessage string) error
-		//
-		// Formats error message and error context for when nil pointers
-		// are passed as Function input parameters.
-		return &DecimalFloat{}, errGenericCfg.GetErrorInputParameterNilPointer(
-			"df == nil",
-			"",
-			"",
-			"",
-			"Invalid Pointer Receiver",
-			"Error: Pointer Receiver 'df' is a nil pointer")
-	}
-
-	cloned := new(DecimalFloat)
-
-	df.mu.Lock()
-
-	defer df.mu.Unlock()
-
-	if df.val == nil {
-
-		return cloned, errGenericCfg.GetErrorInputParameterNilPointer(
-			"df.val == nil",
-			"",
-			"",
-			"",
-			"host member variable 'val' is a nil pointer",
-			"Error: host 'df' member variable 'val' is a nil pointer")
-	}
-
-	cloned.val = new(big.Float).SetPrec(df.prec).SetMode(df.val.Mode()).Set(df.val)
-
-	cloned.targetFractionalDigits = df.targetFractionalDigits
-
-	cloned.prec = df.prec
-
-	cloned.mode = df.mode
-
-	return cloned, nil
 }
