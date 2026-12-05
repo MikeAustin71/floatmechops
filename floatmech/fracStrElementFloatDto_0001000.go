@@ -18,6 +18,23 @@ type FracStrElementFloatDto struct {
 	hasTrailingParenSign bool
 }
 
+// Clone returns a deep copy of the FracStrElementFloatDto object. The copy
+// allocates a new fractional digits rune slice and copies each rune so that
+// the clone and the original do not share underlying array memory. It also
+// copies the scalar state fields. A nil receiver yields a new, empty DTO.
+//
+// Input Parameters
+// ----------------
+//
+// fseFloat *FracStrElementFloatDto
+// 'fseFloat' is the receiver object whose state is copied. A nil pointer is
+// accepted and results in a new, empty DTO being returned.
+//
+// Return Parameters
+// -----------------
+//
+// *FracStrElementFloatDto
+// Returns a deep copy of the receiver, or a new empty DTO when the receiver is nil.
 func (fseFloat *FracStrElementFloatDto) Clone() *FracStrElementFloatDto {
 
 	newFracStrDto := new(FracStrElementFloatDto).NewFracStrElementFloatDto()
