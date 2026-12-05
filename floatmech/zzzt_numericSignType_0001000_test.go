@@ -97,34 +97,6 @@ func TestNumericSignType_IsPositive(t *testing.T) {
 	}
 }
 
-func TestNumericSignType_IsNegativeOrZero(t *testing.T) {
-	tests := []struct {
-		name  string
-		value NumericSignType
-		want  bool
-	}{
-		{
-			name:  "NegativeValue",
-			value: NegativeValue,
-			want:  true,
-		},
-		{
-			name:  "PositiveValue",
-			value: PositiveValue,
-			want:  false,
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			nst := tt.value
-			if got := nst.IsNegativeOrZero(); got != tt.want {
-				t.Errorf("IsNegativeOrZero() = %v, want %v", got, tt.want)
-			}
-		})
-	}
-}
-
 func TestNumericSignType_IsValid(t *testing.T) {
 	tests := []struct {
 		name  string

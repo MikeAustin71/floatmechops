@@ -102,29 +102,6 @@ func (nst *NumericSignType) IsPositive() bool {
 	return false
 }
 
-// IsNegativeOrZero
-//
-// Returns true if the NumericSignType value is NegativeValue or ZeroValue.
-//
-// Input Parameters
-// ----------------
-//
-// # None
-//
-// Return Parameters
-// -----------------
-//
-// bool
-//
-//	Returns true if the value is NegativeValue or ZeroValue, otherwise false.
-func (nst *NumericSignType) IsNegativeOrZero() bool {
-
-	if *nst == NegativeValue {
-		return true
-	}
-	return false
-}
-
 // IsValid
 //
 // Returns true if the NumericSignType value is NegativeValue, ZeroValue, or PositiveValue.
