@@ -25,6 +25,25 @@ type NumStrFloatDto struct {
 	hasLeadingAndTrailingParenSigns bool
 }
 
+// Clone returns a deep copy of the NumStrFloatDto object. It allocates a new
+// NumStrFloatDto and deep-copies the integer and fractional element sub-DTOs,
+// allocates new rune slices for the decimal and thousands separators, and
+// copies all scalar state fields. Nil sub-elements are initialized to new
+// default instances before cloning so that the resulting DTO is fully
+// populated and usable.
+//
+// Input Parameters
+// ----------------
+//
+// nsFloat *NumStrFloatDto
+// 'nsFloat' is the receiver object whose state is cloned. A nil receiver is
+// not accepted and will cause a nil pointer dereference.
+//
+// Return Parameters
+// -----------------
+//
+// *NumStrFloatDto
+// Returns a fully initialized deep copy of the receiver.
 func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
 
 	if nsFloat.intElement == nil {
@@ -76,6 +95,25 @@ func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
 	return newNumStrFloatDto
 }
 
+// ExtendFracDigitsWithZero appends deltaExtension zero digits to the
+// fractional part of the floating point number string value. This is useful
+// when normalizing a value to a fixed number of decimal places. A nil
+// fractional element is initialized to a new default instance before
+// delegating to the underlying FracStrElementFloatDto.
+//
+// Input Parameters
+// ----------------
+//
+// deltaExtension uint
+// 'deltaExtension' is the number of zero digits to append to the fractional
+// part of the number.
+//
+// Return Parameters
+// -----------------
+//
+// error
+// Returns nil on success, or a wrapped error if the fractional element
+// cannot be extended.
 func (nsFloat *NumStrFloatDto) ExtendFracDigitsWithZero(deltaExtension uint) error {
 
 	if nsFloat == nil {
@@ -99,6 +137,23 @@ func (nsFloat *NumStrFloatDto) ExtendFracDigitsWithZero(deltaExtension uint) err
 	return nil
 }
 
+// GetAbsValFloatNumStr returns the absolute value (unsigned) of the stored
+// floating point number as a string. The result is formed by concatenating
+// the integer digit absolute value, the decimal separator, and the fractional
+// digit absolute value, with no leading sign. A valid NumStrFloatDto is
+// required.	A nil receiver or an invalid object returns an error.
+//
+// Input Parameters
+// ----------------
+//
+// (no parameters other than the receiver)
+//
+// Return Parameters
+// -----------------
+//
+// string, error
+// Returns the unsigned number string on success, or an empty string and an
+// error if the receiver is nil or the object is invalid.
 func (nsFloat *NumStrFloatDto) GetAbsValFloatNumStr() (string, error) {
 
 	if nsFloat == nil {
@@ -119,6 +174,32 @@ func (nsFloat *NumStrFloatDto) GetAbsValFloatNumStr() (string, error) {
 		nil
 }
 
+// GetAbsValueFloatNumRunes returns the absolute value (unsigned) of the
+// floating point number as three separate rune slices: the integer digits,
+// the fractional digits, and the decimal separator. The object is re-validated
+// before returning the values; a nil receiver or an invalid object returns
+// empty slices and an error.
+//
+// Input Parameters
+// ----------------
+//
+// (no parameters other than the receiver)
+//
+// Return Parameters
+// -----------------
+//
+// intRunes []rune
+// Returns the integer-part digits of the absolute value.
+//
+// fracRunes []rune
+// Returns the fractional-part digits of the absolute value.
+//
+// decimalSeparatorRunes []rune
+// Returns the decimal separator runes.
+//
+// err error
+// Returns nil on success, or an error if the receiver is nil or the object is
+// invalid.
 func (nsFloat *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRunes, decimalSeparatorRunes []rune, err error) {
 
 	if nsFloat == nil {
@@ -165,9 +246,27 @@ func (nsFloat *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRunes, 
 		decSepRunes[i] = char
 	}
 
-	return intRunes, decSepRunes, decSepRunes, nil
+	return intRunes, fracRunes, decSepRunes, nil
 }
 
+// GetFracElementFloatDto returns an independent copy of the fractional
+// element contained in the NumStrFloatDto. The caller receives a new
+// FracStrElementFloatDto instance that is not aliased to the internal state,
+// so mutations to the returned value do not affect the receiver. A nil
+// receiver or a nil internal fractional element returns a new empty
+// FracStrElementFloatDto rather than an error.
+//
+// Input Parameters
+// ----------------
+//
+// (no parameters other than the receiver)
+//
+// Return Parameters
+// -----------------
+//
+// *FracStrElementFloatDto
+// Returns a cloned or newly constructed FracStrElementFloatDto representing
+// the fractional part of the number.
 func (nsFloat *NumStrFloatDto) GetFracElementFloatDto() *FracStrElementFloatDto {
 
 	if nsFloat == nil {
@@ -188,6 +287,24 @@ func (nsFloat *NumStrFloatDto) GetFracElementFloatDto() *FracStrElementFloatDto 
 	return nsFloat.fracElement.Clone()
 }
 
+// GetIntElementFloatDto returns an independent copy of the integer element
+// contained in the NumStrFloatDto. The caller receives a new
+// IntStrElementFloatDto instance that is not aliased to the internal state,
+// so mutations to the returned value do not affect the receiver. A nil
+// receiver or a nil internal integer element returns a new empty
+// IntStrElementFloatDto rather than an error.
+//
+// Input Parameters
+// ----------------
+//
+// (no parameters other than the receiver)
+//
+// Return Parameters
+// -----------------
+//
+// *IntStrElementFloatDto
+// Returns a cloned or newly constructed IntStrElementFloatDto representing
+// the integer part of the number.
 func (nsFloat *NumStrFloatDto) GetIntElementFloatDto() *IntStrElementFloatDto {
 
 	if nsFloat == nil {
@@ -208,6 +325,25 @@ func (nsFloat *NumStrFloatDto) GetIntElementFloatDto() *IntStrElementFloatDto {
 	return nsFloat.intElement.Clone()
 }
 
+// GetNumFractionalDigits returns the count of fractional (decimal) digits
+// stored in the fractional element of the NumStrFloatDto. The object is
+// re-validated before returning the count; a nil receiver or an invalid
+// object returns zero and an error.
+//
+// Input Parameters
+// ----------------
+//
+// (no parameters other than the receiver)
+//
+// Return Parameters
+// -----------------
+//
+// uint
+// Returns the number of fractional digits.
+//
+// error
+// Returns nil on success, or an error if the receiver is nil or the object
+// is invalid.
 func (nsFloat *NumStrFloatDto) GetNumFractionalDigits() (uint, error) {
 
 	if nsFloat == nil {
@@ -250,6 +386,28 @@ func (nsFloat *NumStrFloatDto) GetNumIntegerDigits() (uint, error) {
 	return nsFloat.intElement.numIntegerDigits, nil
 }
 
+// GetNumSign returns a new NumericSignType reflecting the sign of the
+// NumStrFloatDto value: NegativeValue if the value is negative,
+// PositiveValue if the value is positive, and InvalidSign if the sign
+// state is neither. The object is re-validated before returning the sign; a
+// nil receiver or an invalid object returns a zero-valued NumericSignType
+// and an error.
+//
+// Input Parameters
+// ----------------
+//
+// (no parameters other than the receiver)
+//
+// Return Parameters
+// -----------------
+//
+// numSignType *NumericSignType
+// Returns a newly constructed NumericSignType set to Negative, Positive, or
+// InvalidSign.
+//
+// err error
+// Returns nil on success, or an error if the receiver is nil or the object
+// is invalid.
 func (nsFloat *NumStrFloatDto) GetNumSign() (numSignType *NumericSignType, err error) {
 
 	if nsFloat == nil {
@@ -286,6 +444,25 @@ func (nsFloat *NumStrFloatDto) GetNumSign() (numSignType *NumericSignType, err e
 	return numSignType, nil
 }
 
+// GetSignedFloatNumStr returns the floating point number as a string, with
+// a leading "-" sign for negative values. The result is formed by
+// concatenating the integer digit absolute value, the decimal separator,
+// and the fractional digit absolute value; a leading "-" is prepended when
+// the sign is negative. Positive values have no explicit sign character.
+// The object is re-validated before returning; a nil receiver or an invalid
+// object returns an empty string and an error.
+//
+// Input Parameters
+// ----------------
+//
+// (no parameters other than the receiver)
+//
+// Return Parameters
+// -----------------
+//
+// string
+// Returns the signed number string on success, or an empty string and an
+// error if the receiver is nil or the object is invalid.
 func (nsFloat *NumStrFloatDto) GetSignedFloatNumStr() (string, error) {
 
 	if nsFloat == nil {
@@ -315,6 +492,26 @@ func (nsFloat *NumStrFloatDto) GetSignedFloatNumStr() (string, error) {
 	return baseStr, nil
 }
 
+// GetThousandsSeparator returns the thousands separator character or
+// substring configured on the NumStrFloatDto, as a string (for example ","
+// in "1,000.5"). The object is re-validated before returning; an empty
+// thousands separator, a nil receiver, or an invalid object returns an empty
+// string and an error. The separator must have been set via
+// SetThousandsSeparator, which constrains it to a non-empty string of 5
+// runes or fewer.
+//
+// Input Parameters
+// ----------------
+//
+// (no parameters other than the receiver)
+//
+// Return Parameters
+// -----------------
+//
+// string
+// Returns the thousands separator string on success, or an empty string and
+// an error if the receiver is nil, the object is invalid, or the separator
+// is empty.
 func (nsFloat *NumStrFloatDto) GetThousandsSeparator() (string, error) {
 
 	if nsFloat == nil {
@@ -340,6 +537,30 @@ func (nsFloat *NumStrFloatDto) GetThousandsSeparator() (string, error) {
 	return string(nsFloat.thousandsSeparator), nil
 }
 
+// IsValid reports whether the NumStrFloatDto represents a well-formed
+// floating point number and re-runs validation, refreshing the cached
+// validity state and derived fields (number type, sign, and value flags).
+// An object is valid when both its integer and fractional elements are
+// present and individually valid. On success the cached isValid field is
+// set accordingly and derived state such as the numeric sign and zero,
+// plus-one, or minus-one flags is recomputed. A nil receiver returns false
+// and an error.
+//
+// Input Parameters
+// ----------------
+//
+// (no parameters other than the receiver)
+//
+// Return Parameters
+// -----------------
+//
+// bool
+// Returns true if the object is a valid floating point number, or false if
+// it is not.
+//
+// error
+// Returns nil on success, or an error if the receiver is nil or if the
+// integer or fractional element is invalid.
 func (nsFloat *NumStrFloatDto) IsValid() (bool, error) {
 
 	if nsFloat == nil {
@@ -357,6 +578,26 @@ func (nsFloat *NumStrFloatDto) IsValid() (bool, error) {
 	return nsFloat.isValid, err
 }
 
+// ValueIsZero reports whether the numeric value represented by this
+// NumStrFloatDto is exactly zero. The method validates the receiver
+// before reading the stored zero indicator, returning an error if the
+// receiver is nil, invalid, or fails internal validation.
+//
+// Input Parameters
+// ----------------
+//
+// nsFloat *NumStrFloatDto
+// 'nsFloat' is the receiver whose stored zero flag is inspected.
+//
+// Return Parameters
+// -----------------
+//
+// bool
+// Returns true when the numeric value is zero, false otherwise.
+//
+// error
+// Returns nil on success, or a non-nil error when the receiver is nil
+// or fails validation.
 func (nsFloat *NumStrFloatDto) ValueIsZero() (bool, error) {
 
 	if nsFloat == nil {
