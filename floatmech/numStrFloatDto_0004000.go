@@ -49,9 +49,9 @@ func (nsfU40 *numStrFloatUtil040) isValidNumStrFloatDto(nsFloat *NumStrFloatDto)
 	}
 
 	if nsFloat.hasLeadingMinusSign || nsFloat.hasLeadingAndTrailingParenSigns {
-		nsFloat.numericSign.IsNegative()
+		nsFloat.numericSign.SetNegative()
 	} else {
-		nsFloat.numericSign.IsPositive()
+		nsFloat.numericSign.SetPositive()
 	}
 
 	nsFloat.numType.SetFloatingPoint()
