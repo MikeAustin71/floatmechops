@@ -94,12 +94,6 @@
 --- PASS: TestNumericSignType_IsPositive (0.00s)
     --- PASS: TestNumericSignType_IsPositive/NegativeValue (0.00s)
     --- PASS: TestNumericSignType_IsPositive/PositiveValue (0.00s)
-=== RUN   TestNumericSignType_IsNegativeOrZero
-=== RUN   TestNumericSignType_IsNegativeOrZero/NegativeValue
-=== RUN   TestNumericSignType_IsNegativeOrZero/PositiveValue
---- PASS: TestNumericSignType_IsNegativeOrZero (0.00s)
-    --- PASS: TestNumericSignType_IsNegativeOrZero/NegativeValue (0.00s)
-    --- PASS: TestNumericSignType_IsNegativeOrZero/PositiveValue (0.00s)
 === RUN   TestNumericSignType_IsValid
 === RUN   TestNumericSignType_IsValid/NegativeValue
 === RUN   TestNumericSignType_IsValid/PositiveValue
@@ -233,4 +227,4 @@
 === RUN   TestRoundingType_AllValidValuesRoundTrip
 --- PASS: TestRoundingType_AllValidValuesRoundTrip (0.00s)
 PASS
-ok  	github.com/MikeAustin71/floatmechops/floatmech	0.158s
+ok  	github.com/MikeAustin71/floatmechops/floatmech	0.254s
