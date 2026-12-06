@@ -69,6 +69,86 @@ func (nsFracDto *NumStrFracDto) Clone() *NumStrFracDto {
 	return newNumStrFracDto
 }
 
+func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
+
+	if nsFracDto == nil {
+		return errors.New("NumStrFracDto.CopyIn()\n" +
+			"Pointer receiver is 'nil'\n")
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	if sourceNumFracDto == nil {
+		return errors.New("NumStrFracDto.CopyIn()\n" +
+			"Input parameter 'sourceNumFracDto' is a nil pointer.\n")
+	}
+
+	var err error
+
+	// Check Source is Valid
+	sourceNumFracDto.mu.Lock()
+
+	_, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(sourceNumFracDto)
+
+	if err != nil {
+
+		sourceNumFracDto.mu.Unlock()
+
+		return fmt.Errorf("NumStrFracDto.CopyIn()\n"+
+			"Source NumStrFracDto is invalid.\n"+
+			"Error: %s.\n", err.Error())
+	}
+
+	err = new(numStrFracDtoUtil030).setInvalid(nsFracDto)
+
+	if err != nil {
+
+		sourceNumFracDto.mu.Unlock()
+
+		return fmt.Errorf("NumStrFracDto.CopyIn()\n"+
+			"Host 'setInvalid' operation failed.\n"+
+			"Error: %s.\n", err.Error())
+	}
+
+	sourceFracDigitsLen := len(sourceNumFracDto.fracDigitsAbsValue)
+
+	nsFracDto.isValid = sourceNumFracDto.isValid
+	nsFracDto.numType = sourceNumFracDto.numType.Clone()
+	nsFracDto.numericSign = sourceNumFracDto.numericSign.Clone()
+	nsFracDto.fracDigitsAbsValue = make([]rune, sourceFracDigitsLen)
+
+	for i, char := range sourceNumFracDto.fracDigitsAbsValue {
+		nsFracDto.fracDigitsAbsValue[i] = char
+		nsFracDto.numFractionalDigits++
+	}
+
+	nsFracDto.valueIsZero = sourceNumFracDto.valueIsZero
+	nsFracDto.valueIsPlusOne = sourceNumFracDto.valueIsPlusOne
+	nsFracDto.valueIsMinusOne = sourceNumFracDto.valueIsMinusOne
+	nsFracDto.hasLeadingMinusSign = sourceNumFracDto.hasLeadingMinusSign
+	nsFracDto.hasLeadingParenSign = sourceNumFracDto.hasLeadingParenSign
+	nsFracDto.hasTrailingParenSign = sourceNumFracDto.hasTrailingParenSign
+	nsFracDto.hasLeadingPlusSign = sourceNumFracDto.hasLeadingPlusSign
+
+	sourceNumFracDto.mu.Unlock()
+
+	_, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+
+	if err != nil {
+		return fmt.Errorf("NumStrFracDto.CopyIn()\n"+
+			"After Copy In operation, Host NumStrFracDto is invalid."+
+			"Error: %s.\n", err.Error())
+	}
+
+	return nil
+}
+
 func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto) error {
 
 	if nsFracDto == nil {
