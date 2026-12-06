@@ -265,6 +265,17 @@ func (nvt *NumericValueType) SetFloatingPoint() {
 	return
 }
 
+func (nvt *NumericValueType) SetFractionPart() {
+
+	if nvt == nil {
+		return
+	}
+
+	*nvt = FractionPartValue
+
+	return
+}
+
 func (nvt *NumericValueType) SetInvalid() {
 
 	if nvt == nil {
