@@ -455,6 +455,31 @@ func (nsIntDto *NumStrIntDto) GetValueIsZero() (bool, error) {
 	return nsIntDto.valueIsZero, nil
 }
 
+func (nsIntDto *NumStrIntDto) IsValid() (bool, error) {
+
+	if nsIntDto == nil {
+		return false, errors.New("nil NumStrFloatDto")
+	}
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	var err, err2 error
+
+	nsIntDto.isValid, err2 = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+
+	if err2 != nil {
+
+		err = fmt.Errorf("Error returned by IsValid.\n"+
+			"Error: %v", err2)
+
+		return false, err
+	}
+
+	return nsIntDto.isValid, nil
+}
+
 func (nsIntDto *NumStrIntDto) NewNumStrIntDto() *NumStrIntDto {
 
 	newNumStrIntDto := new(NumStrIntDto)
