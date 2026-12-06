@@ -26,8 +26,8 @@ func (nsfU50 *numStrFloatUtil050) normalizeIntDigitStr(rawIntDigitStr string) (n
 
 		if char >= '1' && char <= '9' {
 
-			normalizedIntDigitDto.intDigitsAbsValue =
-				append(normalizedIntDigitDto.intDigitsAbsValue, char)
+			normalizedIntDigitDto.intDigitsAbsValueRunes =
+				append(normalizedIntDigitDto.intDigitsAbsValueRunes, char)
 
 			numOfNonZeroIntDigitsFound++
 
@@ -37,8 +37,8 @@ func (nsfU50 *numStrFloatUtil050) normalizeIntDigitStr(rawIntDigitStr string) (n
 		// Do Not Allow Leading Zeros
 		if char == '0' && numOfNonZeroIntDigitsFound > 0 {
 
-			normalizedIntDigitDto.intDigitsAbsValue =
-				append(normalizedIntDigitDto.intDigitsAbsValue, char)
+			normalizedIntDigitDto.intDigitsAbsValueRunes =
+				append(normalizedIntDigitDto.intDigitsAbsValueRunes, char)
 
 			continue
 		}
@@ -88,11 +88,11 @@ func (nsfU50 *numStrFloatUtil050) normalizeIntDigitStr(rawIntDigitStr string) (n
 
 	}
 
-	lenNormalizedIntRunes := len(normalizedIntDigitDto.intDigitsAbsValue)
+	lenNormalizedIntRunes := len(normalizedIntDigitDto.intDigitsAbsValueRunes)
 
 	if lenNormalizedIntRunes == 0 {
-		normalizedIntDigitDto.intDigitsAbsValue =
-			append(normalizedIntDigitDto.intDigitsAbsValue, '0')
+		normalizedIntDigitDto.intDigitsAbsValueRunes =
+			append(normalizedIntDigitDto.intDigitsAbsValueRunes, '0')
 	}
 
 	_, err = normalizedIntDigitDto.IsValid()

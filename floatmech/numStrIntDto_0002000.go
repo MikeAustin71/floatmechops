@@ -18,19 +18,37 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 	nsiDto.valueIsZero = false
 	nsiDto.valueIsPlusOne = false
 	nsiDto.valueIsMinusOne = false
+
+	if nsiDto.numType == nil {
+		nsiDto.numType = new(NumericValueType)
+	}
+
 	nsiDto.numType.SetInteger()
+
+	if nsiDto.numericSign == nil {
+		nsiDto.numericSign = new(NumericSignType)
+	}
+
 	nsiDto.numericSign.SetInvalid()
 
 	var err error
 
-	lenIntDigits := len(nsiDto.intDigitsAbsValue)
+	if nsiDto.thousandsSeparatorRunes == nil {
+		nsiDto.thousandsSeparatorRunes = make([]rune, 0)
+	}
+
+	if nsiDto.intDigitsAbsValueRunes == nil {
+		nsiDto.intDigitsAbsValueRunes = make([]rune, 0)
+	}
+
+	lenIntDigits := len(nsiDto.intDigitsAbsValueRunes)
 
 	if lenIntDigits == 0 {
 		err = errors.New("isValidNumStrIntDto: numStrIntDto has empty numeric digits array")
 		goto errExit
 	}
 
-	if lenIntDigits == 1 && nsiDto.intDigitsAbsValue[0] == '0' {
+	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '0' {
 		nsiDto.valueIsZero = true
 		nsiDto.numericSign.SetPositive()
 	}
@@ -47,7 +65,7 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 
 	}
 
-	if lenIntDigits == 1 && nsiDto.intDigitsAbsValue[0] == '1' {
+	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '1' {
 
 		if nsiDto.numericSign.IsNegative() {
 			nsiDto.valueIsMinusOne = true
@@ -71,13 +89,24 @@ errExit:
 	nsiDto.valueIsZero = false
 	nsiDto.valueIsPlusOne = false
 	nsiDto.valueIsMinusOne = false
-	nsiDto.numType.SetInteger()
+
+	if nsiDto.numType == nil {
+		nsiDto.numType = new(NumericValueType)
+	}
+
+	nsiDto.numType.SetInvalid()
+
+	if nsiDto.numericSign == nil {
+		nsiDto.numericSign = new(NumericSignType)
+	}
+
 	nsiDto.numericSign.SetInvalid()
 	nsiDto.hasLeadingMinusSign = false
 	nsiDto.hasLeadingParenSign = false
 	nsiDto.hasTrailingParenSign = false
 	nsiDto.numIntegerDigits = 0
-	nsiDto.intDigitsAbsValue = make([]rune, 0)
+	nsiDto.intDigitsAbsValueRunes = make([]rune, 0)
+	nsiDto.thousandsSeparatorRunes = make([]rune, 0)
 
 	return false, err
 }

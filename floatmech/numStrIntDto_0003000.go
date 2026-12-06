@@ -20,7 +20,7 @@ func (nsiUtil30 *numStrIntDtoUtil030) setInvalid(nsIntDto *NumStrIntDto) error {
 	nsIntDto.hasLeadingParenSign = false
 	nsIntDto.hasTrailingParenSign = false
 	nsIntDto.hasLeadingPlusSign = false
-	nsIntDto.intDigitsAbsValue = make([]rune, 0)
+	nsIntDto.intDigitsAbsValueRunes = make([]rune, 0)
 	nsIntDto.numIntegerDigits = 0
 
 	return nil

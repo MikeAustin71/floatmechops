@@ -7,20 +7,151 @@ import (
 )
 
 type NumStrIntDto struct {
-	mu                   sync.Mutex
-	isValid              bool
-	numType              NumericValueType
-	numericSign          NumericSignType
-	numIntegerDigits     uint
-	intDigitsAbsValue    []rune
-	thousandsSeparator   []rune
-	valueIsZero          bool
-	valueIsPlusOne       bool
-	valueIsMinusOne      bool
-	hasLeadingMinusSign  bool
-	hasLeadingParenSign  bool
-	hasTrailingParenSign bool
-	hasLeadingPlusSign   bool
+	mu                      sync.Mutex
+	isValid                 bool
+	numType                 *NumericValueType
+	numericSign             *NumericSignType
+	numIntegerDigits        uint
+	intDigitsAbsValueRunes  []rune
+	thousandsSeparatorRunes []rune
+	valueIsZero             bool
+	valueIsPlusOne          bool
+	valueIsMinusOne         bool
+	hasLeadingMinusSign     bool
+	hasLeadingParenSign     bool
+	hasTrailingParenSign    bool
+	hasLeadingPlusSign      bool
+}
+
+func (nsIntDto *NumStrIntDto) Clone() *NumStrIntDto {
+
+	if nsIntDto == nil {
+		return new(NumStrIntDto).NewNumStrIntDto()
+	}
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	nsIntDto.isValid, _ = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+
+	newNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	newNumStrIntDto.isValid = nsIntDto.isValid
+
+	if nsIntDto.numType == nil {
+		nsIntDto.numType = new(NumericValueType)
+		nsIntDto.numType.SetInvalid()
+	}
+
+	newNumStrIntDto.numType = nsIntDto.numType.Clone()
+
+	if nsIntDto.numericSign == nil {
+		newNumStrIntDto.numericSign = new(NumericSignType)
+		newNumStrIntDto.numericSign.SetInvalid()
+	}
+
+	newNumStrIntDto.numericSign = nsIntDto.numericSign.Clone()
+
+	newNumStrIntDto.numIntegerDigits = nsIntDto.numIntegerDigits
+
+	if nsIntDto.intDigitsAbsValueRunes == nil {
+		nsIntDto.intDigitsAbsValueRunes = make([]rune, 0)
+	}
+
+	newNumStrIntDto.numIntegerDigits = uint(len(nsIntDto.intDigitsAbsValueRunes))
+
+	for i, char := range nsIntDto.intDigitsAbsValueRunes {
+
+		newNumStrIntDto.intDigitsAbsValueRunes[i] = char
+	}
+
+	if nsIntDto.thousandsSeparatorRunes == nil {
+		nsIntDto.thousandsSeparatorRunes = make([]rune, 0)
+	}
+
+	lenThousandsSeparator := len(nsIntDto.thousandsSeparatorRunes)
+
+	newNumStrIntDto.thousandsSeparatorRunes = make([]rune, lenThousandsSeparator)
+
+	for i, char := range nsIntDto.thousandsSeparatorRunes {
+		newNumStrIntDto.thousandsSeparatorRunes[i] = char
+	}
+
+	newNumStrIntDto.valueIsZero = nsIntDto.valueIsZero
+	newNumStrIntDto.valueIsPlusOne = nsIntDto.valueIsPlusOne
+	newNumStrIntDto.valueIsMinusOne = nsIntDto.valueIsMinusOne
+	newNumStrIntDto.hasLeadingMinusSign = nsIntDto.hasLeadingMinusSign
+	newNumStrIntDto.hasLeadingParenSign = nsIntDto.hasLeadingParenSign
+	newNumStrIntDto.hasTrailingParenSign = nsIntDto.hasTrailingParenSign
+	newNumStrIntDto.valueIsPlusOne = nsIntDto.valueIsPlusOne
+
+	return newNumStrIntDto
+}
+
+func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) error {
+
+	if nsIntDto == nil {
+		return errors.New("NumStrIntDto.CopyOut has nil pointer receiver\n")
+	}
+
+	if destinationNumStrIntDto == nil {
+		return errors.New("input parameter 'destinationNumStrIntDto' is a nil pointer\n")
+	}
+
+	var err, err2 error
+
+	nsIntDto.isValid, err2 = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+
+	if err2 != nil {
+
+		err = fmt.Errorf("Error returned by IsValid.\n"+
+			"Host NumStrIntDto object is invalid.\n"+
+			"Error: %v", err2)
+
+		return err
+	}
+
+	destinationNumStrIntDto.isValid = nsIntDto.isValid
+
+	destinationNumStrIntDto.numType = nsIntDto.numType.Clone()
+
+	destinationNumStrIntDto.numericSign = nsIntDto.numericSign.Clone()
+
+	destinationNumStrIntDto.numIntegerDigits = nsIntDto.numIntegerDigits
+
+	if nsIntDto.intDigitsAbsValueRunes == nil {
+		nsIntDto.intDigitsAbsValueRunes = make([]rune, 0)
+	}
+
+	destinationNumStrIntDto.numIntegerDigits = uint(len(nsIntDto.intDigitsAbsValueRunes))
+
+	for i, char := range nsIntDto.intDigitsAbsValueRunes {
+
+		destinationNumStrIntDto.intDigitsAbsValueRunes[i] = char
+	}
+
+	if nsIntDto.thousandsSeparatorRunes == nil {
+		nsIntDto.thousandsSeparatorRunes = make([]rune, 0)
+	}
+
+	lenThousandsSeparator := len(nsIntDto.thousandsSeparatorRunes)
+
+	destinationNumStrIntDto.thousandsSeparatorRunes = make([]rune, lenThousandsSeparator)
+
+	for i, char := range nsIntDto.thousandsSeparatorRunes {
+		destinationNumStrIntDto.thousandsSeparatorRunes[i] = char
+	}
+
+	destinationNumStrIntDto.valueIsZero = nsIntDto.valueIsZero
+	destinationNumStrIntDto.valueIsPlusOne = nsIntDto.valueIsPlusOne
+	destinationNumStrIntDto.valueIsMinusOne = nsIntDto.valueIsMinusOne
+	destinationNumStrIntDto.hasLeadingMinusSign = nsIntDto.hasLeadingMinusSign
+	destinationNumStrIntDto.hasLeadingParenSign = nsIntDto.hasLeadingParenSign
+	destinationNumStrIntDto.hasTrailingParenSign = nsIntDto.hasTrailingParenSign
+	destinationNumStrIntDto.valueIsPlusOne = nsIntDto.valueIsPlusOne
+
+	return nil
 }
 
 func (nsIntDto *NumStrIntDto) GetHasLeadingMinusSign() (bool, error) {
@@ -173,7 +304,7 @@ func (nsIntDto *NumStrIntDto) GetIntNumStrAbsValue() (string, error) {
 		return "", err
 	}
 
-	return string(nsIntDto.intDigitsAbsValue), nil
+	return string(nsIntDto.intDigitsAbsValueRunes), nil
 }
 
 func (nsIntDto *NumStrIntDto) GetIntNumRunesAbsValue() ([]rune, error) {
@@ -198,9 +329,9 @@ func (nsIntDto *NumStrIntDto) GetIntNumRunesAbsValue() ([]rune, error) {
 		return make([]rune, 0), err
 	}
 
-	runes := make([]rune, len(nsIntDto.thousandsSeparator))
+	runes := make([]rune, len(nsIntDto.thousandsSeparatorRunes))
 
-	for i, char := range nsIntDto.intDigitsAbsValue {
+	for i, char := range nsIntDto.intDigitsAbsValueRunes {
 		runes[i] = char
 	}
 
@@ -269,10 +400,11 @@ func (nsIntDto *NumStrIntDto) GetIsPositiveValue() (bool, error) {
 	return false, nil
 }
 
-func (nsIntDto *NumStrIntDto) GetNumericSignType() (NumericSignType, error) {
+func (nsIntDto *NumStrIntDto) GetNumericSignType() (*NumericSignType, error) {
 
 	if nsIntDto == nil {
-		return InvalidSign, errors.New("nil NumStrFloatDto")
+
+		return new(NumericSignType), errors.New("nil NumStrFloatDto")
 	}
 
 	nsIntDto.mu.Lock()
@@ -288,7 +420,7 @@ func (nsIntDto *NumStrIntDto) GetNumericSignType() (NumericSignType, error) {
 		err = fmt.Errorf("Error returned by IsValid.\n"+
 			"Error: %v", err2)
 
-		return InvalidSign, err
+		return new(NumericSignType), err
 	}
 
 	return nsIntDto.numericSign, nil
@@ -316,7 +448,7 @@ func (nsIntDto *NumStrIntDto) GetSignedNumStr() (string, error) {
 		return "", err
 	}
 
-	signedNumStr := string(nsIntDto.intDigitsAbsValue)
+	signedNumStr := string(nsIntDto.intDigitsAbsValueRunes)
 
 	if nsIntDto.numericSign.IsNegative() {
 		signedNumStr = "-" + signedNumStr
@@ -347,7 +479,7 @@ func (nsIntDto *NumStrIntDto) GetThousandsSeparatorStr() (string, error) {
 		return "", err
 	}
 
-	return string(nsIntDto.thousandsSeparator), nil
+	return string(nsIntDto.thousandsSeparatorRunes), nil
 }
 
 func (nsIntDto *NumStrIntDto) GetThousandsSeparatorRunes() ([]rune, error) {
@@ -372,9 +504,9 @@ func (nsIntDto *NumStrIntDto) GetThousandsSeparatorRunes() ([]rune, error) {
 		return make([]rune, 0), err
 	}
 
-	runes := make([]rune, len(nsIntDto.thousandsSeparator))
+	runes := make([]rune, len(nsIntDto.thousandsSeparatorRunes))
 
-	for i, char := range nsIntDto.thousandsSeparator {
+	for i, char := range nsIntDto.thousandsSeparatorRunes {
 		runes[i] = char
 	}
 
@@ -489,14 +621,17 @@ func (nsIntDto *NumStrIntDto) NewNumStrIntDto() *NumStrIntDto {
 	newNumStrIntDto.valueIsZero = false
 	newNumStrIntDto.valueIsPlusOne = false
 	newNumStrIntDto.valueIsMinusOne = false
+	newNumStrIntDto.numType = new(NumericValueType)
 	newNumStrIntDto.numType.SetInvalid()
+	newNumStrIntDto.numericSign = new(NumericSignType)
 	newNumStrIntDto.numericSign.SetInvalid()
 	newNumStrIntDto.hasLeadingMinusSign = false
 	newNumStrIntDto.hasLeadingParenSign = false
 	newNumStrIntDto.hasTrailingParenSign = false
 	newNumStrIntDto.hasLeadingPlusSign = false
-	newNumStrIntDto.intDigitsAbsValue = make([]rune, 0)
+	newNumStrIntDto.intDigitsAbsValueRunes = make([]rune, 0)
 	newNumStrIntDto.numIntegerDigits = 0
+	newNumStrIntDto.thousandsSeparatorRunes = make([]rune, 0)
 
 	return newNumStrIntDto
 }
@@ -552,7 +687,7 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 
 			if numOfNonZeroDigits > 0 {
 
-				nsIntDto.intDigitsAbsValue = append(nsIntDto.intDigitsAbsValue, char)
+				nsIntDto.intDigitsAbsValueRunes = append(nsIntDto.intDigitsAbsValueRunes, char)
 
 			}
 
@@ -561,8 +696,8 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 
 		if char >= '1' && char <= '9' {
 
-			nsIntDto.intDigitsAbsValue =
-				append(nsIntDto.intDigitsAbsValue, char)
+			nsIntDto.intDigitsAbsValueRunes =
+				append(nsIntDto.intDigitsAbsValueRunes, char)
 
 			numOfNonZeroDigits++
 
@@ -627,14 +762,14 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 		}
 	} // End of 'for' loop
 
-	if len(nsIntDto.intDigitsAbsValue) == 0 {
+	if len(nsIntDto.intDigitsAbsValueRunes) == 0 {
 
 		nsIntDto.numericSign.SetPositive()
 
-		nsIntDto.intDigitsAbsValue = append(nsIntDto.intDigitsAbsValue, '0')
+		nsIntDto.intDigitsAbsValueRunes = append(nsIntDto.intDigitsAbsValueRunes, '0')
 	}
 
-	nsIntDto.numIntegerDigits = uint(len(nsIntDto.intDigitsAbsValue))
+	nsIntDto.numIntegerDigits = uint(len(nsIntDto.intDigitsAbsValueRunes))
 
 	nsIntDto.isValid, err2 = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
