@@ -16,7 +16,9 @@ func (nsiUtil30 *numStrFracDtoUtil030) setInvalid(nsIntDto *NumStrFracDto) error
 	nsIntDto.valueIsZero = false
 	nsIntDto.valueIsPlusOne = false
 	nsIntDto.valueIsMinusOne = false
+	nsIntDto.numType = new(NumericValueType)
 	nsIntDto.numType.SetInvalid()
+	nsIntDto.numericSign = new(NumericSignType)
 	nsIntDto.numericSign.SetInvalid()
 	nsIntDto.hasLeadingMinusSign = false
 	nsIntDto.hasLeadingParenSign = false

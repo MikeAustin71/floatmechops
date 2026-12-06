@@ -9,11 +9,10 @@ import (
 type NumStrFracDto struct {
 	mu                   sync.Mutex
 	isValid              bool
-	numType              NumericValueType
-	numericSign          NumericSignType
+	numType              *NumericValueType
+	numericSign          *NumericSignType
 	numFractionalDigits  uint
 	fracDigitsAbsValue   []rune
-	thousandsSeparator   []rune
 	valueIsZero          bool
 	valueIsPlusOne       bool
 	valueIsMinusOne      bool
@@ -21,6 +20,104 @@ type NumStrFracDto struct {
 	hasLeadingParenSign  bool
 	hasTrailingParenSign bool
 	hasLeadingPlusSign   bool
+}
+
+func (nsFracDto *NumStrFracDto) Clone() *NumStrFracDto {
+
+	newNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
+
+	if nsFracDto == nil {
+		return newNumStrFracDto
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	nsFracDto.isValid, _ = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+
+	if !nsFracDto.isValid {
+		return newNumStrFracDto
+	}
+
+	newNumStrFracDto.isValid = nsFracDto.isValid
+	newNumStrFracDto.numType = nsFracDto.numType.Clone()
+	newNumStrFracDto.numericSign = nsFracDto.numericSign.Clone()
+
+	if nsFracDto.fracDigitsAbsValue == nil {
+		newNumStrFracDto.fracDigitsAbsValue = make([]rune, 0)
+	}
+
+	lenFracDigits := len(nsFracDto.fracDigitsAbsValue)
+
+	newNumStrFracDto.numFractionalDigits = uint(lenFracDigits)
+
+	newNumStrFracDto.fracDigitsAbsValue = make([]rune, lenFracDigits)
+
+	for i, char := range nsFracDto.fracDigitsAbsValue {
+		newNumStrFracDto.fracDigitsAbsValue[i] = char
+	}
+
+	newNumStrFracDto.valueIsZero = nsFracDto.valueIsZero
+	newNumStrFracDto.valueIsPlusOne = nsFracDto.valueIsPlusOne
+	newNumStrFracDto.valueIsMinusOne = nsFracDto.valueIsMinusOne
+	newNumStrFracDto.hasLeadingMinusSign = nsFracDto.hasLeadingMinusSign
+	newNumStrFracDto.hasLeadingParenSign = nsFracDto.hasLeadingParenSign
+	newNumStrFracDto.hasTrailingParenSign = nsFracDto.hasTrailingParenSign
+	newNumStrFracDto.hasLeadingPlusSign = nsFracDto.hasLeadingPlusSign
+
+	return newNumStrFracDto
+}
+
+func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto) error {
+
+	if nsFracDto == nil {
+		return errors.New("NumStrFracDto.CopyOut has nil pointer receiver\n")
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	if destinationNumStrFracDto == nil {
+		return errors.New("NumStrFracDto.CopyOut\n" +
+			"input parameter 'destinationNumStrFracDto' is nil pointer\n")
+	}
+
+	var err error
+
+	_, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+
+	if err != nil {
+		return fmt.Errorf("NumStrFracDto.CopyOut\n"+
+			"Error returned from numStrFracDtoUtil020.isValidNumStrFracDto()"+
+			"Error: %s.\n", err.Error())
+	}
+
+	lenFracDigits := len(nsFracDto.fracDigitsAbsValue)
+
+	destinationNumStrFracDto.mu.Lock()
+
+	destinationNumStrFracDto.numType = nsFracDto.numType.Clone()
+	destinationNumStrFracDto.numericSign = nsFracDto.numericSign.Clone()
+	destinationNumStrFracDto.numFractionalDigits = uint(lenFracDigits)
+	destinationNumStrFracDto.fracDigitsAbsValue = make([]rune, lenFracDigits)
+
+	for i, char := range nsFracDto.fracDigitsAbsValue {
+		destinationNumStrFracDto.fracDigitsAbsValue[i] = char
+	}
+
+	destinationNumStrFracDto.valueIsZero = nsFracDto.valueIsZero
+	destinationNumStrFracDto.valueIsPlusOne = nsFracDto.valueIsPlusOne
+	destinationNumStrFracDto.valueIsMinusOne = nsFracDto.valueIsMinusOne
+	destinationNumStrFracDto.hasLeadingMinusSign = nsFracDto.hasLeadingMinusSign
+	destinationNumStrFracDto.hasLeadingParenSign = nsFracDto.hasLeadingParenSign
+	destinationNumStrFracDto.hasTrailingParenSign = nsFracDto.hasTrailingParenSign
+	destinationNumStrFracDto.hasLeadingPlusSign = nsFracDto.hasLeadingPlusSign
+
+	destinationNumStrFracDto.mu.Unlock()
+
+	return nil
 }
 
 func (nsFracDto *NumStrFracDto) GetHasLeadingMinusSign() (bool, error) {
@@ -198,7 +295,7 @@ func (nsFracDto *NumStrFracDto) GetFracNumRunesAbsValue() ([]rune, error) {
 		return make([]rune, 0), err
 	}
 
-	runes := make([]rune, len(nsFracDto.thousandsSeparator))
+	runes := make([]rune, len(nsFracDto.fracDigitsAbsValue))
 
 	for i, char := range nsFracDto.fracDigitsAbsValue {
 		runes[i] = char
@@ -207,10 +304,14 @@ func (nsFracDto *NumStrFracDto) GetFracNumRunesAbsValue() ([]rune, error) {
 	return runes, nil
 }
 
-func (nsFracDto *NumStrFracDto) GetNumericSignType() (NumericSignType, error) {
+func (nsFracDto *NumStrFracDto) GetNumericSignType() (*NumericSignType, error) {
+
+	invalidNumSignType := new(NumericSignType)
+
+	invalidNumSignType.SetInvalid()
 
 	if nsFracDto == nil {
-		return InvalidSign, errors.New("nil NumStrFloatDto")
+		return invalidNumSignType, errors.New("nil NumStrFloatDto")
 	}
 
 	nsFracDto.mu.Lock()
@@ -226,7 +327,7 @@ func (nsFracDto *NumStrFracDto) GetNumericSignType() (NumericSignType, error) {
 		err = fmt.Errorf("Error returned by IsValid.\n"+
 			"Error: %v", err2)
 
-		return InvalidSign, err
+		return invalidNumSignType, err
 	}
 
 	return nsFracDto.numericSign, nil

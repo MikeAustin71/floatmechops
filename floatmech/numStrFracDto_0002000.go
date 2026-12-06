@@ -18,7 +18,18 @@ func (nsiUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFra
 	nsFracDto.valueIsZero = false
 	nsFracDto.valueIsPlusOne = false
 	nsFracDto.valueIsMinusOne = false
+
+	if nsFracDto.numType == nil {
+		nsFracDto.numType = new(NumericValueType).NewNumericValueType()
+	}
+
 	nsFracDto.numType.SetInteger()
+
+	if nsFracDto.numericSign == nil {
+
+		nsFracDto.numericSign = new(NumericSignType).NewNumericSignType()
+	}
+
 	nsFracDto.numericSign.SetInvalid()
 
 	var err error
@@ -59,7 +70,7 @@ func (nsiUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFra
 
 	nsFracDto.isValid = true
 
-	nsFracDto.numType.SetInteger()
+	nsFracDto.numType.SetFractionPart()
 
 	return true, nil
 
