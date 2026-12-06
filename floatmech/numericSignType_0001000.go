@@ -1,5 +1,7 @@
 package floatmech
 
+import "errors"
+
 // NumericSignType
 //
 // Represents the sign of a numeric value as Negative, Zero, or Positive.
@@ -23,6 +25,37 @@ var NumericSignTypeNames = [...]string{
 	"Positive",
 }
 
+func (nst *NumericSignType) Clone() *NumericSignType {
+
+	var numSignType NumericSignType
+
+	if nst == nil {
+
+		numSignType = InvalidSign
+
+		return &numSignType
+	}
+
+	numSignType = *nst
+
+	return &numSignType
+}
+
+func (nst *NumericSignType) CopyOut(destinationNumSignType *NumericSignType) error {
+
+	if nst == nil {
+		return errors.New("host NumericSignType has nil pointer receiver")
+	}
+
+	if destinationNumSignType == nil {
+		return errors.New("error: Input parameter destinationNumSignType is nil pointer")
+	}
+
+	*destinationNumSignType = *nst
+
+	return nil
+}
+
 // String
 //
 // Returns the string representation of the NumericSignType value.
@@ -39,6 +72,10 @@ var NumericSignTypeNames = [...]string{
 //
 //	Returns the string representation of the NumericSignType value.
 func (nst *NumericSignType) String() string {
+
+	if nst == nil {
+		return "None - INVALID"
+	}
 
 	switch *nst {
 
@@ -71,6 +108,10 @@ func (nst *NumericSignType) String() string {
 //	Returns true if the value is NegativeValue, otherwise false.
 func (nst *NumericSignType) IsNegative() bool {
 
+	if nst == nil {
+		return false
+	}
+
 	if *nst == NegativeValue {
 		return true
 	}
@@ -94,6 +135,10 @@ func (nst *NumericSignType) IsNegative() bool {
 //
 //	Returns true if the value is PositiveValue, otherwise false.
 func (nst *NumericSignType) IsPositive() bool {
+
+	if nst == nil {
+		return false
+	}
 
 	if *nst == PositiveValue {
 		return true
@@ -119,6 +164,10 @@ func (nst *NumericSignType) IsPositive() bool {
 //	Returns true if the value is a valid sign state, otherwise false.
 func (nst *NumericSignType) IsValid() bool {
 
+	if nst == nil {
+		return false
+	}
+
 	switch *nst {
 
 	case NegativeValue:
@@ -135,11 +184,24 @@ func (nst *NumericSignType) IsValid() bool {
 
 func (nst *NumericSignType) IsEqual(guestValue *NumericSignType) bool {
 
+	if nst == nil {
+		return false
+	}
+
 	if int(*nst) == int(*guestValue) {
 		return true
 	}
 
 	return false
+}
+
+func (nst *NumericSignType) NewNumericSignType() *NumericSignType {
+
+	var numSignType NumericSignType
+
+	numSignType = InvalidSign
+
+	return &numSignType
 }
 
 // SetPositive
@@ -156,6 +218,11 @@ func (nst *NumericSignType) IsEqual(guestValue *NumericSignType) bool {
 //
 // None
 func (nst *NumericSignType) SetPositive() {
+
+	if nst == nil {
+		return
+	}
+
 	*nst = PositiveValue
 }
 
@@ -173,9 +240,19 @@ func (nst *NumericSignType) SetPositive() {
 //
 // None
 func (nst *NumericSignType) SetNegative() {
+
+	if nst == nil {
+		return
+	}
+
 	*nst = NegativeValue
 }
 
 func (nst *NumericSignType) SetInvalid() {
+
+	if nst == nil {
+		return
+	}
+
 	*nst = InvalidSign
 }

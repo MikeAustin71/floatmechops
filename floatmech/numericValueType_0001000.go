@@ -1,5 +1,7 @@
 package floatmech
 
+import "errors"
+
 // NumericValueType
 //
 // Represents the fundamental kind of numeric value as either IntegerValue or
@@ -10,9 +12,10 @@ type NumericValueType int
 //
 // Enumerated constants representing the possible kinds of a numeric value.
 const (
-	NotValid NumericValueType = iota
+	NotValidNumValueType NumericValueType = iota
 	IntegerValue
 	FloatingPointValue
+	FractionPartValue
 	ScientificNotationValue
 )
 
@@ -24,7 +27,37 @@ var NumericValueTypeNames = [...]string{
 	"INVALID",
 	"IntegerValue",
 	"FloatingPointValue",
+	"FractionPartValue",
 	"ScientificNotation",
+}
+
+func (nvt *NumericValueType) Clone() *NumericValueType {
+
+	var newNumericValueType NumericValueType
+
+	newNumericValueType = *nvt
+
+	return &newNumericValueType
+}
+
+func (nvt *NumericValueType) CopyOut(destinationNumValueType *NumericValueType) error {
+
+	if nvt == nil {
+		return errors.New("NumericValueType pointer receiver is nil")
+	}
+
+	*destinationNumValueType = *nvt
+
+	return nil
+}
+
+func (nvt *NumericValueType) NewNumericValueType() *NumericValueType {
+
+	var newNumericValueType NumericValueType
+
+	newNumericValueType = NotValidNumValueType
+
+	return &newNumericValueType
 }
 
 // String
@@ -44,6 +77,11 @@ var NumericValueTypeNames = [...]string{
 //	Returns the string representation of the NumericValueType value, or
 //	"INVALID" for an out-of-range value.
 func (nvt *NumericValueType) String() string {
+
+	if nvt == nil {
+		return "INVALID"
+	}
+
 	if int(*nvt) < 1 || int(*nvt) >= len(NumericValueTypeNames) {
 		return NumericValueTypeNames[0]
 	}
@@ -92,6 +130,10 @@ func (nvt *NumericValueType) IsInteger() bool {
 //	Returns true if the value is FloatingPointValue, otherwise false.
 func (nvt *NumericValueType) IsFloatingPoint() bool {
 
+	if nvt == nil {
+		return false
+	}
+
 	if *nvt == FloatingPointValue {
 		return true
 	}
@@ -99,7 +141,24 @@ func (nvt *NumericValueType) IsFloatingPoint() bool {
 	return false
 }
 
+func (nvt *NumericValueType) IsFractionPartValue() bool {
+
+	if nvt == nil {
+		return false
+	}
+
+	if *nvt == FractionPartValue {
+		return true
+	}
+
+	return false
+}
+
 func (nvt *NumericValueType) IsNotValid() bool {
+
+	if nvt == nil {
+		return true
+	}
 
 	if int(*nvt) < 1 || int(*nvt) >= len(NumericValueTypeNames) {
 		return true
@@ -109,6 +168,10 @@ func (nvt *NumericValueType) IsNotValid() bool {
 }
 
 func (nvt *NumericValueType) IsScientificNotation() bool {
+
+	if nvt == nil {
+		return false
+	}
 
 	if *nvt == ScientificNotationValue {
 		return true
@@ -143,6 +206,9 @@ func (nvt *NumericValueType) IsValid() bool {
 	case FloatingPointValue:
 		return true
 
+	case FractionPartValue:
+		return true
+
 	case ScientificNotationValue:
 		return true
 
@@ -166,7 +232,14 @@ func (nvt *NumericValueType) IsValid() bool {
 //
 // None
 func (nvt *NumericValueType) SetInteger() {
+
+	if nvt == nil {
+		return
+	}
+
 	*nvt = IntegerValue
+
+	return
 }
 
 // SetFloatingPoint sets the NumericValueType value to
@@ -182,11 +255,25 @@ func (nvt *NumericValueType) SetInteger() {
 //
 // None
 func (nvt *NumericValueType) SetFloatingPoint() {
+
+	if nvt == nil {
+		return
+	}
+
 	*nvt = FloatingPointValue
+
+	return
 }
 
 func (nvt *NumericValueType) SetInvalid() {
-	*nvt = NotValid
+
+	if nvt == nil {
+		return
+	}
+
+	*nvt = NotValidNumValueType
+
+	return
 }
 
 //		SetScientificNotation sets the NumericValueType value to
@@ -202,5 +289,12 @@ func (nvt *NumericValueType) SetInvalid() {
 //
 //		None
 func (nvt *NumericValueType) SetScientificNotation() {
+
+	if nvt == nil {
+		return
+	}
+
 	*nvt = ScientificNotationValue
+
+	return
 }
