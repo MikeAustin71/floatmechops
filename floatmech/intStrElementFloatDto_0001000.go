@@ -20,11 +20,11 @@ type IntStrElementFloatDto struct {
 
 func (iseFloat *IntStrElementFloatDto) Clone() *IntStrElementFloatDto {
 
-	newIntStrDto := new(IntStrElementFloatDto).NewIntStrElementFloatDto()
-
 	if iseFloat == nil {
-		return newIntStrDto
+		return new(IntStrElementFloatDto).NewIntStrElementFloatDto()
 	}
+
+	newIntStrDto := new(IntStrElementFloatDto).NewIntStrElementFloatDto()
 
 	if iseFloat.intDigitsAbsValue == nil {
 		iseFloat.intDigitsAbsValue = make([]rune, 0)
