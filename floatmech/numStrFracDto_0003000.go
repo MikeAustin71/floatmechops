@@ -1,0 +1,29 @@
+package floatmech
+
+import (
+	"errors"
+)
+
+type numStrFracDtoUtil030 struct{}
+
+func (nsiUtil30 *numStrFracDtoUtil030) setInvalid(nsIntDto *NumStrFracDto) error {
+
+	if nsiUtil30 == nil {
+		return errors.New("nsiUtil is nil")
+	}
+
+	nsIntDto.isValid = false
+	nsIntDto.valueIsZero = false
+	nsIntDto.valueIsPlusOne = false
+	nsIntDto.valueIsMinusOne = false
+	nsIntDto.numType.SetInvalid()
+	nsIntDto.numericSign.SetInvalid()
+	nsIntDto.hasLeadingMinusSign = false
+	nsIntDto.hasLeadingParenSign = false
+	nsIntDto.hasTrailingParenSign = false
+	nsIntDto.hasLeadingPlusSign = false
+	nsIntDto.fracDigitsAbsValue = make([]rune, 0)
+	nsIntDto.numFractionalDigits = 0
+
+	return nil
+}
