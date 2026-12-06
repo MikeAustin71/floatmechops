@@ -16,7 +16,7 @@ func (fseFloatU20 *fracStrEleFloatUtil020) isValidFracStrElementFloatDto(fseFloa
 		fseFloat.numFractionalDigits = 0
 		fseFloat.isValid = false
 		fseFloat.valueIsZero = false
-		fseFloat.hasTrailingParenSign = false
+		fseFloat.hasTrailingRightParenSign = false
 
 		return false, errors.New("'pureFracDigits' is empty. FracStrElementFloatDto is invalid")
 	}

@@ -10,12 +10,12 @@ import (
 //
 //	of a floating point number string value.
 type FracStrElementFloatDto struct {
-	mu                   sync.Mutex
-	isValid              bool
-	numFractionalDigits  uint
-	fracDigitsAbsValue   []rune
-	valueIsZero          bool
-	hasTrailingParenSign bool
+	mu                        sync.Mutex
+	isValid                   bool
+	numFractionalDigits       uint
+	fracDigitsAbsValue        []rune
+	valueIsZero               bool
+	hasTrailingRightParenSign bool
 }
 
 // Clone returns a deep copy of the FracStrElementFloatDto object. The copy
@@ -63,7 +63,7 @@ func (fseFloat *FracStrElementFloatDto) Clone() *FracStrElementFloatDto {
 
 	newFracStrDto.valueIsZero = fseFloat.valueIsZero
 
-	newFracStrDto.hasTrailingParenSign = fseFloat.hasTrailingParenSign
+	newFracStrDto.hasTrailingRightParenSign = fseFloat.hasTrailingRightParenSign
 
 	return newFracStrDto
 }
@@ -114,7 +114,7 @@ func (fseFloat *FracStrElementFloatDto) GetHasTrailingParenSignFlag() (bool, err
 		return false, err
 	}
 
-	return fseFloat.hasTrailingParenSign, nil
+	return fseFloat.hasTrailingRightParenSign, nil
 }
 
 func (fseFloat *FracStrElementFloatDto) GetNumberOfFracDigits() (uint, error) {
@@ -233,7 +233,7 @@ func (fseFloat *FracStrElementFloatDto) SetPureFracDigits(pureFracDigits string)
 	fseFloat.numFractionalDigits = 0
 	fseFloat.isValid = false
 	fseFloat.valueIsZero = true
-	fseFloat.hasTrailingParenSign = false
+	fseFloat.hasTrailingRightParenSign = false
 
 	var err, err2 error
 	var lastIdx int
@@ -271,7 +271,7 @@ func (fseFloat *FracStrElementFloatDto) SetPureFracDigits(pureFracDigits string)
 
 		if idx == lastIdx {
 			if char == ')' {
-				fseFloat.hasTrailingParenSign = true
+				fseFloat.hasTrailingRightParenSign = true
 				continue
 			}
 		}
@@ -302,7 +302,7 @@ errExit:
 	fseFloat.numFractionalDigits = 0
 	fseFloat.isValid = false
 	fseFloat.valueIsZero = true
-	fseFloat.hasTrailingParenSign = false
+	fseFloat.hasTrailingRightParenSign = false
 
 	return err
 }
