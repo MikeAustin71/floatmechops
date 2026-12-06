@@ -617,21 +617,7 @@ func (nsIntDto *NumStrIntDto) NewNumStrIntDto() *NumStrIntDto {
 
 	newNumStrIntDto := new(NumStrIntDto)
 
-	newNumStrIntDto.isValid = false
-	newNumStrIntDto.valueIsZero = false
-	newNumStrIntDto.valueIsPlusOne = false
-	newNumStrIntDto.valueIsMinusOne = false
-	newNumStrIntDto.numType = new(NumericValueType)
-	newNumStrIntDto.numType.SetInvalid()
-	newNumStrIntDto.numericSign = new(NumericSignType)
-	newNumStrIntDto.numericSign.SetInvalid()
-	newNumStrIntDto.hasLeadingMinusSign = false
-	newNumStrIntDto.hasLeadingParenSign = false
-	newNumStrIntDto.hasTrailingParenSign = false
-	newNumStrIntDto.hasLeadingPlusSign = false
-	newNumStrIntDto.intDigitsAbsValueRunes = make([]rune, 0)
-	newNumStrIntDto.numIntegerDigits = 0
-	newNumStrIntDto.thousandsSeparatorRunes = make([]rune, 0)
+	_ = new(numStrIntDtoUtil030).setInvalid(newNumStrIntDto)
 
 	return newNumStrIntDto
 }

@@ -85,28 +85,8 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 	return true, nil
 
 errExit:
-	nsiDto.isValid = false
-	nsiDto.valueIsZero = false
-	nsiDto.valueIsPlusOne = false
-	nsiDto.valueIsMinusOne = false
 
-	if nsiDto.numType == nil {
-		nsiDto.numType = new(NumericValueType)
-	}
-
-	nsiDto.numType.SetInvalid()
-
-	if nsiDto.numericSign == nil {
-		nsiDto.numericSign = new(NumericSignType)
-	}
-
-	nsiDto.numericSign.SetInvalid()
-	nsiDto.hasLeadingMinusSign = false
-	nsiDto.hasLeadingParenSign = false
-	nsiDto.hasTrailingParenSign = false
-	nsiDto.numIntegerDigits = 0
-	nsiDto.intDigitsAbsValueRunes = make([]rune, 0)
-	nsiDto.thousandsSeparatorRunes = make([]rune, 0)
+	_ = new(numStrIntDtoUtil030).setInvalid(nsiDto)
 
 	return false, err
 }
