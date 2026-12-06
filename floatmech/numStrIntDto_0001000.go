@@ -95,6 +95,9 @@ func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) err
 		return errors.New("NumStrIntDto.CopyOut has nil pointer receiver\n")
 	}
 
+	nsIntDto.mu.Lock()
+	defer nsIntDto.mu.Unlock()
+
 	if destinationNumStrIntDto == nil {
 		return errors.New("input parameter 'destinationNumStrIntDto' is a nil pointer\n")
 	}
@@ -112,23 +115,8 @@ func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) err
 		return err
 	}
 
-	destinationNumStrIntDto.isValid = nsIntDto.isValid
-
-	destinationNumStrIntDto.numType = nsIntDto.numType.Clone()
-
-	destinationNumStrIntDto.numericSign = nsIntDto.numericSign.Clone()
-
-	destinationNumStrIntDto.numIntegerDigits = nsIntDto.numIntegerDigits
-
 	if nsIntDto.intDigitsAbsValueRunes == nil {
 		nsIntDto.intDigitsAbsValueRunes = make([]rune, 0)
-	}
-
-	destinationNumStrIntDto.numIntegerDigits = uint(len(nsIntDto.intDigitsAbsValueRunes))
-
-	for i, char := range nsIntDto.intDigitsAbsValueRunes {
-
-		destinationNumStrIntDto.intDigitsAbsValueRunes[i] = char
 	}
 
 	if nsIntDto.thousandsSeparatorRunes == nil {
@@ -136,6 +124,25 @@ func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) err
 	}
 
 	lenThousandsSeparator := len(nsIntDto.thousandsSeparatorRunes)
+
+	lenIntDigits := len(nsIntDto.intDigitsAbsValueRunes)
+
+	destinationNumStrIntDto.mu.Lock()
+
+	destinationNumStrIntDto.isValid = nsIntDto.isValid
+
+	destinationNumStrIntDto.numType = nsIntDto.numType.Clone()
+
+	destinationNumStrIntDto.numericSign = nsIntDto.numericSign.Clone()
+
+	destinationNumStrIntDto.numIntegerDigits = uint(lenIntDigits)
+
+	destinationNumStrIntDto.intDigitsAbsValueRunes = make([]rune, lenIntDigits)
+
+	for i, char := range nsIntDto.intDigitsAbsValueRunes {
+
+		destinationNumStrIntDto.intDigitsAbsValueRunes[i] = char
+	}
 
 	destinationNumStrIntDto.thousandsSeparatorRunes = make([]rune, lenThousandsSeparator)
 
@@ -150,6 +157,8 @@ func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) err
 	destinationNumStrIntDto.hasLeadingParenSign = nsIntDto.hasLeadingParenSign
 	destinationNumStrIntDto.hasTrailingParenSign = nsIntDto.hasTrailingParenSign
 	destinationNumStrIntDto.valueIsPlusOne = nsIntDto.valueIsPlusOne
+
+	destinationNumStrIntDto.mu.Unlock()
 
 	return nil
 }
