@@ -11,6 +11,7 @@ type NumStrIntDto struct {
 	isValid              bool
 	numType              NumericValueType
 	numericSign          NumericSignType
+	numIntegerDigits     uint
 	intDigitsAbsValue    []rune
 	thousandsSeparator   []rune
 	valueIsZero          bool
@@ -484,36 +485,58 @@ func (nsIntDto *NumStrIntDto) NewNumStrIntDto() *NumStrIntDto {
 
 	newNumStrIntDto := new(NumStrIntDto)
 
+	newNumStrIntDto.isValid = false
+	newNumStrIntDto.valueIsZero = false
+	newNumStrIntDto.valueIsPlusOne = false
+	newNumStrIntDto.valueIsMinusOne = false
+	newNumStrIntDto.numType.SetInvalid()
+	newNumStrIntDto.numericSign.SetInvalid()
+	newNumStrIntDto.hasLeadingMinusSign = false
+	newNumStrIntDto.hasLeadingParenSign = false
+	newNumStrIntDto.hasTrailingParenSign = false
+	newNumStrIntDto.hasLeadingPlusSign = false
 	newNumStrIntDto.intDigitsAbsValue = make([]rune, 0)
+	newNumStrIntDto.numIntegerDigits = 0
 
 	return newNumStrIntDto
 }
 
-func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
+func (nsIntDto *NumStrIntDto) SetInvalid() error {
 
 	if nsIntDto == nil {
-		return errors.New("nil NumStrFloatDto")
+		return errors.New("nil NumStrIntDto")
 	}
 
 	nsIntDto.mu.Lock()
 
 	defer nsIntDto.mu.Unlock()
 
-	nsIntDto.isValid = false
-	nsIntDto.valueIsZero = false
-	nsIntDto.valueIsPlusOne = false
-	nsIntDto.valueIsMinusOne = false
-	nsIntDto.numType.SetInteger()
-	nsIntDto.numericSign.SetInvalid()
-	nsIntDto.hasLeadingMinusSign = false
-	nsIntDto.hasLeadingParenSign = false
-	nsIntDto.hasTrailingParenSign = false
-	nsIntDto.hasLeadingPlusSign = false
-	nsIntDto.intDigitsAbsValue = make([]rune, 0)
+	return new(numStrIntDtoUtil030).setInvalid(nsIntDto)
+}
+
+func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
+
+	if nsIntDto == nil {
+		return errors.New("NumStrIntDto.SetPureIntDigits() pointer receiver is 'nil'")
+	}
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
 
 	var err, err2 error
 
-	isFirstNonZeroDigit := false
+	err2 = new(numStrIntDtoUtil030).setInvalid(nsIntDto)
+
+	if err2 != nil {
+		err = fmt.Errorf("NumStrIntDto.SetPureIntDigits()\n"+
+			"Error returned by IsValid.\n"+
+			"Error: %v", err2)
+
+		return err
+	}
+
+	numOfNonZeroDigits := 0
 
 	inputRunes := []rune(pureIntDigitsStr)
 
@@ -525,71 +548,12 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 
 	for _, char := range inputRunes {
 
-		if char == '+' {
-
-			if !isFirstNonZeroDigit {
-
-				nsIntDto.hasLeadingPlusSign = true
-				nsIntDto.numericSign.SetPositive()
-
-				continue
-			}
-
-			err = errors.New(fmt.Sprintf("error: Input parameter 'pureIntDigits' contains an invalid plus ('+') sign."+
-				"Leading Plus Signs MUST be in the first number string position.\n"+
-				"The value of 'pureIntDigits' is '%s'", pureIntDigitsStr))
-
-			goto errExit
-		}
-
-		if char == '-' {
-
-			if !isFirstNonZeroDigit && nsIntDto.hasLeadingParenSign == false {
-
-				nsIntDto.hasLeadingMinusSign = true
-
-				nsIntDto.numericSign.SetNegative()
-
-				continue
-
-			} else {
-
-				err = errors.New(fmt.Sprintf("error: Input parameter 'pureIntDigits' contains an invalid minus sign."+
-					"The value of 'pureIntDigits' is '%s'", pureIntDigitsStr))
-
-				goto errExit
-			}
-		}
-
-		if char == '(' {
-
-			if !isFirstNonZeroDigit && !nsIntDto.hasLeadingMinusSign {
-
-				nsIntDto.hasLeadingParenSign = true
-
-				continue
-
-			} else {
-
-				err = errors.New(fmt.Sprintf("error: Input parameter 'pureIntDigits' contains an invalid parenthesis sign."+
-					"The value of 'pureIntDigits' is '%s'", pureIntDigitsStr))
-				goto errExit
-			}
-		}
-
-		if char == ')' {
-
-			if isFirstNonZeroDigit && nsIntDto.hasLeadingParenSign == true {
-				nsIntDto.hasTrailingParenSign = true
-				nsIntDto.numericSign.SetNegative()
-			}
-
-		}
-
 		if char == '0' {
 
-			if isFirstNonZeroDigit == true {
+			if numOfNonZeroDigits > 0 {
+
 				nsIntDto.intDigitsAbsValue = append(nsIntDto.intDigitsAbsValue, char)
+
 			}
 
 			continue
@@ -597,60 +561,96 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 
 		if char >= '1' && char <= '9' {
 
-			if nsIntDto.hasTrailingParenSign {
-				err = fmt.Errorf("Error: Input parameter 'pureIntDigits' contains an invalid closing parenthesis.\n"+
-					"Closing parenthesis MUST follow all numeric digits\n"+
-					"The value of 'pureIntDigits' is '%s'", pureIntDigitsStr)
+			nsIntDto.intDigitsAbsValue =
+				append(nsIntDto.intDigitsAbsValue, char)
 
-				goto errExit
-			}
+			numOfNonZeroDigits++
 
-			isFirstNonZeroDigit = true
-
-			nsIntDto.intDigitsAbsValue = append(nsIntDto.intDigitsAbsValue, char)
+			nsIntDto.hasTrailingParenSign = false
 
 			continue
 
 		}
 
-		err = fmt.Errorf("error: Input parameter 'pureIntDigits' is invalid\n"+
-			"The value of 'pureIntDigits' is '%s'", pureIntDigitsStr)
+		if char == '+' {
 
-		goto errExit
-	}
+			if numOfNonZeroDigits == 0 &&
+				!nsIntDto.hasLeadingMinusSign &&
+				!nsIntDto.hasLeadingParenSign &&
+				!nsIntDto.hasTrailingParenSign &&
+				!nsIntDto.hasLeadingPlusSign {
+
+				nsIntDto.hasLeadingPlusSign = true
+			}
+
+			continue
+		}
+
+		if char == '-' {
+
+			if numOfNonZeroDigits == 0 &&
+				!nsIntDto.hasLeadingMinusSign &&
+				!nsIntDto.hasLeadingParenSign &&
+				!nsIntDto.hasTrailingParenSign &&
+				!nsIntDto.hasLeadingPlusSign {
+
+				nsIntDto.hasLeadingMinusSign = true
+			}
+
+			continue
+		}
+
+		if char == '(' {
+
+			if numOfNonZeroDigits == 0 &&
+				!nsIntDto.hasLeadingMinusSign &&
+				!nsIntDto.hasLeadingParenSign &&
+				!nsIntDto.hasTrailingParenSign &&
+				!nsIntDto.hasLeadingPlusSign {
+
+				nsIntDto.hasLeadingParenSign = true
+			}
+
+			continue
+		}
+
+		if char == ')' {
+
+			if numOfNonZeroDigits == 0 &&
+				!nsIntDto.hasLeadingMinusSign &&
+				!nsIntDto.hasLeadingParenSign &&
+				!nsIntDto.hasTrailingParenSign &&
+				!nsIntDto.hasLeadingPlusSign {
+
+				nsIntDto.hasTrailingParenSign = true
+			}
+		}
+	} // End of 'for' loop
 
 	if len(nsIntDto.intDigitsAbsValue) == 0 {
+
 		nsIntDto.numericSign.SetPositive()
+
 		nsIntDto.intDigitsAbsValue = append(nsIntDto.intDigitsAbsValue, '0')
 	}
+
+	nsIntDto.numIntegerDigits = uint(len(nsIntDto.intDigitsAbsValue))
 
 	nsIntDto.isValid, err2 = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err2 != nil {
+
 		err = fmt.Errorf("Error returned by IsValid.\n"+
 			"Error: %v", err2)
-		goto errExit
-	}
 
-	if !nsIntDto.numericSign.IsNegative() {
-		nsIntDto.numericSign.SetPositive()
+		goto errExit
 	}
 
 	return nil
 
 errExit:
 
-	nsIntDto.isValid = false
-	nsIntDto.valueIsZero = false
-	nsIntDto.valueIsPlusOne = false
-	nsIntDto.valueIsMinusOne = false
-	nsIntDto.numType.SetInvalid()
-	nsIntDto.numericSign.SetInvalid()
-	nsIntDto.hasLeadingMinusSign = false
-	nsIntDto.hasLeadingParenSign = false
-	nsIntDto.hasTrailingParenSign = false
-	nsIntDto.hasLeadingPlusSign = false
-	nsIntDto.intDigitsAbsValue = make([]rune, 0)
+	_ = new(numStrIntDtoUtil030).setInvalid(nsIntDto)
 
 	return err
 }

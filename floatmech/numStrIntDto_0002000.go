@@ -4,75 +4,80 @@ import "errors"
 
 type numStrIntDtoUtil020 struct{}
 
-func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsidto *NumStrIntDto) (bool, error) {
+func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) (bool, error) {
 
 	if nsiUtil20 == nil {
 		return false, errors.New("numStrIntDtoUtil020: nil *numStrIntDtoUtil020")
 	}
 
-	if nsidto == nil {
+	if nsiDto == nil {
 		return false, errors.New("numStrIntDto: nil *numStrIntDtoUtil020")
 	}
 
-	nsidto.isValid = false
-	nsidto.valueIsZero = false
-	nsidto.valueIsPlusOne = false
-	nsidto.valueIsMinusOne = false
-	nsidto.numType.SetInteger()
-	nsidto.numericSign.SetInvalid()
+	nsiDto.isValid = false
+	nsiDto.valueIsZero = false
+	nsiDto.valueIsPlusOne = false
+	nsiDto.valueIsMinusOne = false
+	nsiDto.numType.SetInteger()
+	nsiDto.numericSign.SetInvalid()
 
 	var err error
 
-	lenIntDigits := len(nsidto.intDigitsAbsValue)
+	lenIntDigits := len(nsiDto.intDigitsAbsValue)
 
 	if lenIntDigits == 0 {
 		err = errors.New("isValidNumStrIntDto: numStrIntDto has empty numeric digits array")
 		goto errExit
 	}
 
-	if lenIntDigits == 1 && nsidto.intDigitsAbsValue[0] == '0' {
-		nsidto.valueIsZero = true
+	if lenIntDigits == 1 && nsiDto.intDigitsAbsValue[0] == '0' {
+		nsiDto.valueIsZero = true
+		nsiDto.numericSign.SetPositive()
 	}
 
-	if nsidto.hasLeadingMinusSign || (nsidto.hasLeadingParenSign && nsidto.hasTrailingParenSign) {
+	nsiDto.numIntegerDigits = uint(lenIntDigits)
 
-		if nsidto.valueIsZero {
-			nsidto.numericSign.SetPositive()
+	if nsiDto.hasLeadingMinusSign || (nsiDto.hasLeadingParenSign && nsiDto.hasTrailingParenSign) {
+
+		if nsiDto.valueIsZero {
+			nsiDto.numericSign.SetPositive()
 		} else {
-			nsidto.numericSign.SetNegative()
+			nsiDto.numericSign.SetNegative()
 		}
 
 	}
 
-	if lenIntDigits == 1 && nsidto.intDigitsAbsValue[0] == '1' {
+	if lenIntDigits == 1 && nsiDto.intDigitsAbsValue[0] == '1' {
 
-		if nsidto.numericSign.IsNegative() {
-			nsidto.valueIsMinusOne = true
+		if nsiDto.numericSign.IsNegative() {
+			nsiDto.valueIsMinusOne = true
 		} else {
-			nsidto.valueIsPlusOne = true
+			nsiDto.valueIsPlusOne = true
 		}
 	}
 
-	if !nsidto.numericSign.IsNegative() {
-		nsidto.numericSign.SetPositive()
+	if !nsiDto.numericSign.IsNegative() {
+		nsiDto.numericSign.SetPositive()
 	}
 
-	nsidto.isValid = true
+	nsiDto.isValid = true
 
-	nsidto.numType.SetInteger()
+	nsiDto.numType.SetInteger()
 
 	return true, nil
 
 errExit:
-	nsidto.isValid = false
-	nsidto.valueIsZero = false
-	nsidto.valueIsPlusOne = false
-	nsidto.valueIsMinusOne = false
-	nsidto.numType.SetInteger()
-	nsidto.numericSign.SetInvalid()
-	nsidto.hasLeadingMinusSign = false
-	nsidto.hasLeadingParenSign = false
-	nsidto.hasTrailingParenSign = false
+	nsiDto.isValid = false
+	nsiDto.valueIsZero = false
+	nsiDto.valueIsPlusOne = false
+	nsiDto.valueIsMinusOne = false
+	nsiDto.numType.SetInteger()
+	nsiDto.numericSign.SetInvalid()
+	nsiDto.hasLeadingMinusSign = false
+	nsiDto.hasLeadingParenSign = false
+	nsiDto.hasTrailingParenSign = false
+	nsiDto.numIntegerDigits = 0
+	nsiDto.intDigitsAbsValue = make([]rune, 0)
 
 	return false, err
 }
