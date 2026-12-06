@@ -109,7 +109,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 	nsFloat.numType.SetFloatingPoint()
 
 	if nsFloat.intElement.hasLeadingMinusSign || (nsFloat.intElement.hasLeadingParenSign &&
-		nsFloat.fracElement.hasTrailingParenSign) {
+		nsFloat.fracElement.hasTrailingRightParenSign) {
 		nsFloat.numericSign.SetNegative()
 	} else {
 		nsFloat.numericSign.SetPositive()
@@ -146,7 +146,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 		nsFloat.hasLeadingMinusSign = false
 	}
 
-	if nsFloat.intElement.hasLeadingParenSign && nsFloat.fracElement.hasTrailingParenSign {
+	if nsFloat.intElement.hasLeadingParenSign && nsFloat.fracElement.hasTrailingRightParenSign {
 		nsFloat.hasLeadingAndTrailingParenSigns = true
 	} else {
 		nsFloat.hasLeadingAndTrailingParenSigns = false

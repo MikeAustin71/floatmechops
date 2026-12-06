@@ -733,17 +733,17 @@ func (nsFloat *NumStrFloatDto) NewNumStrFloatDto() *NumStrFloatDto {
 	return newNumStrFloatDto
 }
 
-func (nsFloat *NumStrFloatDto) NormalizeRawNumStr(rawNumStr string, decimalSeparatorStr string, requiredFracDigits uint) (string, error) {
+func (nsFloat *NumStrFloatDto) NormalizeRawNumStrWithReqFracDigits(rawNumStr string, decimalSeparatorStr string, requiredFracDigits uint) (string, *NumericSignType, error) {
 
 	if nsFloat == nil {
-		return "", errors.New("nil NumStrFloatDto")
+		return "", new(NumericSignType), errors.New("nil NumStrFloatDto")
 	}
 
 	nsFloat.mu.Lock()
 
 	defer nsFloat.mu.Unlock()
 
-	return new(numStrFloatUtil020).normalizeRawNumStr(rawNumStr, decimalSeparatorStr, requiredFracDigits)
+	return new(numStrFloatUtil020).normalizeRawNumStrWithReqFracDigits(rawNumStr, decimalSeparatorStr, requiredFracDigits)
 }
 
 func (nsFloat *NumStrFloatDto) NormalizeSetNumStrFloatDto(rawNumStr string, decimalSeparatorStr string, requiredFracDigits uint) error {
@@ -756,7 +756,7 @@ func (nsFloat *NumStrFloatDto) NormalizeSetNumStrFloatDto(rawNumStr string, deci
 
 	defer nsFloat.mu.Unlock()
 
-	baseNumStr, err := new(numStrFloatUtil020).normalizeRawNumStr(rawNumStr, decimalSeparatorStr, requiredFracDigits)
+	baseNumStr, numSignType, err := new(numStrFloatUtil020).normalizeRawNumStrWithReqFracDigits(rawNumStr, decimalSeparatorStr, requiredFracDigits)
 
 	if err != nil {
 
@@ -765,6 +765,15 @@ func (nsFloat *NumStrFloatDto) NormalizeSetNumStrFloatDto(rawNumStr string, deci
 			"'rawNumStr' = %s\n"+
 			"Error: %s", rawNumStr, err.Error())
 
+	}
+
+	if numSignType == nil {
+		return errors.New("NumStrFloatDto.NormalizeSetNumStrFloatDto()\n" +
+			"Returned a nil NumericSignType")
+	}
+
+	if numSignType.IsNegative() {
+		baseNumStr = "-" + baseNumStr
 	}
 
 	return new(numStrFloatUtil030).setNumStrFloat(nsFloat, baseNumStr, decimalSeparatorStr)

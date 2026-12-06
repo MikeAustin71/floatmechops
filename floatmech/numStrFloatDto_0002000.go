@@ -8,19 +8,21 @@ import (
 
 type numStrFloatUtil020 struct{}
 
-func (nsfU20 *numStrFloatUtil020) normalizeRawNumStr(rawNumStr string, decimalSeparatorStr string, requiredFracDigits uint) (normalizedNumStr string, err error) {
+func (nsfU20 *numStrFloatUtil020) normalizeRawNumStrWithReqFracDigits(rawNumStr string, decimalSeparatorStr string, requiredFracDigits uint) (normalizedNumStr string, numSign *NumericSignType, err error) {
 
 	if nsfU20 == nil {
-		return "", errors.New("nil numStrFloatUtil020")
+		return "", new(NumericSignType), errors.New("nil numStrFloatUtil020")
 	}
 
+	numSign = new(NumericSignType)
+
 	if len(rawNumStr) == 0 {
-		return "", errors.New("normalizeRawNumStr()\n" +
+		return "", numSign, errors.New("normalizeRawNumStr()\n" +
 			"Input parameter 'rawNumStr' is empty.\n")
 	}
 
 	if len(decimalSeparatorStr) == 0 {
-		return "", errors.New("normalizeRawNumStr()\n" +
+		return "", numSign, errors.New("normalizeRawNumStr()\n" +
 			"Input parameter 'decimalSeparator' is empty.\n")
 	}
 
@@ -29,12 +31,12 @@ func (nsfU20 *numStrFloatUtil020) normalizeRawNumStr(rawNumStr string, decimalSe
 	lenDecSepRunes := len(decSepRunes)
 
 	if lenDecSepRunes == 0 {
-		return "", errors.New("normalizeRawNumStr()\n" +
+		return "", numSign, errors.New("normalizeRawNumStr()\n" +
 			"Input parameter 'decimalSeparator' is empty.\n")
 	}
 
 	if lenDecSepRunes > 5 {
-		return "", fmt.Errorf("normalizeRawNumStr()\n"+
+		return "", numSign, fmt.Errorf("normalizeRawNumStr()\n"+
 			"Decimal Separator is invalid.\n"+
 			"Length of 'decimalSeparator' is greater than '5'.\n"+
 			"'decimalSeparator' = %s", string(decSepRunes))
@@ -43,146 +45,67 @@ func (nsfU20 *numStrFloatUtil020) normalizeRawNumStr(rawNumStr string, decimalSe
 	numStrElements := strings.Split(rawNumStr, string(decSepRunes))
 
 	if numStrElements == nil {
-		return "", fmt.Errorf("normalizeRawNumStr()\n"+
+		return "", numSign, fmt.Errorf("normalizeRawNumStr()\n"+
 			"Input parameter 'rawNumStr' is invalid.\n"+
 			"'rawNumStr'= %s\n", rawNumStr)
 	}
 
 	if len(numStrElements) != 2 {
-		return "", fmt.Errorf("normalizeRawNumStr()\n"+
+		return "", numSign, fmt.Errorf("normalizeRawNumStr()\n"+
 			"Input parameter 'rawNumStr' is invalid.\n"+
 			"'rawNumStr'= %s\n", rawNumStr)
 	}
 
-	rawIntRunes := []rune(numStrElements[0])
+	numStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	normalizedIntRunes := make([]rune, 0)
+	err = numStrIntDto.SetPureIntDigits(numStrElements[0])
 
-	firstLeadingLeftParenFound := false
-	numValidIntFound := 0
-	leadingMinusSignFound := false
-
-	for _, char := range rawIntRunes {
-
-		if char >= '1' && char <= '9' {
-
-			numValidIntFound++
-
-			normalizedIntRunes = append(normalizedIntRunes, char)
-		}
-
-		if char == '0' && firstLeadingLeftParenFound {
-			normalizedIntRunes = append(normalizedIntRunes, char)
-		}
-
-		if char == '(' && numValidIntFound == 0 && !leadingMinusSignFound && !firstLeadingLeftParenFound {
-
-			firstLeadingLeftParenFound = true
-
-			normalizedIntRunes = append(normalizedIntRunes, char)
-		}
-
-		if char == '-' && numValidIntFound == 0 && !leadingMinusSignFound {
-
-			leadingMinusSignFound = true
-
-			normalizedIntRunes = append(normalizedIntRunes, char)
-		}
+	if err != nil {
+		return "", numSign, fmt.Errorf("NumStrIntDto.SetPureIntDigits(numStrElements[0]) returned error\n"+
+			"Error: %v\n", err.Error())
 	}
 
-	lenNormalizedIntRunes := len(normalizedIntRunes)
+	intNumStrAbsValue, err := numStrIntDto.GetIntNumStrAbsValue()
 
-	if lenNormalizedIntRunes == 0 {
-		normalizedIntRunes = append(normalizedIntRunes, '0')
+	if err != nil {
+		return "", numSign, fmt.Errorf("NumStrIntDto.GetIntNumStrAbsValue() returned error\n"+
+			"Error: %v\n", err.Error())
 	}
 
-	if len(numStrElements[1]) == 0 {
+	numStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-		if requiredFracDigits == 0 {
+	err = numStrFracDto.SetPureFracDigits(numStrElements[1])
 
-			numStrElements[1] = "0"
-
-		} else {
-
-			numStrElements[1] = strings.Repeat("0", int(requiredFracDigits))
-		}
-
+	if err != nil {
+		return "", numSign, fmt.Errorf("NumStrFracDto.SetPureFracDigits(numStrElements[1]) returned error\n"+
+			"Error: %v\n", err.Error())
 	}
 
-	rawFracRunes := []rune(numStrElements[1])
+	fracNumStrAbsValue, err := numStrFracDto.GetFracNumStrAbsValue()
 
-	lenRawFracRunes := len(rawFracRunes)
-
-	if lenRawFracRunes == 0 {
-		return "", fmt.Errorf("normalizeRawNumStr()\n"+
-			"raw Fractional String runes are invalid.\n"+
-			"'rawFracNumStr'= %s\n", string(rawFracRunes))
+	if err != nil {
+		return "", numSign, fmt.Errorf("NumStrFracDto.GetFracNumStrAbsValue() returned error\n"+
+			"Error: %v\n", err.Error())
 	}
 
-	normalizedFracRunes := make([]rune, 0)
+	lenFracNumStrAbsValue := len(fracNumStrAbsValue)
 
-	numOfFracIntsFound := 0
-	firstTrailingRightParenFound := false
+	if uint(lenFracNumStrAbsValue) < requiredFracDigits {
 
-	for _, char := range rawFracRunes {
+		deltaAddZeros := requiredFracDigits - uint(lenFracNumStrAbsValue)
 
-		if char >= '0' && char <= '9' {
+		deltaZeroStr := strings.Repeat("0", int(deltaAddZeros))
 
-			if firstTrailingRightParenFound {
-				return "", fmt.Errorf("normalizeRawNumStr()\n"+
-					"raw Fractional String string is invalid.\n"+
-					"'rawNumStr'= %s\n", rawNumStr)
-			}
-
-			numOfFracIntsFound++
-
-			normalizedFracRunes = append(normalizedFracRunes, char)
-		}
-
-		if char == ')' {
-
-			if numOfFracIntsFound > 0 && firstLeadingLeftParenFound && !leadingMinusSignFound {
-				firstTrailingRightParenFound = true
-			}
-		}
+		fracNumStrAbsValue += deltaZeroStr
 	}
 
-	lenNormalizedFracRunes := len(normalizedFracRunes)
-
-	if lenNormalizedFracRunes == 0 {
-
-		normalizedFracRunes = append(normalizedFracRunes, '0')
-
-		lenNormalizedFracRunes = len(normalizedFracRunes)
+	if numStrIntDto.hasLeadingMinusSign {
+		numSign.SetNegative()
+	} else if numStrIntDto.hasLeadingParenSign && numStrFracDto.hasTrailingParenSign {
+		numSign.SetNegative()
+	} else {
+		numSign.SetPositive()
 	}
 
-	if uint(lenNormalizedFracRunes) < requiredFracDigits {
-
-		deltaFracDigits := requiredFracDigits - uint(lenNormalizedFracRunes)
-
-		for range deltaFracDigits {
-
-			normalizedFracRunes = append(normalizedFracRunes, '0')
-
-		}
-
-		lenNormalizedFracRunes = len(normalizedFracRunes)
-	}
-
-	if firstTrailingRightParenFound {
-
-		normalizedFracRunes = append(normalizedFracRunes, ')')
-
-		lenNormalizedFracRunes = len(normalizedFracRunes)
-	}
-
-	numStrFloatStrRunes := make([]rune, 0)
-
-	numStrFloatStrRunes = append(numStrFloatStrRunes, normalizedIntRunes...)
-
-	numStrFloatStrRunes = append(numStrFloatStrRunes, decSepRunes...)
-
-	numStrFloatStrRunes = append(numStrFloatStrRunes, normalizedFracRunes...)
-
-	return string(numStrFloatStrRunes), nil
+	return intNumStrAbsValue + string(decSepRunes) + fracNumStrAbsValue, numSign, nil
 }

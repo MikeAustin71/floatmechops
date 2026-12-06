@@ -44,7 +44,7 @@ func (nsfU40 *numStrFloatUtil040) isValidNumStrFloatDto(nsFloat *NumStrFloatDto)
 
 	nsFloat.hasLeadingMinusSign = nsFloat.intElement.hasLeadingMinusSign
 
-	if nsFloat.intElement.hasLeadingParenSign && nsFloat.fracElement.hasTrailingParenSign {
+	if nsFloat.intElement.hasLeadingParenSign && nsFloat.fracElement.hasTrailingRightParenSign {
 		nsFloat.hasLeadingAndTrailingParenSigns = true
 	}
 
