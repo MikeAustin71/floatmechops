@@ -51,6 +51,10 @@ var NumericValueTypeNames = [...]string{
 //	the receiver.
 func (nvt *NumericValueType) Clone() *NumericValueType {
 
+	if nvt == nil {
+		return new(NumericValueType)
+	}
+
 	var newNumericValueType NumericValueType
 
 	newNumericValueType = *nvt
@@ -187,6 +191,10 @@ func (nvt *NumericValueType) IsFractionPartValue() bool {
 //	Returns true if the value is IntegerValue, otherwise false.
 func (nvt *NumericValueType) IsInteger() bool {
 
+	if nvt == nil {
+		return false
+	}
+
 	if *nvt == IntegerValue {
 		return true
 	}
@@ -272,6 +280,10 @@ func (nvt *NumericValueType) IsScientificNotation() bool {
 //	false.
 func (nvt *NumericValueType) IsValid() bool {
 
+	if nvt == nil {
+		return false
+	}
+
 	switch *nvt {
 
 	case IntegerValue:
@@ -309,6 +321,10 @@ func (nvt *NumericValueType) IsValid() bool {
 //
 //	Returns a new NumericValueType initialized to NotValidNumValueType.
 func (nvt *NumericValueType) NewNumericValueType() *NumericValueType {
+
+	if nvt == nil {
+		return new(NumericValueType)
+	}
 
 	var newNumericValueType NumericValueType
 
