@@ -89,6 +89,89 @@ func (nsIntDto *NumStrIntDto) Clone() *NumStrIntDto {
 	return newNumStrIntDto
 }
 
+func (nsIntDto *NumStrIntDto) CopyIn(sourceNumStrIntDto *NumStrIntDto) error {
+
+	if nsIntDto == nil {
+		return errors.New("NumStrIntDto.CopyIn() has nil pointer receiver\n")
+	}
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	if sourceNumStrIntDto == nil {
+		return errors.New("NumStrIntDto.CopyIn()\n" +
+			"Input parameter 'sourceNumStrIntDto' is a nil pointer.\n")
+	}
+
+	var err error
+
+	// Check Source is Valid
+	sourceNumStrIntDto.mu.Lock()
+
+	defer sourceNumStrIntDto.mu.Unlock()
+
+	_, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(sourceNumStrIntDto)
+
+	if err != nil {
+
+		return fmt.Errorf("NumStrIntDto.CopyIn()\n"+
+			"Source NumStrIntDto is invalid.\n"+
+			"Error: %s.\n", err.Error())
+	}
+
+	err = new(numStrIntDtoUtil030).setInvalid(nsIntDto)
+
+	if err != nil {
+
+		return fmt.Errorf("NumStrIntDto.CopyIn()\n"+
+			"Host 'setInvalid' operation failed.\n"+
+			"Error: %s.\n", err.Error())
+	}
+
+	sourceNumStrIntDto.mu.Lock()
+
+	sourceRuneArrayLen := len(sourceNumStrIntDto.intDigitsAbsValueRunes)
+
+	nsIntDto.isValid = sourceNumStrIntDto.isValid
+	nsIntDto.numType = sourceNumStrIntDto.numType.Clone()
+	nsIntDto.numericSign = sourceNumStrIntDto.numericSign.Clone()
+	nsIntDto.intDigitsAbsValueRunes = make([]rune, sourceRuneArrayLen)
+	nsIntDto.numIntegerDigits = 0
+	for i, char := range sourceNumStrIntDto.intDigitsAbsValueRunes {
+		nsIntDto.intDigitsAbsValueRunes[i] = char
+		nsIntDto.numIntegerDigits++
+	}
+
+	sourceRuneArrayLen = len(sourceNumStrIntDto.thousandsSeparatorRunes)
+	nsIntDto.thousandsSeparatorRunes = make([]rune, sourceRuneArrayLen)
+
+	for i, char := range sourceNumStrIntDto.thousandsSeparatorRunes {
+		nsIntDto.thousandsSeparatorRunes[i] = char
+	}
+
+	nsIntDto.valueIsZero = sourceNumStrIntDto.valueIsZero
+	nsIntDto.valueIsPlusOne = sourceNumStrIntDto.valueIsPlusOne
+	nsIntDto.valueIsMinusOne = sourceNumStrIntDto.valueIsMinusOne
+	nsIntDto.hasLeadingMinusSign = sourceNumStrIntDto.hasLeadingMinusSign
+	nsIntDto.hasLeadingParenSign = sourceNumStrIntDto.hasLeadingParenSign
+	nsIntDto.hasTrailingParenSign = sourceNumStrIntDto.hasTrailingParenSign
+	nsIntDto.hasLeadingPlusSign = sourceNumStrIntDto.hasLeadingPlusSign
+
+	sourceNumStrIntDto.mu.Unlock()
+
+	_, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+
+	if err != nil {
+
+		return fmt.Errorf("NumStrIntDto.CopyIn()\n"+
+			"After Copy operation, Host NumStrIntDto is invalid.\n"+
+			"Error: %s.\n", err.Error())
+	}
+
+	return nil
+}
+
 func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) error {
 
 	if nsIntDto == nil {
@@ -115,19 +198,21 @@ func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) err
 		return err
 	}
 
-	if nsIntDto.intDigitsAbsValueRunes == nil {
-		nsIntDto.intDigitsAbsValueRunes = make([]rune, 0)
-	}
-
-	if nsIntDto.thousandsSeparatorRunes == nil {
-		nsIntDto.thousandsSeparatorRunes = make([]rune, 0)
-	}
-
 	lenThousandsSeparator := len(nsIntDto.thousandsSeparatorRunes)
 
 	lenIntDigits := len(nsIntDto.intDigitsAbsValueRunes)
 
 	destinationNumStrIntDto.mu.Lock()
+
+	defer destinationNumStrIntDto.mu.Unlock()
+
+	err2 = new(numStrIntDtoUtil030).setInvalid(destinationNumStrIntDto)
+
+	if err2 != nil {
+		return fmt.Errorf("NumStrIntDto.CopyOut()\n"+
+			"Setting 'destinationNumStrIntDto' to 'invalid' failed.\n"+
+			"Error: %v", err2)
+	}
 
 	destinationNumStrIntDto.isValid = nsIntDto.isValid
 
@@ -158,7 +243,16 @@ func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) err
 	destinationNumStrIntDto.hasTrailingParenSign = nsIntDto.hasTrailingParenSign
 	destinationNumStrIntDto.valueIsPlusOne = nsIntDto.valueIsPlusOne
 
-	destinationNumStrIntDto.mu.Unlock()
+	_, err2 = new(numStrIntDtoUtil020).isValidNumStrIntDto(destinationNumStrIntDto)
+
+	if err2 != nil {
+
+		err = fmt.Errorf("NumStrIntDto.CopyOut()\n"+
+			"After Copy operation, 'destinationNumStrIntDto' is invalid.\n"+
+			"Error: %v", err2)
+
+		return err
+	}
 
 	return nil
 }
