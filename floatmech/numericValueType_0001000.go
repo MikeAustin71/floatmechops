@@ -40,53 +40,26 @@ func (nvt *NumericValueType) Clone() *NumericValueType {
 	return &newNumericValueType
 }
 
+func (nvt *NumericValueType) CopyIn(sourceNumValueType *NumericValueType) error {
+
+	if nvt == nil {
+		return errors.New("NumericValueType NumericValueType CopyIn() pointer receiver is nil")
+	}
+
+	*nvt = *sourceNumValueType
+
+	return nil
+}
+
 func (nvt *NumericValueType) CopyOut(destinationNumValueType *NumericValueType) error {
 
 	if nvt == nil {
-		return errors.New("NumericValueType pointer receiver is nil")
+		return errors.New("NumericValueType CopyOut() pointer receiver is nil")
 	}
 
 	*destinationNumValueType = *nvt
 
 	return nil
-}
-
-func (nvt *NumericValueType) NewNumericValueType() *NumericValueType {
-
-	var newNumericValueType NumericValueType
-
-	newNumericValueType = NotValidNumValueType
-
-	return &newNumericValueType
-}
-
-// String
-//
-// Returns the string representation of the NumericValueType value.
-//
-// Input Parameters
-// ----------------
-//
-// # None
-//
-// Return Parameters
-// -----------------
-//
-// string
-//
-//	Returns the string representation of the NumericValueType value, or
-//	"INVALID" for an out-of-range value.
-func (nvt *NumericValueType) String() string {
-
-	if nvt == nil {
-		return "INVALID"
-	}
-
-	if int(*nvt) < 1 || int(*nvt) >= len(NumericValueTypeNames) {
-		return NumericValueTypeNames[0]
-	}
-
-	return NumericValueTypeNames[*nvt]
 }
 
 // IsInteger
@@ -219,6 +192,15 @@ func (nvt *NumericValueType) IsValid() bool {
 	return false
 }
 
+func (nvt *NumericValueType) NewNumericValueType() *NumericValueType {
+
+	var newNumericValueType NumericValueType
+
+	newNumericValueType = NotValidNumValueType
+
+	return &newNumericValueType
+}
+
 // SetInteger sets the NumericValueType value to
 // 'IntegerValue'.
 //
@@ -308,4 +290,33 @@ func (nvt *NumericValueType) SetScientificNotation() {
 	*nvt = ScientificNotationValue
 
 	return
+}
+
+// String
+//
+// Returns the string representation of the NumericValueType value.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// string
+//
+//	Returns the string representation of the NumericValueType value, or
+//	"INVALID" for an out-of-range value.
+func (nvt *NumericValueType) String() string {
+
+	if nvt == nil {
+		return "INVALID"
+	}
+
+	if int(*nvt) < 1 || int(*nvt) >= len(NumericValueTypeNames) {
+		return NumericValueTypeNames[0]
+	}
+
+	return NumericValueTypeNames[*nvt]
 }

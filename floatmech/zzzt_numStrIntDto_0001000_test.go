@@ -20,7 +20,7 @@ func TestNumericStrIntDto_SetPureIntDigits_010(t *testing.T) {
 		{
 			baseStr:              "12345",
 			wantAbsValStr:        "12345",
-			numSignType:          NumericSignType(PositiveValue),
+			numSignType:          NumericSignType(PositiveSignValue),
 			valueIsZero:          false,
 			valueIsPlusOne:       false,
 			valueIsMinusOne:      false,
@@ -32,7 +32,7 @@ func TestNumericStrIntDto_SetPureIntDigits_010(t *testing.T) {
 		{
 			baseStr:              "1",
 			wantAbsValStr:        "1",
-			numSignType:          NumericSignType(PositiveValue),
+			numSignType:          NumericSignType(PositiveSignValue),
 			valueIsZero:          false,
 			valueIsPlusOne:       true,
 			valueIsMinusOne:      false,
@@ -44,7 +44,7 @@ func TestNumericStrIntDto_SetPureIntDigits_010(t *testing.T) {
 		{
 			baseStr:              "-123456",
 			wantAbsValStr:        "-123456",
-			numSignType:          NumericSignType(NegativeValue),
+			numSignType:          NumericSignType(NegativeSignValue),
 			valueIsZero:          false,
 			valueIsPlusOne:       false,
 			valueIsMinusOne:      false,
@@ -56,7 +56,7 @@ func TestNumericStrIntDto_SetPureIntDigits_010(t *testing.T) {
 		{
 			baseStr:              "0",
 			wantAbsValStr:        "0",
-			numSignType:          NumericSignType(PositiveValue),
+			numSignType:          NumericSignType(PositiveSignValue),
 			valueIsZero:          true,
 			valueIsPlusOne:       false,
 			valueIsMinusOne:      false,
@@ -89,12 +89,12 @@ func TestNumericStrIntDto_SetPureIntDigits_010(t *testing.T) {
 				return
 			}
 
-			if tt.numSignType != baseNumSignType {
+			if tt.numSignType != *baseNumSignType {
 
 				t.Errorf("%v\n"+
 					"baseNumSignType != expectedNumSignType\n"+
 					"Expected NumSignType = %v\n"+
-					"got NumSignType = %v\n", tt.baseStr, tt.numSignType, baseNumSignType)
+					"got NumSignType = %v\n", tt.baseStr, tt.numSignType, *baseNumSignType)
 
 				return
 			}

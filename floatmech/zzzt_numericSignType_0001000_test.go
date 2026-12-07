@@ -10,12 +10,12 @@ func TestNumericSignType_String(t *testing.T) {
 	}{
 		{
 			name:  "NegativeValue",
-			value: NegativeValue,
+			value: NegativeSignValue,
 			want:  "Negative",
 		},
 		{
 			name:  "PositiveValue",
-			value: PositiveValue,
+			value: PositiveSignValue,
 			want:  "Positive",
 		},
 		{
@@ -49,12 +49,12 @@ func TestNumericSignType_IsNegative(t *testing.T) {
 	}{
 		{
 			name:  "NegativeValue",
-			value: NegativeValue,
+			value: NegativeSignValue,
 			want:  true,
 		},
 		{
 			name:  "PositiveValue",
-			value: PositiveValue,
+			value: PositiveSignValue,
 			want:  false,
 		},
 	}
@@ -77,12 +77,12 @@ func TestNumericSignType_IsPositive(t *testing.T) {
 	}{
 		{
 			name:  "NegativeValue",
-			value: NegativeValue,
+			value: NegativeSignValue,
 			want:  false,
 		},
 		{
 			name:  "PositiveValue",
-			value: PositiveValue,
+			value: PositiveSignValue,
 			want:  true,
 		},
 	}
@@ -105,12 +105,12 @@ func TestNumericSignType_IsValid(t *testing.T) {
 	}{
 		{
 			name:  "NegativeValue",
-			value: NegativeValue,
+			value: NegativeSignValue,
 			want:  true,
 		},
 		{
 			name:  "PositiveValue",
-			value: PositiveValue,
+			value: PositiveSignValue,
 			want:  true,
 		},
 		{
@@ -136,10 +136,10 @@ func TestNumericSignType_IsValid(t *testing.T) {
 }
 
 func TestNumericSignType_SetPositive(t *testing.T) {
-	nst := NegativeValue
+	nst := NegativeSignValue
 	nst.SetPositive()
-	if nst != PositiveValue {
-		t.Errorf("after SetPositive() = %v, want %v", nst, PositiveValue)
+	if nst != PositiveSignValue {
+		t.Errorf("after SetPositive() = %v, want %v", nst, PositiveSignValue)
 	}
 }
 
