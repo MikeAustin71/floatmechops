@@ -80,10 +80,6 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 
 	defer nsFracDto.mu.Unlock()
 
-	nsFracDto.mu.Lock()
-
-	defer nsFracDto.mu.Unlock()
-
 	if sourceNumFracDto == nil {
 		return errors.New("NumStrFracDto.CopyIn()\n" +
 			"Input parameter 'sourceNumFracDto' is a nil pointer.\n")
@@ -94,11 +90,11 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 	// Check Source is Valid
 	sourceNumFracDto.mu.Lock()
 
+	defer sourceNumFracDto.mu.Unlock()
+
 	_, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(sourceNumFracDto)
 
 	if err != nil {
-
-		sourceNumFracDto.mu.Unlock()
 
 		return fmt.Errorf("NumStrFracDto.CopyIn()\n"+
 			"Source NumStrFracDto is invalid.\n"+
@@ -109,12 +105,12 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 
 	if err != nil {
 
-		sourceNumFracDto.mu.Unlock()
-
 		return fmt.Errorf("NumStrFracDto.CopyIn()\n"+
 			"Host 'setInvalid' operation failed.\n"+
 			"Error: %s.\n", err.Error())
 	}
+
+	sourceNumFracDto.mu.Lock()
 
 	sourceFracDigitsLen := len(sourceNumFracDto.fracDigitsAbsValue)
 
@@ -122,6 +118,7 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 	nsFracDto.numType = sourceNumFracDto.numType.Clone()
 	nsFracDto.numericSign = sourceNumFracDto.numericSign.Clone()
 	nsFracDto.fracDigitsAbsValue = make([]rune, sourceFracDigitsLen)
+	nsFracDto.numFractionalDigits = 0
 
 	for i, char := range sourceNumFracDto.fracDigitsAbsValue {
 		nsFracDto.fracDigitsAbsValue[i] = char
@@ -141,6 +138,7 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 	_, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
 	if err != nil {
+
 		return fmt.Errorf("NumStrFracDto.CopyIn()\n"+
 			"After Copy In operation, Host NumStrFracDto is invalid."+
 			"Error: %s.\n", err.Error())
@@ -178,6 +176,17 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 
 	destinationNumStrFracDto.mu.Lock()
 
+	defer destinationNumStrFracDto.mu.Unlock()
+
+	err = new(numStrFracDtoUtil030).setInvalid(destinationNumStrFracDto)
+
+	if err != nil {
+
+		return fmt.Errorf("NumStrFracDto.CopyIn()\n"+
+			"'destinationNumStrFracDto' Set Invalid operation failed.\n"+
+			"Error: %s.\n", err.Error())
+	}
+
 	destinationNumStrFracDto.numType = nsFracDto.numType.Clone()
 	destinationNumStrFracDto.numericSign = nsFracDto.numericSign.Clone()
 	destinationNumStrFracDto.numFractionalDigits = uint(lenFracDigits)
@@ -194,8 +203,6 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 	destinationNumStrFracDto.hasLeadingParenSign = nsFracDto.hasLeadingParenSign
 	destinationNumStrFracDto.hasTrailingParenSign = nsFracDto.hasTrailingParenSign
 	destinationNumStrFracDto.hasLeadingPlusSign = nsFracDto.hasLeadingPlusSign
-
-	destinationNumStrFracDto.mu.Unlock()
 
 	return nil
 }
