@@ -4,13 +4,14 @@ import "errors"
 
 // NumericValueType
 //
-// Represents the fundamental kind of numeric value as either IntegerValue or
-// FloatingPointValue.
+// Represents the fundamental kind of numeric value as either
+// IntegerValue or FloatingPointValue.
 type NumericValueType int
 
 // IntegerValue, FloatingPointValue
 //
-// Enumerated constants representing the possible kinds of a numeric value.
+// Enumerated constants representing the possible kinds of a
+// numeric value.
 const (
 	NotValidNumValueType NumericValueType = iota
 	IntegerValue
@@ -31,6 +32,23 @@ var NumericValueTypeNames = [...]string{
 	"ScientificNotation",
 }
 
+// Clone
+//
+// Returns a new NumericValueType pointer holding the same value as
+// the receiver.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// *NumericValueType
+//
+//	Returns a new NumericValueType pointer holding the same value as
+//	the receiver.
 func (nvt *NumericValueType) Clone() *NumericValueType {
 
 	var newNumericValueType NumericValueType
@@ -40,6 +58,23 @@ func (nvt *NumericValueType) Clone() *NumericValueType {
 	return &newNumericValueType
 }
 
+// CopyIn
+//
+// Sets the receiver to the value held by sourceNumValueType.
+//
+// Input Parameters
+// ----------------
+//
+// sourceNumValueType *NumericValueType
+//
+//	The source value to copy into the receiver.
+//
+// Return Parameters
+// -----------------
+//
+// error
+//
+//	Returns an error if the receiver is nil, otherwise nil.
 func (nvt *NumericValueType) CopyIn(sourceNumValueType *NumericValueType) error {
 
 	if nvt == nil {
@@ -51,6 +86,23 @@ func (nvt *NumericValueType) CopyIn(sourceNumValueType *NumericValueType) error 
 	return nil
 }
 
+// CopyOut
+//
+// Copies the value of the receiver into destinationNumValueType.
+//
+// Input Parameters
+// ----------------
+//
+// destinationNumValueType *NumericValueType
+//
+//	The destination to receive the receiver's value.
+//
+// Return Parameters
+// -----------------
+//
+// error
+//
+//	Returns an error if the receiver is nil, otherwise nil.
 func (nvt *NumericValueType) CopyOut(destinationNumValueType *NumericValueType) error {
 
 	if nvt == nil {
@@ -60,30 +112,6 @@ func (nvt *NumericValueType) CopyOut(destinationNumValueType *NumericValueType) 
 	*destinationNumValueType = *nvt
 
 	return nil
-}
-
-// IsInteger
-//
-// Returns true if the NumericValueType value is IntegerValue.
-//
-// Input Parameters
-// ----------------
-//
-// # None
-//
-// Return Parameters
-// -----------------
-//
-// bool
-//
-//	Returns true if the value is IntegerValue, otherwise false.
-func (nvt *NumericValueType) IsInteger() bool {
-
-	if *nvt == IntegerValue {
-		return true
-	}
-
-	return false
 }
 
 // IsFloatingPoint
@@ -114,6 +142,21 @@ func (nvt *NumericValueType) IsFloatingPoint() bool {
 	return false
 }
 
+// IsFractionPartValue
+//
+// Returns true if the NumericValueType value is FractionPartValue.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// bool
+//
+//	Returns true if the value is FractionPartValue, otherwise false.
 func (nvt *NumericValueType) IsFractionPartValue() bool {
 
 	if nvt == nil {
@@ -127,6 +170,46 @@ func (nvt *NumericValueType) IsFractionPartValue() bool {
 	return false
 }
 
+// IsInteger
+//
+// Returns true if the NumericValueType value is IntegerValue.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// bool
+//
+//	Returns true if the value is IntegerValue, otherwise false.
+func (nvt *NumericValueType) IsInteger() bool {
+
+	if *nvt == IntegerValue {
+		return true
+	}
+
+	return false
+}
+
+// IsNotValid
+//
+// Returns true if the NumericValueType value is nil or is not one of
+// the defined constants.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// bool
+//
+//	Returns true if the value is nil or out of range, otherwise false.
 func (nvt *NumericValueType) IsNotValid() bool {
 
 	if nvt == nil {
@@ -140,6 +223,23 @@ func (nvt *NumericValueType) IsNotValid() bool {
 	return false
 }
 
+// IsScientificNotation
+//
+// Returns true if the NumericValueType value is
+// ScientificNotationValue.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+//	bool
+//
+//	Returns true if the value is ScientificNotationValue, otherwise
+//	false.
 func (nvt *NumericValueType) IsScientificNotation() bool {
 
 	if nvt == nil {
@@ -168,7 +268,8 @@ func (nvt *NumericValueType) IsScientificNotation() bool {
 //
 // bool
 //
-//	Returns true if the value is a valid numeric value type, otherwise false.
+//	Returns true if the value is a valid numeric value type, otherwise
+//	false.
 func (nvt *NumericValueType) IsValid() bool {
 
 	switch *nvt {
@@ -192,6 +293,21 @@ func (nvt *NumericValueType) IsValid() bool {
 	return false
 }
 
+// NewNumericValueType
+//
+// Returns a new NumericValueType initialized to NotValidNumValueType.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// *NumericValueType
+//
+//	Returns a new NumericValueType initialized to NotValidNumValueType.
 func (nvt *NumericValueType) NewNumericValueType() *NumericValueType {
 
 	var newNumericValueType NumericValueType
@@ -199,6 +315,52 @@ func (nvt *NumericValueType) NewNumericValueType() *NumericValueType {
 	newNumericValueType = NotValidNumValueType
 
 	return &newNumericValueType
+}
+
+// SetFloatingPoint sets the NumericValueType value to
+// 'FloatingPointValue'.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// None
+func (nvt *NumericValueType) SetFloatingPoint() {
+
+	if nvt == nil {
+		return
+	}
+
+	*nvt = FloatingPointValue
+
+	return
+}
+
+// SetFractionPart sets the NumericValueType value to
+// 'FractionPartValue'.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// None
+func (nvt *NumericValueType) SetFractionPart() {
+
+	if nvt == nil {
+		return
+	}
+
+	*nvt = FractionPartValue
+
+	return
 }
 
 // SetInteger sets the NumericValueType value to
@@ -224,8 +386,8 @@ func (nvt *NumericValueType) SetInteger() {
 	return
 }
 
-// SetFloatingPoint sets the NumericValueType value to
-// FloatingPointValue'.
+// SetInvalid sets the NumericValueType value to
+// 'NotValidNumValueType'.
 //
 // Input Parameters
 // ----------------
@@ -236,28 +398,6 @@ func (nvt *NumericValueType) SetInteger() {
 // -----------------
 //
 // None
-func (nvt *NumericValueType) SetFloatingPoint() {
-
-	if nvt == nil {
-		return
-	}
-
-	*nvt = FloatingPointValue
-
-	return
-}
-
-func (nvt *NumericValueType) SetFractionPart() {
-
-	if nvt == nil {
-		return
-	}
-
-	*nvt = FractionPartValue
-
-	return
-}
-
 func (nvt *NumericValueType) SetInvalid() {
 
 	if nvt == nil {
@@ -269,18 +409,18 @@ func (nvt *NumericValueType) SetInvalid() {
 	return
 }
 
-//		SetScientificNotation sets the NumericValueType value to
-//	 'ScientificNotationValue'.
+// SetScientificNotation sets the NumericValueType value to
+// 'ScientificNotationValue'.
 //
-//		Input Parameters
-//		----------------
+// Input Parameters
+// ----------------
 //
-//		None
+// # None
 //
-//		Return Parameters
-//		-----------------
+// Return Parameters
+// -----------------
 //
-//		None
+// None
 func (nvt *NumericValueType) SetScientificNotation() {
 
 	if nvt == nil {
