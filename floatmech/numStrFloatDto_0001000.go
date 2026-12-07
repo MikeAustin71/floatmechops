@@ -387,8 +387,8 @@ func (nsFloat *NumStrFloatDto) GetNumIntegerDigits() (uint, error) {
 }
 
 // GetNumSign returns a new NumericSignType reflecting the sign of the
-// NumStrFloatDto value: NegativeValue if the value is negative,
-// PositiveValue if the value is positive, and InvalidSign if the sign
+// NumStrFloatDto value: NegativeSignValue if the value is negative,
+// PositiveSignValue if the value is positive, and InvalidSignValue if the sign
 // state is neither. The object is re-validated before returning the sign; a
 // nil receiver or an invalid object returns a zero-valued NumericSignType
 // and an error.
@@ -403,7 +403,7 @@ func (nsFloat *NumStrFloatDto) GetNumIntegerDigits() (uint, error) {
 //
 // numSignType *NumericSignType
 // Returns a newly constructed NumericSignType set to Negative, Positive, or
-// InvalidSign.
+// InvalidSignValue.
 //
 // err error
 // Returns nil on success, or an error if the receiver is nil or the object
