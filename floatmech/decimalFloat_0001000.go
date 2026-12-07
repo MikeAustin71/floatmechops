@@ -27,19 +27,6 @@ type DecimalFloat struct {
 	mode                   big.RoundingMode
 }
 
-func (df *DecimalFloat) IsValid() bool {
-
-	if df == nil {
-		return false
-	}
-
-	df.mu.Lock()
-
-	defer df.mu.Unlock()
-
-	return df.val != nil
-}
-
 // Clone returns a newly created *DecimalFloat object which is an
 // exact clone of the host DecimalFloat object.
 //
@@ -349,6 +336,33 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 	copyDestination.mu.Unlock()
 
 	return nil
+}
+
+// IsValid reports whether the host DecimalFloat object is valid
+// by checking that its 'val' member variable is not a nil pointer.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// bool
+// True when the host 'val' member variable is not a nil pointer,
+// false otherwise.
+func (df *DecimalFloat) IsValid() bool {
+
+	if df == nil {
+		return false
+	}
+
+	df.mu.Lock()
+
+	defer df.mu.Unlock()
+
+	return df.val != nil
 }
 
 // NewFromFloatNumStr constructs an immutable Decimal sized to
@@ -829,6 +843,23 @@ func (df *DecimalFloat) PowDecimal(
 	return resStr, finalFloat, nil
 }
 
+// String returns a base-10 fixed-point string representation of
+// the host DecimalFloat object's 'big.Float' value.
+//
+// The result is rendered at the host's
+// 'targetFractionalDigits' fractional digit count.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// string
+// Base-10 fixed-point decimal string of the host value, or
+// an empty string when the host is a nil pointer.
 func (df *DecimalFloat) String() string {
 
 	if df == nil {
