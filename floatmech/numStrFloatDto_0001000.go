@@ -46,6 +46,20 @@ type NumStrFloatDto struct {
 // Returns a fully initialized deep copy of the receiver.
 func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
 
+	if nsFloat == nil {
+		return new(NumStrFloatDto).NewNumStrFloatDto()
+	}
+
+	nsFloat.mu.Lock()
+
+	defer nsFloat.mu.Unlock()
+
+	_, err := new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+
+	if err != nil {
+		return new(NumStrFloatDto).NewNumStrFloatDto()
+	}
+
 	if nsFloat.intElement == nil {
 		nsFloat.intElement = new(IntStrElementFloatDto).NewIntStrElementFloatDto()
 	}
@@ -727,6 +741,11 @@ func (nsFloat *NumStrFloatDto) IsNegativeValue() (bool, error) {
 func (nsFloat *NumStrFloatDto) NewNumStrFloatDto() *NumStrFloatDto {
 
 	newNumStrFloatDto := new(NumStrFloatDto)
+
+	if nsFloat == nil {
+		return newNumStrFloatDto
+	}
+
 	newNumStrFloatDto.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
 	newNumStrFloatDto.intElement = new(IntStrElementFloatDto).NewIntStrElementFloatDto()
 
