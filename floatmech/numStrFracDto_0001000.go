@@ -207,6 +207,61 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 	return nil
 }
 
+func (nsFracDto *NumStrFracDto) ExtendFracDigitsWithZero(deltaZerosToAdd uint) error {
+
+	if nsFracDto == nil {
+
+		return errors.New("NumStrFracDto.ExtendFracDigitsWithZero()\n" +
+			"pointer receiver is nil. \n")
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	if deltaZerosToAdd == 0 {
+		return nil
+	}
+
+	var err, err2 error
+
+	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+
+	if err2 != nil {
+
+		err = fmt.Errorf("NumStrFracDto.ExtendFracDigitsWithZero()\n"+
+			"NumStrFracDto object is invalid.\n"+
+			"Error: %v", err2)
+
+		return err
+	}
+
+	lenDeltaZerosToAdd := int(deltaZerosToAdd)
+
+	deltaZeroRunes := make([]rune, lenDeltaZerosToAdd)
+
+	for i := range lenDeltaZerosToAdd {
+		deltaZeroRunes[i] = '0'
+	}
+
+	nsFracDto.fracDigitsAbsValue = append(nsFracDto.fracDigitsAbsValue, deltaZeroRunes...)
+
+	nsFracDto.numFractionalDigits = uint(len(nsFracDto.fracDigitsAbsValue))
+
+	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+
+	if err2 != nil {
+
+		err = fmt.Errorf("NumStrFracDto.ExtendFracDigitsWithZero()\n"+
+			"After adding zero's to its fractional digits, NumStrFracDto is invalid.\n"+
+			"Error: %v", err2)
+
+		return err
+	}
+
+	return nil
+}
+
 func (nsFracDto *NumStrFracDto) GetHasLeadingMinusSign() (bool, error) {
 
 	if nsFracDto == nil {
