@@ -2,8 +2,9 @@ package floatmech
 
 import (
 	"errors"
-	"fmt"
 	"sync"
+
+	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
 type NumStrFracDto struct {
@@ -60,7 +61,9 @@ func (nsFracDto *NumStrFracDto) Clone() *NumStrFracDto {
 
 	defer nsFracDto.mu.Unlock()
 
-	nsFracDto.isValid, _ = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	isValid, _ := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+
+	nsFracDto.isValid = isValid
 
 	if !nsFracDto.isValid {
 		return newNumStrFracDto
@@ -132,9 +135,16 @@ func (nsFracDto *NumStrFracDto) Clone() *NumStrFracDto {
 // validation of the host fails.
 func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"CopyIn()")
+
 	if nsFracDto == nil {
-		return errors.New("NumStrFracDto.CopyIn()\n" +
-			"Pointer receiver is 'nil'\n")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
@@ -142,8 +152,10 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 	defer nsFracDto.mu.Unlock()
 
 	if sourceNumFracDto == nil {
-		return errors.New("NumStrFracDto.CopyIn()\n" +
-			"Input parameter 'sourceNumFracDto' is a nil pointer.\n")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"sourceNumFracDto", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'sourceNumFracDto' is a nil pointer")
 	}
 
 	var err error
@@ -156,22 +168,22 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 	_, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(sourceNumFracDto)
 
 	if err != nil {
-
-		return fmt.Errorf("NumStrFracDto.CopyIn()\n"+
-			"Source NumStrFracDto is invalid.\n"+
-			"Error: %s.\n", err.Error())
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
 
 	err = new(numStrFracDtoUtil030).setInvalid(nsFracDto)
 
 	if err != nil {
-
-		return fmt.Errorf("NumStrFracDto.CopyIn()\n"+
-			"Host 'setInvalid' operation failed.\n"+
-			"Error: %s.\n", err.Error())
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil030",
+			"setInvalid()",
+			"", "",
+			err)
 	}
-
-	sourceNumFracDto.mu.Lock()
 
 	sourceFracDigitsLen := len(sourceNumFracDto.fracDigitsAbsValueRunes)
 
@@ -199,10 +211,11 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 	_, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
 	if err != nil {
-
-		return fmt.Errorf("NumStrFracDto.CopyIn()\n"+
-			"After Copy In operation, Host NumStrFracDto is invalid."+
-			"Error: %s.\n", err.Error())
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
 
 	return nil
@@ -244,8 +257,16 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 // setInvalid operation fails during the copy.
 func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto) error {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"CopyOut()")
+
 	if nsFracDto == nil {
-		return errors.New("NumStrFracDto.CopyOut has nil pointer receiver\n")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
@@ -253,8 +274,10 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 	defer nsFracDto.mu.Unlock()
 
 	if destinationNumStrFracDto == nil {
-		return errors.New("NumStrFracDto.CopyOut\n" +
-			"input parameter 'destinationNumStrFracDto' is nil pointer\n")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"destinationNumStrFracDto", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'destinationNumStrFracDto' is a nil pointer")
 	}
 
 	var err error
@@ -262,9 +285,11 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 	_, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
 	if err != nil {
-		return fmt.Errorf("NumStrFracDto.CopyOut\n"+
-			"Error returned from numStrFracDtoUtil020.isValidNumStrFracDto()"+
-			"Error: %s.\n", err.Error())
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
 
 	lenFracDigits := len(nsFracDto.fracDigitsAbsValueRunes)
@@ -276,10 +301,11 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 	err = new(numStrFracDtoUtil030).setInvalid(destinationNumStrFracDto)
 
 	if err != nil {
-
-		return fmt.Errorf("NumStrFracDto.CopyIn()\n"+
-			"'destinationNumStrFracDto' Set Invalid operation failed.\n"+
-			"Error: %s.\n", err.Error())
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil030",
+			"setInvalid()",
+			"", "",
+			err)
 	}
 
 	destinationNumStrFracDto.numType = nsFracDto.numType.Clone()
@@ -309,7 +335,7 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 //
 // The method acquires the host mutex for the duration of the
 // operation so concurrent readers and writers of the host never
-// observe a partially-updated state.  After the append, the
+// observe a partially-updated state.  After the 'append', the
 // method re-validates the host object; if validation fails, an
 // error is returned and the host is left in an undefined state.
 //
@@ -333,10 +359,16 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 // before or after the append operation.
 func (nsFracDto *NumStrFracDto) ExtendFracDigitsWithZero(deltaZerosToAdd uint) error {
 
-	if nsFracDto == nil {
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"ExtendFracDigitsWithZero()")
 
-		return errors.New("NumStrFracDto.ExtendFracDigitsWithZero()\n" +
-			"pointer receiver is nil. \n")
+	if nsFracDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
@@ -347,18 +379,17 @@ func (nsFracDto *NumStrFracDto) ExtendFracDigitsWithZero(deltaZerosToAdd uint) e
 		return nil
 	}
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("NumStrFracDto.ExtendFracDigitsWithZero()\n"+
-			"NumStrFracDto object is invalid.\n"+
-			"Error: %v", err2)
-
-		return err
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	lenDeltaZerosToAdd := int(deltaZerosToAdd)
 
@@ -372,15 +403,14 @@ func (nsFracDto *NumStrFracDto) ExtendFracDigitsWithZero(deltaZerosToAdd uint) e
 
 	nsFracDto.numFractionalDigits = uint(len(nsFracDto.fracDigitsAbsValueRunes))
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	nsFracDto.isValid, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	if err2 != nil {
-
-		err = fmt.Errorf("NumStrFracDto.ExtendFracDigitsWithZero()\n"+
-			"After adding zero's to its fractional digits, NumStrFracDto is invalid.\n"+
-			"Error: %v", err2)
-
-		return err
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
 
 	return nil
@@ -414,25 +444,33 @@ func (nsFracDto *NumStrFracDto) ExtendFracDigitsWithZero(deltaZerosToAdd uint) e
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetHasLeadingMinusSign() (bool, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetHasLeadingMinusSign()")
+
 	if nsFracDto == nil {
-		return false, errors.New("nil NumStrFloatDto")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return false, err
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	return nsFracDto.hasLeadingMinusSign, nil
 }
@@ -465,24 +503,33 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingMinusSign() (bool, error) {
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetHasLeadingPlusSign() (bool, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetHasLeadingPlusSign()")
+
 	if nsFracDto == nil {
-		return false, errors.New("nil NumStrFloatDto")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
+
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return false, err
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	return nsFracDto.hasLeadingPlusSign, nil
 }
@@ -515,25 +562,33 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingPlusSign() (bool, error) {
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetHasLeadingParenSign() (bool, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetHasLeadingParenSign()")
+
 	if nsFracDto == nil {
-		return false, errors.New("nil NumStrFloatDto")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return false, err
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	return nsFracDto.hasLeadingParenSign, nil
 }
@@ -567,25 +622,33 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingParenSign() (bool, error) {
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetHasLeadingTrailingParenSigns() (bool, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetHasLeadingTrailingParenSigns()")
+
 	if nsFracDto == nil {
-		return false, errors.New("nil NumStrFloatDto")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return false, err
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	if nsFracDto.hasLeadingParenSign && nsFracDto.hasTrailingParenSign {
 		return true, nil
@@ -622,25 +685,33 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingTrailingParenSigns() (bool, error) 
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetHasTrailingParenSign() (bool, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetHasTrailingParenSign()")
+
 	if nsFracDto == nil {
-		return false, errors.New("nil NumStrFloatDto")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return false, err
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	return nsFracDto.hasTrailingParenSign, nil
 }
@@ -674,25 +745,33 @@ func (nsFracDto *NumStrFracDto) GetHasTrailingParenSign() (bool, error) {
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetFracNumStrAbsValue() (string, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetFracNumStrAbsValue()")
+
 	if nsFracDto == nil {
-		return "", errors.New("nil NumStrFloatDto")
+		return "", errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return "", err
+	if err != nil {
+		return "", errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	return string(nsFracDto.fracDigitsAbsValueRunes), nil
 }
@@ -726,25 +805,33 @@ func (nsFracDto *NumStrFracDto) GetFracNumStrAbsValue() (string, error) {
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetFracNumRunesAbsValue() ([]rune, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetFracNumRunesAbsValue()")
+
 	if nsFracDto == nil {
-		return make([]rune, 0), errors.New("nil NumStrFloatDto")
+		return make([]rune, 0), errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return make([]rune, 0), err
+	if err != nil {
+		return make([]rune, 0), errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	runes := make([]rune, len(nsFracDto.fracDigitsAbsValueRunes))
 
@@ -782,25 +869,33 @@ func (nsFracDto *NumStrFracDto) GetFracNumRunesAbsValue() ([]rune, error) {
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetNumberOfFracDigits() (uint, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetNumberOfFracDigits()")
+
 	if nsFracDto == nil {
-		return 0, errors.New("nil NumStrFloatDto")
+		return 0, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return 0, err
+	if err != nil {
+		return 0, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	return uint(len(string(nsFracDto.fracDigitsAbsValueRunes))), nil
 }
@@ -833,29 +928,37 @@ func (nsFracDto *NumStrFracDto) GetNumberOfFracDigits() (uint, error) {
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetNumericSignType() (*NumericSignType, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetNumericSignType()")
+
 	invalidNumSignType := new(NumericSignType)
 
 	invalidNumSignType.SetInvalid()
 
 	if nsFracDto == nil {
-		return invalidNumSignType, errors.New("nil NumStrFloatDto")
+		return invalidNumSignType, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return invalidNumSignType, err
+	if err != nil {
+		return invalidNumSignType, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	return nsFracDto.numericSign, nil
 }
@@ -887,25 +990,33 @@ func (nsFracDto *NumStrFracDto) GetNumericSignType() (*NumericSignType, error) {
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetValueIsOne() (bool, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetValueIsOne()")
+
 	if nsFracDto == nil {
-		return false, errors.New("NumStrFracDto pointer receiver is 'nil'")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return false, err
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	if nsFracDto.valueIsPlusOne || nsFracDto.valueIsMinusOne {
 		return true, nil
@@ -942,25 +1053,33 @@ func (nsFracDto *NumStrFracDto) GetValueIsOne() (bool, error) {
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetValueIsZero() (bool, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetValueIsZero()")
+
 	if nsFracDto == nil {
-		return false, errors.New("NumStrFracDto pointer receiver is 'nil'")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return false, err
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	return nsFracDto.valueIsZero, nil
 }
@@ -990,25 +1109,33 @@ func (nsFracDto *NumStrFracDto) GetValueIsZero() (bool, error) {
 // pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) IsValid() (bool, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"IsValid()")
+
 	if nsFracDto == nil {
-		return false, errors.New("nil NumStrFloatDto")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
+	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err2 != nil {
-
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-
-		return false, err
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
 	}
+
+	nsFracDto.isValid = isValid
 
 	return nsFracDto.isValid, nil
 }
@@ -1034,9 +1161,22 @@ func (nsFracDto *NumStrFracDto) IsValid() (bool, error) {
 // an invalid state.
 func (nsFracDto *NumStrFracDto) NewNumStrFracDto() *NumStrFracDto {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"NewNumStrFracDto()")
+
 	newNumStrFracDto := new(NumStrFracDto)
 
-	_ = new(numStrFracDtoUtil030).setInvalid(newNumStrFracDto)
+	err := new(numStrFracDtoUtil030).setInvalid(newNumStrFracDto)
+
+	if err != nil {
+		_ = errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil030",
+			"setInvalid()",
+			"", "",
+			err)
+	}
 
 	return newNumStrFracDto
 }
@@ -1065,9 +1205,16 @@ func (nsFracDto *NumStrFracDto) NewNumStrFracDto() *NumStrFracDto {
 // pointer receiver is nil or if the input string is empty.
 func (nsFracDto *NumStrFracDto) SetDecimalSeparatorStr(decimalSeparatorStr string) error {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"SetDecimalSeparatorStr()")
+
 	if nsFracDto == nil {
-		return errors.New("NumStrFracDto.SetDecimalSeparatorStr()\n" +
-			"SetDecimalSeparatorStr() has nil pointer receiver")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
@@ -1075,11 +1222,23 @@ func (nsFracDto *NumStrFracDto) SetDecimalSeparatorStr(decimalSeparatorStr strin
 	defer nsFracDto.mu.Unlock()
 
 	if len(decimalSeparatorStr) == 0 {
-		return errors.New("NumStrFracDto.SetDecimalSeparatorStr()\n +" +
-			"Input parameter 'decimalSeparatorStr' has an empty string")
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparatorStr", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'decimalSeparatorStr' has an empty string")
 	}
 
-	return new(numStrFracDtoUtil040).setDecimalSeparatorRunes(nsFracDto, []rune(decimalSeparatorStr))
+	err := new(numStrFracDtoUtil040).setDecimalSeparatorRunes(nsFracDto, []rune(decimalSeparatorStr))
+
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil040",
+			"setDecimalSeparatorRunes()",
+			"", "",
+			err)
+	}
+
+	return nil
 }
 
 // SetDecimalSeparatorRunes sets the host object's decimal
@@ -1105,16 +1264,33 @@ func (nsFracDto *NumStrFracDto) SetDecimalSeparatorStr(decimalSeparatorStr strin
 // pointer receiver is nil or if the input rune slice is empty.
 func (nsFracDto *NumStrFracDto) SetDecimalSeparatorRunes(decimalSeparatorRunes []rune) error {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"SetDecimalSeparatorRunes()")
+
 	if nsFracDto == nil {
-		return errors.New("NumStrFracDto.SetDecimalSeparatorRunes()\n" +
-			"SetDecimalSeparatorRunes() has nil pointer receiver")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	return new(numStrFracDtoUtil040).setDecimalSeparatorRunes(nsFracDto, decimalSeparatorRunes)
+	err := new(numStrFracDtoUtil040).setDecimalSeparatorRunes(nsFracDto, decimalSeparatorRunes)
+
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil040",
+			"setDecimalSeparatorRunes()",
+			"", "",
+			err)
+	}
+
+	return nil
 }
 
 // SetInvalid places the host object into an invalid state by
@@ -1139,17 +1315,33 @@ func (nsFracDto *NumStrFracDto) SetDecimalSeparatorRunes(decimalSeparatorRunes [
 // operation fails.
 func (nsFracDto *NumStrFracDto) SetInvalid() error {
 
-	if nsFracDto == nil {
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"SetInvalid()")
 
-		return errors.New("NumStrFracDto.SetInvalid()\n +" +
-			"SetInvalid() has nil pointer receiver")
+	if nsFracDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	return new(numStrFracDtoUtil030).setInvalid(nsFracDto)
+	err := new(numStrFracDtoUtil030).setInvalid(nsFracDto)
+
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil030",
+			"setInvalid()",
+			"", "",
+			err)
+	}
+
+	return nil
 }
 
 // SetPureFracDigits resets the host object to an invalid state
@@ -1184,23 +1376,31 @@ func (nsFracDto *NumStrFracDto) SetInvalid() error {
 // post-parse validation of the host fails.
 func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) error {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"SetPureFracDigits()")
+
 	if nsFracDto == nil {
-		return errors.New("nil NumStrFloatDto")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsFracDto.mu.Lock()
 
 	defer nsFracDto.mu.Unlock()
 
-	var err, err2 error
-
 	// Set all internal data elements to 'invalid'
-	err2 = new(numStrFracDtoUtil030).setInvalid(nsFracDto)
+	err := new(numStrFracDtoUtil030).setInvalid(nsFracDto)
 
-	if err2 != nil {
-		err = fmt.Errorf("Error returned by setInvalid().\n"+
-			"Error: %v", err2)
-		return err
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil030",
+			"setInvalid()",
+			"", "",
+			err)
 	}
 
 	numIntDigitsFound := 0
@@ -1210,7 +1410,10 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 	lenInputIntDigitsRune := len(inputRunes)
 
 	if lenInputIntDigitsRune == 0 {
-		return errors.New("error: Input parameter 'pureFracDigitsStr' is an empty string")
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"pureFracDigitsStr", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'pureFracDigitsStr' is an empty string")
 	}
 
 	for _, char := range inputRunes {
@@ -1288,19 +1491,27 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 		nsFracDto.fracDigitsAbsValueRunes = append(nsFracDto.fracDigitsAbsValueRunes, '0')
 	}
 
-	_, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	_, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
-	if err2 != nil {
-		err = fmt.Errorf("Error returned by IsValid.\n"+
-			"Error: %v", err2)
-		goto errExit
+	if err != nil {
+		errExit := errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
+
+		errSetInvalid := new(numStrFracDtoUtil030).setInvalid(nsFracDto)
+
+		if errSetInvalid != nil {
+			return errors.Join(errExit, errGenericCfg.GetErrorFromFunctionCall(
+				"numStrFracDtoUtil030",
+				"setInvalid()",
+				"", "",
+				errSetInvalid))
+		}
+
+		return errExit
 	}
 
 	return nil
-
-errExit:
-
-	_ = new(numStrFracDtoUtil030).setInvalid(nsFracDto)
-
-	return err
 }
