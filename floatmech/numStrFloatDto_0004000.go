@@ -2,7 +2,6 @@ package floatmech
 
 import (
 	"errors"
-	"fmt"
 )
 
 type numStrFloatUtil040 struct{}
@@ -13,75 +12,33 @@ func (nsfU40 *numStrFloatUtil040) isValidNumStrFloatDto(nsFloat *NumStrFloatDto)
 		return false, errors.New("nil numStrFloatUtil020")
 	}
 
+	if nsFloat == nil {
+		return false, errors.New("numStrFloatUtil040.isValidNumStrFloatDto()\n" +
+			"Input parameter 'nsFloat' is a nil pointer")
+	}
+
 	nsFloat.isValid = false
 
-	if nsFloat.intElement == nil || nsFloat.fracElement == nil {
-
-		nsFloat.intElement = nil
-		nsFloat.fracElement = nil
-
-		return false, errors.New("error: NumStrFloatDto object is invalid")
+	if nsFloat.intElement == nil {
+		nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
 	}
 
-	isValid, err := nsFloat.intElement.IsValid()
-
-	if err != nil {
-
-		return isValid, fmt.Errorf("error: NumStrFloatDto object is invalid\n"+
-			"Integer Element Error: %s", err)
+	if nsFloat.fracElement == nil {
+		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 	}
 
-	isValid, err = nsFloat.fracElement.IsValid()
+	nsFloat.isValid, _ = nsFloat.intElement.IsValid()
 
-	if err != nil {
-		return isValid, fmt.Errorf("error: NumStrFloatDto object is invalid\n"+
-			"Fractional Element Error: %s", err)
+	if !nsFloat.isValid {
+		return false, errors.New("numStrFloatUtil040.isValidNumStrFloatDto()\n" +
+			"NumStrFloatDto integer object is invalid!")
 	}
 
-	nsFloat.isValid = true
+	nsFloat.isValid, _ = nsFloat.fracElement.IsValid()
 
-	nsFloat.numType.SetFloatingPoint()
-
-	nsFloat.hasLeadingMinusSign = nsFloat.intElement.hasLeadingMinusSign
-
-	if nsFloat.intElement.hasLeadingParenSign && nsFloat.fracElement.hasTrailingRightParenSign {
-		nsFloat.hasLeadingAndTrailingParenSigns = true
-	}
-
-	if nsFloat.hasLeadingMinusSign || nsFloat.hasLeadingAndTrailingParenSigns {
-		nsFloat.numericSign.SetNegative()
-	} else {
-		nsFloat.numericSign.SetPositive()
-	}
-
-	nsFloat.numType.SetFloatingPoint()
-
-	if nsFloat.fracElement.valueIsZero &&
-		nsFloat.intElement.valueIsOne {
-
-		if nsFloat.numericSign.IsPositive() {
-
-			nsFloat.valueIsZero = false
-			nsFloat.valueIsPlusOne = true
-			nsFloat.valueIsMinusOne = false
-
-		} else {
-			// numericSign.IsNegative()
-
-			nsFloat.valueIsZero = false
-			nsFloat.valueIsPlusOne = false
-			nsFloat.valueIsMinusOne = true
-
-		} // End of if-else statement
-	} // End of if statement
-
-	if nsFloat.fracElement.valueIsZero &&
-		nsFloat.intElement.valueIsZero {
-
-		nsFloat.valueIsZero = true
-		nsFloat.valueIsPlusOne = false
-		nsFloat.valueIsMinusOne = false
-
+	if !nsFloat.isValid {
+		return false, errors.New("numStrFloatUtil040.isValidNumStrFloatDto()\n" +
+			"NumStrFloatDto fraction part object is invalid!")
 	}
 
 	return nsFloat.isValid, nil

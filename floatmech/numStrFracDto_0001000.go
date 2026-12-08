@@ -7,19 +7,19 @@ import (
 )
 
 type NumStrFracDto struct {
-	mu                   sync.Mutex
-	isValid              bool
-	numType              *NumericValueType
-	numericSign          *NumericSignType
-	numFractionalDigits  uint
-	fracDigitsAbsValue   []rune
-	valueIsZero          bool
-	valueIsPlusOne       bool
-	valueIsMinusOne      bool
-	hasLeadingMinusSign  bool
-	hasLeadingParenSign  bool
-	hasTrailingParenSign bool
-	hasLeadingPlusSign   bool
+	mu                      sync.Mutex
+	isValid                 bool
+	numType                 *NumericValueType
+	numericSign             *NumericSignType
+	numFractionalDigits     uint
+	fracDigitsAbsValueRunes []rune
+	valueIsZero             bool
+	valueIsPlusOne          bool
+	valueIsMinusOne         bool
+	hasLeadingMinusSign     bool
+	hasLeadingParenSign     bool
+	hasTrailingParenSign    bool
+	hasLeadingPlusSign      bool
 }
 
 func (nsFracDto *NumStrFracDto) Clone() *NumStrFracDto {
@@ -44,18 +44,18 @@ func (nsFracDto *NumStrFracDto) Clone() *NumStrFracDto {
 	newNumStrFracDto.numType = nsFracDto.numType.Clone()
 	newNumStrFracDto.numericSign = nsFracDto.numericSign.Clone()
 
-	if nsFracDto.fracDigitsAbsValue == nil {
-		newNumStrFracDto.fracDigitsAbsValue = make([]rune, 0)
+	if nsFracDto.fracDigitsAbsValueRunes == nil {
+		newNumStrFracDto.fracDigitsAbsValueRunes = make([]rune, 0)
 	}
 
-	lenFracDigits := len(nsFracDto.fracDigitsAbsValue)
+	lenFracDigits := len(nsFracDto.fracDigitsAbsValueRunes)
 
 	newNumStrFracDto.numFractionalDigits = uint(lenFracDigits)
 
-	newNumStrFracDto.fracDigitsAbsValue = make([]rune, lenFracDigits)
+	newNumStrFracDto.fracDigitsAbsValueRunes = make([]rune, lenFracDigits)
 
-	for i, char := range nsFracDto.fracDigitsAbsValue {
-		newNumStrFracDto.fracDigitsAbsValue[i] = char
+	for i, char := range nsFracDto.fracDigitsAbsValueRunes {
+		newNumStrFracDto.fracDigitsAbsValueRunes[i] = char
 	}
 
 	newNumStrFracDto.valueIsZero = nsFracDto.valueIsZero
@@ -112,16 +112,16 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 
 	sourceNumFracDto.mu.Lock()
 
-	sourceFracDigitsLen := len(sourceNumFracDto.fracDigitsAbsValue)
+	sourceFracDigitsLen := len(sourceNumFracDto.fracDigitsAbsValueRunes)
 
 	nsFracDto.isValid = sourceNumFracDto.isValid
 	nsFracDto.numType = sourceNumFracDto.numType.Clone()
 	nsFracDto.numericSign = sourceNumFracDto.numericSign.Clone()
-	nsFracDto.fracDigitsAbsValue = make([]rune, sourceFracDigitsLen)
+	nsFracDto.fracDigitsAbsValueRunes = make([]rune, sourceFracDigitsLen)
 	nsFracDto.numFractionalDigits = 0
 
-	for i, char := range sourceNumFracDto.fracDigitsAbsValue {
-		nsFracDto.fracDigitsAbsValue[i] = char
+	for i, char := range sourceNumFracDto.fracDigitsAbsValueRunes {
+		nsFracDto.fracDigitsAbsValueRunes[i] = char
 		nsFracDto.numFractionalDigits++
 	}
 
@@ -172,7 +172,7 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 			"Error: %s.\n", err.Error())
 	}
 
-	lenFracDigits := len(nsFracDto.fracDigitsAbsValue)
+	lenFracDigits := len(nsFracDto.fracDigitsAbsValueRunes)
 
 	destinationNumStrFracDto.mu.Lock()
 
@@ -190,10 +190,10 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 	destinationNumStrFracDto.numType = nsFracDto.numType.Clone()
 	destinationNumStrFracDto.numericSign = nsFracDto.numericSign.Clone()
 	destinationNumStrFracDto.numFractionalDigits = uint(lenFracDigits)
-	destinationNumStrFracDto.fracDigitsAbsValue = make([]rune, lenFracDigits)
+	destinationNumStrFracDto.fracDigitsAbsValueRunes = make([]rune, lenFracDigits)
 
-	for i, char := range nsFracDto.fracDigitsAbsValue {
-		destinationNumStrFracDto.fracDigitsAbsValue[i] = char
+	for i, char := range nsFracDto.fracDigitsAbsValueRunes {
+		destinationNumStrFracDto.fracDigitsAbsValueRunes[i] = char
 	}
 
 	destinationNumStrFracDto.valueIsZero = nsFracDto.valueIsZero
@@ -244,9 +244,9 @@ func (nsFracDto *NumStrFracDto) ExtendFracDigitsWithZero(deltaZerosToAdd uint) e
 		deltaZeroRunes[i] = '0'
 	}
 
-	nsFracDto.fracDigitsAbsValue = append(nsFracDto.fracDigitsAbsValue, deltaZeroRunes...)
+	nsFracDto.fracDigitsAbsValueRunes = append(nsFracDto.fracDigitsAbsValueRunes, deltaZeroRunes...)
 
-	nsFracDto.numFractionalDigits = uint(len(nsFracDto.fracDigitsAbsValue))
+	nsFracDto.numFractionalDigits = uint(len(nsFracDto.fracDigitsAbsValueRunes))
 
 	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
@@ -412,7 +412,7 @@ func (nsFracDto *NumStrFracDto) GetFracNumStrAbsValue() (string, error) {
 		return "", err
 	}
 
-	return string(nsFracDto.fracDigitsAbsValue), nil
+	return string(nsFracDto.fracDigitsAbsValueRunes), nil
 }
 
 func (nsFracDto *NumStrFracDto) GetFracNumRunesAbsValue() ([]rune, error) {
@@ -437,13 +437,38 @@ func (nsFracDto *NumStrFracDto) GetFracNumRunesAbsValue() ([]rune, error) {
 		return make([]rune, 0), err
 	}
 
-	runes := make([]rune, len(nsFracDto.fracDigitsAbsValue))
+	runes := make([]rune, len(nsFracDto.fracDigitsAbsValueRunes))
 
-	for i, char := range nsFracDto.fracDigitsAbsValue {
+	for i, char := range nsFracDto.fracDigitsAbsValueRunes {
 		runes[i] = char
 	}
 
 	return runes, nil
+}
+
+func (nsFracDto *NumStrFracDto) GetNumberOfFracDigits() (uint, error) {
+
+	if nsFracDto == nil {
+		return 0, errors.New("nil NumStrFloatDto")
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	var err, err2 error
+
+	nsFracDto.isValid, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+
+	if err2 != nil {
+
+		err = fmt.Errorf("Error returned by IsValid.\n"+
+			"Error: %v", err2)
+
+		return 0, err
+	}
+
+	return uint(len(string(nsFracDto.fracDigitsAbsValueRunes))), nil
 }
 
 func (nsFracDto *NumStrFracDto) GetNumericSignType() (*NumericSignType, error) {
@@ -611,7 +636,7 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 
 		if char >= '0' && char <= '9' {
 
-			nsFracDto.fracDigitsAbsValue = append(nsFracDto.fracDigitsAbsValue, char)
+			nsFracDto.fracDigitsAbsValueRunes = append(nsFracDto.fracDigitsAbsValueRunes, char)
 
 			numIntDigitsFound++
 
@@ -678,8 +703,8 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 
 	} // End of 'for' loop
 
-	if len(nsFracDto.fracDigitsAbsValue) == 0 {
-		nsFracDto.fracDigitsAbsValue = append(nsFracDto.fracDigitsAbsValue, '0')
+	if len(nsFracDto.fracDigitsAbsValueRunes) == 0 {
+		nsFracDto.fracDigitsAbsValueRunes = append(nsFracDto.fracDigitsAbsValueRunes, '0')
 	}
 
 	_, err2 = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)

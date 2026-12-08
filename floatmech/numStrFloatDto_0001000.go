@@ -12,12 +12,12 @@ import (
 type NumStrFloatDto struct {
 	mu                              sync.Mutex
 	isValid                         bool
-	numType                         NumericValueType
-	numericSign                     NumericSignType
-	intElement                      *IntStrElementFloatDto
+	numType                         *NumericValueType
+	numericSign                     *NumericSignType
+	intElement                      *NumStrIntDto
 	decimalSeparator                []rune
-	thousandsSeparator              []rune
-	fracElement                     *FracStrElementFloatDto
+	thousandsSeparatorRunes         []rune
+	fracElement                     *NumStrFracDto
 	valueIsZero                     bool
 	valueIsPlusOne                  bool
 	valueIsMinusOne                 bool
@@ -61,11 +61,11 @@ func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
 	}
 
 	if nsFloat.intElement == nil {
-		nsFloat.intElement = new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+		nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
 	}
 
 	if nsFloat.fracElement == nil {
-		nsFloat.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 	}
 
 	newNumStrFloatDto := new(NumStrFloatDto).NewNumStrFloatDto()
@@ -88,12 +88,12 @@ func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
 		newNumStrFloatDto.decimalSeparator[i] = nsFloat.decimalSeparator[i]
 	}
 
-	lenRuneArray = len(nsFloat.thousandsSeparator)
+	lenRuneArray = len(nsFloat.thousandsSeparatorRunes)
 
-	newNumStrFloatDto.thousandsSeparator = make([]rune, lenRuneArray)
+	newNumStrFloatDto.thousandsSeparatorRunes = make([]rune, lenRuneArray)
 
-	for i := range nsFloat.thousandsSeparator {
-		newNumStrFloatDto.thousandsSeparator[i] = nsFloat.thousandsSeparator[i]
+	for i := range nsFloat.thousandsSeparatorRunes {
+		newNumStrFloatDto.thousandsSeparatorRunes[i] = nsFloat.thousandsSeparatorRunes[i]
 	}
 
 	newNumStrFloatDto.valueIsZero = nsFloat.valueIsZero
@@ -139,7 +139,7 @@ func (nsFloat *NumStrFloatDto) ExtendFracDigitsWithZero(deltaExtension uint) err
 	defer nsFloat.mu.Unlock()
 
 	if nsFloat.fracElement == nil {
-		nsFloat.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 	}
 
 	err := nsFloat.fracElement.ExtendFracDigitsWithZero(deltaExtension)
@@ -182,38 +182,12 @@ func (nsFloat *NumStrFloatDto) GetAbsValFloatNumStr() (string, error) {
 		return "", errors.New("error: NumStrFloatDto object is invalid")
 	}
 
-	return string(nsFloat.intElement.intDigitsAbsValue) +
+	return string(nsFloat.intElement.intDigitsAbsValueRunes) +
 			string(nsFloat.decimalSeparator) +
-			string(nsFloat.fracElement.fracDigitsAbsValue),
+			string(nsFloat.fracElement.fracDigitsAbsValueRunes),
 		nil
 }
 
-// GetAbsValueFloatNumRunes returns the absolute value (unsigned) of the
-// floating point number as three separate rune slices: the integer digits,
-// the fractional digits, and the decimal separator. The object is re-validated
-// before returning the values; a nil receiver or an invalid object returns
-// empty slices and an error.
-//
-// Input Parameters
-// ----------------
-//
-// (no parameters other than the receiver)
-//
-// Return Parameters
-// -----------------
-//
-// intRunes []rune
-// Returns the integer-part digits of the absolute value.
-//
-// fracRunes []rune
-// Returns the fractional-part digits of the absolute value.
-//
-// decimalSeparatorRunes []rune
-// Returns the decimal separator runes.
-//
-// err error
-// Returns nil on success, or an error if the receiver is nil or the object is
-// invalid.
 func (nsFloat *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRunes, decimalSeparatorRunes []rune, err error) {
 
 	if nsFloat == nil {
@@ -236,7 +210,7 @@ func (nsFloat *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRunes, 
 			err
 	}
 
-	intRunes, err = nsFloat.intElement.GetIntDigitsAbsValueRunes()
+	intRunes, err = nsFloat.intElement.GetIntNumRunesAbsValue()
 
 	if err != nil {
 		return make([]rune, 0),
@@ -245,7 +219,7 @@ func (nsFloat *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRunes, 
 			err
 	}
 
-	fracRunes, err = nsFloat.fracElement.GetFracDigitsAbsValueRunes()
+	fracRunes, err = nsFloat.fracElement.GetFracNumRunesAbsValue()
 
 	if err != nil {
 		return make([]rune, 0),
@@ -263,28 +237,10 @@ func (nsFloat *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRunes, 
 	return intRunes, fracRunes, decSepRunes, nil
 }
 
-// GetFracElementFloatDto returns an independent copy of the fractional
-// element contained in the NumStrFloatDto. The caller receives a new
-// FracStrElementFloatDto instance that is not aliased to the internal state,
-// so mutations to the returned value do not affect the receiver. A nil
-// receiver or a nil internal fractional element returns a new empty
-// FracStrElementFloatDto rather than an error.
-//
-// Input Parameters
-// ----------------
-//
-// (no parameters other than the receiver)
-//
-// Return Parameters
-// -----------------
-//
-// *FracStrElementFloatDto
-// Returns a cloned or newly constructed FracStrElementFloatDto representing
-// the fractional part of the number.
-func (nsFloat *NumStrFloatDto) GetFracElementFloatDto() *FracStrElementFloatDto {
+func (nsFloat *NumStrFloatDto) GetFracElementFloatDto() *NumStrFracDto {
 
 	if nsFloat == nil {
-		return new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+		return new(NumStrFracDto).NewNumStrFracDto()
 	}
 
 	nsFloat.mu.Lock()
@@ -293,36 +249,18 @@ func (nsFloat *NumStrFloatDto) GetFracElementFloatDto() *FracStrElementFloatDto 
 
 	if nsFloat.fracElement == nil {
 
-		nsFloat.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 
-		return new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+		return new(NumStrFracDto).NewNumStrFracDto()
 	}
 
 	return nsFloat.fracElement.Clone()
 }
 
-// GetIntElementFloatDto returns an independent copy of the integer element
-// contained in the NumStrFloatDto. The caller receives a new
-// IntStrElementFloatDto instance that is not aliased to the internal state,
-// so mutations to the returned value do not affect the receiver. A nil
-// receiver or a nil internal integer element returns a new empty
-// IntStrElementFloatDto rather than an error.
-//
-// Input Parameters
-// ----------------
-//
-// (no parameters other than the receiver)
-//
-// Return Parameters
-// -----------------
-//
-// *IntStrElementFloatDto
-// Returns a cloned or newly constructed IntStrElementFloatDto representing
-// the integer part of the number.
-func (nsFloat *NumStrFloatDto) GetIntElementFloatDto() *IntStrElementFloatDto {
+func (nsFloat *NumStrFloatDto) GetIntElementFloatDto() *NumStrIntDto {
 
 	if nsFloat == nil {
-		return new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+		return new(NumStrIntDto).NewNumStrIntDto()
 	}
 
 	nsFloat.mu.Lock()
@@ -331,33 +269,14 @@ func (nsFloat *NumStrFloatDto) GetIntElementFloatDto() *IntStrElementFloatDto {
 
 	if nsFloat.intElement == nil {
 
-		nsFloat.intElement = new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+		nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
 
-		return new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+		return new(NumStrIntDto).NewNumStrIntDto()
 	}
 
 	return nsFloat.intElement.Clone()
 }
 
-// GetNumFractionalDigits returns the count of fractional (decimal) digits
-// stored in the fractional element of the NumStrFloatDto. The object is
-// re-validated before returning the count; a nil receiver or an invalid
-// object returns zero and an error.
-//
-// Input Parameters
-// ----------------
-//
-// (no parameters other than the receiver)
-//
-// Return Parameters
-// -----------------
-//
-// uint
-// Returns the number of fractional digits.
-//
-// error
-// Returns nil on success, or an error if the receiver is nil or the object
-// is invalid.
 func (nsFloat *NumStrFloatDto) GetNumFractionalDigits() (uint, error) {
 
 	if nsFloat == nil {
@@ -400,28 +319,6 @@ func (nsFloat *NumStrFloatDto) GetNumIntegerDigits() (uint, error) {
 	return nsFloat.intElement.numIntegerDigits, nil
 }
 
-// GetNumSign returns a new NumericSignType reflecting the sign of the
-// NumStrFloatDto value: NegativeSignValue if the value is negative,
-// PositiveSignValue if the value is positive, and InvalidSignValue if the sign
-// state is neither. The object is re-validated before returning the sign; a
-// nil receiver or an invalid object returns a zero-valued NumericSignType
-// and an error.
-//
-// Input Parameters
-// ----------------
-//
-// (no parameters other than the receiver)
-//
-// Return Parameters
-// -----------------
-//
-// numSignType *NumericSignType
-// Returns a newly constructed NumericSignType set to Negative, Positive, or
-// InvalidSignValue.
-//
-// err error
-// Returns nil on success, or an error if the receiver is nil or the object
-// is invalid.
 func (nsFloat *NumStrFloatDto) GetNumSign() (numSignType *NumericSignType, err error) {
 
 	if nsFloat == nil {
@@ -458,25 +355,6 @@ func (nsFloat *NumStrFloatDto) GetNumSign() (numSignType *NumericSignType, err e
 	return numSignType, nil
 }
 
-// GetSignedFloatNumStr returns the floating point number as a string, with
-// a leading "-" sign for negative values. The result is formed by
-// concatenating the integer digit absolute value, the decimal separator,
-// and the fractional digit absolute value; a leading "-" is prepended when
-// the sign is negative. Positive values have no explicit sign character.
-// The object is re-validated before returning; a nil receiver or an invalid
-// object returns an empty string and an error.
-//
-// Input Parameters
-// ----------------
-//
-// (no parameters other than the receiver)
-//
-// Return Parameters
-// -----------------
-//
-// string
-// Returns the signed number string on success, or an empty string and an
-// error if the receiver is nil or the object is invalid.
 func (nsFloat *NumStrFloatDto) GetSignedFloatNumStr() (string, error) {
 
 	if nsFloat == nil {
@@ -495,9 +373,9 @@ func (nsFloat *NumStrFloatDto) GetSignedFloatNumStr() (string, error) {
 		return "", err
 	}
 
-	baseStr := string(nsFloat.intElement.intDigitsAbsValue) +
+	baseStr := string(nsFloat.intElement.intDigitsAbsValueRunes) +
 		string(nsFloat.decimalSeparator) +
-		string(nsFloat.fracElement.fracDigitsAbsValue)
+		string(nsFloat.fracElement.fracDigitsAbsValueRunes)
 
 	if nsFloat.numericSign.IsNegative() {
 		return "-" + baseStr, nil
@@ -506,27 +384,7 @@ func (nsFloat *NumStrFloatDto) GetSignedFloatNumStr() (string, error) {
 	return baseStr, nil
 }
 
-// GetThousandsSeparator returns the thousands separator character or
-// substring configured on the NumStrFloatDto, as a string (for example ","
-// in "1,000.5"). The object is re-validated before returning; an empty
-// thousands separator, a nil receiver, or an invalid object returns an empty
-// string and an error. The separator must have been set via
-// SetThousandsSeparator, which constrains it to a non-empty string of 5
-// runes or fewer.
-//
-// Input Parameters
-// ----------------
-//
-// (no parameters other than the receiver)
-//
-// Return Parameters
-// -----------------
-//
-// string
-// Returns the thousands separator string on success, or an empty string and
-// an error if the receiver is nil, the object is invalid, or the separator
-// is empty.
-func (nsFloat *NumStrFloatDto) GetThousandsSeparator() (string, error) {
+func (nsFloat *NumStrFloatDto) GetThousandsSeparatorStr() (string, error) {
 
 	if nsFloat == nil {
 		return "", errors.New("error: NumStrFloatDto object is invalid")
@@ -544,37 +402,39 @@ func (nsFloat *NumStrFloatDto) GetThousandsSeparator() (string, error) {
 		return "", err
 	}
 
-	if len(nsFloat.thousandsSeparator) == 0 {
-		return "", errors.New("error: NumStrFloatDto object is invalid. Thousands separator is empty")
+	if nsFloat.intElement == nil {
+		nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
 	}
 
-	return string(nsFloat.thousandsSeparator), nil
+	if nsFloat.fracElement == nil {
+		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
+	}
+
+	if nsFloat.thousandsSeparatorRunes == nil {
+		nsFloat.thousandsSeparatorRunes = make([]rune, 0)
+	}
+
+	LenIntElementThousandsSepRunes := len(nsFloat.intElement.thousandsSeparatorRunes)
+
+	LenNumStrFloatDtoThousandsSepRunes := len(nsFloat.thousandsSeparatorRunes)
+
+	var isValid bool
+
+	isValid, _ = nsFloat.intElement.IsValid()
+
+	if LenIntElementThousandsSepRunes > 0 && isValid {
+
+		return string(nsFloat.intElement.thousandsSeparatorRunes), nil
+	}
+
+	if LenNumStrFloatDtoThousandsSepRunes > 0 {
+
+		return string(nsFloat.thousandsSeparatorRunes), nil
+	}
+
+	return "", nil
 }
 
-// IsValid reports whether the NumStrFloatDto represents a well-formed
-// floating point number and re-runs validation, refreshing the cached
-// validity state and derived fields (number type, sign, and value flags).
-// An object is valid when both its integer and fractional elements are
-// present and individually valid. On success the cached isValid field is
-// set accordingly and derived state such as the numeric sign and zero,
-// plus-one, or minus-one flags is recomputed. A nil receiver returns false
-// and an error.
-//
-// Input Parameters
-// ----------------
-//
-// (no parameters other than the receiver)
-//
-// Return Parameters
-// -----------------
-//
-// bool
-// Returns true if the object is a valid floating point number, or false if
-// it is not.
-//
-// error
-// Returns nil on success, or an error if the receiver is nil or if the
-// integer or fractional element is invalid.
 func (nsFloat *NumStrFloatDto) IsValid() (bool, error) {
 
 	if nsFloat == nil {
@@ -592,26 +452,6 @@ func (nsFloat *NumStrFloatDto) IsValid() (bool, error) {
 	return nsFloat.isValid, err
 }
 
-// ValueIsZero reports whether the numeric value represented by this
-// NumStrFloatDto is exactly zero. The method validates the receiver
-// before reading the stored zero indicator, returning an error if the
-// receiver is nil, invalid, or fails internal validation.
-//
-// Input Parameters
-// ----------------
-//
-// nsFloat *NumStrFloatDto
-// 'nsFloat' is the receiver whose stored zero flag is inspected.
-//
-// Return Parameters
-// -----------------
-//
-// bool
-// Returns true when the numeric value is zero, false otherwise.
-//
-// error
-// Returns nil on success, or a non-nil error when the receiver is nil
-// or fails validation.
 func (nsFloat *NumStrFloatDto) ValueIsZero() (bool, error) {
 
 	if nsFloat == nil {
@@ -742,12 +582,7 @@ func (nsFloat *NumStrFloatDto) NewNumStrFloatDto() *NumStrFloatDto {
 
 	newNumStrFloatDto := new(NumStrFloatDto)
 
-	if nsFloat == nil {
-		return newNumStrFloatDto
-	}
-
-	newNumStrFloatDto.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
-	newNumStrFloatDto.intElement = new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+	_ = new(numStrFloatUtil060).setInvalid(newNumStrFloatDto)
 
 	return newNumStrFloatDto
 }
@@ -851,7 +686,7 @@ func (nsFloat *NumStrFloatDto) SetDecimalSeparator(decimalSeparatorStr string) e
 	return nil
 }
 
-func (nsFloat *NumStrFloatDto) SetFractionalPart(fractionalPart *FracStrElementFloatDto) error {
+func (nsFloat *NumStrFloatDto) SetFractionalPart(fractionalPart *NumStrFracDto) error {
 
 	if nsFloat == nil {
 		return errors.New("nil NumStrFloatDto")
@@ -883,7 +718,7 @@ func (nsFloat *NumStrFloatDto) SetFractionalPart(fractionalPart *FracStrElementF
 	return nil
 }
 
-func (nsFloat *NumStrFloatDto) SetIntegerPart(integerPart *IntStrElementFloatDto) error {
+func (nsFloat *NumStrFloatDto) SetIntegerPart(integerPart *NumStrIntDto) error {
 
 	if nsFloat == nil {
 		return errors.New("nil NumStrFloatDto")
@@ -915,7 +750,7 @@ func (nsFloat *NumStrFloatDto) SetIntegerPart(integerPart *IntStrElementFloatDto
 	return nil
 }
 
-func (nsFloat *NumStrFloatDto) SetIntegerFractionalParts(integerPart *IntStrElementFloatDto, fractionalPart *FracStrElementFloatDto) error {
+func (nsFloat *NumStrFloatDto) SetIntegerFractionalParts(integerPart *NumStrIntDto, fractionalPart *NumStrFracDto) error {
 
 	if nsFloat == nil {
 		return errors.New("nil NumStrFloatDto")
@@ -942,6 +777,13 @@ func (nsFloat *NumStrFloatDto) SetIntegerFractionalParts(integerPart *IntStrElem
 			"integerPart Error: %s\n", err)
 	}
 
+	_, err = fractionalPart.IsValid()
+
+	if err != nil {
+		return fmt.Errorf("error: Input parameter 'fractionalPart' is invalid\n"+
+			"fractionalPart.Error: %s\n", err)
+	}
+
 	nsFloat.intElement = integerPart
 
 	nsFloat.fracElement = fractionalPart
@@ -949,6 +791,21 @@ func (nsFloat *NumStrFloatDto) SetIntegerFractionalParts(integerPart *IntStrElem
 	_, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
 
 	return err
+}
+
+func (nsFloat *NumStrFloatDto) SetInvalid() {
+
+	if nsFloat != nil {
+		return
+	}
+
+	nsFloat.mu.Lock()
+
+	defer nsFloat.mu.Unlock()
+
+	_ = new(numStrFloatUtil060).setInvalid(nsFloat)
+
+	return
 }
 
 func (nsFloat *NumStrFloatDto) SetNumStrFloat(baseStr string, decimalSeparatorStr string) error {
@@ -973,18 +830,29 @@ func (nsFloat *NumStrFloatDto) SetThousandsSeparator(thousandsSeparatorStr strin
 	nsFloat.mu.Lock()
 	defer nsFloat.mu.Unlock()
 
-	runes := []rune(thousandsSeparatorStr)
-	lenRunes := len(runes)
-
-	if lenRunes == 0 {
-		return errors.New("error: thousandsSeparatorStr is an empty string")
+	if nsFloat.intElement == nil {
+		nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
 	}
 
-	if lenRunes > 5 {
-		return fmt.Errorf("error: thousandsSeparatorStr is too long. Length is %d, must be 5 or less", lenRunes)
+	if nsFloat.fracElement == nil {
+		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 	}
 
-	nsFloat.thousandsSeparator = runes
+	err := nsFloat.intElement.SetThousandsSeparatorStr(thousandsSeparatorStr)
+
+	if err != nil {
+		return fmt.Errorf("NumStrFloatDto.SetThousandsSeparator()\n"+
+			"Error: %s", err.Error())
+
+	}
+
+	lenThousandsRunes := len(nsFloat.intElement.thousandsSeparatorRunes)
+
+	nsFloat.thousandsSeparatorRunes = make([]rune, lenThousandsRunes)
+
+	for i := range lenThousandsRunes {
+		nsFloat.thousandsSeparatorRunes[i] = nsFloat.intElement.thousandsSeparatorRunes[i]
+	}
 
 	return nil
 }

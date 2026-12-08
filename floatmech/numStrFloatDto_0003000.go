@@ -30,14 +30,14 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 			"'baseStr': %s\n", baseStr)
 	}
 
-	nsFloat.intElement = new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+	nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
 
-	nsFloat.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+	nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 
 	nsFloat.isValid = false
 	nsFloat.numType.SetInvalid()
 	nsFloat.numericSign.SetInvalid()
-	nsFloat.thousandsSeparator = make([]rune, 0)
+	nsFloat.thousandsSeparatorRunes = make([]rune, 0)
 	nsFloat.valueIsZero = false
 	nsFloat.valueIsPlusOne = false
 	nsFloat.valueIsMinusOne = false
@@ -109,7 +109,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 	nsFloat.numType.SetFloatingPoint()
 
 	if nsFloat.intElement.hasLeadingMinusSign || (nsFloat.intElement.hasLeadingParenSign &&
-		nsFloat.fracElement.hasTrailingRightParenSign) {
+		nsFloat.fracElement.hasTrailingParenSign) {
 		nsFloat.numericSign.SetNegative()
 	} else {
 		nsFloat.numericSign.SetPositive()
@@ -128,7 +128,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 		nsFloat.valueIsZero = false
 	}
 
-	if nsFloat.intElement.valueIsOne && nsFloat.fracElement.valueIsZero {
+	if nsFloat.intElement.valueIsPlusOne && nsFloat.fracElement.valueIsZero {
 
 		if nsFloat.numericSign.IsNegative() {
 			nsFloat.valueIsMinusOne = true
@@ -146,7 +146,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 		nsFloat.hasLeadingMinusSign = false
 	}
 
-	if nsFloat.intElement.hasLeadingParenSign && nsFloat.fracElement.hasTrailingRightParenSign {
+	if nsFloat.intElement.hasLeadingParenSign && nsFloat.fracElement.hasTrailingParenSign {
 		nsFloat.hasLeadingAndTrailingParenSigns = true
 	} else {
 		nsFloat.hasLeadingAndTrailingParenSigns = false
@@ -160,14 +160,14 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 
 errExit:
 
-	nsFloat.intElement = new(IntStrElementFloatDto).NewIntStrElementFloatDto()
+	nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
 
-	nsFloat.fracElement = new(FracStrElementFloatDto).NewFracStrElementFloatDto()
+	nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 
 	nsFloat.isValid = false
 	nsFloat.numType.SetInvalid()
 	nsFloat.numericSign.SetInvalid()
-	nsFloat.thousandsSeparator = make([]rune, 0)
+	nsFloat.thousandsSeparatorRunes = make([]rune, 0)
 	nsFloat.valueIsZero = false
 	nsFloat.valueIsPlusOne = false
 	nsFloat.valueIsMinusOne = false

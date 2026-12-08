@@ -878,3 +878,36 @@ errExit:
 
 	return err
 }
+
+func (nsIntDto *NumStrIntDto) SetThousandsSeparatorStr(thousandsSeparatorStr string) error {
+
+	if nsIntDto == nil {
+		return errors.New("NumStrIntDto.SetThousandsSeparatorStr() pointer receiver is 'nil'")
+	}
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	if len(thousandsSeparatorStr) == 0 {
+		return errors.New("NumStrIntDto.SetThousandsSeparatorStr()\n" +
+			"Input parameter 'thousandsSeparatorStr' is an empty string\n ")
+	}
+
+	return new(numStrFracDtoUtil040).
+		setThousandsSeparatorRunes(nsIntDto, []rune(thousandsSeparatorStr))
+}
+
+func (nsIntDto *NumStrIntDto) SetThousandsSeparatorRunes(thousandsSeparatorRunes []rune) error {
+
+	if nsIntDto == nil {
+		return errors.New("NumStrIntDto.SetThousandsSeparatorRunes() pointer receiver is 'nil'")
+	}
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	return new(numStrFracDtoUtil040).
+		setThousandsSeparatorRunes(nsIntDto, thousandsSeparatorRunes)
+}

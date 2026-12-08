@@ -34,14 +34,14 @@ func (nsiUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFra
 
 	var err error
 
-	nsFracDto.numFractionalDigits = uint(len(nsFracDto.fracDigitsAbsValue))
+	nsFracDto.numFractionalDigits = uint(len(nsFracDto.fracDigitsAbsValueRunes))
 
 	if nsFracDto.numFractionalDigits == 0 {
 		err = errors.New("isValidNumStrIntDto: Input parameter nsFracDto has empty numeric digits array")
 		goto errExit
 	}
 
-	if nsFracDto.numFractionalDigits == 1 && nsFracDto.fracDigitsAbsValue[0] == '0' {
+	if nsFracDto.numFractionalDigits == 1 && nsFracDto.fracDigitsAbsValueRunes[0] == '0' {
 		nsFracDto.valueIsZero = true
 	}
 
@@ -55,7 +55,7 @@ func (nsiUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFra
 
 	}
 
-	if nsFracDto.numFractionalDigits == 1 && nsFracDto.fracDigitsAbsValue[0] == '1' {
+	if nsFracDto.numFractionalDigits == 1 && nsFracDto.fracDigitsAbsValueRunes[0] == '1' {
 
 		if nsFracDto.numericSign.IsNegative() {
 			nsFracDto.valueIsMinusOne = true
