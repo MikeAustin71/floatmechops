@@ -46,6 +46,34 @@ func (nsfU20 *numStrFloatUtil020) normalizeRawNumStrWithReqFracDigits(rawNumStr 
 
 	}
 
+	numFracDigits, err := numStrFloat.GetNumFractionalDigits()
+
+	if err != nil {
+
+		return "",
+			new(NumericSignType),
+			fmt.Errorf("numStrFloatUtil020.normalizeRawNumStrWithReqFracDigits()\n"+
+				"numStrFloat.GetNumFractionalDigits() failed.\n"+
+				"Error: %v\n", err)
+	}
+
+	if requiredFracDigits > numFracDigits {
+
+		deltaFracDigits := requiredFracDigits - numFracDigits
+
+		err = numStrFloat.ExtendFracDigitsWithZero(deltaFracDigits)
+
+		if err != nil {
+
+			return "",
+				new(NumericSignType),
+				fmt.Errorf("numStrFloatUtil020.normalizeRawNumStrWithReqFracDigits()\n"+
+					" numStrFloat.ExtendFracDigitsWithZero() failed.\n"+
+					"Error: %v\n", err)
+		}
+
+	}
+
 	normalizedNumStr, err = numStrFloat.GetAbsValFloatNumStr()
 
 	if err != nil {
