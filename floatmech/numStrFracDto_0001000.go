@@ -883,7 +883,9 @@ func (nsFracDto *NumStrFracDto) GetNumberOfFracDigits() (uint, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	var err error
+
+	nsFracDto.isValid, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return 0, errGenericCfg.GetErrorFromFunctionCall(
@@ -893,9 +895,7 @@ func (nsFracDto *NumStrFracDto) GetNumberOfFracDigits() (uint, error) {
 			err)
 	}
 
-	nsFracDto.isValid = isValid
-
-	return uint(len(string(nsFracDto.fracDigitsAbsValueRunes))), nil
+	return nsFracDto.numFractionalDigits, nil
 }
 
 // GetNumericSignType returns a pointer to the host object's
@@ -917,8 +917,7 @@ func (nsFracDto *NumStrFracDto) GetNumberOfFracDigits() (uint, error) {
 // Return Parameters
 // -----------------
 //
-// *NumericSignType
-// Returns the host object's NumericSignType pointer on success.
+// *NumericSignType// Returns the host object's NumericSignType pointer on success.
 // On error, returns a newly created invalid NumericSignType.
 //
 // error
