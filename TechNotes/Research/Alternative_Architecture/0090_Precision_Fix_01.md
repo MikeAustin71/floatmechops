@@ -3059,13 +3059,3 @@ Linter Checklist (`golint` / `staticcheck`)
 - **Blank line separation:** Keep zero blank lines between the closing `//` comment line and `package main` so Go's AST parser attaches the comment to the package declaration.
 
 If you plan to expose this as an importable library package rather than `package main`, let me know your **desired package name** and I can update the header and file structure accordingly.
-
-
-
-# Future Additions
-
-You're very welcome! Glad we could get the precision math, edge-case guards, `mpmath` test vectors, benchmarks, and GoDoc comments all squared away cleanly.
-
-Best of luck with your project, and feel free to reach out anytime if you expand into fractional exponents, logarithms, or other arbitrary-precision math utilities!
-
-If you ever want to extend this package later—such as adding **negative integer exponents**, **nth-root / fractional exponents**, or **parallelized batch exponentiation**—just let me know and we can build it right on top of this setup.
