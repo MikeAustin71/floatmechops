@@ -98,6 +98,86 @@
 --- PASS: TestNumStrFracDto_CopyOut_00050 (0.00s)
 === RUN   TestNumStrFracDto_CopyOut_00060
 --- PASS: TestNumStrFracDto_CopyOut_00060 (0.00s)
+=== RUN   TestNumStrFracDto_ExtendFracDigitsWithZero_00010
+--- PASS: TestNumStrFracDto_ExtendFracDigitsWithZero_00010 (0.00s)
+=== RUN   TestNumStrFracDto_ExtendFracDigitsWithZero_00020
+--- PASS: TestNumStrFracDto_ExtendFracDigitsWithZero_00020 (0.00s)
+=== RUN   TestNumStrFracDto_ExtendFracDigitsWithZero_00030
+--- PASS: TestNumStrFracDto_ExtendFracDigitsWithZero_00030 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingMinusSign_00010
+--- PASS: TestNumStrFracDto_GetHasLeadingMinusSign_00010 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingMinusSign_00020
+--- PASS: TestNumStrFracDto_GetHasLeadingMinusSign_00020 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingMinusSign_00030
+--- PASS: TestNumStrFracDto_GetHasLeadingMinusSign_00030 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingPlusSign_00010
+--- PASS: TestNumStrFracDto_GetHasLeadingPlusSign_00010 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingPlusSign_00020
+--- PASS: TestNumStrFracDto_GetHasLeadingPlusSign_00020 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingPlusSign_00030
+--- PASS: TestNumStrFracDto_GetHasLeadingPlusSign_00030 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingPlusSign_00040
+--- PASS: TestNumStrFracDto_GetHasLeadingPlusSign_00040 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingParenSign_00010
+--- PASS: TestNumStrFracDto_GetHasLeadingParenSign_00010 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingParenSign_00020
+--- PASS: TestNumStrFracDto_GetHasLeadingParenSign_00020 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingParenSign_00030
+--- PASS: TestNumStrFracDto_GetHasLeadingParenSign_00030 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00010
+--- PASS: TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00010 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00020
+--- PASS: TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00020 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00030
+--- PASS: TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00030 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00040
+--- PASS: TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00040 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasTrailingParenSign_00010
+--- PASS: TestNumStrFracDto_GetHasTrailingParenSign_00010 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasTrailingParenSign_00020
+--- PASS: TestNumStrFracDto_GetHasTrailingParenSign_00020 (0.00s)
+=== RUN   TestNumStrFracDto_GetHasTrailingParenSign_00030
+--- PASS: TestNumStrFracDto_GetHasTrailingParenSign_00030 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumStrAbsValue_00010
+--- PASS: TestNumStrFracDto_GetFracNumStrAbsValue_00010 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumStrAbsValue_00020
+--- PASS: TestNumStrFracDto_GetFracNumStrAbsValue_00020 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumStrAbsValue_00030
+--- PASS: TestNumStrFracDto_GetFracNumStrAbsValue_00030 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumStrAbsValue_00040
+--- PASS: TestNumStrFracDto_GetFracNumStrAbsValue_00040 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumStrAbsValue_00050
+--- PASS: TestNumStrFracDto_GetFracNumStrAbsValue_00050 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumStrAbsValue_00060
+--- PASS: TestNumStrFracDto_GetFracNumStrAbsValue_00060 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumRunesAbsValue_00010
+--- PASS: TestNumStrFracDto_GetFracNumRunesAbsValue_00010 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumRunesAbsValue_00020
+--- PASS: TestNumStrFracDto_GetFracNumRunesAbsValue_00020 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumRunesAbsValue_00030
+--- PASS: TestNumStrFracDto_GetFracNumRunesAbsValue_00030 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumRunesAbsValue_00040
+--- PASS: TestNumStrFracDto_GetFracNumRunesAbsValue_00040 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumRunesAbsValue_00050
+--- PASS: TestNumStrFracDto_GetFracNumRunesAbsValue_00050 (0.00s)
+=== RUN   TestNumStrFracDto_GetFracNumRunesAbsValue_00060
+--- PASS: TestNumStrFracDto_GetFracNumRunesAbsValue_00060 (0.00s)
+=== RUN   TestNumStrFracDto_GetNumberOfFracDigits_00010
+--- PASS: TestNumStrFracDto_GetNumberOfFracDigits_00010 (0.00s)
+=== RUN   TestNumStrFracDto_GetNumberOfFracDigits_00020
+--- PASS: TestNumStrFracDto_GetNumberOfFracDigits_00020 (0.00s)
+=== RUN   TestNumStrFracDto_GetNumberOfFracDigits_00030
+--- PASS: TestNumStrFracDto_GetNumberOfFracDigits_00030 (0.00s)
+=== RUN   TestNumStrFracDto_GetNumberOfFracDigits_00040
+--- PASS: TestNumStrFracDto_GetNumberOfFracDigits_00040 (0.00s)
+=== RUN   TestNumStrFracDto_GetNumberOfFracDigits_00050
+--- PASS: TestNumStrFracDto_GetNumberOfFracDigits_00050 (0.00s)
+=== RUN   TestNumStrFracDto_GetNumberOfFracDigits_00060
+--- PASS: TestNumStrFracDto_GetNumberOfFracDigits_00060 (0.00s)
+=== RUN   TestNumStrFracDto_GetNumberOfFracDigits_00070
+--- PASS: TestNumStrFracDto_GetNumberOfFracDigits_00070 (0.00s)
+=== RUN   TestNumStrFracDto_GetNumberOfFracDigits_00080
+--- PASS: TestNumStrFracDto_GetNumberOfFracDigits_00080 (0.00s)
 === RUN   TestNumericStrIntDto_SetPureIntDigits_010
 === RUN   TestNumericStrIntDto_SetPureIntDigits_010/12345
 === RUN   TestNumericStrIntDto_SetPureIntDigits_010/1
@@ -433,4 +513,4 @@
 === RUN   TestRoundingType_AllValidValuesRoundTrip
 --- PASS: TestRoundingType_AllValidValuesRoundTrip (0.00s)
 PASS
-ok  	github.com/MikeAustin71/floatmechops/floatmech	0.120s
+ok  	github.com/MikeAustin71/floatmechops/floatmech	0.222s
