@@ -206,8 +206,6 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 	nsFracDto.hasTrailingParenSign = sourceNumFracDto.hasTrailingParenSign
 	nsFracDto.hasLeadingPlusSign = sourceNumFracDto.hasLeadingPlusSign
 
-	sourceNumFracDto.mu.Unlock()
-
 	_, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
 	if err != nil {
