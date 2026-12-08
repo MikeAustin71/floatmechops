@@ -894,7 +894,7 @@ func (nsIntDto *NumStrIntDto) SetThousandsSeparatorStr(thousandsSeparatorStr str
 			"Input parameter 'thousandsSeparatorStr' is an empty string\n ")
 	}
 
-	return new(numStrFracDtoUtil040).
+	return new(numStrIntDtoUtil040).
 		setThousandsSeparatorRunes(nsIntDto, []rune(thousandsSeparatorStr))
 }
 
@@ -908,6 +908,6 @@ func (nsIntDto *NumStrIntDto) SetThousandsSeparatorRunes(thousandsSeparatorRunes
 
 	defer nsIntDto.mu.Unlock()
 
-	return new(numStrFracDtoUtil040).
+	return new(numStrIntDtoUtil040).
 		setThousandsSeparatorRunes(nsIntDto, thousandsSeparatorRunes)
 }

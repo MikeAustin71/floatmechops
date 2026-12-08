@@ -17,8 +17,6 @@ func (nsfU60 *numStrFloatUtil060) setInvalid(nsFloat *NumStrFloatDto) error {
 	nsFloat.isValid = false
 	nsFloat.numType = new(NumericValueType).NewNumericValueType()
 	nsFloat.numericSign = new(NumericSignType).NewNumericSignType()
-	nsFloat.thousandsSeparatorRunes = make([]rune, 0)
-	nsFloat.decimalSeparator = make([]rune, 0)
 	nsFloat.valueIsZero = false
 	nsFloat.valueIsPlusOne = false
 	nsFloat.valueIsMinusOne = false

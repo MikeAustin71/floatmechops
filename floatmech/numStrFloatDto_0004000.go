@@ -17,8 +17,6 @@ func (nsfU40 *numStrFloatUtil040) isValidNumStrFloatDto(nsFloat *NumStrFloatDto)
 			"Input parameter 'nsFloat' is a nil pointer")
 	}
 
-	nsFloat.isValid = false
-
 	if nsFloat.intElement == nil {
 		nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
 	}
@@ -27,19 +25,109 @@ func (nsfU40 *numStrFloatUtil040) isValidNumStrFloatDto(nsFloat *NumStrFloatDto)
 		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 	}
 
-	nsFloat.isValid, _ = nsFloat.intElement.IsValid()
+	nsFloat.isValid = false
 
-	if !nsFloat.isValid {
-		return false, errors.New("numStrFloatUtil040.isValidNumStrFloatDto()\n" +
-			"NumStrFloatDto integer object is invalid!")
+	nsFloat.numericSign.SetInvalid()
+
+	nsFloat.numType.SetInvalid()
+
+	var isValidIntElement, isValidFracElement bool
+
+	isValidIntElement, _ = nsFloat.intElement.IsValid()
+
+	isValidFracElement, _ = nsFloat.fracElement.IsValid()
+
+	if !isValidIntElement || !isValidFracElement {
+		goto errExit
 	}
 
-	nsFloat.isValid, _ = nsFloat.fracElement.IsValid()
+	nsFloat.isValid = true
 
-	if !nsFloat.isValid {
-		return false, errors.New("numStrFloatUtil040.isValidNumStrFloatDto()\n" +
-			"NumStrFloatDto fraction part object is invalid!")
+	nsFloat.numType.SetFloatingPoint()
+
+	if nsFloat.intElement.hasLeadingMinusSign || (nsFloat.intElement.hasLeadingParenSign &&
+		nsFloat.fracElement.hasTrailingParenSign) {
+
+		nsFloat.numericSign.SetNegative()
+
+	} else {
+
+		nsFloat.numericSign.SetPositive()
+	}
+
+	if nsFloat.intElement.valueIsZero && nsFloat.fracElement.valueIsZero {
+
+		nsFloat.valueIsZero = true
+
+	} else {
+
+		nsFloat.valueIsZero = false
+
+	}
+
+	if nsFloat.intElement.valueIsPlusOne && nsFloat.fracElement.valueIsZero {
+
+		if nsFloat.numericSign.IsNegative() {
+
+			nsFloat.valueIsMinusOne = true
+
+			nsFloat.valueIsPlusOne = false
+
+		} else {
+
+			nsFloat.valueIsMinusOne = false
+
+			nsFloat.valueIsPlusOne = true
+		}
+
+	}
+
+	if nsFloat.intElement.hasLeadingMinusSign {
+		nsFloat.hasLeadingMinusSign = true
+	} else {
+		nsFloat.hasLeadingMinusSign = false
+	}
+
+	if nsFloat.intElement.hasLeadingParenSign && nsFloat.fracElement.hasTrailingParenSign {
+		nsFloat.hasLeadingAndTrailingParenSigns = true
+	} else {
+		nsFloat.hasLeadingAndTrailingParenSigns = false
 	}
 
 	return nsFloat.isValid, nil
+
+errExit:
+
+	err1Str := ""
+
+	err2Str := ""
+
+	var err error
+
+	err = nil
+
+	if !isValidIntElement {
+		nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
+		err1Str = "Invalid Integer Element\n"
+	}
+
+	if !isValidFracElement {
+		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
+		err2Str = "Invalid Fraction Element\n"
+	}
+
+	if err1Str != err2Str {
+		err = errors.New("numStrFloatUtil040.isValidNumStrFloatDto()\n" + err1Str + err2Str)
+	}
+
+	nsFloat.isValid = false
+	nsFloat.numType = new(NumericValueType).NewNumericValueType()
+	nsFloat.numericSign = new(NumericSignType).NewNumericSignType()
+	nsFloat.valueIsZero = false
+	nsFloat.valueIsPlusOne = false
+	nsFloat.valueIsMinusOne = false
+	nsFloat.hasLeadingMinusSign = false
+	nsFloat.hasLeadingAndTrailingParenSigns = false
+
+	return false, err
 }

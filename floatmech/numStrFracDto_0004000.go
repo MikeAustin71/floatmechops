@@ -7,36 +7,36 @@ import (
 
 type numStrFracDtoUtil040 struct{}
 
-func (nsiUtil40 *numStrFracDtoUtil040) setThousandsSeparatorRunes(
-	nsIntDto *NumStrIntDto, thousandsSeparatorRunes []rune) error {
+func (nsiUtil40 *numStrFracDtoUtil040) setDecimalSeparatorRunes(
+	nsFracDto *NumStrFracDto, decimalSeparatorRunes []rune) error {
 
 	if nsiUtil40 == nil {
-		return errors.New("numStrFracDtoUtil040.setThousandsSeparatorRunes() pointer receiver is 'nil'")
+		return errors.New("numStrFracDtoUtil040.setDecimalSeparatorRunes() pointer receiver is 'nil'")
 	}
 
-	if nsIntDto == nil {
-		return errors.New("numStrFracDtoUtil040.setThousandsSeparatorRunes()\n" +
-			"Input paramter nsIntDto is a nil pointer")
+	if nsFracDto == nil {
+		return errors.New("numStrFracDtoUtil040.setDecimalSeparatorRunes()\n" +
+			"Input parameter 'nsFracDto *NumStrFracDto' is a nil pointer.\n")
 	}
 
-	lenThousandsSepRunes := len(thousandsSeparatorRunes)
+	lenDecSepRunes := len(decimalSeparatorRunes)
 
-	if lenThousandsSepRunes == 0 {
-		return errors.New("NumStrIntDto.SetThousandsSeparatorRunes()\n" +
-			"Input parameter 'thousandsSeparatorRunes' is an empty string")
+	if lenDecSepRunes == 0 {
+		return errors.New("numStrFracDtoUtil040.setDecimalSeparatorRunes()\n" +
+			"Input parameter 'decimalSeparatorRunes' is an empty")
 	}
 
-	if lenThousandsSepRunes > 5 {
-		return fmt.Errorf("NumStrIntDto.SetThousandsSeparatorRunes()\n"+
-			"Input parameter 'thousandsSeparatorRunes' exceeds maximum length\n"+
-			"Rune length of 'thousandsSeparatorRunes' is %d.\n"+
-			"Maximum rune length is '5'", lenThousandsSepRunes)
+	if lenDecSepRunes > 5 {
+		return fmt.Errorf("numStrFracDtoUtil040.setDecimalSeparatorRunes()\n"+
+			"Input parameter 'decimalSeparatorRunes' exceeds maximum length.\n"+
+			"Rune length of 'decimalSeparatorRunes' is %d.\n"+
+			"Maximum rune length is '5'", lenDecSepRunes)
 	}
 
-	nsIntDto.thousandsSeparatorRunes = make([]rune, lenThousandsSepRunes)
+	nsFracDto.decimalSeparatorRunes = make([]rune, lenDecSepRunes)
 
-	for i := range lenThousandsSepRunes {
-		nsIntDto.thousandsSeparatorRunes[i] = thousandsSeparatorRunes[i]
+	for i := range lenDecSepRunes {
+		nsFracDto.decimalSeparatorRunes[i] = decimalSeparatorRunes[i]
 	}
 
 	return nil

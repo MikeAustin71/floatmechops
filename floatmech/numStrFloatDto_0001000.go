@@ -15,8 +15,6 @@ type NumStrFloatDto struct {
 	numType                         *NumericValueType
 	numericSign                     *NumericSignType
 	intElement                      *NumStrIntDto
-	decimalSeparator                []rune
-	thousandsSeparatorRunes         []rune
 	fracElement                     *NumStrFracDto
 	valueIsZero                     bool
 	valueIsPlusOne                  bool
@@ -79,22 +77,6 @@ func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
 	newNumStrFloatDto.numType = nsFloat.numType
 
 	newNumStrFloatDto.numericSign = nsFloat.numericSign
-
-	lenRuneArray := len(nsFloat.decimalSeparator)
-
-	newNumStrFloatDto.decimalSeparator = make([]rune, lenRuneArray)
-
-	for i := range nsFloat.decimalSeparator {
-		newNumStrFloatDto.decimalSeparator[i] = nsFloat.decimalSeparator[i]
-	}
-
-	lenRuneArray = len(nsFloat.thousandsSeparatorRunes)
-
-	newNumStrFloatDto.thousandsSeparatorRunes = make([]rune, lenRuneArray)
-
-	for i := range nsFloat.thousandsSeparatorRunes {
-		newNumStrFloatDto.thousandsSeparatorRunes[i] = nsFloat.thousandsSeparatorRunes[i]
-	}
 
 	newNumStrFloatDto.valueIsZero = nsFloat.valueIsZero
 
@@ -183,7 +165,7 @@ func (nsFloat *NumStrFloatDto) GetAbsValFloatNumStr() (string, error) {
 	}
 
 	return string(nsFloat.intElement.intDigitsAbsValueRunes) +
-			string(nsFloat.decimalSeparator) +
+			string(nsFloat.fracElement.decimalSeparatorRunes) +
 			string(nsFloat.fracElement.fracDigitsAbsValueRunes),
 		nil
 }
@@ -228,10 +210,12 @@ func (nsFloat *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRunes, 
 			err
 	}
 
-	decSepRunes := make([]rune, len(nsFloat.decimalSeparator))
+	lenDecSepRunes := len(nsFloat.fracElement.decimalSeparatorRunes)
 
-	for i, char := range nsFloat.decimalSeparator {
-		decSepRunes[i] = char
+	decSepRunes := make([]rune, lenDecSepRunes)
+
+	for i := range lenDecSepRunes {
+		decSepRunes[i] = nsFloat.fracElement.decimalSeparatorRunes[i]
 	}
 
 	return intRunes, fracRunes, decSepRunes, nil
@@ -374,7 +358,7 @@ func (nsFloat *NumStrFloatDto) GetSignedFloatNumStr() (string, error) {
 	}
 
 	baseStr := string(nsFloat.intElement.intDigitsAbsValueRunes) +
-		string(nsFloat.decimalSeparator) +
+		string(nsFloat.fracElement.decimalSeparatorRunes) +
 		string(nsFloat.fracElement.fracDigitsAbsValueRunes)
 
 	if nsFloat.numericSign.IsNegative() {
@@ -406,33 +390,7 @@ func (nsFloat *NumStrFloatDto) GetThousandsSeparatorStr() (string, error) {
 		nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
 	}
 
-	if nsFloat.fracElement == nil {
-		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
-	}
-
-	if nsFloat.thousandsSeparatorRunes == nil {
-		nsFloat.thousandsSeparatorRunes = make([]rune, 0)
-	}
-
-	LenIntElementThousandsSepRunes := len(nsFloat.intElement.thousandsSeparatorRunes)
-
-	LenNumStrFloatDtoThousandsSepRunes := len(nsFloat.thousandsSeparatorRunes)
-
-	var isValid bool
-
-	isValid, _ = nsFloat.intElement.IsValid()
-
-	if LenIntElementThousandsSepRunes > 0 && isValid {
-
-		return string(nsFloat.intElement.thousandsSeparatorRunes), nil
-	}
-
-	if LenNumStrFloatDtoThousandsSepRunes > 0 {
-
-		return string(nsFloat.thousandsSeparatorRunes), nil
-	}
-
-	return "", nil
+	return string(nsFloat.intElement.thousandsSeparatorRunes), nil
 }
 
 func (nsFloat *NumStrFloatDto) IsValid() (bool, error) {
@@ -664,26 +622,16 @@ func (nsFloat *NumStrFloatDto) SetDecimalSeparator(decimalSeparatorStr string) e
 
 	defer nsFloat.mu.Unlock()
 
-	decSepInRunes := []rune(decimalSeparatorStr)
-
-	lenDecSepInRunes := len(decSepInRunes)
-
-	if lenDecSepInRunes == 0 {
-
-		return errors.New("error: decimalSeparatorStr is an empty string")
+	if decimalSeparatorStr == "" {
+		return errors.New("NumStrFloatDto.SetDecimalSeparator()\n" +
+			"Input parameter 'decimalSeparatorStr' is an empty string\n")
 	}
 
-	if lenDecSepInRunes > 5 {
-		return fmt.Errorf("error: decimalSeparatorStr is too long. Length is %d, must be 5 or less", lenDecSepInRunes)
+	if nsFloat.fracElement == nil {
+		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 	}
 
-	nsFloat.decimalSeparator = make([]rune, lenDecSepInRunes)
-
-	for i := range lenDecSepInRunes {
-		nsFloat.decimalSeparator[i] = decSepInRunes[i]
-	}
-
-	return nil
+	return nsFloat.fracElement.SetDecimalSeparatorStr(decimalSeparatorStr)
 }
 
 func (nsFloat *NumStrFloatDto) SetFractionalPart(fractionalPart *NumStrFracDto) error {
@@ -795,7 +743,8 @@ func (nsFloat *NumStrFloatDto) SetIntegerFractionalParts(integerPart *NumStrIntD
 
 func (nsFloat *NumStrFloatDto) SetInvalid() {
 
-	if nsFloat != nil {
+	if nsFloat == nil {
+
 		return
 	}
 
@@ -844,14 +793,6 @@ func (nsFloat *NumStrFloatDto) SetThousandsSeparator(thousandsSeparatorStr strin
 		return fmt.Errorf("NumStrFloatDto.SetThousandsSeparator()\n"+
 			"Error: %s", err.Error())
 
-	}
-
-	lenThousandsRunes := len(nsFloat.intElement.thousandsSeparatorRunes)
-
-	nsFloat.thousandsSeparatorRunes = make([]rune, lenThousandsRunes)
-
-	for i := range lenThousandsRunes {
-		nsFloat.thousandsSeparatorRunes[i] = nsFloat.intElement.thousandsSeparatorRunes[i]
 	}
 
 	return nil

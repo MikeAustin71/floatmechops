@@ -23,7 +23,15 @@ func (nsiUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFra
 		nsFracDto.numType = new(NumericValueType).NewNumericValueType()
 	}
 
-	nsFracDto.numType.SetInteger()
+	if nsFracDto.decimalSeparatorRunes == nil ||
+		len(nsFracDto.decimalSeparatorRunes) == 0 {
+
+		nsFracDto.decimalSeparatorRunes = make([]rune, 1)
+
+		nsFracDto.decimalSeparatorRunes[0] = '.'
+	}
+
+	nsFracDto.numType.SetFractionPart()
 
 	if nsFracDto.numericSign == nil {
 

@@ -26,6 +26,8 @@ func (nsiUtil30 *numStrFracDtoUtil030) setInvalid(nsIntDto *NumStrFracDto) error
 	nsIntDto.hasLeadingPlusSign = false
 	nsIntDto.fracDigitsAbsValueRunes = make([]rune, 0)
 	nsIntDto.numFractionalDigits = 0
+	nsIntDto.decimalSeparatorRunes = make([]rune, 1)
+	nsIntDto.decimalSeparatorRunes[0] = '.'
 
 	return nil
 }

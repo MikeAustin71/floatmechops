@@ -13,6 +13,7 @@ type NumStrFracDto struct {
 	numericSign             *NumericSignType
 	numFractionalDigits     uint
 	fracDigitsAbsValueRunes []rune
+	decimalSeparatorRunes   []rune
 	valueIsZero             bool
 	valueIsPlusOne          bool
 	valueIsMinusOne         bool
@@ -588,10 +589,45 @@ func (nsFracDto *NumStrFracDto) NewNumStrFracDto() *NumStrFracDto {
 	return newNumStrFracDto
 }
 
+func (nsFracDto *NumStrFracDto) SetDecimalSeparatorStr(decimalSeparatorStr string) error {
+
+	if nsFracDto == nil {
+		return errors.New("NumStrFracDto.SetDecimalSeparatorStr()\n" +
+			"SetDecimalSeparatorStr() has nil pointer receiver")
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	if len(decimalSeparatorStr) == 0 {
+		return errors.New("NumStrFracDto.SetDecimalSeparatorStr()\n +" +
+			"Input parameter 'decimalSeparatorStr' has an empty string")
+	}
+
+	return new(numStrFracDtoUtil040).setDecimalSeparatorRunes(nsFracDto, []rune(decimalSeparatorStr))
+}
+
+func (nsFracDto *NumStrFracDto) SetDecimalSeparatorRunes(decimalSeparatorRunes []rune) error {
+
+	if nsFracDto == nil {
+		return errors.New("NumStrFracDto.SetDecimalSeparatorRunes()\n" +
+			"SetDecimalSeparatorRunes() has nil pointer receiver")
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	return new(numStrFracDtoUtil040).setDecimalSeparatorRunes(nsFracDto, decimalSeparatorRunes)
+}
+
 func (nsFracDto *NumStrFracDto) SetInvalid() error {
 
 	if nsFracDto == nil {
-		return errors.New("nil NumStrFracDto")
+
+		return errors.New("NumStrFracDto.SetInvalid()\n +" +
+			"SetInvalid() has nil pointer receiver")
 	}
 
 	nsFracDto.mu.Lock()

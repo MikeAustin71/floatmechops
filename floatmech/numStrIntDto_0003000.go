@@ -18,7 +18,8 @@ func (nsiUtil30 *numStrIntDtoUtil030) setInvalid(nsIntDto *NumStrIntDto) error {
 	nsIntDto.hasLeadingPlusSign = false
 	nsIntDto.intDigitsAbsValueRunes = make([]rune, 0)
 	nsIntDto.numIntegerDigits = 0
-	nsIntDto.thousandsSeparatorRunes = make([]rune, 0)
+	nsIntDto.thousandsSeparatorRunes = make([]rune, 1)
+	nsIntDto.thousandsSeparatorRunes[0] = ','
 
 	return nil
 }
