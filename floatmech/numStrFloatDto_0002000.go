@@ -3,7 +3,6 @@ package floatmech
 import (
 	"errors"
 	"fmt"
-	"strings"
 )
 
 type numStrFloatUtil020 struct{}
@@ -11,101 +10,55 @@ type numStrFloatUtil020 struct{}
 func (nsfU20 *numStrFloatUtil020) normalizeRawNumStrWithReqFracDigits(rawNumStr string, decimalSeparatorStr string, requiredFracDigits uint) (normalizedNumStr string, numSign *NumericSignType, err error) {
 
 	if nsfU20 == nil {
-		return "", new(NumericSignType), errors.New("nil numStrFloatUtil020")
+		return "",
+			new(NumericSignType),
+			errors.New("numStrFloatUtil020.normalizeRawNumStrWithReqFracDigits()\n" +
+				"normalizeRawNumStrWithReqFracDigits() has nil pointer receiver\n")
 	}
 
-	numSign = new(NumericSignType)
-
 	if len(rawNumStr) == 0 {
-		return "", numSign, errors.New("normalizeRawNumStr()\n" +
-			"Input parameter 'rawNumStr' is empty.\n")
+		return "",
+			new(NumericSignType),
+			errors.New("numStrFloatUtil020.normalizeRawNumStrWithReqFracDigits()\n" +
+				"Input parameter 'rawNumStr' is an empty string\n")
+
 	}
 
 	if len(decimalSeparatorStr) == 0 {
-		return "", numSign, errors.New("normalizeRawNumStr()\n" +
-			"Input parameter 'decimalSeparator' is empty.\n")
+		return "",
+			new(NumericSignType),
+			errors.New("numStrFloatUtil020.normalizeRawNumStrWithReqFracDigits()\n" +
+				"Input parameter 'decimalSeparatorStr' is an empty string\n")
+
 	}
 
-	decSepRunes := []rune(decimalSeparatorStr)
+	numStrFloat := new(NumStrFloatDto).NewNumStrFloatDto()
 
-	lenDecSepRunes := len(decSepRunes)
-
-	if lenDecSepRunes == 0 {
-		return "", numSign, errors.New("normalizeRawNumStr()\n" +
-			"Input parameter 'decimalSeparator' is empty.\n")
-	}
-
-	if lenDecSepRunes > 5 {
-		return "", numSign, fmt.Errorf("normalizeRawNumStr()\n"+
-			"Decimal Separator is invalid.\n"+
-			"Length of 'decimalSeparator' is greater than '5'.\n"+
-			"'decimalSeparator' = %s", string(decSepRunes))
-	}
-
-	numStrElements := strings.Split(rawNumStr, string(decSepRunes))
-
-	if numStrElements == nil {
-		return "", numSign, fmt.Errorf("normalizeRawNumStr()\n"+
-			"Input parameter 'rawNumStr' is invalid.\n"+
-			"'rawNumStr'= %s\n", rawNumStr)
-	}
-
-	if len(numStrElements) != 2 {
-		return "", numSign, fmt.Errorf("normalizeRawNumStr()\n"+
-			"Input parameter 'rawNumStr' is invalid.\n"+
-			"'rawNumStr'= %s\n", rawNumStr)
-	}
-
-	numStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
-
-	err = numStrIntDto.SetPureIntDigits(numStrElements[0])
+	err = new(numStrFloatUtil030).setNumStrFloat(numStrFloat, rawNumStr, decimalSeparatorStr)
 
 	if err != nil {
-		return "", numSign, fmt.Errorf("NumStrIntDto.SetPureIntDigits(numStrElements[0]) returned error\n"+
-			"Error: %v\n", err.Error())
+
+		return "",
+			new(NumericSignType),
+			fmt.Errorf("numStrFloatUtil020.normalizeRawNumStrWithReqFracDigits()\n"+
+				"numStrFloatUtil030.setNumStrFloat() failed.\n"+
+				"Error: %v\n", err)
+
 	}
 
-	intNumStrAbsValue, err := numStrIntDto.GetIntNumStrAbsValue()
+	normalizedNumStr, err = numStrFloat.GetAbsValFloatNumStr()
 
 	if err != nil {
-		return "", numSign, fmt.Errorf("NumStrIntDto.GetIntNumStrAbsValue() returned error\n"+
-			"Error: %v\n", err.Error())
+
+		return "",
+			new(NumericSignType),
+			fmt.Errorf("numStrFloatUtil020.normalizeRawNumStrWithReqFracDigits()\n"+
+				"numStrFloatUtil030.setNumStrFloat() failed.\n"+
+				"Error: %v\n", err)
+
 	}
 
-	numStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
+	numSign = numStrFloat.numericSign.Clone()
 
-	err = numStrFracDto.SetPureFracDigits(numStrElements[1])
-
-	if err != nil {
-		return "", numSign, fmt.Errorf("NumStrFracDto.SetPureFracDigits(numStrElements[1]) returned error\n"+
-			"Error: %v\n", err.Error())
-	}
-
-	fracNumStrAbsValue, err := numStrFracDto.GetFracNumStrAbsValue()
-
-	if err != nil {
-		return "", numSign, fmt.Errorf("NumStrFracDto.GetFracNumStrAbsValue() returned error\n"+
-			"Error: %v\n", err.Error())
-	}
-
-	lenFracNumStrAbsValue := len(fracNumStrAbsValue)
-
-	if uint(lenFracNumStrAbsValue) < requiredFracDigits {
-
-		deltaAddZeros := requiredFracDigits - uint(lenFracNumStrAbsValue)
-
-		deltaZeroStr := strings.Repeat("0", int(deltaAddZeros))
-
-		fracNumStrAbsValue += deltaZeroStr
-	}
-
-	if numStrIntDto.hasLeadingMinusSign {
-		numSign.SetNegative()
-	} else if numStrIntDto.hasLeadingParenSign && numStrFracDto.hasTrailingParenSign {
-		numSign.SetNegative()
-	} else {
-		numSign.SetPositive()
-	}
-
-	return intNumStrAbsValue + string(decSepRunes) + fracNumStrAbsValue, numSign, nil
+	return normalizedNumStr, numSign, nil
 }

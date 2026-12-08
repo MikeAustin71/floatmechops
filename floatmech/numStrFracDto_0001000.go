@@ -1472,9 +1472,6 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 		if char == ')' {
 
 			if numIntDigitsFound > 0 &&
-				!nsFracDto.hasLeadingPlusSign &&
-				!nsFracDto.hasLeadingMinusSign &&
-				!nsFracDto.hasLeadingParenSign &&
 				!nsFracDto.hasTrailingParenSign {
 
 				nsFracDto.hasTrailingParenSign = true

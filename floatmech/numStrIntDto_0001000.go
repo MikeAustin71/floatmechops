@@ -841,10 +841,7 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 		if char == ')' {
 
 			if numOfNonZeroDigits == 0 &&
-				!nsIntDto.hasLeadingMinusSign &&
-				!nsIntDto.hasLeadingParenSign &&
-				!nsIntDto.hasTrailingParenSign &&
-				!nsIntDto.hasLeadingPlusSign {
+				!nsIntDto.hasTrailingParenSign {
 
 				nsIntDto.hasTrailingParenSign = true
 			}

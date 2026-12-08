@@ -78,10 +78,7 @@ func (nsfU50 *numStrFloatUtil050) normalizeIntDigitStr(rawIntDigitStr string) (n
 		}
 
 		if char == ')' && numOfNonZeroIntDigitsFound > 0 &&
-			!normalizedIntDigitDto.hasLeadingMinusSign &&
-			!normalizedIntDigitDto.hasLeadingParenSign &&
-			!normalizedIntDigitDto.hasTrailingParenSign &&
-			!normalizedIntDigitDto.hasLeadingPlusSign {
+			!normalizedIntDigitDto.hasTrailingParenSign {
 
 			normalizedIntDigitDto.hasTrailingParenSign = true
 		}
