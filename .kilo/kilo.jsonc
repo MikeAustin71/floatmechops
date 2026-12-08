@@ -111,6 +111,40 @@
             "high":   { "reasoningEffort": "high" },
             "xhigh":  { "reasoningEffort": "xhigh" }
           }
+        },
+        "qwen435B-dev128kb:latest": {
+          "id": "qwen435B-dev128kb:latest",
+          "name": "Qwen 4-35B Dev (128K)",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          },
+          "variants": {
+            "none":   { "reasoningEffort": "none" },
+            "low":    { "reasoningEffort": "low" },
+            "medium": { "reasoningEffort": "medium" },
+            "high": { "reasoningEffort": "high" },
+            "xhigh":  { "reasoningEffort": "xhigh" }
+          }
+        },
+        "qwen435B-dev64kb:latest": {
+          "id": "qwen435B-dev64kb:latest",
+          "name": "Qwen 4-35B Dev (64K)",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": {
+            "context": 65536,
+            "output": 32768
+          },
+          "variants": {
+            "none":   { "reasoningEffort": "none" },
+            "low":    { "reasoningEffort": "low" },
+            "medium": { "reasoningEffort": "medium" },
+            "high": { "reasoningEffort": "high" },
+            "xhigh":  { "reasoningEffort": "xhigh" }
+          }
         }
       }
     }
