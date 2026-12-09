@@ -33,9 +33,15 @@ func (nsIntDto *NumStrIntDto) Clone() *NumStrIntDto {
 
 	defer nsIntDto.mu.Unlock()
 
-	nsIntDto.isValid, _ = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
-
 	newNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+
+	if err != nil {
+		return newNumStrIntDto
+	}
 
 	newNumStrIntDto.isValid = nsIntDto.isValid
 
