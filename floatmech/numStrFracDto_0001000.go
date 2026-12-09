@@ -1158,21 +1158,16 @@ func (nsFracDto *NumStrFracDto) IsValid() (bool, error) {
 // an invalid state.
 func (nsFracDto *NumStrFracDto) NewNumStrFracDto() *NumStrFracDto {
 
-	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"numStrFracDto_0001000.go",
-		"NumStrFracDto",
-		"NewNumStrFracDto()")
+	if nsFracDto == nil {
+		return new(NumStrFracDto)
+	}
 
 	newNumStrFracDto := new(NumStrFracDto)
 
 	err := new(numStrFracDtoUtil030).setInvalid(newNumStrFracDto)
 
 	if err != nil {
-		_ = errGenericCfg.GetErrorFromFunctionCall(
-			"numStrFracDtoUtil030",
-			"setInvalid()",
-			"", "",
-			err)
+		return new(NumStrFracDto)
 	}
 
 	return newNumStrFracDto
