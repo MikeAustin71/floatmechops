@@ -16,10 +16,10 @@
  // ],
 
   // Default main model
-  "model": "qwen38-dev:64kb",
+  "model": "qwen435B-dev128kb:latest",
 
   // Reuse loaded model for small tasks to prevent VRAM swapping
-  "small_model": "qwen38-dev:64kb",
+  "small_model": "qwen435B-dev64kb:latest",
 
   "provider": {
     "ollama": {
@@ -95,21 +95,22 @@
             "xhigh":  { "reasoningEffort": "xhigh" }
           }
         },
-        "qwen3.8:27b": {
-          "id": "qwen3.8:27b",
-          "name": "Qwen 3.8 27B Base",
+        "qwen435B-dev:512kb": {
+          "id": "qwen435B-dev:512kb",
+          "name": "Qwen 4-35B Dev (512kb)",
           "tool_call": true,
           "reasoning": true,
           "limit": {
-            "context": 32768,
-            "output": 16384
+            "context": 524288,
+            "output":  262144
           },
           "variants": {
             "none":   { "reasoningEffort": "none" },
             "low":    { "reasoningEffort": "low" },
             "medium": { "reasoningEffort": "medium" },
-            "high":   { "reasoningEffort": "high" },
-            "xhigh":  { "reasoningEffort": "xhigh" }
+            "high": { "reasoningEffort": "high" },
+            "xhigh":  { "reasoningEffort": "xhigh" },
+            "max":  { "reasoningEffort": "max" }
           }
         },
         "qwen435B-dev128kb:latest": {
@@ -126,7 +127,8 @@
             "low":    { "reasoningEffort": "low" },
             "medium": { "reasoningEffort": "medium" },
             "high": { "reasoningEffort": "high" },
-            "xhigh":  { "reasoningEffort": "xhigh" }
+            "xhigh":  { "reasoningEffort": "xhigh" },
+            "max":  { "reasoningEffort": "max" }
           }
         },
         "qwen435B-dev64kb:latest": {
@@ -143,7 +145,8 @@
             "low":    { "reasoningEffort": "low" },
             "medium": { "reasoningEffort": "medium" },
             "high": { "reasoningEffort": "high" },
-            "xhigh":  { "reasoningEffort": "xhigh" }
+            "xhigh":  { "reasoningEffort": "xhigh" },
+            "max":  { "reasoningEffort": "max" }
           }
         }
       }
