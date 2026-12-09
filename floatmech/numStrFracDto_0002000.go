@@ -1,17 +1,63 @@
 package floatmech
 
-import "errors"
+import (
+	ePref "github.com/MikeAustin71/errpref/v2"
+)
 
+// numStrFracDtoUtil020 provides internal validation utilities for
+// NumStrFracDto objects.
 type numStrFracDtoUtil020 struct{}
 
+// isValidNumStrFracDto re-validates the host numStrFracDtoUtil020
+// pointer receiver and the incoming NumStrFracDto object passed as
+// input parameter nsFracDto.
+//
+// On success, the input object's member variables are refreshed and
+// the 'isValid' flag is set to 'true'.  If validation fails, the
+// input object is reset to an invalid state via the
+// numStrFracDtoUtil030.setInvalid() utility method and an error is
+// returned.
+//
+// The method is nil receiver tolerant: calling it on a nil pointer
+// receiver returns an error instead of panicking.
+//
+// Input Parameters
+// ----------------
+//
+// nsFracDto *NumStrFracDto
+// Pointer to the NumStrFracDto object subject to validation.
+// This parameter must be a non-nil pointer.
+//
+// Return Parameters
+// -----------------
+//
+// bool
+// Returns 'true' if the input object passes validation; otherwise
+// 'false'.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if the input object is a nil
+// pointer, or if the input object fails validation.
 func (nsiUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFracDto) (bool, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0002000.go",
+		"numStrFracDtoUtil020",
+		"isValidNumStrFracDto()")
+
 	if nsiUtil20 == nil {
-		return false, errors.New("isValidNumStrFracDto: nil *numStrFracDtoUtil020")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsiUtil20", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	if nsFracDto == nil {
-		return false, errors.New("isValidNumStrFracDto: Input parameter nsFracDto is nil")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'nsFracDto' is a nil pointer")
 	}
 
 	nsFracDto.isValid = false
@@ -40,13 +86,17 @@ func (nsiUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFra
 
 	nsFracDto.numericSign.SetInvalid()
 
-	var err error
-
 	nsFracDto.numFractionalDigits = uint(len(nsFracDto.fracDigitsAbsValueRunes))
 
 	if nsFracDto.numFractionalDigits == 0 {
-		err = errors.New("isValidNumStrIntDto: Input parameter nsFracDto has empty numeric digits array")
-		goto errExit
+		err := errGenericCfg.GetErrorNativeToFunction(
+			"nsFracDto", "", "", "",
+			"Invalid NumStrFracDto object state",
+			"Error: Input parameter 'nsFracDto' has an empty numeric digits array")
+
+		_ = new(numStrFracDtoUtil030).setInvalid(nsFracDto)
+
+		return false, err
 	}
 
 	if nsFracDto.numFractionalDigits == 1 && nsFracDto.fracDigitsAbsValueRunes[0] == '0' {
@@ -81,10 +131,4 @@ func (nsiUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFra
 	nsFracDto.numType.SetFractionPart()
 
 	return true, nil
-
-errExit:
-
-	_ = new(numStrFracDtoUtil030).setInvalid(nsFracDto)
-
-	return false, err
 }
