@@ -1,17 +1,63 @@
 package floatmech
 
-import "errors"
+import (
+	ePref "github.com/MikeAustin71/errpref/v2"
+)
 
+// numStrIntDtoUtil020 provides internal validation utilities for
+// NumStrIntDto objects.
 type numStrIntDtoUtil020 struct{}
 
+// isValidNumStrIntDto re-validates the host numStrIntDtoUtil020
+// pointer receiver and the incoming NumStrIntDto object passed as
+// input parameter nsiDto.
+//
+// On success, the input object's member variables are refreshed and
+// the 'isValid' flag is set to 'true'.  If validation fails, the
+// input object is reset to an invalid state via the
+// numStrIntDtoUtil030.setInvalid() utility method and an error is
+// returned.
+//
+// The method is nil receiver tolerant: calling it on a nil pointer
+// receiver returns an error instead of panicking.
+//
+// Input Parameters
+// ----------------
+//
+// nsiDto *NumStrIntDto
+// Pointer to the NumStrIntDto object subject to validation.
+// This parameter must be a non-nil pointer.
+//
+// Return Parameters
+// -----------------
+//
+// bool
+// Returns 'true' if the input object passes validation; otherwise
+// 'false'.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if the input object is a nil
+// pointer, or if the input object fails validation.
 func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) (bool, error) {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrIntDto_0002000.go",
+		"numStrIntDtoUtil020",
+		"isValidNumStrIntDto()")
+
 	if nsiUtil20 == nil {
-		return false, errors.New("numStrIntDtoUtil020: nil *numStrIntDtoUtil020")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsiUtil20", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	if nsiDto == nil {
-		return false, errors.New("numStrIntDto: nil *numStrIntDtoUtil020")
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsiDto", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'nsiDto' is a nil pointer")
 	}
 
 	nsiDto.isValid = false
@@ -20,18 +66,16 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 	nsiDto.valueIsMinusOne = false
 
 	if nsiDto.numType == nil {
-		nsiDto.numType = new(NumericValueType)
+		nsiDto.numType = new(NumericValueType).NewNumericValueType()
 	}
 
 	nsiDto.numType.SetInteger()
 
 	if nsiDto.numericSign == nil {
-		nsiDto.numericSign = new(NumericSignType)
+		nsiDto.numericSign = new(NumericSignType).NewNumericSignType()
 	}
 
 	nsiDto.numericSign.SetInvalid()
-
-	var err error
 
 	if nsiDto.thousandsSeparatorRunes == nil {
 		nsiDto.thousandsSeparatorRunes = make([]rune, 0)
@@ -44,8 +88,14 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 	lenIntDigits := len(nsiDto.intDigitsAbsValueRunes)
 
 	if lenIntDigits == 0 {
-		err = errors.New("isValidNumStrIntDto: numStrIntDto has empty numeric digits array")
-		goto errExit
+		err := errGenericCfg.GetErrorNativeToFunction(
+			"nsiDto", "", "", "",
+			"Invalid NumStrIntDto object state",
+			"Error: Input parameter 'nsiDto' has an empty numeric digits array")
+
+		_ = new(numStrIntDtoUtil030).setInvalid(nsiDto)
+
+		return false, err
 	}
 
 	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '0' {
@@ -83,10 +133,4 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 	nsiDto.numType.SetInteger()
 
 	return true, nil
-
-errExit:
-
-	_ = new(numStrIntDtoUtil030).setInvalid(nsiDto)
-
-	return false, err
 }

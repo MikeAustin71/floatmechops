@@ -1,37 +1,79 @@
 package floatmech
 
 import (
-	"errors"
-	"fmt"
+	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
+// numStrIntDtoUtil040 provides internal state-update utilities for
+// NumStrIntDto objects.
 type numStrIntDtoUtil040 struct{}
 
+// setThousandsSeparatorRunes stores a deep copy of the incoming
+// thousandsSeparatorRunes rune slice in the host NumStrIntDto
+// object's 'thousandsSeparatorRunes' member variable.
+//
+// The method validates that the incoming rune slice is non-empty and
+// no longer than five characters.  A nil receiver, a nil input
+// object, an empty rune slice, or an over-length rune slice each
+// cause an error to be returned.
+//
+// Input Parameters
+// ----------------
+//
+// nsIntDto *NumStrIntDto
+// Pointer to the host NumStrIntDto object receiving the
+// thousands separator rune slice.  This parameter must be a
+// non-nil pointer.
+//
+// thousandsSeparatorRunes []rune
+// The thousands separator rune characters to store on the host
+// object.  This parameter must contain between one and five
+// characters, inclusive.
+//
+// Return Parameters
+// -----------------
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if the input object is a nil
+// pointer, if the input rune slice is empty, or if the input
+// rune slice exceeds the maximum length of five characters.
 func (nsiUtil40 *numStrIntDtoUtil040) setThousandsSeparatorRunes(
 	nsIntDto *NumStrIntDto, thousandsSeparatorRunes []rune) error {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrIntDto_0004000.go",
+		"numStrIntDtoUtil040",
+		"setThousandsSeparatorRunes()")
+
 	if nsiUtil40 == nil {
-		return errors.New("numStrIntDtoUtil040.setThousandsSeparatorRunes()\n" +
-			"setThousandsSeparatorRunes() pointer receiver is nil")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsiUtil40", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	if nsIntDto == nil {
-		return errors.New("numStrIntDto.setThousandsSeparatorRunes()\n" +
-			"Input parameter 'nsIntDto *NumStrIntDto' is a nil pointer")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsIntDto", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'nsIntDto' is a nil pointer")
 	}
 
 	lenThousandsSepRunes := len(thousandsSeparatorRunes)
 
 	if lenThousandsSepRunes == 0 {
-		return errors.New("numStrIntDto.setThousandsSeparatorRunes()\n" +
-			"Input parameter 'thousandsSeparatorRunes' is zero length")
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"thousandsSeparatorRunes", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'thousandsSeparatorRunes' is an empty rune slice")
 	}
 
 	if lenThousandsSepRunes > 5 {
-		return fmt.Errorf("numStrIntDto.setThousandsSeparatorRunes()\n"+
-			"Input parameter 'thousandsSeparatorRunes' is too long.\n"+
-			"Maximum length is '5'\n"+
-			"Length of 'thousandsSeparatorRunes' = %d ", lenThousandsSepRunes)
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"thousandsSeparatorRunes", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'thousandsSeparatorRunes' exceeds maximum rune length of 5")
 	}
 
 	nsIntDto.thousandsSeparatorRunes = make([]rune, lenThousandsSepRunes)
