@@ -178,7 +178,9 @@ func (nsIntDto *NumStrIntDto) Clone() *NumStrIntDto {
 
     newNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-    _ = nsIntDto.cloneInto(newNumStrIntDto) // deliberate, documented
+    // _ = nsIntDto.cloneInto(newNumStrIntDto) // deliberate, documented
+    // User suggested change
+    _ = nsIntDto.cloneInto(nsIntDto, newNumStrIntDto) // deliberate, documented
 
     return newNumStrIntDto
 }
