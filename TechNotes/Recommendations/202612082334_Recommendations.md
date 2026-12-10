@@ -167,7 +167,10 @@ methods cannot diverge:
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil, if the destination is nil, or if
 // the host fails re-validation prior to the copy.
-func (nsIntDto *NumStrIntDto) cloneInto(dest *NumStrIntDto) error
+// Original function signature
+//func (nsIntDto *NumStrIntDto) cloneInto(dest *NumStrIntDto) error
+// User Suggested function signature
+func (nsIntDto *NumStrIntDto) cloneInto(source *NumStrIntDto, dest *NumStrIntDto) error
 ```
 
 `Clone()` becomes a thin wrapper that discards nothing silently but has
