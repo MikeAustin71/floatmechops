@@ -37,7 +37,7 @@ func (nsiDU060 *numStrIntDtoUtil060) setEmptyAndValid(nsIntDto *NumStrIntDto) er
 	}
 
 	nsIntDto.isValid = true
-	nsIntDto.isEmptyAndValid = true
+	nsIntDto.isNotEmpty = false // Is Empty
 	nsIntDto.valueIsZero = false
 	nsIntDto.valueIsPlusOne = false
 	nsIntDto.valueIsMinusOne = false

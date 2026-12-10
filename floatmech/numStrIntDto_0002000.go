@@ -60,7 +60,38 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 			"Error: Input parameter 'nsiDto' is a nil pointer")
 	}
 
+	if nsiDto.intDigitsAbsValueRunes == nil {
+
+		_ = new(numStrIntDtoUtil030).setInvalid(nsiDto)
+
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsiDto.intDigitsAbsValueRunes",
+			"", "", "",
+			"nsiDto.intDigitsAbsValueRunes = nil",
+			"Error: NumStrIntDto object is uninitialized.\n"+
+				"nsiDto.intDigitsAbsValueRunes rune array is nil")
+	}
+
+	lenIntDigits := len(nsiDto.intDigitsAbsValueRunes)
+
+	if lenIntDigits == 0 {
+
+		err := new(numStrIntDtoUtil060).setEmptyAndValid(nsiDto)
+
+		if err != nil {
+			return false, errGenericCfg.GetErrorFromFunctionCall(
+				"numStrIntDtoUtil060",
+				"setEmptyAndValid",
+				"",
+				"",
+				err)
+		}
+
+		return true, err
+	}
+
 	nsiDto.isValid = false
+	nsiDto.isNotEmpty = false
 	nsiDto.valueIsZero = false
 	nsiDto.valueIsPlusOne = false
 	nsiDto.valueIsMinusOne = false
@@ -83,19 +114,6 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 
 	if nsiDto.intDigitsAbsValueRunes == nil {
 		nsiDto.intDigitsAbsValueRunes = make([]rune, 0)
-	}
-
-	lenIntDigits := len(nsiDto.intDigitsAbsValueRunes)
-
-	if lenIntDigits == 0 {
-		err := errGenericCfg.GetErrorNativeToFunction(
-			"nsiDto", "", "", "",
-			"Invalid NumStrIntDto object state",
-			"Error: Input parameter 'nsiDto' has an empty numeric digits array")
-
-		_ = new(numStrIntDtoUtil030).setInvalid(nsiDto)
-
-		return false, err
 	}
 
 	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '0' {

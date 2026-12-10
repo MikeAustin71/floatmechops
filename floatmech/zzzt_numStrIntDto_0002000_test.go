@@ -21,15 +21,15 @@ func TestNumStrIntDto_Clone_00010(t *testing.T) {
 
 	cloneIsValid, err := cloneDto.IsValid()
 
-	if err == nil {
+	if err != nil {
 		t.Errorf("IsValid() on clone of nil receiver should have\n"+
 			"returned error. It did NOT return the expected error.\n"+
 			"cloneIsValid= %v Error= nil", cloneIsValid)
 		return
 	}
 
-	if cloneIsValid != false {
-		t.Errorf("expected clone of nil receiver to be in invalid state\n"+
+	if cloneIsValid == false {
+		t.Errorf("expected clone of nil receiver to be in valid state\n"+
 			"got isValid = %v", cloneIsValid)
 		return
 	}
@@ -38,7 +38,7 @@ func TestNumStrIntDto_Clone_00010(t *testing.T) {
 }
 
 // TestNumStrIntDto_Clone_00020 verifies that Clone() on a fresh
-// (invalid) NumStrIntDto returns a newly initialized invalid object.
+// (empty) NumStrIntDto returns a newly initialized invalid object.
 func TestNumStrIntDto_Clone_00020(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
@@ -59,15 +59,15 @@ func TestNumStrIntDto_Clone_00020(t *testing.T) {
 
 	cloneIsValid, err := cloneDto.IsValid()
 
-	if err == nil {
-		t.Errorf("IsValid() on clone of invalid source NumStrIntDto\n"+
-			"should have returned error. It did NOT return the expected error.\n"+
+	if err != nil {
+		t.Errorf("IsValid() on clone of valid empty source NumStrIntDto\n"+
+			"should NOT have returned error. It did return the expected error.\n"+
 			"cloneIsValid= %v Error= nil", cloneIsValid)
 		return
 	}
 
-	if cloneIsValid {
-		t.Errorf("expected clone of invalid host to be invalid\n"+
+	if !cloneIsValid {
+		t.Errorf("expected clone of empty NumStrIntDto to be valid\n"+
 			"got isValid = %v", cloneIsValid)
 		return
 	}

@@ -64,7 +64,5 @@ func (nsiUtil30 *numStrIntDtoUtil030) setInvalid(nsIntDto *NumStrIntDto) error {
 
 	nsIntDto.isValid = false
 
-	nsIntDto.isEmptyAndValid = false
-
 	return nil
 }

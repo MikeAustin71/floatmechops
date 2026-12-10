@@ -12,7 +12,7 @@ import (
 type NumStrIntDto struct {
 	mu                      sync.Mutex
 	isValid                 bool
-	isEmptyAndValid         bool
+	isNotEmpty              bool
 	numType                 *NumericValueType
 	numericSign             *NumericSignType
 	numIntegerDigits        uint
@@ -54,15 +54,19 @@ type NumStrIntDto struct {
 // NumStrIntDto object.
 func (nsIntDto *NumStrIntDto) Clone() *NumStrIntDto {
 
-	newNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
+	invalidNumStrIntDto := new(NumStrIntDto)
+
+	_ = new(numStrIntDtoUtil030).setInvalid(invalidNumStrIntDto)
 
 	if nsIntDto == nil {
-		return newNumStrIntDto
+		return invalidNumStrIntDto
 	}
 
 	nsIntDto.mu.Lock()
 
 	defer nsIntDto.mu.Unlock()
+
+	newNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
 	isValid, _ := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
@@ -1195,7 +1199,13 @@ func (nsIntDto *NumStrIntDto) GetValueIsEmptyAndValid() (bool, error) {
 			err)
 	}
 
-	return nsIntDto.isEmptyAndValid, nil
+	if nsIntDto.isValid == true && nsIntDto.isNotEmpty == false {
+
+		// NumStrIntDto is valid and NumStrIntDto is empty
+		return true, nil
+	}
+
+	return false, nil
 }
 
 // GetValueIsMinusOne returns the value of the host object's
