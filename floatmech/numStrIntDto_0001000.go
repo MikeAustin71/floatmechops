@@ -12,7 +12,7 @@ import (
 type NumStrIntDto struct {
 	mu                      sync.Mutex
 	isValid                 bool
-	isNotEmpty              bool
+	isPopulated             bool // Opposite of isEmpty
 	numType                 *NumericValueType
 	numericSign             *NumericSignType
 	numIntegerDigits        uint
@@ -1199,7 +1199,7 @@ func (nsIntDto *NumStrIntDto) GetValueIsEmptyAndValid() (bool, error) {
 			err)
 	}
 
-	if nsIntDto.isValid == true && nsIntDto.isNotEmpty == false {
+	if nsIntDto.isValid == true && nsIntDto.isPopulated == false {
 
 		// NumStrIntDto is valid and NumStrIntDto is empty
 		return true, nil

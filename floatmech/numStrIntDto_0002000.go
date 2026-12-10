@@ -60,7 +60,17 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 			"Error: Input parameter 'nsiDto' is a nil pointer")
 	}
 
+	if nsiDto.thousandsSeparatorRunes == nil {
+		nsiDto.thousandsSeparatorRunes = make([]rune, 1)
+		nsiDto.thousandsSeparatorRunes[0] = ','
+	}
+
 	if nsiDto.intDigitsAbsValueRunes == nil {
+		// nsiDto.intDigitsAbsValueRunes was never
+		// initialized
+		if nsiDto.intDigitsAbsValueRunes == nil {
+			nsiDto.intDigitsAbsValueRunes = make([]rune, 0)
+		}
 
 		_ = new(numStrIntDtoUtil030).setInvalid(nsiDto)
 
@@ -91,7 +101,7 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 	}
 
 	nsiDto.isValid = false
-	nsiDto.isNotEmpty = false
+	nsiDto.isPopulated = true
 	nsiDto.valueIsZero = false
 	nsiDto.valueIsPlusOne = false
 	nsiDto.valueIsMinusOne = false
@@ -107,14 +117,6 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 	}
 
 	nsiDto.numericSign.SetInvalid()
-
-	if nsiDto.thousandsSeparatorRunes == nil {
-		nsiDto.thousandsSeparatorRunes = make([]rune, 0)
-	}
-
-	if nsiDto.intDigitsAbsValueRunes == nil {
-		nsiDto.intDigitsAbsValueRunes = make([]rune, 0)
-	}
 
 	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '0' {
 		nsiDto.valueIsZero = true
