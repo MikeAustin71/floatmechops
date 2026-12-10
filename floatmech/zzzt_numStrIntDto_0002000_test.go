@@ -359,3 +359,653 @@ func TestNumStrIntDto_Clone_00060(t *testing.T) {
 
 	return
 }
+
+// TestNumStrIntDto_CopyIn_00010 verifies that CopyIn() on a nil
+// pointer receiver returns an error instead of panicking.
+func TestNumStrIntDto_CopyIn_00010(t *testing.T) {
+
+	var nsIntDto *NumStrIntDto
+
+	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := sourceDto.SetPureIntDigits("12345")
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
+		return
+	}
+
+	err = nsIntDto.CopyIn(sourceDto)
+
+	if err == nil {
+		t.Errorf("CopyIn() on nil receiver should have returned error\n" +
+			"Error = nil (unexpected)")
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyIn_00020 verifies that CopyIn() with a nil
+// source parameter returns an error instead of panicking.
+func TestNumStrIntDto_CopyIn_00020(t *testing.T) {
+
+	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.CopyIn(nil)
+
+	if err == nil {
+		t.Errorf("CopyIn() with nil source should have returned error\n" +
+			"Error = nil (unexpected)")
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyIn_00030 verifies that CopyIn() of a valid
+// positive integer object copies all member variable values correctly.
+func TestNumStrIntDto_CopyIn_00030(t *testing.T) {
+
+	baseStr := "12345"
+
+	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := sourceDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = destinationDto.CopyIn(sourceDto)
+
+	if err != nil {
+		t.Errorf("CopyIn() returned error\nError = %v", err)
+		return
+	}
+
+	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValue()
+
+	if err != nil {
+		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
+		return
+	}
+
+	if actualAbsValStr != baseStr {
+		t.Errorf("abs value mismatch\nexpected = %s\nactual = %s",
+			baseStr, actualAbsValStr)
+		return
+	}
+
+	actualSignType, err := destinationDto.GetNumericSignType()
+
+	if err != nil {
+		t.Errorf("GetNumericSignType() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualSignType.IsPositive() {
+		t.Errorf("expected destination sign to be positive\n"+
+			"got sign = %v", *actualSignType)
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyIn_00040 verifies that CopyIn() of a valid
+// negative integer object copies the negative sign flag correctly.
+func TestNumStrIntDto_CopyIn_00040(t *testing.T) {
+
+	baseStr := "-9876"
+
+	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := sourceDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = destinationDto.CopyIn(sourceDto)
+
+	if err != nil {
+		t.Errorf("CopyIn() returned error\nError = %v", err)
+		return
+	}
+
+	actualHasLeadingMinus, err := destinationDto.GetHasLeadingMinusSign()
+
+	if err != nil {
+		t.Errorf("GetHasLeadingMinusSign() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualHasLeadingMinus {
+		t.Errorf("expected destination to have leading minus sign\n"+
+			"got hasLeadingMinus = %v", actualHasLeadingMinus)
+		return
+	}
+
+	actualIsNegative, err := destinationDto.GetIsNegativeValue()
+
+	if err != nil {
+		t.Errorf("GetIsNegativeValue() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualIsNegative {
+		t.Errorf("expected destination to be negative value\n"+
+			"got isNegative = %v", actualIsNegative)
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyIn_00050 verifies that CopyIn() of a valid
+// zero-valued integer object copies the zero-value flag correctly.
+func TestNumStrIntDto_CopyIn_00050(t *testing.T) {
+
+	baseStr := "0"
+
+	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := sourceDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = destinationDto.CopyIn(sourceDto)
+
+	if err != nil {
+		t.Errorf("CopyIn() returned error\nError = %v", err)
+		return
+	}
+
+	actualValueIsZero, err := destinationDto.GetValueIsZero()
+
+	if err != nil {
+		t.Errorf("GetValueIsZero() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualValueIsZero {
+		t.Errorf("expected destination valueIsZero = true\n"+
+			"got valueIsZero = %v", actualValueIsZero)
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyIn_00060 verifies that CopyIn() of a valid
+// minus-one integer object copies the minus-one flag correctly.
+func TestNumStrIntDto_CopyIn_00060(t *testing.T) {
+
+	baseStr := "-1"
+
+	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := sourceDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = destinationDto.CopyIn(sourceDto)
+
+	if err != nil {
+		t.Errorf("CopyIn() returned error\nError = %v", err)
+		return
+	}
+
+	actualValueIsMinusOne, err := destinationDto.GetValueIsMinusOne()
+
+	if err != nil {
+		t.Errorf("GetValueIsMinusOne() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualValueIsMinusOne {
+		t.Errorf("expected destination valueIsMinusOne = true\n"+
+			"got valueIsMinusOne = %v", actualValueIsMinusOne)
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyIn_00070 verifies that CopyIn() of a valid
+// plus-one integer object copies the plus-one flag correctly.
+func TestNumStrIntDto_CopyIn_00070(t *testing.T) {
+
+	baseStr := "+1"
+
+	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := sourceDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = destinationDto.CopyIn(sourceDto)
+
+	if err != nil {
+		t.Errorf("CopyIn() returned error\nError = %v", err)
+		return
+	}
+
+	actualValueIsPlusOne, err := destinationDto.GetValueIsPlusOne()
+
+	if err != nil {
+		t.Errorf("GetValueIsPlusOne() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualValueIsPlusOne {
+		t.Errorf("expected destination valueIsPlusOne = true\n"+
+			"got valueIsPlusOne = %v", actualValueIsPlusOne)
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyIn_00080 verifies that CopyIn() produces an
+// independent copy - mutating the source after CopyIn() does not
+// affect the destination.
+func TestNumStrIntDto_CopyIn_00080(t *testing.T) {
+
+	baseStr := "-555"
+
+	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := sourceDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = destinationDto.CopyIn(sourceDto)
+
+	if err != nil {
+		t.Errorf("CopyIn() returned error\nError = %v", err)
+		return
+	}
+
+	err = sourceDto.SetPureIntDigits("99999")
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() on source returned error\nError = %v", err)
+		return
+	}
+
+	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValue()
+
+	if err != nil {
+		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
+		return
+	}
+
+	expectedAbsValStr := "555"
+
+	if actualAbsValStr != expectedAbsValStr {
+		t.Errorf("destination abs value changed after source mutation\n"+
+			"expected = %s\nactual = %s", expectedAbsValStr, actualAbsValStr)
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyOut_00010 verifies that CopyOut() on a nil
+// pointer receiver returns an error instead of panicking.
+func TestNumStrIntDto_CopyOut_00010(t *testing.T) {
+
+	var nsIntDto *NumStrIntDto
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.CopyOut(destinationDto)
+
+	if err == nil {
+		t.Errorf("CopyOut() on nil receiver should have returned error\n" +
+			"Error = nil (unexpected)")
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyOut_00020 verifies that CopyOut() with a nil
+// destination parameter returns an error instead of panicking.
+func TestNumStrIntDto_CopyOut_00020(t *testing.T) {
+
+	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.SetPureIntDigits("12345")
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
+		return
+	}
+
+	err = nsIntDto.CopyOut(nil)
+
+	if err == nil {
+		t.Errorf("CopyOut() with nil destination should have returned error\n" +
+			"Error = nil (unexpected)")
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyOut_00030 verifies that CopyOut() of a valid
+// positive integer object copies all member variable values correctly.
+func TestNumStrIntDto_CopyOut_00030(t *testing.T) {
+
+	baseStr := "12345"
+
+	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = nsIntDto.CopyOut(destinationDto)
+
+	if err != nil {
+		t.Errorf("CopyOut() returned error\nError = %v", err)
+		return
+	}
+
+	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValue()
+
+	if err != nil {
+		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
+		return
+	}
+
+	if actualAbsValStr != baseStr {
+		t.Errorf("abs value mismatch\nexpected = %s\nactual = %s",
+			baseStr, actualAbsValStr)
+		return
+	}
+
+	actualSignType, err := destinationDto.GetNumericSignType()
+
+	if err != nil {
+		t.Errorf("GetNumericSignType() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualSignType.IsPositive() {
+		t.Errorf("expected destination sign to be positive\n"+
+			"got sign = %v", *actualSignType)
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyOut_00040 verifies that CopyOut() of a valid
+// negative integer object copies the negative sign flag correctly.
+func TestNumStrIntDto_CopyOut_00040(t *testing.T) {
+
+	baseStr := "-9876"
+
+	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = nsIntDto.CopyOut(destinationDto)
+
+	if err != nil {
+		t.Errorf("CopyOut() returned error\nError = %v", err)
+		return
+	}
+
+	actualHasLeadingMinus, err := destinationDto.GetHasLeadingMinusSign()
+
+	if err != nil {
+		t.Errorf("GetHasLeadingMinusSign() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualHasLeadingMinus {
+		t.Errorf("expected destination to have leading minus sign\n"+
+			"got hasLeadingMinus = %v", actualHasLeadingMinus)
+		return
+	}
+
+	actualIsNegative, err := destinationDto.GetIsNegativeValue()
+
+	if err != nil {
+		t.Errorf("GetIsNegativeValue() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualIsNegative {
+		t.Errorf("expected destination to be negative value\n"+
+			"got isNegative = %v", actualIsNegative)
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyOut_00050 verifies that CopyOut() of a valid
+// zero-valued integer object copies the zero-value flag correctly.
+func TestNumStrIntDto_CopyOut_00050(t *testing.T) {
+
+	baseStr := "0"
+
+	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = nsIntDto.CopyOut(destinationDto)
+
+	if err != nil {
+		t.Errorf("CopyOut() returned error\nError = %v", err)
+		return
+	}
+
+	actualValueIsZero, err := destinationDto.GetValueIsZero()
+
+	if err != nil {
+		t.Errorf("GetValueIsZero() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualValueIsZero {
+		t.Errorf("expected destination valueIsZero = true\n"+
+			"got valueIsZero = %v", actualValueIsZero)
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyOut_00060 verifies that CopyOut() of a valid
+// minus-one integer object copies the minus-one flag correctly.
+func TestNumStrIntDto_CopyOut_00060(t *testing.T) {
+
+	baseStr := "-1"
+
+	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = nsIntDto.CopyOut(destinationDto)
+
+	if err != nil {
+		t.Errorf("CopyOut() returned error\nError = %v", err)
+		return
+	}
+
+	actualValueIsMinusOne, err := destinationDto.GetValueIsMinusOne()
+
+	if err != nil {
+		t.Errorf("GetValueIsMinusOne() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualValueIsMinusOne {
+		t.Errorf("expected destination valueIsMinusOne = true\n"+
+			"got valueIsMinusOne = %v", actualValueIsMinusOne)
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyOut_00070 verifies that CopyOut() of a valid
+// plus-one integer object copies the plus-one flag correctly.
+func TestNumStrIntDto_CopyOut_00070(t *testing.T) {
+
+	baseStr := "+1"
+
+	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = nsIntDto.CopyOut(destinationDto)
+
+	if err != nil {
+		t.Errorf("CopyOut() returned error\nError = %v", err)
+		return
+	}
+
+	actualValueIsPlusOne, err := destinationDto.GetValueIsPlusOne()
+
+	if err != nil {
+		t.Errorf("GetValueIsPlusOne() returned error\nError = %v", err)
+		return
+	}
+
+	if !actualValueIsPlusOne {
+		t.Errorf("expected destination valueIsPlusOne = true\n"+
+			"got valueIsPlusOne = %v", actualValueIsPlusOne)
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_CopyOut_00080 verifies that CopyOut() produces an
+// independent copy - mutating the host after CopyOut() does not
+// affect the destination.
+func TestNumStrIntDto_CopyOut_00080(t *testing.T) {
+
+	baseStr := "-555"
+
+	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.SetPureIntDigits(baseStr)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\n"+
+			"baseStr = %s\nError = %v", baseStr, err)
+		return
+	}
+
+	destinationDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err = nsIntDto.CopyOut(destinationDto)
+
+	if err != nil {
+		t.Errorf("CopyOut() returned error\nError = %v", err)
+		return
+	}
+
+	err = nsIntDto.SetPureIntDigits("99999")
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() on host returned error\nError = %v", err)
+		return
+	}
+
+	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValue()
+
+	if err != nil {
+		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
+		return
+	}
+
+	expectedAbsValStr := "555"
+
+	if actualAbsValStr != expectedAbsValStr {
+		t.Errorf("destination abs value changed after host mutation\n"+
+			"expected = %s\nactual = %s", expectedAbsValStr, actualAbsValStr)
+		return
+	}
+
+	return
+}
