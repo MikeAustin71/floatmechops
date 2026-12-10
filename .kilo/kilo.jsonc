@@ -113,6 +113,24 @@
             "max":  { "reasoningEffort": "max" }
           }
         },
+        "qwen435B-dev:256kb": {
+          "id": "qwen435B-dev:256kb",
+          "name": "Qwen 4-35B Dev (256kb)",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": {
+            "context": 262144,
+            "output":  131072
+          },
+          "variants": {
+            "none":   { "reasoningEffort": "none" },
+            "low":    { "reasoningEffort": "low" },
+            "medium": { "reasoningEffort": "medium" },
+            "high": { "reasoningEffort": "high" },
+            "xhigh":  { "reasoningEffort": "xhigh" },
+            "max":  { "reasoningEffort": "max" }
+          }
+        },
         "qwen435B-dev128kb:latest": {
           "id": "qwen435B-dev128kb:latest",
           "name": "Qwen 4-35B Dev (128K)",
