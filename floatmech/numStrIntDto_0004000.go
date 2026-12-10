@@ -84,3 +84,24 @@ func (nsiUtil40 *numStrIntDtoUtil040) setThousandsSeparatorRunes(
 
 	return nil
 }
+
+func (nsiUtil40 *numStrIntDtoUtil040) newEmptyNumStrIntDto() (*NumStrIntDto, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrIntDto_0004000.go",
+		"numStrIntDtoUtil040",
+		"setThousandsSeparatorRunes()")
+
+	newNumStrIntDto := new(NumStrIntDto)
+
+	_ = new(numStrIntDtoUtil060).setEmptyAndValid(newNumStrIntDto)
+
+	if nsiUtil40 == nil {
+		return newNumStrIntDto, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsiUtil40", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	return newNumStrIntDto, nil
+}

@@ -12,6 +12,7 @@ import (
 type NumStrIntDto struct {
 	mu                      sync.Mutex
 	isValid                 bool
+	isEmptyAndValid         bool
 	numType                 *NumericValueType
 	numericSign             *NumericSignType
 	numIntegerDigits        uint
@@ -1173,6 +1174,30 @@ func (nsIntDto *NumStrIntDto) GetThousandsSeparatorRunes() ([]rune, error) {
 	return runes, nil
 }
 
+func (nsIntDto *NumStrIntDto) GetValueIsEmptyAndValid() (bool, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrIntDto_0001000.go",
+		"NumStrIntDto",
+		"GetValueIsEmptyAndValid()")
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	_, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil020",
+			"isValidNumStrIntDto()",
+			"", "",
+			err)
+	}
+
+	return nsIntDto.isEmptyAndValid, nil
+}
+
 // GetValueIsMinusOne returns the value of the host object's
 // 'valueIsMinusOne' member variable, which indicates whether the
 // integer numeric string represented by this object has an
@@ -1408,7 +1433,7 @@ func (nsIntDto *NumStrIntDto) IsValid() (bool, error) {
 
 // NewNumStrIntDto creates and returns a pointer to a newly
 // allocated NumStrIntDto object whose member variables have been
-// initialized to an invalid state.
+// initialized to an empty and valid state.
 //
 // This method does not read or modify the receiver and is therefore
 // safe to call on a nil pointer receiver.  The returned object is
@@ -1427,9 +1452,7 @@ func (nsIntDto *NumStrIntDto) IsValid() (bool, error) {
 // an invalid state.
 func (nsIntDto *NumStrIntDto) NewNumStrIntDto() *NumStrIntDto {
 
-	newNumStrIntDto := new(NumStrIntDto)
-
-	_ = new(numStrIntDtoUtil030).setInvalid(newNumStrIntDto)
+	newNumStrIntDto, _ := new(numStrIntDtoUtil040).newEmptyNumStrIntDto()
 
 	return newNumStrIntDto
 }
