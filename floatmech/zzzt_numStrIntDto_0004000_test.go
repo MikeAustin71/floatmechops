@@ -633,3 +633,159 @@ func TestNumStrIntDto_GetIsPositiveValue_00040(t *testing.T) {
 
 	return
 }
+
+// TestNumStrIntDto_GetNumericSignType_00010 verifies that
+// GetNumericSignType() on a nil receiver returns an error and a
+// newly created invalid NumericSignType object.
+func TestNumStrIntDto_GetNumericSignType_00010(t *testing.T) {
+
+	var nsIntDto *NumStrIntDto
+
+	actualNumSignType, err := nsIntDto.GetNumericSignType()
+
+	if err == nil {
+		t.Errorf("GetNumericSignType() on nil receiver should\n" +
+			"have returned error. Error = nil (unexpected)")
+		return
+	}
+
+	if actualNumSignType == nil {
+		t.Errorf("expected non-nil NumericSignType pointer\n" +
+			"got nil pointer")
+		return
+	}
+
+	if actualNumSignType.IsValid() {
+		t.Errorf("expected returned NumericSignType to be invalid\n" +
+			"got valid NumericSignType")
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_GetNumericSignType_00020 verifies that
+// GetNumericSignType() returns a positive numeric sign for a
+// positive integer value.
+func TestNumStrIntDto_GetNumericSignType_00020(t *testing.T) {
+
+	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.SetPureIntDigits("12345")
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
+		return
+	}
+
+	actualNumSignType, err := nsIntDto.GetNumericSignType()
+
+	if err != nil {
+		t.Errorf("GetNumericSignType() returned error\nError = %v", err)
+		return
+	}
+
+	if actualNumSignType == nil {
+		t.Errorf("expected non-nil NumericSignType pointer\n" +
+			"got nil pointer")
+		return
+	}
+
+	if actualNumSignType.IsPositive() != true {
+		t.Errorf("expected positive numeric sign for positive value\n"+
+			"got IsPositive() = %v", actualNumSignType.IsPositive())
+		return
+	}
+
+	if actualNumSignType.IsNegative() != false {
+		t.Errorf("expected IsNegative() = false for positive value\n"+
+			"got IsNegative() = %v", actualNumSignType.IsNegative())
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_GetNumericSignType_00030 verifies that
+// GetNumericSignType() returns a negative numeric sign for a
+// negative integer value.
+func TestNumStrIntDto_GetNumericSignType_00030(t *testing.T) {
+
+	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.SetPureIntDigits("-12345")
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
+		return
+	}
+
+	actualNumSignType, err := nsIntDto.GetNumericSignType()
+
+	if err != nil {
+		t.Errorf("GetNumericSignType() returned error\nError = %v", err)
+		return
+	}
+
+	if actualNumSignType == nil {
+		t.Errorf("expected non-nil NumericSignType pointer\n" +
+			"got nil pointer")
+		return
+	}
+
+	if actualNumSignType.IsNegative() != true {
+		t.Errorf("expected negative numeric sign for negative value\n"+
+			"got IsNegative() = %v", actualNumSignType.IsNegative())
+		return
+	}
+
+	if actualNumSignType.IsPositive() != false {
+		t.Errorf("expected IsPositive() = false for negative value\n"+
+			"got IsPositive() = %v", actualNumSignType.IsPositive())
+		return
+	}
+
+	return
+}
+
+// TestNumStrIntDto_GetNumericSignType_00040 verifies that
+// GetNumericSignType() returns a positive numeric sign for a zero
+// value (zero is treated as positive by the parser).
+func TestNumStrIntDto_GetNumericSignType_00040(t *testing.T) {
+
+	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err := nsIntDto.SetPureIntDigits("0")
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
+		return
+	}
+
+	actualNumSignType, err := nsIntDto.GetNumericSignType()
+
+	if err != nil {
+		t.Errorf("GetNumericSignType() returned error\nError = %v", err)
+		return
+	}
+
+	if actualNumSignType == nil {
+		t.Errorf("expected non-nil NumericSignType pointer\n" +
+			"got nil pointer")
+		return
+	}
+
+	if actualNumSignType.IsPositive() != true {
+		t.Errorf("expected positive numeric sign for zero value\n"+
+			"got IsPositive() = %v", actualNumSignType.IsPositive())
+		return
+	}
+
+	if actualNumSignType.IsNegative() != false {
+		t.Errorf("expected IsNegative() = false for zero value\n"+
+			"got IsNegative() = %v", actualNumSignType.IsNegative())
+		return
+	}
+
+	return
+}

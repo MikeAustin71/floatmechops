@@ -957,7 +957,7 @@ func (nsIntDto *NumStrIntDto) GetNumericSignType() (*NumericSignType, error) {
 
 	if nsIntDto == nil {
 		return invalidNumSignType, errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsIntDto", "", "", "",
+			"nsIntDto == nil", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}
@@ -1523,6 +1523,11 @@ func (nsIntDto *NumStrIntDto) SetInvalid() error {
 // The method acquires the host mutex for the duration of the
 // operation, re-validates the host after parsing, and leaves the
 // host in an invalid state if parsing or validation fails.
+//
+// Note
+// ----
+// By convention '-0' will be automatically reset to '0' with number
+// sign set to 'positive'.
 //
 // Input Parameters
 // ----------------
