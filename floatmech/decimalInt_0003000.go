@@ -48,12 +48,12 @@ func (decIntUtil030 *decimalIntUtil030) newEmptyDecimalInt() *DecimalInt {
 // returned value is 'nil'. Otherwise, an appropriate error
 // message is returned.
 func (decIntUtil030 *decimalIntUtil030) getNumStrIntDtoFromNumStr(
-	pureIntNumStr string) (*NumStrIntDto, error) {
+	pureIntNumStr string, thousandsSeparatorStr string) (*NumStrIntDto, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"decimalFloat_0001000.go",
-		"DecimalFloat",
-		"NewFromFloatNumStr()")
+		"decimalInt_0003000.go",
+		"decimalIntUtil030",
+		"getNumStrIntDtoFromNumStr()")
 
 	if decIntUtil030 == nil {
 		return &NumStrIntDto{}, errGenericCfg.GetErrorInputParameterNilPointer(
@@ -72,6 +72,15 @@ func (decIntUtil030 *decimalIntUtil030) getNumStrIntDtoFromNumStr(
 			"Error: Input parameter 'pureIntNumStr' is an empty string")
 	}
 
+	if len(thousandsSeparatorStr) == 0 {
+
+		return &NumStrIntDto{}, errGenericCfg.GetErrorInputParameterOutOfRange(
+			"thousandsSeparatorStr= \"\"",
+			"", "", "",
+			"Input parameter 'thousandsSeparatorStr' is invalid",
+			"Error: Input parameter 'thousandsSeparatorStr' is an empty string")
+	}
+
 	numStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
 	err := numStrIntDto.SetPureIntDigits(pureIntNumStr)
@@ -82,6 +91,18 @@ func (decIntUtil030 *decimalIntUtil030) getNumStrIntDtoFromNumStr(
 			"NumStrIntDto",
 			"SetPureIntDigits",
 			"numStrIntDto.SetPureIntDigits(pureIntNumStr)",
+			"",
+			err)
+	}
+
+	err = numStrIntDto.SetThousandsSeparatorStr(thousandsSeparatorStr)
+
+	if err != nil {
+
+		return &NumStrIntDto{}, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrIntDto",
+			"SetThousandsSeparatorStr",
+			"numStrIntDto.SetThousandsSeparatorStr(thousandsSeparatorStr)",
 			"",
 			err)
 	}
@@ -107,4 +128,80 @@ func (decIntUtil030 *decimalIntUtil030) getNumStrIntDtoFromNumStr(
 	}
 
 	return numStrIntDto, nil
+}
+
+func (decIntUtil030 *decimalIntUtil030) getNumStrFracDtoFromNumStr(
+	pureFracNumStr string,
+	decimalSeparatorStr string) (*NumStrFracDto, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"decimalInt_0003000.go",
+		"decimalIntUtil030",
+		"getNumStrFracDtoFromNumStr()")
+
+	if decIntUtil030 == nil {
+		return &NumStrFracDto{}, errGenericCfg.GetErrorInputParameterNilPointer(
+			"decIntUtil030 == nil",
+			"", "", "",
+			"Invalid Pointer Receiver",
+			"Error: Pointer Receiver 'decIntUtil030' is nil")
+	}
+
+	if len(pureFracNumStr) == 0 {
+
+		return &NumStrFracDto{}, errGenericCfg.GetErrorInputParameterOutOfRange(
+			"pureFracNumStr= \"\"",
+			"", "", "",
+			"Input parameter 'pureFracNumStr' is invalid",
+			"Error: Input parameter 'pureIntNumStr' is an empty string")
+	}
+
+	if len(decimalSeparatorStr) == 0 {
+
+		return &NumStrFracDto{}, errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparatorStr= \"\"",
+			"", "", "",
+			"Input parameter 'decimalSeparatorStr' is invalid",
+			"Error: Input parameter 'decimalSeparatorStr' is an empty string")
+	}
+
+	numStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
+
+	err := numStrFracDto.SetPureFracDigits(pureFracNumStr)
+
+	if err != nil {
+
+		return &NumStrFracDto{}, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrFracDto",
+			"SetPureFracDigits(pureFracNumStr)",
+			fmt.Sprintf("pureFracNumStr = %v", pureFracNumStr),
+			"",
+			err)
+	}
+
+	err = numStrFracDto.SetDecimalSeparatorStr(decimalSeparatorStr)
+
+	if err != nil {
+
+		return &NumStrFracDto{}, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrFracDto",
+			"SetPureFracDigits(pureFracNumStr)",
+			fmt.Sprintf("pureFracNumStr = %v", pureFracNumStr),
+			"",
+			err)
+	}
+
+	err = numStrFracDto.SetDecimalSeparatorStr(decimalSeparatorStr)
+
+	if err != nil {
+
+		return &NumStrFracDto{}, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrFracDto",
+			"SetDecimalSeparatorStr(decimalSeparatorStr)",
+			fmt.Sprintf("decimalSeparatorStr = %v", decimalSeparatorStr),
+			"",
+			err)
+	}
+
+	return numStrFracDto, nil
 }
