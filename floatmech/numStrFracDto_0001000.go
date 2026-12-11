@@ -10,6 +10,7 @@ import (
 type NumStrFracDto struct {
 	mu                      sync.Mutex
 	isValid                 bool
+	isPopulated             bool
 	numType                 *NumericValueType
 	numericSign             *NumericSignType
 	numFractionalDigits     uint

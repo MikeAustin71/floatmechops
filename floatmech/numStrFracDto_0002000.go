@@ -61,6 +61,7 @@ func (nsiUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFra
 	}
 
 	nsFracDto.isValid = false
+	nsFracDto.isPopulated = false
 	nsFracDto.valueIsZero = false
 	nsFracDto.valueIsPlusOne = false
 	nsFracDto.valueIsMinusOne = false
@@ -99,8 +100,17 @@ func (nsiUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFra
 		return false, err
 	}
 
-	if nsFracDto.numFractionalDigits == 1 && nsFracDto.fracDigitsAbsValueRunes[0] == '0' {
-		nsFracDto.valueIsZero = true
+	// Number fractional digits is greater than zero
+	nsFracDto.isPopulated = true
+
+	nsFracDto.valueIsZero = true
+
+	for _, char := range nsFracDto.fracDigitsAbsValueRunes {
+
+		if char >= '1' && char <= '9' {
+			nsFracDto.valueIsZero = false
+		}
+
 	}
 
 	if nsFracDto.hasLeadingMinusSign || (nsFracDto.hasLeadingParenSign && nsFracDto.hasTrailingParenSign) {

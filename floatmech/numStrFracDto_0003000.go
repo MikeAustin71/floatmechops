@@ -52,6 +52,7 @@ func (nsiUtil30 *numStrFracDtoUtil030) setInvalid(nsIntDto *NumStrFracDto) error
 	}
 
 	nsIntDto.isValid = false
+	nsIntDto.isPopulated = false
 	nsIntDto.valueIsZero = false
 	nsIntDto.valueIsPlusOne = false
 	nsIntDto.valueIsMinusOne = false
