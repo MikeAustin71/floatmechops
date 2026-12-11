@@ -672,7 +672,7 @@ func (nsIntDto *NumStrIntDto) GetHasTrailingParenSign() (bool, error) {
 	return nsIntDto.hasTrailingParenSign, nil
 }
 
-// GetIntNumStrAbsValue returns the absolute value of the host
+// GetIntNumStrAbsValueStr returns the absolute value of the host
 // object's integer digits as a Go string.  The returned string
 // contains the character sequence stored in the host's
 // 'intDigitsAbsValueRunes' slice, converted via string().
@@ -699,7 +699,7 @@ func (nsIntDto *NumStrIntDto) GetHasTrailingParenSign() (bool, error) {
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil or if the host object is invalid.
-func (nsIntDto *NumStrIntDto) GetIntNumStrAbsValue() (string, error) {
+func (nsIntDto *NumStrIntDto) GetIntNumStrAbsValueStr() (string, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0001000.go",

@@ -10,7 +10,7 @@ func TestNumStrIntDto_GetIntNumStrAbsValue_00010(t *testing.T) {
 
 	var nsIntDto *NumStrIntDto
 
-	actualValue, err := nsIntDto.GetIntNumStrAbsValue()
+	actualValue, err := nsIntDto.GetIntNumStrAbsValueStr()
 
 	if err == nil {
 		t.Errorf("GetIntNumStrAbsValue() on nil receiver should\n" +
@@ -41,7 +41,7 @@ func TestNumStrIntDto_GetIntNumStrAbsValue_00020(t *testing.T) {
 		return
 	}
 
-	actualValue, err := nsIntDto.GetIntNumStrAbsValue()
+	actualValue, err := nsIntDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
@@ -73,7 +73,7 @@ func TestNumStrIntDto_GetIntNumStrAbsValue_00030(t *testing.T) {
 		return
 	}
 
-	actualValue, err := nsIntDto.GetIntNumStrAbsValue()
+	actualValue, err := nsIntDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
@@ -104,7 +104,7 @@ func TestNumStrIntDto_GetIntNumStrAbsValue_00040(t *testing.T) {
 		return
 	}
 
-	actualValue, err := nsIntDto.GetIntNumStrAbsValue()
+	actualValue, err := nsIntDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
@@ -135,7 +135,7 @@ func TestNumStrIntDto_GetIntNumStrAbsValue_00050(t *testing.T) {
 		return
 	}
 
-	actualValue, err := nsIntDto.GetIntNumStrAbsValue()
+	actualValue, err := nsIntDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
@@ -167,7 +167,7 @@ func TestNumStrIntDto_GetIntNumStrAbsValue_00060(t *testing.T) {
 		return
 	}
 
-	actualValue, err := nsIntDto.GetIntNumStrAbsValue()
+	actualValue, err := nsIntDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
@@ -394,7 +394,7 @@ func TestNumStrIntDto_GetIntNumRunesAbsValue_00060(t *testing.T) {
 		actualRunes[i] = '0'
 	}
 
-	hostValue, err := nsIntDto.GetIntNumStrAbsValue()
+	hostValue, err := nsIntDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)

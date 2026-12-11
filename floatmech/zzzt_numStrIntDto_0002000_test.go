@@ -99,7 +99,7 @@ func TestNumStrIntDto_Clone_00030(t *testing.T) {
 		return
 	}
 
-	cloneAbsValStr, err := cloneDto.GetIntNumStrAbsValue()
+	cloneAbsValStr, err := cloneDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() on clone returned error\n"+
@@ -175,7 +175,7 @@ func TestNumStrIntDto_Clone_00040(t *testing.T) {
 		return
 	}
 
-	cloneAbsValStr, err := cloneDto.GetIntNumStrAbsValue()
+	cloneAbsValStr, err := cloneDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() on clone returned error\n"+
@@ -260,7 +260,7 @@ func TestNumStrIntDto_Clone_00050(t *testing.T) {
 		return
 	}
 
-	cloneAbsValStr, err := cloneDto.GetIntNumStrAbsValue()
+	cloneAbsValStr, err := cloneDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() on clone returned error\n"+
@@ -329,7 +329,7 @@ func TestNumStrIntDto_Clone_00060(t *testing.T) {
 		return
 	}
 
-	cloneAbsValStr, err := cloneDto.GetIntNumStrAbsValue()
+	cloneAbsValStr, err := cloneDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() on clone returned error\n"+
@@ -428,7 +428,7 @@ func TestNumStrIntDto_CopyIn_00030(t *testing.T) {
 		return
 	}
 
-	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValue()
+	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
@@ -667,7 +667,7 @@ func TestNumStrIntDto_CopyIn_00080(t *testing.T) {
 		return
 	}
 
-	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValue()
+	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
@@ -753,7 +753,7 @@ func TestNumStrIntDto_CopyOut_00030(t *testing.T) {
 		return
 	}
 
-	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValue()
+	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
@@ -992,7 +992,7 @@ func TestNumStrIntDto_CopyOut_00080(t *testing.T) {
 		return
 	}
 
-	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValue()
+	actualAbsValStr, err := destinationDto.GetIntNumStrAbsValueStr()
 
 	if err != nil {
 		t.Errorf("GetIntNumStrAbsValue() returned error\nError = %v", err)
