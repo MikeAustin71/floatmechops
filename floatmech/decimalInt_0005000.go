@@ -2,7 +2,7 @@ package floatmech
 
 import (
 	"errors"
-	"math/big"
+	"fmt"
 )
 
 type decimalIntUtil050 struct{}
@@ -19,20 +19,15 @@ func (decIntUtil50 *decimalIntUtil050) setDecIntInvalid(decInt *DecimalInt) erro
 			"Error: Input parameter 'decimalInt' is nil")
 	}
 
+	err := new(decimalIntUtil060).setDecIntEmpty(decInt)
+
+	if err != nil {
+		return fmt.Errorf("decimalIntUtil050.setDecIntEmpty()\n"+
+			"Error returned by new(decimalIntUtil060).setDecIntEmpty(decInt)\n"+
+			"Error: %v", err.Error())
+	}
+
 	decInt.isValid = false
-	decInt.absValIntegerElement = big.NewInt(0)
-	decInt.absValFractionElement = big.NewInt(0)
-	decInt.decimalSeparator = make([]rune, 0)
-	decInt.valueIsZero = true
-	decInt.valueIsFloat = false // Value has fractional digits
-	decInt.valueIsPlusOne = false
-	decInt.valueIsMinusOne = false
-	decInt.hasLeadingMinusSign = false
-	decInt.hasLeadingPlusSign = false
-	decInt.hasLeadingParenSign = false
-	decInt.hasTrailingParenSign = false
-	decInt.hasLeadingTrailingParenSign = false
-	decInt.signValue = 0 // -1, 0, or 1
 
 	return nil
 }

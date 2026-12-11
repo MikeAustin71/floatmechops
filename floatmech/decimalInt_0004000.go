@@ -56,9 +56,17 @@ func (decIntUtil040 *decimalIntUtil040) cloneInto(source *DecimalInt, dest *Deci
 			"source.decimalSeparator is a nil pointer\n")
 	}
 
+	dest.isValid = source.isValid
+
+	dest.isPopulated = source.isPopulated
+
 	dest.absValIntegerElement = big.NewInt(0).Set(source.absValIntegerElement)
 
+	dest.intElementIsPopulated = source.intElementIsPopulated
+
 	dest.absValFractionElement = big.NewInt(0).Set(source.absValFractionElement)
+
+	dest.fracElementIsPopulated = source.fracElementIsPopulated
 
 	lenSourceDecimalSeparator := len(source.decimalSeparator)
 
@@ -68,11 +76,33 @@ func (decIntUtil040 *decimalIntUtil040) cloneInto(source *DecimalInt, dest *Deci
 		dest.decimalSeparator[i] = source.decimalSeparator[i]
 	}
 
-	dest.signValue = source.signValue
+	lenSourceThousandsSeparator := len(source.thousandsSeparator)
+
+	dest.thousandsSeparator = make([]rune, lenSourceThousandsSeparator)
+
+	for i := range dest.thousandsSeparator {
+		dest.thousandsSeparator[i] = source.thousandsSeparator[i]
+	}
 
 	dest.valueIsZero = source.valueIsZero
 
-	dest.isValid = source.isValid
+	dest.valueIsFloat = source.valueIsFloat
+
+	dest.valueIsPlusOne = source.valueIsPlusOne
+
+	dest.valueIsMinusOne = source.valueIsMinusOne
+
+	dest.hasLeadingMinusSign = source.hasLeadingMinusSign
+
+	dest.hasLeadingPlusSign = source.hasLeadingPlusSign
+
+	dest.hasLeadingParenSign = source.hasLeadingParenSign
+
+	dest.hasTrailingParenSign = source.hasTrailingParenSign
+
+	dest.hasLeadingTrailingParenSign = source.hasLeadingTrailingParenSign
+
+	dest.signValue = source.signValue
 
 	return nil
 }

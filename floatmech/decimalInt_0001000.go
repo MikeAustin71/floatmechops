@@ -10,9 +10,13 @@ import (
 type DecimalInt struct {
 	mu                          sync.Mutex
 	isValid                     bool
+	isPopulated                 bool
 	absValIntegerElement        *big.Int
+	intElementIsPopulated       bool
 	absValFractionElement       *big.Int
+	fracElementIsPopulated      bool
 	decimalSeparator            []rune
+	thousandsSeparator          []rune
 	valueIsZero                 bool
 	valueIsFloat                bool // Value has fractional digits
 	valueIsPlusOne              bool

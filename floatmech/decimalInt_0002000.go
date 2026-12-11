@@ -22,7 +22,7 @@ func (decIntUtil020 *decimalIntUtil020) setDecIntFromNumStr(
 			"Error: Input parameter destDecInt is a nil pointer")
 	}
 
-	tempDestDecInt := new(DecimalInt)
+	tempDestDecInt := new(DecimalInt).NewDecimalInt()
 
 	err := new(decimalIntUtil050).setDecIntInvalid(tempDestDecInt)
 
@@ -58,157 +58,90 @@ func (decIntUtil020 *decimalIntUtil020) setDecIntFromNumStr(
 			"decimal components. numStr = %s\n", numStr)
 	}
 
-	var inputRunes, outputRunes []rune
-	var lenInputRunes int
-	var foundFirstIntDigit bool
-	var integerDigitCnt, fractionalDigitCnt uint
+	if len(strElements) == 1 {
 
-	var ok bool
+		numStrIntDto, err := new(decimalIntUtil030).setDecIntElementIntFromIntNumStr(strElements[0])
 
-	if len(strElements[0]) > 0 {
-
-		foundFirstIntDigit = false
-
-		inputRunes = []rune(strElements[0])
-		lenInputRunes = len(inputRunes)
-
-		outputRunes = make([]rune, 0)
-
-		for i := range lenInputRunes {
-
-			if inputRunes[i] >= '0' && inputRunes[i] <= '9' {
-				outputRunes = append(outputRunes, inputRunes[i])
-				foundFirstIntDigit = true
-				tempDestDecInt.hasTrailingParenSign = false
-				integerDigitCnt++
-				continue
-			}
-
-			if inputRunes[i] == '-' && !foundFirstIntDigit {
-				tempDestDecInt.hasLeadingMinusSign = true
-			}
-
-			if inputRunes[i] == '(' && !foundFirstIntDigit {
-				tempDestDecInt.hasLeadingParenSign = true
-			}
-
-			if inputRunes[i] == ')' && foundFirstIntDigit {
-				tempDestDecInt.hasTrailingParenSign = true
-			}
-
+		if err != nil {
+			return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n"+
+				"Error returned from decimalIntUtil030.setDecIntElementIntFromIntNumStr(strElements[0])\n"+
+				"Error: %v", err.Error())
 		}
 
-		intStr := string(outputRunes)
+		absValNumStr, err := numStrIntDto.GetIntNumStrAbsValueStr()
 
-		if len(intStr) > 0 {
+		if err != nil {
+			return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n"+
+				"Error returned from NumStrIntDto.GetIntNumStrAbsValueStr()\n"+
+				"Error: %v", err.Error())
+		}
 
-			tempDestDecInt.absValIntegerElement, ok = big.NewInt(0).SetString(intStr, 10)
+		tempDestDecInt = new(DecimalInt).NewDecimalInt()
+		var ok bool
 
-			if !ok {
-				return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n"+
-					"Error: BigInt conversion failed on integer digits\n"+
-					"big.NewInt(0).SetString(intStr, 10)\n"+
-					"numStr = %s\n"+
-					"Conversion intStr = %s\n", numStr, intStr)
-			}
+		tempDestDecInt.absValIntegerElement, ok = big.NewInt(0).SetString(absValNumStr, 10)
+
+		if !ok {
+			return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n"+
+				"Error returned from big.NewInt(0).SetString(absValNumStr, 10)\n"+
+				"absValNumStr = %s\n"+
+				"Original 'numStr' = %s", absValNumStr, strElements[0])
+		}
+
+		tempDestDecInt.isValid = true
+		tempDestDecInt.isPopulated = true
+		tempDestDecInt.intElementIsPopulated = true
+		tempDestDecInt.absValFractionElement = big.NewInt(0)
+		tempDestDecInt.fracElementIsPopulated = false
+		tempDestDecInt.valueIsFloat = false
+		tempDestDecInt.decimalSeparator = make([]rune, 1)
+		tempDestDecInt.decimalSeparator[0] = '.'
+		tempDestDecInt.thousandsSeparator = make([]rune, 1)
+		tempDestDecInt.thousandsSeparator[0] = ','
+		tempDestDecInt.fracElementIsPopulated = false
+		tempDestDecInt.valueIsZero, _ = numStrIntDto.GetValueIsZero()
+		tempDestDecInt.valueIsPlusOne, _ = numStrIntDto.GetValueIsPlusOne()
+		tempDestDecInt.valueIsMinusOne, _ = numStrIntDto.GetValueIsMinusOne()
+		tempDestDecInt.hasLeadingMinusSign, _ = numStrIntDto.GetHasLeadingMinusSign()
+		tempDestDecInt.hasLeadingPlusSign, _ = numStrIntDto.GetHasLeadingPlusSign()
+		tempDestDecInt.hasLeadingParenSign, _ = numStrIntDto.GetHasLeadingParenSign()
+		tempDestDecInt.hasTrailingParenSign, _ = numStrIntDto.GetHasTrailingParenSign()
+		tempDestDecInt.hasLeadingTrailingParenSign, _ = numStrIntDto.GetHasLeadingTrailingParenSigns()
+		numSignType, _ := numStrIntDto.GetNumericSignType()
+
+		if !numSignType.IsValid() {
+			return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n" +
+				"Error: The Numeric Sign Type returned from NumStrIntDto.GetNumericSignType()\n" +
+				"is invalid.\nSetting 'decInt' to invalid and empty.")
+		}
+
+		if tempDestDecInt.valueIsZero {
+
+			tempDestDecInt.signValue = 0
+
+		} else if numSignType.IsNegative() {
+
+			tempDestDecInt.signValue = -1
 
 		} else {
-			tempDestDecInt.absValIntegerElement = big.NewInt(0)
+
+			tempDestDecInt.signValue = 1
+
+		}
+
+		err = new(decimalIntUtil040).cloneInto(tempDestDecInt, destDecInt)
+
+		if err != nil {
+			return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n"+
+				"Error returned from decimalIntUtil040.cloneInto(tempDestDecInt, destDecInt)\n"+
+				"Error: %v", err)
 		}
 
 	}
 
-	if len(strElements[1]) > 1 {
+	// MUST BE len(strElements) == 2
 
-		outputRunes = make([]rune, 0)
-		outputRunes = []rune(decimalSeparatorStr)
-		lenOutputRunes := len(outputRunes)
-
-		destDecInt.decimalSeparator = make([]rune, lenOutputRunes)
-
-		for i := range lenOutputRunes {
-			destDecInt.decimalSeparator[i] = outputRunes[i]
-		}
-
-		inputRunes = make([]rune, 0)
-		inputRunes = []rune(strElements[1])
-		lenInputRunes = len(inputRunes)
-		outputRunes = make([]rune, 0)
-		foundFirstIntDigit = false
-
-		for i := range lenInputRunes {
-
-			if inputRunes[i] >= '0' && inputRunes[i] <= '9' {
-				outputRunes = append(outputRunes, inputRunes[i])
-				foundFirstIntDigit = true
-				tempDestDecInt.hasTrailingParenSign = false
-				fractionalDigitCnt++
-			}
-
-			if inputRunes[i] == ')' && foundFirstIntDigit {
-				tempDestDecInt.hasTrailingParenSign = false
-			}
-		}
-
-		fractionStr := string(outputRunes)
-
-		if len(fractionStr) > 0 {
-			destDecInt.absValFractionElement, ok = big.NewInt(0).SetString(fractionStr, 10)
-			if !ok {
-				return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n"+
-					"Error: BigInt conversion failed on decimal digits\n"+
-					"big.NewInt(0).SetString(decimalStr, 10)\n"+
-					"numStr = %s\n"+
-					"Conversion decimalStr = %s\n", numStr, fractionStr)
-			}
-		}
-
-	} else {
-		tempDestDecInt.absValFractionElement = big.NewInt(0)
-	}
-
-	zeroBigInt := big.NewInt(0)
-
-	oneBigInt := big.NewInt(1)
-
-	if tempDestDecInt.hasLeadingParenSign && tempDestDecInt.hasTrailingParenSign {
-
-		tempDestDecInt.hasLeadingTrailingParenSign = true
-		tempDestDecInt.signValue = -1
-	}
-
-	if tempDestDecInt.hasLeadingMinusSign {
-		tempDestDecInt.hasLeadingMinusSign = true
-		tempDestDecInt.signValue = -1
-	}
-
-	if integerDigitCnt == 1 && (fractionalDigitCnt == 1 || fractionalDigitCnt == 0) {
-
-		if tempDestDecInt.absValIntegerElement.Cmp(oneBigInt) == 0 && tempDestDecInt.absValFractionElement.Cmp(zeroBigInt) == 0 {
-			if tempDestDecInt.signValue == -1 {
-				tempDestDecInt.valueIsMinusOne = true
-				tempDestDecInt.valueIsPlusOne = false
-			}
-			tempDestDecInt.valueIsPlusOne = true
-			tempDestDecInt.valueIsMinusOne = false
-		}
-
-		if tempDestDecInt.absValIntegerElement.Cmp(zeroBigInt) == 0 && tempDestDecInt.absValFractionElement.Cmp(zeroBigInt) == 0 {
-
-			tempDestDecInt.valueIsZero = true
-			tempDestDecInt.signValue = 0
-		}
-	}
-
-	tempDestDecInt.isValid = true
-
-	err = new(decimalIntUtil040).cloneInto(tempDestDecInt, destDecInt)
-
-	if err != nil {
-		return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n"+
-			"Error return from new(decimalIntUtil040).cloneInto(tempDestDecInt, destDecInt)\n"+
-			"Error = %v\n", err)
-	}
+	// TODO - finish floating point
 
 	return nil
 }
