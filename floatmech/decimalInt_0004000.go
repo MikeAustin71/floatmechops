@@ -41,13 +41,13 @@ func (decIntUtil040 *decimalIntUtil040) cloneInto(source *DecimalInt, dest *Deci
 			" source.absValFractionElement is a nil pointer")
 	}
 
-	if source.signValue < -1 || source.signValue > 1 {
+	if source.numSignType < -1 || source.numSignType > 1 {
 
 		source.isValid = false
 
 		return fmt.Errorf("numStrIntDtoUitl040.cloneInto()\n"+
 			"source.signValue must be in [-1, 0, 1]\n"+
-			"source.signValue = %d", source.signValue)
+			"source.signValue = %d", source.numSignType)
 	}
 
 	if source.decimalSeparator == nil {
@@ -102,7 +102,7 @@ func (decIntUtil040 *decimalIntUtil040) cloneInto(source *DecimalInt, dest *Deci
 
 	dest.hasLeadingTrailingParenSign = source.hasLeadingTrailingParenSign
 
-	dest.signValue = source.signValue
+	dest.numSignType = source.numSignType
 
 	return nil
 }

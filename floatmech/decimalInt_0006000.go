@@ -38,7 +38,7 @@ func (decIntU60 *decimalIntUtil060) setDecIntEmpty(decInt *DecimalInt) error {
 	decInt.hasLeadingParenSign = false
 	decInt.hasTrailingParenSign = false
 	decInt.hasLeadingTrailingParenSign = false
-	decInt.signValue = 0 // -1, 0, or 1
+	decInt.numSignType = 0 // -1, 0, or 1
 
 	return nil
 }

@@ -19,7 +19,7 @@ func (decIntUtil030 *decimalIntUtil030) newEmptyDecimalInt() *DecimalInt {
 	return newDecInt
 }
 
-// setDecIntElementIntFromIntNumStr receives a number string,
+// getNumStrIntDtoFromNumStr receives a number string,
 // parses that string into numeric digits and returns the numeric
 // value encapsulated in a NumStrIntDto object.
 //
@@ -47,7 +47,7 @@ func (decIntUtil030 *decimalIntUtil030) newEmptyDecimalInt() *DecimalInt {
 // If the method completes processing without error, this
 // returned value is 'nil'. Otherwise, an appropriate error
 // message is returned.
-func (decIntUtil030 *decimalIntUtil030) setDecIntElementIntFromIntNumStr(
+func (decIntUtil030 *decimalIntUtil030) getNumStrIntDtoFromNumStr(
 	pureIntNumStr string) (*NumStrIntDto, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(

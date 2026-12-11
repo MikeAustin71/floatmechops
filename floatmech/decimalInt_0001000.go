@@ -26,7 +26,7 @@ type DecimalInt struct {
 	hasLeadingParenSign         bool
 	hasTrailingParenSign        bool
 	hasLeadingTrailingParenSign bool
-	signValue                   int // -1, 0, or 1
+	numSignType                 NumericSignType // -1, 0, or 1
 
 }
 
