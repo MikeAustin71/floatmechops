@@ -95,7 +95,7 @@ func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
 // fractional part of the floating point number string value. This is useful
 // when normalizing a value to a fixed number of decimal places. A nil
 // fractional element is initialized to a new default instance before
-// delegating to the underlying FracStrElementFloatDto.
+// delegating to the underlying NewNumStrFracDto.
 //
 // Input Parameters
 // ----------------
