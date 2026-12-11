@@ -9,7 +9,7 @@ import (
 type decimalIntUtil020 struct{}
 
 func (decIntUtil020 *decimalIntUtil020) setDecIntFromNumStr(
-	destDecInt *DecimalInt, numStr string, decimalSeparatorStr string) error {
+	destDecInt *DecimalInt, numStr string, decimalSeparatorStr string, thousandsSeparator string) error {
 
 	if decIntUtil020 == nil {
 		return errors.New("numStrIntDtoUitl020.setDecIntFromNumStr()\n" +
@@ -59,7 +59,7 @@ func (decIntUtil020 *decimalIntUtil020) setDecIntFromNumStr(
 
 	if len(strElements) == 1 {
 
-		err = new(decimalIntUtil080).setDecIntElementAsInteger(destDecInt, strElements[0], decimalSeparatorStr, ",")
+		err = new(decimalIntUtil080).setDecIntElementAsInteger(destDecInt, strElements[0], decimalSeparatorStr, thousandsSeparator)
 
 		if err != nil {
 			return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n"+
@@ -71,7 +71,13 @@ func (decIntUtil020 *decimalIntUtil020) setDecIntFromNumStr(
 
 	// MUST BE len(strElements) == 2
 
-	// TODO - finish floating point
+	err = new(decimalIntUtil080).setDecIntFloatPointValue(destDecInt, strElements[0], strElements[1], decimalSeparatorStr, thousandsSeparator)
+
+	if err != nil {
+		return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n"+
+			"Error returned by new(decimalIntUtil080).setDecIntFromNumStr()\n"+
+			"Error: %v", err.Error())
+	}
 
 	return nil
 }
