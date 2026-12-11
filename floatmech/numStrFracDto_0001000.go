@@ -715,6 +715,81 @@ func (nsFracDto *NumStrFracDto) GetHasTrailingParenSign() (bool, error) {
 	return nsFracDto.hasTrailingParenSign, nil
 }
 
+func (nsFracDto *NumStrFracDto) GetFracDecimalSeparatorRunes() ([]rune, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetFracDecimalSeparatorRunes()")
+
+	runeArray := make([]rune, 0)
+
+	if nsFracDto == nil {
+		return runeArray, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	_, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+
+	if err != nil {
+		return runeArray, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
+	}
+
+	lenDecSepRunes := len(nsFracDto.decimalSeparatorRunes)
+
+	runeArray = make([]rune, lenDecSepRunes)
+
+	for i := range lenDecSepRunes {
+
+		runeArray[i] = nsFracDto.decimalSeparatorRunes[i]
+	}
+
+	return runeArray, nil
+}
+
+func (nsFracDto *NumStrFracDto) GetFracDecimalSeparatorStr() (string, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetFracDecimalSeparatorRunes()")
+
+	if nsFracDto == nil {
+		return "", errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	_, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+
+	if err != nil {
+		return "", errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidNumStrFracDto()",
+			"", "",
+			err)
+	}
+
+	return string(nsFracDto.decimalSeparatorRunes), nil
+}
+
 // GetFracNumStrAbsValue returns the absolute value of the host
 // object's fractional digits as a Go string.  The returned string
 // contains the character sequence stored in the host's
@@ -760,7 +835,7 @@ func (nsFracDto *NumStrFracDto) GetFracNumStrAbsValue() (string, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	_, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return "", errGenericCfg.GetErrorFromFunctionCall(
@@ -769,8 +844,6 @@ func (nsFracDto *NumStrFracDto) GetFracNumStrAbsValue() (string, error) {
 			"", "",
 			err)
 	}
-
-	nsFracDto.isValid = isValid
 
 	return string(nsFracDto.fracDigitsAbsValueRunes), nil
 }
