@@ -115,12 +115,12 @@ func (decInt *DecimalInt) NewDecimalInt() *DecimalInt {
 	return new(decimalIntUtil030).newEmptyDecimalInt()
 }
 
-func (decInt *DecimalInt) SetDecimalIntNumStr(numStr string, decimalSeparator string) error {
+func (decInt *DecimalInt) SetDecimalIntNumStr(numStr string, decimalSeparator string, thousandsSeparator string) error {
 
 	if decInt == nil {
 		return errors.New("DecimalInt.SetDecimalIntNumStr()\n" +
 			"Error: pointer receiver is nil\n")
 	}
 
-	return new(decimalIntUtil020).setDecIntFromNumStr(decInt, numStr, decimalSeparator)
+	return new(decimalIntUtil020).setDecIntFromNumStr(decInt, numStr, decimalSeparator, thousandsSeparator)
 }
