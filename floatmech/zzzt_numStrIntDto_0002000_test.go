@@ -4,14 +4,14 @@ import (
 	"testing"
 )
 
-// TestNumStrIntDto_Clone_00010 verifies that Clone() on a nil
+// TestNumStrIntDto_CloneNoError_00010 verifies that Clone() on a nil
 // receiver returns a non-nil *NumStrIntDto object initialized to an
 // invalid state instead of panicking.
-func TestNumStrIntDto_Clone_00010(t *testing.T) {
+func TestNumStrIntDto_CloneNoError_00010(t *testing.T) {
 
 	var nsIntDto *NumStrIntDto
 
-	cloneDto := nsIntDto.Clone()
+	cloneDto := nsIntDto.CloneNoError()
 
 	if cloneDto == nil {
 		t.Errorf("Clone() on nil receiver returned a nil pointer\n" +
@@ -37,13 +37,13 @@ func TestNumStrIntDto_Clone_00010(t *testing.T) {
 	return
 }
 
-// TestNumStrIntDto_Clone_00020 verifies that Clone() on a fresh
+// TestNumStrIntDto_CloneNoError_00020 verifies that Clone() on a fresh
 // (empty) NumStrIntDto returns a newly initialized invalid object.
-func TestNumStrIntDto_Clone_00020(t *testing.T) {
+func TestNumStrIntDto_CloneNoError_00020(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	cloneDto := nsIntDto.Clone()
+	cloneDto := nsIntDto.CloneNoError()
 
 	if cloneDto == nil {
 		t.Errorf("Clone() returned a nil pointer\n" +
@@ -75,10 +75,10 @@ func TestNumStrIntDto_Clone_00020(t *testing.T) {
 	return
 }
 
-// TestNumStrIntDto_Clone_00030 verifies that Clone() of a valid,
+// TestNumStrIntDto_CloneNoError_00030 verifies that Clone() of a valid,
 // populated positive integer object produces an exact independent
 // copy of all member variables.
-func TestNumStrIntDto_Clone_00030(t *testing.T) {
+func TestNumStrIntDto_CloneNoError_00030(t *testing.T) {
 
 	baseStr := "12345"
 
@@ -92,7 +92,7 @@ func TestNumStrIntDto_Clone_00030(t *testing.T) {
 		return
 	}
 
-	cloneDto := nsIntDto.Clone()
+	cloneDto := nsIntDto.CloneNoError()
 
 	if cloneDto == nil {
 		t.Errorf("Clone() returned a nil pointer")
@@ -151,10 +151,10 @@ func TestNumStrIntDto_Clone_00030(t *testing.T) {
 	return
 }
 
-// TestNumStrIntDto_Clone_00040 verifies that Clone() of a valid,
+// TestNumStrIntDto_CloneNoError_00040 verifies that Clone() of a valid,
 // populated negative integer object produces an exact independent
 // copy of all member variables, including the leading minus sign flag.
-func TestNumStrIntDto_Clone_00040(t *testing.T) {
+func TestNumStrIntDto_CloneNoError_00040(t *testing.T) {
 
 	baseStr := "-9876"
 
@@ -168,7 +168,7 @@ func TestNumStrIntDto_Clone_00040(t *testing.T) {
 		return
 	}
 
-	cloneDto := nsIntDto.Clone()
+	cloneDto := nsIntDto.CloneNoError()
 
 	if cloneDto == nil {
 		t.Errorf("Clone() returned a nil pointer")
@@ -222,10 +222,10 @@ func TestNumStrIntDto_Clone_00040(t *testing.T) {
 	return
 }
 
-// TestNumStrIntDto_Clone_00050 verifies that Clone() of a valid
+// TestNumStrIntDto_CloneNoError_00050 verifies that Clone() of a valid
 // zero-valued integer object produces an independent copy that
 // preserves the zero-value flag.
-func TestNumStrIntDto_Clone_00050(t *testing.T) {
+func TestNumStrIntDto_CloneNoError_00050(t *testing.T) {
 
 	baseStr := "0"
 
@@ -239,7 +239,7 @@ func TestNumStrIntDto_Clone_00050(t *testing.T) {
 		return
 	}
 
-	cloneDto := nsIntDto.Clone()
+	cloneDto := nsIntDto.CloneNoError()
 
 	if cloneDto == nil {
 		t.Errorf("Clone() returned a nil pointer")
@@ -291,10 +291,10 @@ func TestNumStrIntDto_Clone_00050(t *testing.T) {
 	return
 }
 
-// TestNumStrIntDto_Clone_00060 verifies that Clone() of a valid
+// TestNumStrIntDto_CloneNoError_00060 verifies that Clone() of a valid
 // plus-one integer object produces an independent copy that
 // preserves the plus-one flag.
-func TestNumStrIntDto_Clone_00060(t *testing.T) {
+func TestNumStrIntDto_CloneNoError_00060(t *testing.T) {
 
 	baseStr := "+1"
 
@@ -308,7 +308,7 @@ func TestNumStrIntDto_Clone_00060(t *testing.T) {
 		return
 	}
 
-	cloneDto := nsIntDto.Clone()
+	cloneDto := nsIntDto.CloneNoError()
 
 	if cloneDto == nil {
 		t.Errorf("Clone() returned a nil pointer")
