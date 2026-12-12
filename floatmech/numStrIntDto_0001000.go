@@ -29,17 +29,19 @@ type NumStrIntDto struct {
 }
 
 // CloneNoError returns a newly created *NumStrIntDto object which is
-// an exact clone of the host NumStrIntDto object.
+// an exact clone of the host NumStrIntDto object.  The method never
+// returns an error; any failure condition is handled silently by
+// returning an object placed into an empty and invalid state.
 //
-// The clone's slice member variable 'intDigitsAbsValueRunes' is
-// a deep copy of the host's rune slice, created under the host's
-// mutex so concurrent readers and writers of the host never
-// observe a partially-copied value.  The returned clone is a
-// brand-new object owned exclusively by the caller.
+// The clone's member variables, including pointer members such as
+// 'numType' and 'numericSign', are deep-copied so the returned clone
+// never shares memory with the host object.  The host mutex is
+// acquired for the duration of the clone operation so concurrent
+// readers and writers of the host never observe a partially-copied
+// state.
 //
-// The method is 'nil' receiver tolerant: calling CloneNoError() on a nil
-// pointer receiver returns a newly initialized but zero-valued
-// NumStrIntDto object instead of panicking.
+// This method is safe to call on a nil pointer receiver.  In that
+// case, an empty and invalid NumStrIntDto object is returned.
 //
 // Input Parameters
 // ----------------
@@ -50,15 +52,21 @@ type NumStrIntDto struct {
 // -----------------
 //
 // *NumStrIntDto
-// Pointer to a newly created NumStrIntDto object containing
-// duplicate member variable values to those in the host
-// NumStrIntDto object. If errors are encountered, this returned
-// NumStrIntDto object will be invalid.
+// Returns a pointer to a newly allocated NumStrIntDto object
+// containing duplicate member variable values to those in the
+// host NumStrIntDto object.  If the pointer receiver is nil,
+// or if the host object fails validation or the deep copy
+// fails, an empty and invalid NumStrIntDto object is returned
+// in place of the clone.
 func (nsIntDto *NumStrIntDto) CloneNoError() *NumStrIntDto {
 
 	invalidNumStrIntDto := new(NumStrIntDto)
 
-	_ = new(numStrIntDtoUtil060).setEmptyAndInvalid(invalidNumStrIntDto)
+	err := new(numStrIntDtoUtil060).setEmptyAndInvalid(invalidNumStrIntDto)
+
+	if err != nil {
+		return invalidNumStrIntDto
+	}
 
 	if nsIntDto == nil {
 		return invalidNumStrIntDto
@@ -68,15 +76,19 @@ func (nsIntDto *NumStrIntDto) CloneNoError() *NumStrIntDto {
 
 	defer nsIntDto.mu.Unlock()
 
-	newNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
+	newNumStrIntDto, err := new(numStrIntDtoUtil040).newZeroNumStrIntDto()
 
-	isValid, _ := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
-
-	if !isValid {
-		return newNumStrIntDto
+	if err != nil {
+		return invalidNumStrIntDto
 	}
 
-	err := new(numStrIntDtoUtil030).cloneInto(nsIntDto, newNumStrIntDto)
+	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+
+	if err != nil || !isValid {
+		return invalidNumStrIntDto
+	}
+
+	err = new(numStrIntDtoUtil030).cloneInto(nsIntDto, newNumStrIntDto)
 
 	if err != nil {
 		return invalidNumStrIntDto
@@ -85,6 +97,41 @@ func (nsIntDto *NumStrIntDto) CloneNoError() *NumStrIntDto {
 	return newNumStrIntDto
 }
 
+// CloneOnError returns a newly created *NumStrIntDto object which
+// is an exact clone of the host NumStrIntDto object, together with
+// an error describing the outcome of the operation.
+//
+// The clone's member variables, including pointer members such as
+// 'numType' and 'numericSign', are deep-copied so the returned
+// clone never shares memory with the host object.  The host mutex is
+// acquired for the duration of the clone operation so concurrent
+// readers and writers of the host never observe a partially-copied
+// state.
+//
+// Unlike CloneNoError(), this method reports failures through the
+// returned error value.  An error is returned when the pointer
+// receiver is nil, when the host object fails validation, or when
+// the deep copy operation fails.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// *NumStrIntDto
+// On success, returns a pointer to a newly allocated
+// NumStrIntDto object containing duplicate member variable
+// values to those in the host NumStrIntDto object.  On error,
+// returns an empty and invalid NumStrIntDto object in place
+// of the clone.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if the host object is invalid, or
+// if the deep copy operation fails.
 func (nsIntDto *NumStrIntDto) CloneOnError() (*NumStrIntDto, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -426,7 +473,7 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingPlusSign() (bool, error) {
 // GetHasLeadingParenSign returns the value of the host object's
 // 'hasLeadingParenSign' member variable, which indicates whether
 // the integer numeric string represented by this object carries
-// a leading parenthesis ('(') sign character.
+// a leading parenthesis '(' sign character.
 //
 // The method acquires the host mutex for the duration of the call
 // so concurrent readers and writers of the host never observe a
@@ -1111,36 +1158,6 @@ func (nsIntDto *NumStrIntDto) GetThousandsSeparatorRunes() ([]rune, error) {
 	return runes, nil
 }
 
-func (nsIntDto *NumStrIntDto) GetValueIsEmptyAndValid() (bool, error) {
-
-	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"numStrIntDto_0001000.go",
-		"NumStrIntDto",
-		"GetValueIsEmptyAndValid()")
-
-	nsIntDto.mu.Lock()
-
-	defer nsIntDto.mu.Unlock()
-
-	_, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
-
-	if err != nil {
-		return false, errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil020",
-			"isValidNumStrIntDto()",
-			"", "",
-			err)
-	}
-
-	if nsIntDto.isValid == true && nsIntDto.isPopulated == false {
-
-		// NumStrIntDto is valid and NumStrIntDto is empty
-		return true, nil
-	}
-
-	return false, nil
-}
-
 // GetValueIsMinusOne returns the value of the host object's
 // 'valueIsMinusOne' member variable, which indicates whether the
 // integer numeric string represented by this object has an
@@ -1395,7 +1412,19 @@ func (nsIntDto *NumStrIntDto) IsValid() (bool, error) {
 // a valid state with a numeric value of zero.
 func (nsIntDto *NumStrIntDto) NewNumStrIntDto() *NumStrIntDto {
 
-	newNumStrIntDto, _ := new(numStrIntDtoUtil040).newZeroNumStrIntDto()
+	newNumStrIntDto, err := new(numStrIntDtoUtil040).newZeroNumStrIntDto()
+
+	if err != nil {
+		invalidNumStrIntDto := new(NumStrIntDto)
+
+		err := new(numStrIntDtoUtil060).setEmptyAndInvalid(invalidNumStrIntDto)
+
+		if err != nil {
+			return invalidNumStrIntDto
+		}
+
+		return invalidNumStrIntDto
+	}
 
 	return newNumStrIntDto
 }

@@ -87,6 +87,33 @@ func (nsiUtil40 *numStrIntDtoUtil040) setThousandsSeparatorRunes(
 	return nil
 }
 
+// newZeroNumStrIntDto creates and returns a pointer to a newly
+// allocated NumStrIntDto object whose member variables are
+// initialized to a valid state with a numeric value of zero.
+//
+// The returned object encapsulates a single '0' integer digit, a
+// positive numeric sign, and a default comma thousands separator.
+// The returned object is owned exclusively by the caller.
+//
+// The method is nil receiver tolerant: calling it on a nil pointer
+// receiver returns an error instead of panicking.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// *NumStrIntDto
+// Pointer to a newly allocated NumStrIntDto object in a valid
+// state with a numeric value of zero.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil or if zero-state initialization of
+// the new object fails.
 func (nsiUtil40 *numStrIntDtoUtil040) newZeroNumStrIntDto() (*NumStrIntDto, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(

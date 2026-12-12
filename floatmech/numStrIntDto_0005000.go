@@ -260,6 +260,33 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 	return nil
 }
 
+// setNumStrIntDtoZeroAndValid resets the host NumStrIntDto object
+// to a valid state with a numeric value of zero.
+//
+// The host object's 'intDigitsAbsValueRunes' slice is set to a
+// single '0' digit, the numeric sign is set to positive, and the
+// object's 'isValid', 'isPopulated' and 'valueIsZero' flags are
+// set accordingly.
+//
+// The method is nil receiver tolerant: calling it on a nil pointer
+// receiver returns an error instead of panicking.
+//
+// Input Parameters
+// ----------------
+//
+// nsIntDto *NumStrIntDto
+// Pointer to the host NumStrIntDto object being reset to the
+// zero and valid state.  This parameter must be a non-nil
+// pointer.
+//
+// Return Parameters
+// -----------------
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if the input object is a nil
+// pointer, or if the underlying empty and invalid reset
+// fails.
 func (nsiUtil50 *numStrIntDtoUtil050) setNumStrIntDtoZeroAndValid(
 	nsIntDto *NumStrIntDto) error {
 

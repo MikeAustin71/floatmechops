@@ -9,6 +9,42 @@ import (
 // NumStrIntDto objects.
 type numStrIntDtoUtil030 struct{}
 
+// cloneInto deep-copies the validated member variable values of
+// the source NumStrIntDto object into the destination NumStrIntDto
+// object.
+//
+// The source object is re-validated before the copy proceeds.  The
+// slice members 'intDigitsAbsValueRunes' and
+// 'thousandsSeparatorRunes' are copied element-by-element and the
+// pointer members 'numType' and 'numericSign' are copied via their
+// respective CopyIn() methods, so the destination object never shares
+// memory with the source object.
+//
+// The method is nil receiver tolerant: calling it on a nil pointer
+// receiver returns an error instead of panicking.
+//
+// Input Parameters
+// ----------------
+//
+// source *NumStrIntDto
+// Pointer to the NumStrIntDto object whose member variable
+// values are copied into the destination object.  This
+// parameter must be a non-nil pointer to a valid
+// NumStrIntDto object.
+//
+// dest *NumStrIntDto
+// Pointer to the destination NumStrIntDto object receiving
+// the source object's member variable values.  This
+// parameter must be a non-nil pointer.
+//
+// Return Parameters
+// -----------------
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if either input object is a nil
+// pointer, if the source object fails validation, or if any
+// copy operation fails.
 func (nsiDtoUtil030 *numStrIntDtoUtil030) cloneInto(source *NumStrIntDto, dest *NumStrIntDto) error {
 
 	if nsiDtoUtil030 == nil {

@@ -2,22 +2,38 @@ package floatmech
 
 import ePref "github.com/MikeAustin71/errpref/v2"
 
+// numStrIntDtoUtil060 provides internal invalidation utilities for
+// NumStrIntDto objects.
 type numStrIntDtoUtil060 struct{}
 
-// setEmptyAndInvalid receives an instance of NumStrIntDto and sets
-// all the internal values to their default or zero settings.
+// setEmptyAndInvalid resets the input NumStrIntDto object to an
+// empty and invalid state, setting all internal member variables
+// to their default or zero values.
 //
-// Note that when returned, input parameter nsIntDto.isValid is set
-// to 'false'.
+// Upon completion, the input object's 'isValid' flag is set to
+// 'false', its 'intDigitsAbsValueRunes' slice is set to a zero
+// length slice, its 'numType' and 'numericSign' member pointers
+// are replaced with newly allocated invalid objects, and its
+// 'thousandsSeparatorRunes' slice is reset to a single comma ','
+// character.
+//
+// The method is nil receiver tolerant: calling it on a nil pointer
+// receiver returns an error instead of panicking.
 //
 // Input Parameters
 // ----------------
 //
 // nsIntDto *NumStrIntDto
-// Pointer to an instance of NumStrIntDto. Upon method completion,
-// this instance of NumStrIntDto is set to an empty and invalid state.
-// The internal rune array, nsIntDto.intDigitsAbsValueRunes, will be
-// set to a zero length run array.
+// Pointer to the NumStrIntDto object being reset to the empty
+// and invalid state.  This parameter must be a non-nil pointer.
+//
+// Return Parameters
+// -----------------
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil or if the input object is a nil
+// pointer.
 func (nsiDU060 *numStrIntDtoUtil060) setEmptyAndInvalid(nsIntDto *NumStrIntDto) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
