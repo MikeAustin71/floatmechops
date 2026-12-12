@@ -1,7 +1,7 @@
 package floatmech
 
 import (
-	"errors"
+	"fmt"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
@@ -73,16 +73,20 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 			"Error: Input parameter 'pureIntDigitsStr' is an empty string")
 	}
 
-	err := new(numStrIntDtoUtil030).setInvalid(nsIntDto)
+	var err1, err2 error
 
-	if err != nil {
-		errSetInvalid := errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil030",
-			"setInvalid()",
+	tempNumStrIntDto := new(NumStrIntDto)
+
+	err1 = new(numStrIntDtoUtil060).setEmptyAndInvalid(tempNumStrIntDto)
+
+	if err1 != nil {
+		err2 = errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil060",
+			"setEmptyAndInvalid()",
 			"", "",
-			err)
+			err1)
 
-		return errSetInvalid
+		return err2
 	}
 
 	numOfNonZeroDigits := 0
@@ -95,7 +99,7 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 
 			if numOfNonZeroDigits > 0 {
 
-				nsIntDto.intDigitsAbsValueRunes = append(nsIntDto.intDigitsAbsValueRunes, char)
+				tempNumStrIntDto.intDigitsAbsValueRunes = append(nsIntDto.intDigitsAbsValueRunes, char)
 
 			}
 
@@ -104,12 +108,12 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 
 		if char >= '1' && char <= '9' {
 
-			nsIntDto.intDigitsAbsValueRunes =
-				append(nsIntDto.intDigitsAbsValueRunes, char)
+			tempNumStrIntDto.intDigitsAbsValueRunes =
+				append(tempNumStrIntDto.intDigitsAbsValueRunes, char)
 
 			numOfNonZeroDigits++
 
-			nsIntDto.hasTrailingParenSign = false
+			tempNumStrIntDto.hasTrailingParenSign = false
 
 			continue
 
@@ -118,12 +122,12 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 		if char == '+' {
 
 			if numOfNonZeroDigits == 0 &&
-				!nsIntDto.hasLeadingMinusSign &&
-				!nsIntDto.hasLeadingParenSign &&
-				!nsIntDto.hasTrailingParenSign &&
-				!nsIntDto.hasLeadingPlusSign {
+				!tempNumStrIntDto.hasLeadingMinusSign &&
+				!tempNumStrIntDto.hasLeadingParenSign &&
+				!tempNumStrIntDto.hasTrailingParenSign &&
+				!tempNumStrIntDto.hasLeadingPlusSign {
 
-				nsIntDto.hasLeadingPlusSign = true
+				tempNumStrIntDto.hasLeadingPlusSign = true
 			}
 
 			continue
@@ -132,12 +136,12 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 		if char == '-' {
 
 			if numOfNonZeroDigits == 0 &&
-				!nsIntDto.hasLeadingMinusSign &&
-				!nsIntDto.hasLeadingParenSign &&
-				!nsIntDto.hasTrailingParenSign &&
-				!nsIntDto.hasLeadingPlusSign {
+				!tempNumStrIntDto.hasLeadingMinusSign &&
+				!tempNumStrIntDto.hasLeadingParenSign &&
+				!tempNumStrIntDto.hasTrailingParenSign &&
+				!tempNumStrIntDto.hasLeadingPlusSign {
 
-				nsIntDto.hasLeadingMinusSign = true
+				tempNumStrIntDto.hasLeadingMinusSign = true
 			}
 
 			continue
@@ -146,12 +150,12 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 		if char == '(' {
 
 			if numOfNonZeroDigits == 0 &&
-				!nsIntDto.hasLeadingMinusSign &&
-				!nsIntDto.hasLeadingParenSign &&
-				!nsIntDto.hasTrailingParenSign &&
-				!nsIntDto.hasLeadingPlusSign {
+				!tempNumStrIntDto.hasLeadingMinusSign &&
+				!tempNumStrIntDto.hasLeadingParenSign &&
+				!tempNumStrIntDto.hasTrailingParenSign &&
+				!tempNumStrIntDto.hasLeadingPlusSign {
 
-				nsIntDto.hasLeadingParenSign = true
+				tempNumStrIntDto.hasLeadingParenSign = true
 			}
 
 			continue
@@ -160,43 +164,85 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 		if char == ')' {
 
 			if numOfNonZeroDigits == 0 &&
-				!nsIntDto.hasTrailingParenSign {
+				!tempNumStrIntDto.hasTrailingParenSign {
 
-				nsIntDto.hasTrailingParenSign = true
+				tempNumStrIntDto.hasTrailingParenSign = true
 			}
 		}
 	} // End of 'for' loop
 
-	if len(nsIntDto.intDigitsAbsValueRunes) == 0 {
+	if len(tempNumStrIntDto.intDigitsAbsValueRunes) == 0 {
 
-		nsIntDto.numericSign.SetPositive()
+		err1 = errGenericCfg.GetErrorNativeToFunction(
+			fmt.Sprintf("pureIntDigitsStr = %s", pureIntDigitsStr),
+			"", "", "",
+			"No integer digits parsed in 'pureIntDigitsStr'",
+			"Error: Input parameter 'pureIntDigitsStr' contained no valid integer digits.")
 
-		nsIntDto.intDigitsAbsValueRunes = append(nsIntDto.intDigitsAbsValueRunes, '0')
+		return err1
 	}
 
-	nsIntDto.numIntegerDigits = uint(len(nsIntDto.intDigitsAbsValueRunes))
+	tempNumStrIntDto.numIntegerDigits = uint(len(nsIntDto.intDigitsAbsValueRunes))
 
-	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	tempNumStrIntDto.isValid, err1 = new(numStrIntDtoUtil020).isValidNumStrIntDto(tempNumStrIntDto)
+
+	if err1 != nil {
+
+		err2 = errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil020",
+			"isValidNumStrIntDto(tempNumStrIntDto)",
+			"The parsed number string was judged invalid",
+			"",
+			err1)
+
+		return err2
+	}
+
+	return nil
+}
+
+func (nsiUtil50 *numStrIntDtoUtil050) setNumStrIntDtoZeroAndValid(
+	nsIntDto *NumStrIntDto) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrIntDto_0005000.go",
+		"numStrIntDtoUtil050",
+		"setNumStrIntDtoZeroAndValid()")
+
+	if nsiUtil50 == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsiUtil50", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	if nsIntDto == nil {
+
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsIntDto", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'nsIntDto' (*NumStrIntDto) is a nil pointer")
+
+	}
+
+	err := new(numStrIntDtoUtil060).setEmptyAndInvalid(nsIntDto)
 
 	if err != nil {
-		errExit := errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil020",
-			"isValidNumStrIntDto()",
-			"", "",
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil060",
+			"setEmptyAndValid",
+			"",
+			"",
 			err)
-
-		errSetInvalid := new(numStrIntDtoUtil030).setInvalid(nsIntDto)
-
-		if errSetInvalid != nil {
-			return errors.Join(errExit, errGenericCfg.GetErrorFromFunctionCall(
-				"numStrIntDtoUtil030",
-				"setInvalid()",
-				"", "",
-				errSetInvalid))
-		}
-
-		return errExit
 	}
+
+	nsIntDto.isValid = true
+	nsIntDto.intDigitsAbsValueRunes = make([]rune, 1)
+	nsIntDto.intDigitsAbsValueRunes[0] = '0'
+	nsIntDto.isPopulated = true
+	nsIntDto.numType.SetInteger()
+	nsIntDto.numericSign.SetPositive()
+	nsIntDto.valueIsZero = true
 
 	return nil
 }

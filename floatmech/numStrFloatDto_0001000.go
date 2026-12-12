@@ -68,7 +68,7 @@ func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
 
 	newNumStrFloatDto := new(NumStrFloatDto).NewNumStrFloatDto()
 
-	newNumStrFloatDto.intElement = nsFloat.intElement.Clone()
+	newNumStrFloatDto.intElement = nsFloat.intElement.CloneNoError()
 
 	newNumStrFloatDto.fracElement = nsFloat.fracElement.Clone()
 
@@ -258,7 +258,7 @@ func (nsFloat *NumStrFloatDto) GetIntElementFloatDto() *NumStrIntDto {
 		return new(NumStrIntDto).NewNumStrIntDto()
 	}
 
-	return nsFloat.intElement.Clone()
+	return nsFloat.intElement.CloneNoError()
 }
 
 func (nsFloat *NumStrFloatDto) GetNumFractionalDigits() (uint, error) {

@@ -1,6 +1,8 @@
 package floatmech
 
 import (
+	"errors"
+
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
@@ -85,7 +87,7 @@ func (nsiUtil40 *numStrIntDtoUtil040) setThousandsSeparatorRunes(
 	return nil
 }
 
-func (nsiUtil40 *numStrIntDtoUtil040) newEmptyNumStrIntDto() (*NumStrIntDto, error) {
+func (nsiUtil40 *numStrIntDtoUtil040) newZeroNumStrIntDto() (*NumStrIntDto, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0004000.go",
@@ -94,13 +96,22 @@ func (nsiUtil40 *numStrIntDtoUtil040) newEmptyNumStrIntDto() (*NumStrIntDto, err
 
 	newNumStrIntDto := new(NumStrIntDto)
 
-	_ = new(numStrIntDtoUtil060).setEmptyAndValid(newNumStrIntDto)
+	var err1, err2 error
 
 	if nsiUtil40 == nil {
-		return newNumStrIntDto, errGenericCfg.GetErrorInputParameterNilPointer(
+
+		err1 = errGenericCfg.GetErrorInputParameterNilPointer(
 			"nsiUtil40", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
+
+	}
+
+	err2 = new(numStrIntDtoUtil050).setNumStrIntDtoZeroAndValid(newNumStrIntDto)
+
+	if err1 != nil || err2 != nil {
+
+		return newNumStrIntDto, errors.Join(err1, err2)
 	}
 
 	return newNumStrIntDto, nil

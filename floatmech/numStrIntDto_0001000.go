@@ -27,7 +27,7 @@ type NumStrIntDto struct {
 	hasLeadingPlusSign      bool
 }
 
-// Clone returns a newly created *NumStrIntDto object which is
+// CloneNoError returns a newly created *NumStrIntDto object which is
 // an exact clone of the host NumStrIntDto object.
 //
 // The clone's slice member variable 'intDigitsAbsValueRunes' is
@@ -36,7 +36,7 @@ type NumStrIntDto struct {
 // observe a partially-copied value.  The returned clone is a
 // brand-new object owned exclusively by the caller.
 //
-// The method is 'nil' receiver tolerant: calling Clone() on a nil
+// The method is 'nil' receiver tolerant: calling CloneNoError() on a nil
 // pointer receiver returns a newly initialized but zero-valued
 // NumStrIntDto object instead of panicking.
 //
@@ -51,12 +51,13 @@ type NumStrIntDto struct {
 // *NumStrIntDto
 // Pointer to a newly created NumStrIntDto object containing
 // duplicate member variable values to those in the host
-// NumStrIntDto object.
-func (nsIntDto *NumStrIntDto) Clone() *NumStrIntDto {
+// NumStrIntDto object. If errors are encountered, this returned
+// NumStrIntDto object will be invalid.
+func (nsIntDto *NumStrIntDto) CloneNoError() *NumStrIntDto {
 
 	invalidNumStrIntDto := new(NumStrIntDto)
 
-	_ = new(numStrIntDtoUtil030).setInvalid(invalidNumStrIntDto)
+	_ = new(numStrIntDtoUtil060).setEmptyAndInvalid(invalidNumStrIntDto)
 
 	if nsIntDto == nil {
 		return invalidNumStrIntDto
@@ -70,49 +71,15 @@ func (nsIntDto *NumStrIntDto) Clone() *NumStrIntDto {
 
 	isValid, _ := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
-	nsIntDto.isValid = isValid
-
-	if !nsIntDto.isValid {
+	if !isValid {
 		return newNumStrIntDto
 	}
 
-	newNumStrIntDto.isValid = nsIntDto.isValid
-	newNumStrIntDto.numType = nsIntDto.numType.Clone()
-	newNumStrIntDto.numericSign = nsIntDto.numericSign.Clone()
+	err := new(numStrIntDtoUtil030).cloneInto(nsIntDto, newNumStrIntDto)
 
-	if nsIntDto.intDigitsAbsValueRunes == nil {
-		nsIntDto.intDigitsAbsValueRunes = make([]rune, 0)
+	if err != nil {
+		return invalidNumStrIntDto
 	}
-
-	lenIntDigits := len(nsIntDto.intDigitsAbsValueRunes)
-
-	newNumStrIntDto.numIntegerDigits = uint(lenIntDigits)
-
-	newNumStrIntDto.intDigitsAbsValueRunes = make([]rune, lenIntDigits)
-
-	for i, char := range nsIntDto.intDigitsAbsValueRunes {
-		newNumStrIntDto.intDigitsAbsValueRunes[i] = char
-	}
-
-	if nsIntDto.thousandsSeparatorRunes == nil {
-		nsIntDto.thousandsSeparatorRunes = make([]rune, 0)
-	}
-
-	lenThousandsSeparator := len(nsIntDto.thousandsSeparatorRunes)
-
-	newNumStrIntDto.thousandsSeparatorRunes = make([]rune, lenThousandsSeparator)
-
-	for i, char := range nsIntDto.thousandsSeparatorRunes {
-		newNumStrIntDto.thousandsSeparatorRunes[i] = char
-	}
-
-	newNumStrIntDto.valueIsZero = nsIntDto.valueIsZero
-	newNumStrIntDto.valueIsPlusOne = nsIntDto.valueIsPlusOne
-	newNumStrIntDto.valueIsMinusOne = nsIntDto.valueIsMinusOne
-	newNumStrIntDto.hasLeadingMinusSign = nsIntDto.hasLeadingMinusSign
-	newNumStrIntDto.hasLeadingParenSign = nsIntDto.hasLeadingParenSign
-	newNumStrIntDto.hasTrailingParenSign = nsIntDto.hasTrailingParenSign
-	newNumStrIntDto.hasLeadingPlusSign = nsIntDto.hasLeadingPlusSign
 
 	return newNumStrIntDto
 }
@@ -128,7 +95,7 @@ func (nsIntDto *NumStrIntDto) Clone() *NumStrIntDto {
 // observe a partially-copied state.  The slice member
 // 'intDigitsAbsValueRunes' is deep-copied element-by-element;
 // pointers to pointer members such as 'numType' and 'numericSign'
-// are cloned via their respective Clone() methods so that the host
+// are cloned via their respective CloneNoError() methods so that the host
 // never shares memory with the source.
 //
 // The method is safe to call on a zero-valued host.  If the source
@@ -195,12 +162,12 @@ func (nsIntDto *NumStrIntDto) CopyIn(sourceNumStrIntDto *NumStrIntDto) error {
 			err)
 	}
 
-	err = new(numStrIntDtoUtil030).setInvalid(nsIntDto)
+	err = new(numStrIntDtoUtil060).setEmptyAndInvalid(nsIntDto)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil030",
-			"setInvalid()",
+			"numStrIntDtoUtil060",
+			"setEmptyAndInvalid()",
 			"", "",
 			err)
 	}
@@ -256,7 +223,7 @@ func (nsIntDto *NumStrIntDto) CopyIn(sourceNumStrIntDto *NumStrIntDto) error {
 // observe a partially-copied state.  The slice member
 // 'intDigitsAbsValueRunes' is deep-copied element-by-element;
 // pointer members such as 'numType' and 'numericSign' are cloned via
-// their respective Clone() methods so that the destination never
+// their respective CloneNoError() methods so that the destination never
 // shares memory with the host.
 //
 // The method validates the host before copying and returns an error
@@ -325,12 +292,12 @@ func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) err
 
 	defer destinationNumStrIntDto.mu.Unlock()
 
-	err = new(numStrIntDtoUtil030).setInvalid(destinationNumStrIntDto)
+	err = new(numStrIntDtoUtil060).setEmptyAndInvalid(destinationNumStrIntDto)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil030",
-			"setInvalid()",
+			"numStrIntDtoUtil060",
+			"setEmptyAndInvalid()",
 			"", "",
 			err)
 	}
@@ -1443,7 +1410,7 @@ func (nsIntDto *NumStrIntDto) IsValid() (bool, error) {
 
 // NewNumStrIntDto creates and returns a pointer to a newly
 // allocated NumStrIntDto object whose member variables have been
-// initialized to an empty and valid state.
+// initialized to a valid state with a numeric value of zero.
 //
 // This method does not read or modify the receiver and is therefore
 // safe to call on a nil pointer receiver.  The returned object is
@@ -1459,10 +1426,10 @@ func (nsIntDto *NumStrIntDto) IsValid() (bool, error) {
 //
 // *NumStrIntDto
 // Returns a pointer to a newly allocated NumStrIntDto object in
-// an invalid state.
+// a valid state with a numeric value of zero.
 func (nsIntDto *NumStrIntDto) NewNumStrIntDto() *NumStrIntDto {
 
-	newNumStrIntDto, _ := new(numStrIntDtoUtil040).newEmptyNumStrIntDto()
+	newNumStrIntDto, _ := new(numStrIntDtoUtil040).newZeroNumStrIntDto()
 
 	return newNumStrIntDto
 }
@@ -1505,12 +1472,12 @@ func (nsIntDto *NumStrIntDto) SetInvalid() error {
 
 	defer nsIntDto.mu.Unlock()
 
-	err := new(numStrIntDtoUtil030).setInvalid(nsIntDto)
+	err := new(numStrIntDtoUtil060).setEmptyAndInvalid(nsIntDto)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil030",
-			"setInvalid()",
+			"numStrIntDtoUtil060",
+			"setEmptyAndInvalid()",
 			"", "",
 			err)
 	}

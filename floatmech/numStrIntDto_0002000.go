@@ -1,6 +1,8 @@
 package floatmech
 
 import (
+	"errors"
+
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
@@ -15,8 +17,8 @@ type numStrIntDtoUtil020 struct{}
 // On success, the input object's member variables are refreshed and
 // the 'isValid' flag is set to 'true'.  If validation fails, the
 // input object is reset to an invalid state via the
-// numStrIntDtoUtil030.setInvalid() utility method and an error is
-// returned.
+// numStrIntDtoUtil060.setEmptyAndInvalid() utility method and an
+// error is returned.
 //
 // The method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.
@@ -65,40 +67,52 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 		nsiDto.thousandsSeparatorRunes[0] = ','
 	}
 
-	if nsiDto.intDigitsAbsValueRunes == nil {
-		// nsiDto.intDigitsAbsValueRunes was never
-		// initialized
-		if nsiDto.intDigitsAbsValueRunes == nil {
-			nsiDto.intDigitsAbsValueRunes = make([]rune, 0)
-		}
+	var isiDtoIsInvalid bool
+	var invalidErrMsg string
 
-		_ = new(numStrIntDtoUtil030).setInvalid(nsiDto)
+	if nsiDto.intDigitsAbsValueRunes == nil || len(nsiDto.intDigitsAbsValueRunes) == 0 {
 
-		return false, errGenericCfg.GetErrorNativeToFunction(
+		invalidErrMsg = "intDigitsAbsValueRunes is uninitialized"
+
+		isiDtoIsInvalid = true
+
+	} else if nsiDto.isPopulated == false {
+
+		invalidErrMsg = "nsiDto.isPopulated = false"
+
+		isiDtoIsInvalid = true
+
+	} else if nsiDto.numType == nil || nsiDto.numType.IsNotValid() {
+
+		invalidErrMsg = "nsiDto.numType is invalid"
+
+		isiDtoIsInvalid = true
+
+	} else if nsiDto.numericSign == nil || !nsiDto.numericSign.IsValid() {
+
+		invalidErrMsg = "nsiDto.numericSign is invalid"
+
+		isiDtoIsInvalid = true
+
+	} else {
+		isiDtoIsInvalid = false
+	}
+
+	if isiDtoIsInvalid {
+
+		var err1 error
+
+		err1 = new(numStrIntDtoUtil060).setEmptyAndInvalid(nsiDto)
+
+		return false, errors.Join(errGenericCfg.GetErrorNativeToFunction(
 			"nsiDto.intDigitsAbsValueRunes",
 			"", "", "",
-			"nsiDto.intDigitsAbsValueRunes = nil",
-			"Error: NumStrIntDto object is uninitialized.\n"+
-				"nsiDto.intDigitsAbsValueRunes rune array is nil")
+			invalidErrMsg,
+			"Error: NumStrIntDto object is judged 'invalid'.\n"+
+				"nsiDto has been set to Empty and Invalid"), err1)
 	}
 
 	lenIntDigits := len(nsiDto.intDigitsAbsValueRunes)
-
-	if lenIntDigits == 0 {
-
-		err := new(numStrIntDtoUtil060).setEmptyAndValid(nsiDto)
-
-		if err != nil {
-			return false, errGenericCfg.GetErrorFromFunctionCall(
-				"numStrIntDtoUtil060",
-				"setEmptyAndValid",
-				"",
-				"",
-				err)
-		}
-
-		return true, err
-	}
 
 	nsiDto.isValid = false
 	nsiDto.isPopulated = true
@@ -106,17 +120,7 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 	nsiDto.valueIsPlusOne = false
 	nsiDto.valueIsMinusOne = false
 
-	if nsiDto.numType == nil {
-		nsiDto.numType = new(NumericValueType).NewNumericValueType()
-	}
-
 	nsiDto.numType.SetInteger()
-
-	if nsiDto.numericSign == nil {
-		nsiDto.numericSign = new(NumericSignType).NewNumericSignType()
-	}
-
-	nsiDto.numericSign.SetInvalid()
 
 	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '0' {
 		nsiDto.valueIsZero = true
@@ -139,18 +143,15 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 
 		if nsiDto.numericSign.IsNegative() {
 			nsiDto.valueIsMinusOne = true
+			nsiDto.valueIsPlusOne = false
+
 		} else {
 			nsiDto.valueIsPlusOne = true
+			nsiDto.valueIsMinusOne = false
 		}
 	}
 
-	if !nsiDto.numericSign.IsNegative() {
-		nsiDto.numericSign.SetPositive()
-	}
-
 	nsiDto.isValid = true
-
-	nsiDto.numType.SetInteger()
 
 	return true, nil
 }

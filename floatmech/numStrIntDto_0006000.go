@@ -4,18 +4,21 @@ import ePref "github.com/MikeAustin71/errpref/v2"
 
 type numStrIntDtoUtil060 struct{}
 
-// setEmptyAndValid receives an instance of NumStrIntDto and sets all
-// the internal values to their default or zero settings.
+// setEmptyAndInvalid receives an instance of NumStrIntDto and sets
+// all the internal values to their default or zero settings.
 //
 // Note that when returned, input parameter nsIntDto.isValid is set
-// to 'true'.
+// to 'false'.
 //
 // Input Parameters
 // ----------------
 //
 // nsIntDto *NumStrIntDto
-// Pointer to an instance of NumStrIntDto. Upon method completion
-func (nsiDU060 *numStrIntDtoUtil060) setEmptyAndValid(nsIntDto *NumStrIntDto) error {
+// Pointer to an instance of NumStrIntDto. Upon method completion,
+// this instance of NumStrIntDto is set to an empty and invalid state.
+// The internal rune array, nsIntDto.intDigitsAbsValueRunes, will be
+// set to a zero length run array.
+func (nsiDU060 *numStrIntDtoUtil060) setEmptyAndInvalid(nsIntDto *NumStrIntDto) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0006000.go",
