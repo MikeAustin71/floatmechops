@@ -22,12 +22,73 @@ const (
 type DecimalFloat struct {
 	mu                     sync.Mutex
 	val                    *big.Float
+	isValid                bool
 	targetFractionalDigits uint
 	prec                   uint
 	mode                   big.RoundingMode
 }
 
-// Clone returns a newly created *DecimalFloat object which is an
+// CloneNoError returns a newly created *DecimalFloat object which is
+// an exact clone of the host DecimalFloat object. This method
+// differs from method CloneOnError() in that this method does not
+// return an error.
+//
+// If errors are encountered, this method returns an invalid clone. A
+// cloned instance of Decimal Float in an invalid state will return
+// 'false' when evaluated by methods IsValidNoError() and
+// IsValidOnError().
+//
+// The clone's 'val' is a deep copy of the host's 'big.Float',
+// created under the host's mutex so concurrent readers and writers
+// of the host never observe a partially-copied value. The returned
+// clone is a brand-new object owned exclusively by the caller and is
+// not locked.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// *DecimalFloat
+// Pointer to a newly created DecimalFloat object containing
+// duplicate member variable values to those in the host DecimalFloat
+// object.
+//
+// Note: If errors were encountered during processing, this
+// DecimalFloat object will be returned in an invalid state.
+func (df *DecimalFloat) CloneNoError() *DecimalFloat {
+
+	invalidDecFloat := &DecimalFloat{}
+
+	err := new(decimalFloatUtil080).setInvalidDecFloat(invalidDecFloat)
+
+	if err != nil {
+		return &DecimalFloat{}
+	}
+
+	if df == nil {
+		return invalidDecFloat
+	}
+
+	df.mu.Lock()
+
+	defer df.mu.Unlock()
+
+	cloned := new(DecimalFloat)
+
+	err = new(decimalFloatUtil060).cloneInto(df, cloned)
+
+	if err != nil {
+		return invalidDecFloat
+	}
+
+	return cloned
+}
+
+// CloneOnError returns a newly created *DecimalFloat object which is an
 // exact clone of the host DecimalFloat object.
 //
 // The clone's 'val' is a deep copy of the host's 'big.Float',
@@ -50,7 +111,10 @@ type DecimalFloat struct {
 // DecimalFloat object.
 //
 // error
-func (df *DecimalFloat) Clone() (*DecimalFloat, error) {
+// If errors are encountered during the cloning process, this
+// returned error object contains an appropriate error message.
+// Otherwise, this return parameter is set to 'nil'.
+func (df *DecimalFloat) CloneOnError() (*DecimalFloat, error) {
 
 	// NewErrorGenericConfig()
 	//
@@ -94,24 +158,28 @@ func (df *DecimalFloat) Clone() (*DecimalFloat, error) {
 
 	cloned := new(DecimalFloat)
 
-	if df.val == nil {
+	err := new(decimalFloatUtil060).cloneInto(df, cloned)
 
-		return cloned, errGenericCfg.GetErrorInputParameterNilPointer(
-			"df.val == nil",
-			"",
-			"",
-			"",
-			"host member variable 'val' is a nil pointer",
-			"Error: host 'df' member variable 'val' is a nil pointer")
+	if err != nil {
+
+		// GetErrorFromFunctionCall()
+		//
+		// func (egc *ErrorGenericFactory) GetErrorFromFunctionCall(
+		//    calledFunctionType string,
+		//    calledFunction string,
+		//    errorContext string,
+		//    errorMessage string,
+		//    returnedCalledFunctionError error) error
+		//
+		// Adds error context to errors returned by other
+		// Functions.
+		return new(DecimalFloat), errGenericCfg.GetErrorFromFunctionCall(
+			"decimalFloatUtil060",
+			"cloneInto(df, cloned)",
+			"Copy df (a.k.a. 'source) -> cloned (a.k.a. 'destination')",
+			"Copy operation failed",
+			err)
 	}
-
-	cloned.val = new(big.Float).SetPrec(df.prec).SetMode(df.val.Mode()).Set(df.val)
-
-	cloned.targetFractionalDigits = df.targetFractionalDigits
-
-	cloned.prec = df.prec
-
-	cloned.mode = df.mode
 
 	return cloned, nil
 }
@@ -177,6 +245,16 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 
 	if copySource == nil {
 
+		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
+		//    parameter string,
+		//    path string,
+		//    fileName string,
+		//    url string,
+		//    errorContext string,
+		//    errorMessage string) error
+		//
+		// Formats error message and error context for when nil pointers
+		// are passed as Function input parameters.
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"copySource == nil",
 			"",
@@ -186,49 +264,32 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 			"Error: Input parameter 'copySource' is a nil pointer")
 	}
 
-	if copySource == df {
-
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"copySource == df",
-			"",
-			"",
-			"",
-			"Self-copy is not permitted",
-			"Error: 'copySource' and host 'df' are the same pointer; self-copy would deadlock")
-	}
-
 	copySource.mu.Lock()
 
-	if copySource.val == nil {
+	defer copySource.mu.Unlock()
 
-		copySource.mu.Unlock()
+	err := new(decimalFloatUtil060).cloneInto(copySource, df)
 
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"copySource.val == nil",
-			"",
-			"",
-			"",
-			"copySource member variable 'val' is a nil pointer",
-			"Error: Input parameter 'copySource' member variable 'val' is a nil pointer")
+	if err != nil {
+
+		// GetErrorFromFunctionCall()
+		//
+		// func (egc *ErrorGenericFactory) GetErrorFromFunctionCall(
+		//    calledFunctionType string,
+		//    calledFunction string,
+		//    errorContext string,
+		//    errorMessage string,
+		//    returnedCalledFunctionError error) error
+		//
+		// Adds error context to errors returned by other
+		// Functions.
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"decimalFloatUtil060",
+			"cloneInto(copySource, df)",
+			"Copy copySource -> df (a.k.a. Copy Destination)",
+			"Copy operation failed",
+			err)
 	}
-
-	srcVal := new(big.Float).SetPrec(copySource.prec).SetMode(copySource.val.Mode()).Set(copySource.val)
-
-	srcFracDigits := copySource.targetFractionalDigits
-
-	srcPrec := copySource.prec
-
-	srcMode := copySource.mode
-
-	copySource.mu.Unlock()
-
-	df.val = srcVal
-
-	df.targetFractionalDigits = srcFracDigits
-
-	df.prec = srcPrec
-
-	df.mode = srcMode
 
 	return nil
 }
@@ -291,17 +352,6 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 
 	defer df.mu.Unlock()
 
-	if df.val == nil {
-
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"df.val == nil",
-			"",
-			"",
-			"",
-			"host member variable 'val' is a nil pointer",
-			"Error: host 'df' member variable 'val' is a nil pointer.\n'host' is invalid")
-	}
-
 	if copyDestination == nil {
 
 		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
@@ -325,21 +375,47 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 
 	copyDestination.mu.Lock()
 
-	copyDestination.val = new(big.Float).SetPrec(df.val.Prec()).SetMode(df.val.Mode()).Set(df.val)
+	defer copyDestination.mu.Unlock()
 
-	copyDestination.targetFractionalDigits = df.targetFractionalDigits
+	err := new(decimalFloatUtil060).cloneInto(df, copyDestination)
 
-	copyDestination.prec = df.prec
+	if err != nil {
 
-	copyDestination.mode = df.mode
-
-	copyDestination.mu.Unlock()
+		// GetErrorFromFunctionCall()
+		//
+		// func (egc *ErrorGenericFactory) GetErrorFromFunctionCall(
+		//    calledFunctionType string,
+		//    calledFunction string,
+		//    errorContext string,
+		//    errorMessage string,
+		//    returnedCalledFunctionError error) error
+		//
+		// Adds error context to errors returned by other
+		// Functions.
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"decimalFloatUtil060",
+			"cloneInto(df, copyDestination)",
+			"Copy df (a.k.a. 'source) -> copyDestination",
+			"Copy operation failed",
+			err)
+	}
 
 	return nil
 }
 
-// IsValid reports whether the host DecimalFloat object is valid
-// by checking that its 'val' member variable is not a nil pointer.
+// IsValidNoError reports whether the host DecimalFloat object is in
+// a valid state.
+//
+// If the host DecimalFloat object evaluates as 'valid', it is:
+// (1) Properly initialized
+// (2) Contains a valid floating point value
+// (3) Contains a floating point value which is NOT equal to plus
+//
+//	or minus infinity.
+//
+// (4) Contains valid values for 'targetFractionalDigits', precision
+//
+//	and rounding 'mode'.
 //
 // Input Parameters
 // ----------------
@@ -350,9 +426,8 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 // -----------------
 //
 // bool
-// True when the host 'val' member variable is not a nil pointer,
-// false otherwise.
-func (df *DecimalFloat) IsValid() bool {
+// Returns 'true' when the host Decimal Float object is in a valid state.
+func (df *DecimalFloat) IsValidNoError() bool {
 
 	if df == nil {
 		return false
@@ -362,7 +437,93 @@ func (df *DecimalFloat) IsValid() bool {
 
 	defer df.mu.Unlock()
 
-	return df.val != nil
+	isValid, err := new(decimalFloatUtil070).isValidOnErrorDecimalFloat(
+		df)
+
+	if err != nil || !isValid {
+		return false
+	}
+
+	return true
+}
+
+// IsValidOnError reports whether the host DecimalFloat object is in
+// a valid state. This method differs from method IsValidNoError() in
+// that this method returns a boolean value of 'false' plus an error
+// identifying the defect which triggered the invalid status.
+//
+// If the host DecimalFloat object evaluates as 'valid', it is:
+// (1) Properly initialized
+// (2) Contains a valid floating point value
+// (3) Contains a floating point value which is NOT equal to plus
+//
+//	or minus infinity.
+//
+// (4) Contains valid values for 'targetFractionalDigits', precision
+//
+//	and rounding 'mode'.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// bool
+// Returns 'true' when the host Decimal Float object is in a valid state.
+//
+// error
+// If the host Decimal Float object evaluates as 'invalid', an error
+// message is returned identifying the underlying defect.
+//
+// Otherwise, if the host Decimal Float object evaluates as 'valid',
+// this return parameter is set to 'nil'.
+func (df *DecimalFloat) IsValidOnError() (bool, error) {
+
+	// NewErrorGenericConfig()
+	//
+	// func (egc *ErrorGenericFactory) NewErrorGenericConfig(
+	//    sourceFile string,
+	//    parentType string,
+	//    thisFunction string) *ErrorGenericFactory
+	//
+	// Add identification information for this function
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"decimalFloat_0001000.go",
+		"DecimalFloat",
+		"NewFromFloatNumStr()")
+
+	if df == nil {
+
+		// GetErrorInputParameterNilPointer()
+		//
+		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
+		//    parameter string,
+		//    path string,
+		//    fileName string,
+		//    url string,
+		//    errorContext string,
+		//    errorMessage string) error
+		//
+		// Formats error message and error context for when nil pointers
+		// are passed as Function input parameters.
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"df == nil",
+			"",
+			"",
+			"",
+			"Invalid Pointer Receiver",
+			"Error: Pointer Receiver 'd' is a nil pointer")
+	}
+
+	df.mu.Lock()
+
+	defer df.mu.Unlock()
+
+	return new(decimalFloatUtil070).isValidOnErrorDecimalFloat(
+		df)
 }
 
 // NewFromFloatNumStr constructs an immutable DecimalFloat object
@@ -880,6 +1041,10 @@ func (df *DecimalFloat) String() string {
 
 	if df.val == nil {
 		return "0"
+	}
+
+	if !df.isValid {
+		return "INVALID"
 	}
 
 	if df.val.IsInf() {

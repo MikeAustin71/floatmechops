@@ -163,5 +163,7 @@ func (df5 *decimalFloatUtil050) getDecFloatFromNumStrDto(
 			"Error: Decimal Float precision conversion failed!")
 	}
 
+	decFloat.isValid = true
+
 	return decFloat, nil
 }
