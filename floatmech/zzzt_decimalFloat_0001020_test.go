@@ -23,7 +23,7 @@ func TestDecimalFloat_CopyIn_00010(t *testing.T) {
 		return
 	}
 
-	if !host.IsValid() {
+	if !host.IsValidNoError() {
 		t.Errorf("host.CopyIn(src) left host invalid (val is nil)")
 
 		return
@@ -82,7 +82,7 @@ func TestDecimalFloat_CopyIn_00020(t *testing.T) {
 		return
 	}
 
-	if host.IsValid() {
+	if host.IsValidNoError() {
 		t.Errorf("host.CopyIn(nil source) left host valid; expected host unchanged (val == nil)")
 
 		return
@@ -105,7 +105,7 @@ func TestDecimalFloat_CopyIn_00030(t *testing.T) {
 		return
 	}
 
-	if host.IsValid() {
+	if host.IsValidNoError() {
 		t.Errorf("host.CopyIn(source with nil val) left host valid; expected host unchanged (val == nil)")
 
 		return
@@ -238,7 +238,7 @@ func TestDecimalFloat_CopyIn_00060(t *testing.T) {
 	return
 }
 
-func TestDecimalFloat_Clone_00010(t *testing.T) {
+func TestDecimalFloat_CloneOnError_00010(t *testing.T) {
 
 	src, err := new(DecimalFloat).NewFromFloatNumStr("62.7957", 8, big.ToNearestAway)
 	if err != nil {
@@ -247,14 +247,14 @@ func TestDecimalFloat_Clone_00010(t *testing.T) {
 		return
 	}
 
-	clone, err := src.Clone()
+	clone, err := src.CloneOnError()
 	if err != nil {
 		t.Errorf("src.Clone() failed: %s", err.Error())
 
 		return
 	}
 
-	if !clone.IsValid() {
+	if !clone.IsValidNoError() {
 		t.Errorf("src.Clone() returned an invalid DecimalFloat (val is nil)")
 
 		return
@@ -299,11 +299,11 @@ func TestDecimalFloat_Clone_00010(t *testing.T) {
 	return
 }
 
-func TestDecimalFloat_Clone_00020(t *testing.T) {
+func TestDecimalFloat_CloneOnError_00020(t *testing.T) {
 
 	var src *DecimalFloat
 
-	clone, err := src.Clone()
+	clone, err := src.CloneOnError()
 
 	if err == nil {
 		t.Errorf("(*DecimalFloat)(nil).Clone() returned a nil error; expected non-nil")
@@ -317,7 +317,7 @@ func TestDecimalFloat_Clone_00020(t *testing.T) {
 		return
 	}
 
-	if clone.IsValid() {
+	if clone.IsValidNoError() {
 		t.Errorf("(*DecimalFloat)(nil).Clone() returned a valid DecimalFloat; expected invalid (val == nil)")
 
 		return
@@ -326,11 +326,11 @@ func TestDecimalFloat_Clone_00020(t *testing.T) {
 	return
 }
 
-func TestDecimalFloat_Clone_00030(t *testing.T) {
+func TestDecimalFloat_CloneOnError_00030(t *testing.T) {
 
 	invalidSource := &DecimalFloat{}
 
-	clone, err := invalidSource.Clone()
+	clone, err := invalidSource.CloneOnError()
 
 	if err == nil {
 		t.Errorf("(*DecimalFloat)(val==nil).Clone() returned a nil error; expected non-nil")
@@ -344,7 +344,7 @@ func TestDecimalFloat_Clone_00030(t *testing.T) {
 		return
 	}
 
-	if clone.IsValid() {
+	if clone.IsValidNoError() {
 		t.Errorf("(*DecimalFloat)(val==nil).Clone() returned a valid DecimalFloat; expected invalid (val == nil)")
 
 		return
@@ -353,7 +353,7 @@ func TestDecimalFloat_Clone_00030(t *testing.T) {
 	return
 }
 
-func TestDecimalFloat_Clone_00040(t *testing.T) {
+func TestDecimalFloat_CloneOnError_00040(t *testing.T) {
 
 	src, err := new(DecimalFloat).NewFromFloatNumStr("62.7957", 8, big.ToNearestAway)
 	if err != nil {
@@ -362,7 +362,7 @@ func TestDecimalFloat_Clone_00040(t *testing.T) {
 		return
 	}
 
-	clone, err := src.Clone()
+	clone, err := src.CloneOnError()
 	if err != nil {
 		t.Errorf("src.Clone() failed: %s", err.Error())
 
@@ -412,7 +412,7 @@ func TestDecimalFloat_Clone_00040(t *testing.T) {
 	return
 }
 
-func TestDecimalFloat_Clone_00050(t *testing.T) {
+func TestDecimalFloat_CloneOnError_00050(t *testing.T) {
 
 	src, err := new(DecimalFloat).NewFromFloatNumStr("-1234.56789", 8, big.ToNearestEven)
 	if err != nil {
@@ -421,7 +421,7 @@ func TestDecimalFloat_Clone_00050(t *testing.T) {
 		return
 	}
 
-	clone, err := src.Clone()
+	clone, err := src.CloneOnError()
 	if err != nil {
 		t.Errorf("src.Clone() failed: %s", err.Error())
 
@@ -467,7 +467,7 @@ func TestDecimalFloat_Clone_00050(t *testing.T) {
 	return
 }
 
-func TestDecimalFloat_Clone_00060(t *testing.T) {
+func TestDecimalFloat_CloneOnError_00060(t *testing.T) {
 
 	src, err := new(DecimalFloat).NewFromFloatNumStr("0.00000001", 8, big.ToNearestAway)
 	if err != nil {
@@ -476,14 +476,14 @@ func TestDecimalFloat_Clone_00060(t *testing.T) {
 		return
 	}
 
-	clone, err := src.Clone()
+	clone, err := src.CloneOnError()
 	if err != nil {
 		t.Errorf("src.Clone() failed: %s", err.Error())
 
 		return
 	}
 
-	if !clone.IsValid() {
+	if !clone.IsValidNoError() {
 		t.Errorf("src.Clone() returned an invalid DecimalFloat (val is nil)")
 
 		return
@@ -501,7 +501,7 @@ func TestDecimalFloat_Clone_00060(t *testing.T) {
 	return
 }
 
-func TestDecimalFloat_Clone_00070(t *testing.T) {
+func TestDecimalFloat_CloneOnError_00070(t *testing.T) {
 
 	src, err := new(DecimalFloat).NewFromFloatNumStr("7.25", 4, big.ToNearestAway)
 	if err != nil {
@@ -510,14 +510,14 @@ func TestDecimalFloat_Clone_00070(t *testing.T) {
 		return
 	}
 
-	clone1, err := src.Clone()
+	clone1, err := src.CloneOnError()
 	if err != nil {
 		t.Errorf("src.Clone() (1st) failed: %s", err.Error())
 
 		return
 	}
 
-	clone2, err := src.Clone()
+	clone2, err := src.CloneOnError()
 	if err != nil {
 		t.Errorf("src.Clone() (2nd) failed: %s", err.Error())
 
@@ -561,7 +561,7 @@ func TestDecimalFloat_Clone_00070(t *testing.T) {
 	return
 }
 
-func TestDecimalFloat_Clone_00080(t *testing.T) {
+func TestDecimalFloat_CloneOnError_00080(t *testing.T) {
 
 	src, err := new(DecimalFloat).NewFromFloatNumStr("99.99999999", 8, big.ToNearestEven)
 	if err != nil {
@@ -570,7 +570,7 @@ func TestDecimalFloat_Clone_00080(t *testing.T) {
 		return
 	}
 
-	clone, err := src.Clone()
+	clone, err := src.CloneOnError()
 	if err != nil {
 		t.Errorf("src.Clone() failed: %s", err.Error())
 

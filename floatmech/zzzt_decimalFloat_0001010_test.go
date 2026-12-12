@@ -34,7 +34,7 @@ func TestDecimalFloat_NewFromFloatNumStr_00010(t *testing.T) {
 		return
 	}
 
-	if !decimalFloat.IsValid() {
+	if !decimalFloat.IsValidNoError() {
 		t.Errorf("df.NewFromFloatNumStr() returned an invalid Decimal (val is nil)")
 
 		return

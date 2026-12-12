@@ -1,4 +1,4 @@
-# Running Tests mathopsgo
+# Running Tests: floatmech
 
 Open a command prompt in this directory (*strmech*) and run the
 following commands.
