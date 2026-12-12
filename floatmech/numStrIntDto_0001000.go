@@ -396,7 +396,9 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingMinusSign() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
@@ -406,7 +408,13 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingMinusSign() (bool, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	return nsIntDto.hasLeadingMinusSign, nil
 }
@@ -455,7 +463,9 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingPlusSign() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
@@ -465,7 +475,13 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingPlusSign() (bool, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	return nsIntDto.hasLeadingPlusSign, nil
 }
@@ -514,7 +530,9 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingParenSign() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
@@ -524,7 +542,13 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingParenSign() (bool, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	return nsIntDto.hasLeadingParenSign, nil
 }
@@ -574,7 +598,9 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingTrailingParenSigns() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
@@ -584,7 +610,13 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingTrailingParenSigns() (bool, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	if nsIntDto.hasLeadingParenSign && nsIntDto.hasTrailingParenSign {
 		return true, nil
@@ -637,7 +669,9 @@ func (nsIntDto *NumStrIntDto) GetHasTrailingParenSign() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
@@ -647,69 +681,15 @@ func (nsIntDto *NumStrIntDto) GetHasTrailingParenSign() (bool, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	return nsIntDto.hasTrailingParenSign, nil
-}
-
-// GetIntNumStrAbsValueStr returns the absolute value of the host
-// object's integer digits as a Go string.  The returned string
-// contains the character sequence stored in the host's
-// 'intDigitsAbsValueRunes' slice, converted via string().
-//
-// The method acquires the host mutex for the duration of the call
-// so concurrent readers and writers of the host never observe a
-// partially-updated state.  Before returning the member value, the
-// method re-validates the host object; if validation fails, an
-// error is returned.
-//
-// Input Parameters
-// ----------------
-//
-// # None
-//
-// Return Parameters
-// -----------------
-//
-// string
-// Returns the absolute value of the integer digits as a
-// string.  The returned string is a copy and is not aliased
-// to the host's internal rune slice.
-//
-// error
-// Returns 'nil' on success.  Returns a non-nil error if the
-// pointer receiver is nil or if the host object is invalid.
-func (nsIntDto *NumStrIntDto) GetIntNumStrAbsValueStr() (string, error) {
-
-	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"numStrIntDto_0001000.go",
-		"NumStrIntDto",
-		"GetIntNumStrAbsValue()")
-
-	if nsIntDto == nil {
-		return "", errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsIntDto", "", "", "",
-			"Invalid method pointer receiver",
-			"Error: Pointer receiver is 'nil'")
-	}
-
-	nsIntDto.mu.Lock()
-
-	defer nsIntDto.mu.Unlock()
-
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
-
-	if err != nil {
-		return "", errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil020",
-			"isValidNumStrIntDto()",
-			"", "",
-			err)
-	}
-
-	nsIntDto.isValid = isValid
-
-	return string(nsIntDto.intDigitsAbsValueRunes), nil
 }
 
 // GetIntNumRunesAbsValue returns the absolute value of the host
@@ -757,7 +737,9 @@ func (nsIntDto *NumStrIntDto) GetIntNumRunesAbsValue() ([]rune, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return make([]rune, 0), errGenericCfg.GetErrorFromFunctionCall(
@@ -767,7 +749,13 @@ func (nsIntDto *NumStrIntDto) GetIntNumRunesAbsValue() ([]rune, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return make([]rune, 0), errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	runes := make([]rune, len(nsIntDto.intDigitsAbsValueRunes))
 
@@ -776,6 +764,74 @@ func (nsIntDto *NumStrIntDto) GetIntNumRunesAbsValue() ([]rune, error) {
 	}
 
 	return runes, nil
+}
+
+// GetIntNumStrAbsValueStr returns the absolute value of the host
+// object's integer digits as a Go string.  The returned string
+// contains the character sequence stored in the host's
+// 'intDigitsAbsValueRunes' slice, converted via string().
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.  Before returning the member value, the
+// method re-validates the host object; if validation fails, an
+// error is returned.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// string
+// Returns the absolute value of the integer digits as a
+// string.  The returned string is a copy and is not aliased
+// to the host's internal rune slice.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil or if the host object is invalid.
+func (nsIntDto *NumStrIntDto) GetIntNumStrAbsValueStr() (string, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrIntDto_0001000.go",
+		"NumStrIntDto",
+		"GetIntNumStrAbsValue()")
+
+	if nsIntDto == nil {
+		return "", errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsIntDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+
+	if err != nil {
+		return "", errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil020",
+			"isValidNumStrIntDto()",
+			"", "",
+			err)
+	}
+
+	if !nsIntDto.isValid {
+		return "", errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
+
+	return string(nsIntDto.intDigitsAbsValueRunes), nil
 }
 
 // GetIsNegativeValue returns 'true' if the integer numeric string
@@ -821,7 +877,9 @@ func (nsIntDto *NumStrIntDto) GetIsNegativeValue() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
@@ -831,13 +889,85 @@ func (nsIntDto *NumStrIntDto) GetIsNegativeValue() (bool, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	if nsIntDto.numericSign.IsNegative() {
 		return true, nil
 	}
 
 	return false, nil
+}
+
+// GetIsPopulated returns the value of the host object's
+// 'isPopulated' member variable, which indicates whether the host
+// NumStrIntDto object is populated with valid values.
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.  Before returning the member value, the
+// method re-validates the host object; if validation fails, an
+// error is returned.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// bool
+// Returns 'true' if the host object is populated with valid
+// values; otherwise 'false'.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil or if the host object is invalid.
+func (nsIntDto *NumStrIntDto) GetIsPopulated() (bool, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrIntDto_0001000.go",
+		"NumStrIntDto",
+		"GetIsPopulated()")
+
+	if nsIntDto == nil {
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsIntDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil020",
+			"isValidNumStrIntDto()",
+			"", "",
+			err)
+	}
+
+	if !nsIntDto.isValid {
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
+
+	return nsIntDto.isPopulated, nil
 }
 
 // GetIsPositiveValue returns 'true' if the integer numeric string
@@ -883,7 +1013,9 @@ func (nsIntDto *NumStrIntDto) GetIsPositiveValue() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
@@ -893,7 +1025,13 @@ func (nsIntDto *NumStrIntDto) GetIsPositiveValue() (bool, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	if nsIntDto.numericSign.IsPositive() {
 		return true, nil
@@ -950,7 +1088,9 @@ func (nsIntDto *NumStrIntDto) GetNumericSignType() (*NumericSignType, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return invalidNumSignType, errGenericCfg.GetErrorFromFunctionCall(
@@ -960,7 +1100,13 @@ func (nsIntDto *NumStrIntDto) GetNumericSignType() (*NumericSignType, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return invalidNumSignType, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	return nsIntDto.numericSign, nil
 }
@@ -1010,7 +1156,9 @@ func (nsIntDto *NumStrIntDto) GetSignedNumStr() (string, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return "", errGenericCfg.GetErrorFromFunctionCall(
@@ -1020,7 +1168,13 @@ func (nsIntDto *NumStrIntDto) GetSignedNumStr() (string, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return "", errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	signedNumStr := string(nsIntDto.intDigitsAbsValueRunes)
 
@@ -1076,7 +1230,9 @@ func (nsIntDto *NumStrIntDto) GetThousandsSeparatorStr() (string, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return "", errGenericCfg.GetErrorFromFunctionCall(
@@ -1086,7 +1242,13 @@ func (nsIntDto *NumStrIntDto) GetThousandsSeparatorStr() (string, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return "", errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	return string(nsIntDto.thousandsSeparatorRunes), nil
 }
@@ -1137,7 +1299,9 @@ func (nsIntDto *NumStrIntDto) GetThousandsSeparatorRunes() ([]rune, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return make([]rune, 0), errGenericCfg.GetErrorFromFunctionCall(
@@ -1147,7 +1311,13 @@ func (nsIntDto *NumStrIntDto) GetThousandsSeparatorRunes() ([]rune, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return make([]rune, 0), errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	runes := make([]rune, len(nsIntDto.thousandsSeparatorRunes))
 
@@ -1202,7 +1372,9 @@ func (nsIntDto *NumStrIntDto) GetValueIsMinusOne() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
@@ -1212,7 +1384,13 @@ func (nsIntDto *NumStrIntDto) GetValueIsMinusOne() (bool, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	return nsIntDto.valueIsMinusOne, nil
 }
@@ -1261,7 +1439,9 @@ func (nsIntDto *NumStrIntDto) GetValueIsPlusOne() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
@@ -1271,7 +1451,13 @@ func (nsIntDto *NumStrIntDto) GetValueIsPlusOne() (bool, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	return nsIntDto.valueIsPlusOne, nil
 }
@@ -1320,7 +1506,9 @@ func (nsIntDto *NumStrIntDto) GetValueIsZero() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
@@ -1330,7 +1518,13 @@ func (nsIntDto *NumStrIntDto) GetValueIsZero() (bool, error) {
 			err)
 	}
 
-	nsIntDto.isValid = isValid
+	if !nsIntDto.isValid {
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsIntDto.isValid= false",
+			"", "", "",
+			"numStrIntDtoUtil020.isValidNumStrIntDto() returned 'false'",
+			"The current NumStrDto instance is invalid.")
+	}
 
 	return nsIntDto.valueIsZero, nil
 }
@@ -1376,7 +1570,9 @@ func (nsIntDto *NumStrIntDto) IsValid() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+	var err error
+
+	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
@@ -1385,8 +1581,6 @@ func (nsIntDto *NumStrIntDto) IsValid() (bool, error) {
 			"", "",
 			err)
 	}
-
-	nsIntDto.isValid = isValid
 
 	return nsIntDto.isValid, nil
 }
