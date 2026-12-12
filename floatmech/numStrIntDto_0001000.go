@@ -10,21 +10,22 @@ import (
 // a number string, including the absolute value digit characters,
 // the numeric sign, and any thousands separator characters.
 type NumStrIntDto struct {
-	mu                      sync.Mutex
-	isValid                 bool
-	isPopulated             bool // Opposite of isEmpty
-	numType                 *NumericValueType
-	numericSign             *NumericSignType
-	numIntegerDigits        uint
-	intDigitsAbsValueRunes  []rune
-	thousandsSeparatorRunes []rune
-	valueIsZero             bool
-	valueIsPlusOne          bool
-	valueIsMinusOne         bool
-	hasLeadingMinusSign     bool
-	hasLeadingParenSign     bool
-	hasTrailingParenSign    bool
-	hasLeadingPlusSign      bool
+	mu                           sync.Mutex
+	isValid                      bool
+	isPopulated                  bool // Opposite of isEmpty
+	numType                      *NumericValueType
+	numericSign                  *NumericSignType
+	numIntegerDigits             uint
+	intDigitsAbsValueRunes       []rune
+	thousandsSeparatorRunes      []rune
+	valueIsZero                  bool
+	valueIsPlusOne               bool
+	valueIsMinusOne              bool
+	hasLeadingMinusSign          bool
+	hasLeadingParenSign          bool
+	hasTrailingParenSign         bool
+	hasLeadingTrailingParenSigns bool
+	hasLeadingPlusSign           bool
 }
 
 // CloneNoError returns a newly created *NumStrIntDto object which is
@@ -82,6 +83,69 @@ func (nsIntDto *NumStrIntDto) CloneNoError() *NumStrIntDto {
 	}
 
 	return newNumStrIntDto
+}
+
+func (nsIntDto *NumStrIntDto) CloneOnError() (*NumStrIntDto, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrIntDto_0001000.go",
+		"NumStrIntDto",
+		"CloneOnError()")
+
+	invalidNumStrIntDto := new(NumStrIntDto)
+
+	err := new(numStrIntDtoUtil060).setEmptyAndInvalid(invalidNumStrIntDto)
+
+	if err != nil {
+		return &NumStrIntDto{}, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil060",
+			"setEmptyAndInvalid(invalidNumStrIntDto)",
+			"",
+			"",
+			err)
+	}
+
+	if nsIntDto == nil {
+
+		return &NumStrIntDto{}, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsIntDto",
+			"",
+			"",
+			"",
+			"Pointer receiver 'nsIntDto' is nil",
+			"Invalid Pointer Receiver")
+	}
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	newNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	isValid, err := new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
+
+	if !isValid {
+
+		return newNumStrIntDto, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil020",
+			"isValidNumStrIntDto(nsIntDto)",
+			"Host NumStrIntDto object is invalid",
+			"",
+			err)
+	}
+
+	err = new(numStrIntDtoUtil030).cloneInto(nsIntDto, newNumStrIntDto)
+
+	if err != nil {
+		return invalidNumStrIntDto, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil030",
+			"cloneInto()",
+			"",
+			"",
+			err)
+	}
+
+	return newNumStrIntDto, nil
 }
 
 // CopyIn receives an incoming 'NumStrIntDto' object
@@ -145,68 +209,18 @@ func (nsIntDto *NumStrIntDto) CopyIn(sourceNumStrIntDto *NumStrIntDto) error {
 			"Error: Input parameter 'sourceNumStrIntDto' is a nil pointer")
 	}
 
-	var err error
-
-	// Check Source is Valid
 	sourceNumStrIntDto.mu.Lock()
 
 	defer sourceNumStrIntDto.mu.Unlock()
 
-	_, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(sourceNumStrIntDto)
+	err := new(numStrIntDtoUtil030).cloneInto(sourceNumStrIntDto, nsIntDto)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil020",
-			"isValidNumStrIntDto()",
-			"", "",
-			err)
-	}
-
-	err = new(numStrIntDtoUtil060).setEmptyAndInvalid(nsIntDto)
-
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil060",
-			"setEmptyAndInvalid()",
-			"", "",
-			err)
-	}
-
-	sourceRuneArrayLen := len(sourceNumStrIntDto.intDigitsAbsValueRunes)
-
-	nsIntDto.isValid = sourceNumStrIntDto.isValid
-	nsIntDto.numType = sourceNumStrIntDto.numType.Clone()
-	nsIntDto.numericSign = sourceNumStrIntDto.numericSign.Clone()
-	nsIntDto.intDigitsAbsValueRunes = make([]rune, sourceRuneArrayLen)
-	nsIntDto.numIntegerDigits = 0
-
-	for i, char := range sourceNumStrIntDto.intDigitsAbsValueRunes {
-		nsIntDto.intDigitsAbsValueRunes[i] = char
-		nsIntDto.numIntegerDigits++
-	}
-
-	sourceRuneArrayLen = len(sourceNumStrIntDto.thousandsSeparatorRunes)
-	nsIntDto.thousandsSeparatorRunes = make([]rune, sourceRuneArrayLen)
-
-	for i, char := range sourceNumStrIntDto.thousandsSeparatorRunes {
-		nsIntDto.thousandsSeparatorRunes[i] = char
-	}
-
-	nsIntDto.valueIsZero = sourceNumStrIntDto.valueIsZero
-	nsIntDto.valueIsPlusOne = sourceNumStrIntDto.valueIsPlusOne
-	nsIntDto.valueIsMinusOne = sourceNumStrIntDto.valueIsMinusOne
-	nsIntDto.hasLeadingMinusSign = sourceNumStrIntDto.hasLeadingMinusSign
-	nsIntDto.hasLeadingParenSign = sourceNumStrIntDto.hasLeadingParenSign
-	nsIntDto.hasTrailingParenSign = sourceNumStrIntDto.hasTrailingParenSign
-	nsIntDto.hasLeadingPlusSign = sourceNumStrIntDto.hasLeadingPlusSign
-
-	_, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
-
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil020",
-			"isValidNumStrIntDto()",
-			"", "",
+			"numStrIntDtoUtil030",
+			"cloneInto()",
+			"",
+			"",
 			err)
 	}
 
@@ -272,67 +286,19 @@ func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) err
 			"Error: Input parameter 'destinationNumStrIntDto' is a nil pointer")
 	}
 
-	var err error
-
-	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(nsIntDto)
-
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil020",
-			"isValidNumStrIntDto()",
-			"", "",
-			err)
-	}
-
-	lenThousandsSeparator := len(nsIntDto.thousandsSeparatorRunes)
-
-	lenIntDigits := len(nsIntDto.intDigitsAbsValueRunes)
-
 	destinationNumStrIntDto.mu.Lock()
 
 	defer destinationNumStrIntDto.mu.Unlock()
 
-	err = new(numStrIntDtoUtil060).setEmptyAndInvalid(destinationNumStrIntDto)
+	err := new(numStrIntDtoUtil030).cloneInto(nsIntDto, destinationNumStrIntDto)
 
 	if err != nil {
+
 		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil060",
-			"setEmptyAndInvalid()",
-			"", "",
-			err)
-	}
-
-	destinationNumStrIntDto.isValid = nsIntDto.isValid
-	destinationNumStrIntDto.numType = nsIntDto.numType.Clone()
-	destinationNumStrIntDto.numericSign = nsIntDto.numericSign.Clone()
-	destinationNumStrIntDto.numIntegerDigits = uint(lenIntDigits)
-	destinationNumStrIntDto.intDigitsAbsValueRunes = make([]rune, lenIntDigits)
-
-	for i, char := range nsIntDto.intDigitsAbsValueRunes {
-		destinationNumStrIntDto.intDigitsAbsValueRunes[i] = char
-	}
-
-	destinationNumStrIntDto.thousandsSeparatorRunes = make([]rune, lenThousandsSeparator)
-
-	for i, char := range nsIntDto.thousandsSeparatorRunes {
-		destinationNumStrIntDto.thousandsSeparatorRunes[i] = char
-	}
-
-	destinationNumStrIntDto.valueIsZero = nsIntDto.valueIsZero
-	destinationNumStrIntDto.valueIsPlusOne = nsIntDto.valueIsPlusOne
-	destinationNumStrIntDto.valueIsMinusOne = nsIntDto.valueIsMinusOne
-	destinationNumStrIntDto.hasLeadingMinusSign = nsIntDto.hasLeadingMinusSign
-	destinationNumStrIntDto.hasLeadingParenSign = nsIntDto.hasLeadingParenSign
-	destinationNumStrIntDto.hasTrailingParenSign = nsIntDto.hasTrailingParenSign
-	destinationNumStrIntDto.hasLeadingPlusSign = nsIntDto.hasLeadingPlusSign
-
-	_, err = new(numStrIntDtoUtil020).isValidNumStrIntDto(destinationNumStrIntDto)
-
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil020",
-			"isValidNumStrIntDto()",
-			"", "",
+			"numStrIntDtoUtil030",
+			"cloneInto()",
+			"",
+			"",
 			err)
 	}
 

@@ -114,6 +114,8 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 
 	lenIntDigits := len(nsiDto.intDigitsAbsValueRunes)
 
+	nsiDto.numIntegerDigits = uint(lenIntDigits)
+
 	nsiDto.isValid = false
 	nsiDto.isPopulated = true
 	nsiDto.valueIsZero = false
@@ -122,14 +124,11 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 
 	nsiDto.numType.SetInteger()
 
-	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '0' {
-		nsiDto.valueIsZero = true
-		nsiDto.numericSign.SetPositive()
+	if nsiDto.hasLeadingParenSign && nsiDto.hasTrailingParenSign {
+		nsiDto.hasLeadingTrailingParenSigns = true
 	}
 
-	nsiDto.numIntegerDigits = uint(lenIntDigits)
-
-	if nsiDto.hasLeadingMinusSign || (nsiDto.hasLeadingParenSign && nsiDto.hasTrailingParenSign) {
+	if nsiDto.hasLeadingMinusSign || nsiDto.hasLeadingTrailingParenSigns {
 
 		if nsiDto.valueIsZero {
 			nsiDto.numericSign.SetPositive()
@@ -137,6 +136,11 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 			nsiDto.numericSign.SetNegative()
 		}
 
+	}
+
+	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '0' {
+		nsiDto.valueIsZero = true
+		nsiDto.numericSign.SetPositive()
 	}
 
 	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '1' {

@@ -93,13 +93,19 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 
 	inputRunes := []rune(pureIntDigitsStr)
 
+	foundZeroDigit := false
+
 	for _, char := range inputRunes {
 
 		if char == '0' {
 
+			foundZeroDigit = true
+
 			if numOfNonZeroDigits > 0 {
 
-				tempNumStrIntDto.intDigitsAbsValueRunes = append(nsIntDto.intDigitsAbsValueRunes, char)
+				tempNumStrIntDto.intDigitsAbsValueRunes = append(tempNumStrIntDto.intDigitsAbsValueRunes, char)
+
+				tempNumStrIntDto.isPopulated = true
 
 			}
 
@@ -112,6 +118,8 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 				append(tempNumStrIntDto.intDigitsAbsValueRunes, char)
 
 			numOfNonZeroDigits++
+
+			tempNumStrIntDto.isPopulated = true
 
 			tempNumStrIntDto.hasTrailingParenSign = false
 
@@ -171,7 +179,19 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 		}
 	} // End of 'for' loop
 
+	tempNumStrIntDto.numIntegerDigits = uint(len(tempNumStrIntDto.intDigitsAbsValueRunes))
+
+	if tempNumStrIntDto.numIntegerDigits == 0 && foundZeroDigit {
+
+		tempNumStrIntDto.intDigitsAbsValueRunes =
+			append(tempNumStrIntDto.intDigitsAbsValueRunes, '0')
+
+		tempNumStrIntDto.numIntegerDigits = uint(len(tempNumStrIntDto.intDigitsAbsValueRunes))
+	}
+
 	if len(tempNumStrIntDto.intDigitsAbsValueRunes) == 0 {
+
+		tempNumStrIntDto.numIntegerDigits = 0
 
 		err1 = errGenericCfg.GetErrorNativeToFunction(
 			fmt.Sprintf("pureIntDigitsStr = %s", pureIntDigitsStr),
@@ -182,7 +202,32 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 		return err1
 	}
 
-	tempNumStrIntDto.numIntegerDigits = uint(len(nsIntDto.intDigitsAbsValueRunes))
+	tempNumStrIntDto.isPopulated = true
+
+	tempNumStrIntDto.numType.SetInteger()
+
+	if tempNumStrIntDto.hasLeadingParenSign && tempNumStrIntDto.hasTrailingParenSign {
+		tempNumStrIntDto.hasLeadingTrailingParenSigns = true
+	}
+
+	if tempNumStrIntDto.hasLeadingPlusSign {
+
+		tempNumStrIntDto.numericSign.SetPositive()
+
+	} else if tempNumStrIntDto.hasLeadingTrailingParenSigns {
+
+		tempNumStrIntDto.numericSign.SetNegative()
+
+	} else if tempNumStrIntDto.hasLeadingMinusSign {
+
+		tempNumStrIntDto.numericSign.SetNegative()
+
+	} else {
+
+		tempNumStrIntDto.numericSign.SetPositive()
+	}
+
+	tempNumStrIntDto.isValid = true
 
 	tempNumStrIntDto.isValid, err1 = new(numStrIntDtoUtil020).isValidNumStrIntDto(tempNumStrIntDto)
 
@@ -192,6 +237,20 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 			"numStrIntDtoUtil020",
 			"isValidNumStrIntDto(tempNumStrIntDto)",
 			"The parsed number string was judged invalid",
+			"",
+			err1)
+
+		return err2
+	}
+
+	err1 = new(numStrIntDtoUtil030).cloneInto(tempNumStrIntDto, nsIntDto)
+
+	if err1 != nil {
+
+		err2 = errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil030",
+			"cloneInto(tempNumStrIntDto, nsIntDto)",
+			"",
 			"",
 			err1)
 

@@ -13,23 +13,23 @@ func TestNumStrIntDto_CloneNoError_00010(t *testing.T) {
 
 	cloneDto := nsIntDto.CloneNoError()
 
-	if cloneDto == nil {
-		t.Errorf("Clone() on nil receiver returned a nil pointer\n" +
-			"expected a newly initialized, non-nil *NumStrIntDto")
+	if cloneDto.isValid == true {
+		t.Errorf("Clone() on nil receiver returned an invalid 'cloneDto'.\n" +
+			"This 'cloneDto' is labeled 'valid'")
 		return
 	}
 
 	cloneIsValid, err := cloneDto.IsValid()
 
-	if err != nil {
+	if err == nil {
 		t.Errorf("IsValid() on clone of nil receiver should have\n"+
 			"returned error. It did NOT return the expected error.\n"+
 			"cloneIsValid= %v Error= nil", cloneIsValid)
 		return
 	}
 
-	if cloneIsValid == false {
-		t.Errorf("expected clone of nil receiver to be in valid state\n"+
+	if cloneIsValid == true {
+		t.Errorf("expected clone of nil receiver to be in an INVALID state\n"+
 			"got isValid = %v", cloneIsValid)
 		return
 	}
@@ -61,13 +61,13 @@ func TestNumStrIntDto_CloneNoError_00020(t *testing.T) {
 
 	if err != nil {
 		t.Errorf("IsValid() on clone of valid empty source NumStrIntDto\n"+
-			"should NOT have returned error. It did return the expected error.\n"+
+			"SHOULD NOT have returned error. It did return an unexpected error.\n"+
 			"cloneIsValid= %v Error= nil", cloneIsValid)
 		return
 	}
 
 	if !cloneIsValid {
-		t.Errorf("expected clone of empty NumStrIntDto to be valid\n"+
+		t.Errorf("expected clone of empty NumStrIntDto to be VALID.\n"+
 			"got isValid = %v", cloneIsValid)
 		return
 	}
@@ -355,6 +355,56 @@ func TestNumStrIntDto_CloneNoError_00060(t *testing.T) {
 		t.Errorf("expected clone to have leading plus sign\n"+
 			"got hasLeadingPlus = %v", cloneHasLeadingPlus)
 		return
+	}
+
+	return
+}
+
+func TestNumStrIntDto_CloneOnError_00010(t *testing.T) {
+
+	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	origNumericDigits := "12345"
+
+	err := sourceDto.SetPureIntDigits(origNumericDigits)
+
+	if err != nil {
+		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
+		return
+	}
+
+	isValid, err := sourceDto.IsValid()
+
+	if err != nil {
+		t.Errorf("IsValid() returned error\nError = %v", err)
+		return
+	}
+
+	if !isValid {
+		t.Errorf("IsValid() returned invalid value\n"+
+			"isValid = %v", isValid)
+		return
+	}
+
+	destination, err := sourceDto.CloneOnError()
+
+	if err != nil {
+		t.Errorf("CloneOnError() returned error\nError = %v", err)
+		return
+	}
+
+	isValid, err = destination.IsValid()
+
+	if err != nil {
+		t.Errorf("IsValid() returned error on destination.IsValid()\nError = %v", err)
+		return
+	}
+
+	destNumStr, err := destination.GetIntNumStrAbsValueStr()
+
+	if destNumStr != origNumericDigits {
+		t.Errorf("GetIntNumStrAbsValueStr() on clone returned\n"+
+			"expected = %s\nactual = %s", origNumericDigits, destNumStr)
 	}
 
 	return
