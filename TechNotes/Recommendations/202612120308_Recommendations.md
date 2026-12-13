@@ -1,4 +1,4 @@
-# Recommendations for Improvement
+# Recommendations for Improvement 2026-12-12 03:08-Hours Local Time
 ## NumStrIntDto Test Coverage and Error-Handling Conventions
 
 - **Date:** 2026-12-12
@@ -17,6 +17,8 @@
 ## 1. Document the `IsValid()` Error Contract
 
 ### 1.1 The Problem
+
+#### Problem Statement
 
 `NumStrIntDto.IsValid()` is documented as returning:
 
@@ -44,6 +46,50 @@ the error is non-nil.
 This ambiguity caused the three test failures observed during the
 assignment: tests written against the documented `(false, nil)` contract
 failed against the actual error-returning behavior.
+
+#### User Response 2026-12-12 20:48-Hours Local Time
+
+The documentation for `NumStrIntDto.IsValid()` has been updated. It now states:
+
+```
+// IsValid re-validates the host object and reports whether the
+// host NumStrIntDto object is currently in a valid state.
+//
+// IsValid re-validates the host object and reports whether the
+// host NumStrIntDto object is currently in a valid state.
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.  The host's 'isValid' member variable
+// is refreshed as a side effect of this call.
+//
+// Error Contract
+// --------------
+// When the host object is invalid, this method returns a non-nil
+// error AND the boolean value 'false'.  The error is the primary
+// signal of invalidity; the boolean is always 'false' whenever
+// the error is non-nil.  Callers must check the error first and
+// must not rely on the boolean alone to detect an invalid host.
+//
+// Input Parameters
+// ----------------
+//
+// # None
+//
+// Return Parameters
+// -----------------
+//
+// bool
+// Returns 'true' if the host object passes validation; otherwise
+// 'false'.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil or if the host object is invalid.
+func (nsIntDto *NumStrIntDto) IsValid() (bool, error)
+```
+
+
 
 ### 1.2 Where Should the Contract Be Documented?
 
@@ -106,7 +152,47 @@ priority:
    package floatmech
    ```
 
-3. **The skill documentation itself** (`go-coding-style-source-code-comments`
+
+
+- **2-a User Modifications**
+
+  ```go
+  // Package floatmech provides arbitrary-precision decimal,
+  // floating point, and numeric string data transfer objects.
+  //
+  // # Error Handling Conventions
+  //
+  // All public and private methods follow the project error-handling
+  // conventions defined in skill 'go-coding-style-error-handling' using
+  // configurations created via
+  // [errpref.ErrorGenericFactory.NewErrorGenericConfig]:
+  //
+  //   - Nil pointer receivers or arguments produce an
+  //     [errpref.ErrorInputParameterNilPointer] error via
+  //     [errpref.ErrorGenericFactory.GetErrorInputParameterNilPointer].
+  //   - Out-of-range input parameters produce an
+  //     [errpref.ErrorInputParameterOutOfRange] error via
+  //     [errpref.ErrorGenericFactory.GetErrorInputParameterOutOfRange].
+  //   - Subordinate function errors are wrapped in an
+  //     [errpref.ErrorFromFunctionCall] error via
+  //     [errpref.ErrorGenericFactory.GetErrorFromFunctionCall].
+  //   - Validation or internal logic failures produce either a wrapped
+  //     validator error or an [errpref.ErrorNativeToFunction] error via
+  //     [errpref.ErrorGenericFactory.GetErrorNativeToFunction],
+  //     depending on the method.
+  //
+  // Methods that return (value, error) pairs where the value is a
+  // bool or string return the zero value alongside the error.
+  package floatmech
+  
+  import _ "github.com/MikeAustin71/errpref/v2"
+  ```
+  
+  See new file `D:\GoProjects\MikeAustin71\floatmechops\floatmech\doc.go`
+
+
+
+1. **The skill documentation itself** (`go-coding-style-source-code-comments`
    / `go-coding-style-error-handling`). These skills define the comment
    structure used across the project. Adding an "Error Contract" section
    template to the skill would make the convention self-documenting for
