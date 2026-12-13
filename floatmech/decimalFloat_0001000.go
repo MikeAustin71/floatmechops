@@ -336,7 +336,7 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 		//    errorContext string,
 		//    errorMessage string) error
 		//
-		// Formats erorr message and error context for nil pointers
+		// Formats error message and error context for nil pointers
 		// passed as Function input parameters.
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"df == nil",
