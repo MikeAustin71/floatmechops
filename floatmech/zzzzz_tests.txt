@@ -687,4 +687,4 @@
 === RUN   TestRoundingType_AllValidValuesRoundTrip
 --- PASS: TestRoundingType_AllValidValuesRoundTrip (0.00s)
 PASS
-ok  	github.com/MikeAustin71/floatmechops/floatmech	0.199s
+ok  	github.com/MikeAustin71/floatmechops/floatmech	0.203s
