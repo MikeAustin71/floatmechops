@@ -1532,10 +1532,21 @@ func (nsIntDto *NumStrIntDto) GetValueIsZero() (bool, error) {
 // IsValid re-validates the host object and reports whether the
 // host NumStrIntDto object is currently in a valid state.
 //
+// IsValid re-validates the host object and reports whether the
+// host NumStrIntDto object is currently in a valid state.
+//
 // The method acquires the host mutex for the duration of the call
 // so concurrent readers and writers of the host never observe a
 // partially-updated state.  The host's 'isValid' member variable
 // is refreshed as a side effect of this call.
+//
+// Error Contract
+// --------------
+// When the host object is invalid, this method returns a non-nil
+// error AND the boolean value 'false'.  The error is the primary
+// signal of invalidity; the boolean is always 'false' whenever
+// the error is non-nil.  Callers must check the error first and
+// must not rely on the boolean alone to detect an invalid host.
 //
 // Input Parameters
 // ----------------

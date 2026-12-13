@@ -62,6 +62,17 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 			"Error: Input parameter 'nsiDto' is a nil pointer")
 	}
 
+	if nsiDto.isValid == false {
+
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsiDto.isValid == false",
+			"", "", "",
+			"isValid flag signals invalid NumStrIntDto object",
+			"Error: NumStrIntDto object nsiDto is invalid.\n"+
+				"Re-initialize this NumStrIntDto object.")
+
+	}
+
 	if nsiDto.thousandsSeparatorRunes == nil {
 		nsiDto.thousandsSeparatorRunes = make([]rune, 1)
 		nsiDto.thousandsSeparatorRunes[0] = ','
@@ -95,6 +106,7 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) 
 		isiDtoIsInvalid = true
 
 	} else {
+
 		isiDtoIsInvalid = false
 	}
 
