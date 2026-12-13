@@ -712,6 +712,82 @@ func (df *DecimalFloat) NewFromFloatNumStr(
 		"We currently have no way to calculate Scientific Notation Types")
 }
 
+// SetTargetFractionalDigits sets the internal DecimalFloat member
+// variable 'targetFractionalDigits'. This 'uint' value is used to
+// control the number of fractional digits to the right of the
+// decimal point maintained by the DecimalFloat floating point
+// numerical value.
+//
+// Input Parameters
+// ----------------
+//
+// targetFractionalDigits uint
+// The number of fractional digits of accuracy that will be
+// maintained an output on demand by the host DecimalFloat
+// object.
+//
+// error
+// If no processing errors are encountered, this return parameter
+// will be set to nil.
+func (df *DecimalFloat) SetTargetFractionalDigits(targetFractionalDigits uint) error {
+
+	// NewErrorGenericConfig()
+	//
+	// func (egc *ErrorGenericFactory) NewErrorGenericConfig(
+	//    sourceFile string,
+	//    parentType string,
+	//    thisFunction string) *ErrorGenericFactory
+	//
+	// Add identification information for this function
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"decimalFloat_0001000.go",
+		"DecimalFloat",
+		"SetTargetFractionalDigits()")
+
+	if df == nil {
+
+		// GetErrorInputParameterNilPointer()
+		//
+		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
+		//    parameter string,
+		//    path string,
+		//    fileName string,
+		//    url string,
+		//    errorContext string,
+		//    errorMessage string) error
+		//
+		// Formats error message and error context for when nil pointers
+		// are passed as Function input parameters.
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"df == nil",
+			"",
+			"",
+			"",
+			"Invalid Pointer Receiver",
+			"Error: Pointer Receiver 'd' is a nil pointer")
+	}
+
+	df.mu.Lock()
+
+	defer df.mu.Unlock()
+
+	if targetFractionalDigits > maxFracDigits {
+
+		return errGenericCfg.GetErrorNativeToFunction(
+			fmt.Sprintf("targetFractionalDigits= %v", targetFractionalDigits),
+			"",
+			"",
+			"",
+			"Input parameter 'targetFractionalDigits' exceeds maximum allowed value.",
+			fmt.Sprintf("ERROR: targetFractionalDigits (%d) exceeds maximum allowed (%d)",
+				targetFractionalDigits, maxFracDigits))
+	}
+
+	df.targetFractionalDigits = targetFractionalDigits
+
+	return nil
+}
+
 //		PowDecimal raises baseStr to a non-negative integer exponent (exp) and returns:
 //	 	1. A fixed-point decimal string rounded to reqFracDigits fractional places.
 //	 	2. A high-precision *big.Float representing that exact rounded result.
