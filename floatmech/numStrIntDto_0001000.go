@@ -1540,21 +1540,35 @@ func (nsIntDto *NumStrIntDto) GetValueIsZero() (bool, error) {
 // partially-updated state.  The host's 'isValid' member variable
 // is refreshed as a side effect of this call.
 //
-// Error Contract
-// --------------
-// When the host object is invalid, this method returns a non-nil
-// error AND the boolean value 'false'.  The error is the primary
-// signal of invalidity; the boolean is always 'false' whenever
-// the error is non-nil.  Callers must check the error first and
-// must not rely on the boolean alone to detect an invalid host.
+// # Error Handling Conventions
 //
-// Input Parameters
-// ----------------
+// All public and private methods follow the project error-handling
+// conventions defined in skill 'go-coding-style-error-handling'
+// using configurations created via
+// [errpref.ErrorGenericFactory.NewErrorGenericConfig]:
+//
+//   - Nil pointer receivers or arguments produce an
+//     [errpref.ErrorInputParameterNilPointer] error via
+//     [errpref.ErrorGenericFactory.GetErrorInputParameterNilPointer].
+//   - Out-of-range input parameters produce an
+//     [errpref.ErrorInputParameterOutOfRange] error via
+//     [errpref.ErrorGenericFactory.GetErrorInputParameterOutOfRange].
+//   - Subordinate function errors are wrapped in an
+//     [errpref.ErrorFromFunctionCall] error via
+//     [errpref.ErrorGenericFactory.GetErrorFromFunctionCall].
+//   - Validation or internal logic failures produce either a wrapped
+//     validator error or an [errpref.ErrorNativeToFunction] error via
+//     [errpref.ErrorGenericFactory.GetErrorNativeToFunction],
+//     depending on the method.
+//
+// Methods that return (value, error) pairs, where the 'value' is a
+// bool or string, return the zero value alongside the non-nil error.
+//
+// # Input Parameters
 //
 // # None
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // bool
 // Returns 'true' if the host object passes validation; otherwise
