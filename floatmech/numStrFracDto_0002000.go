@@ -1,6 +1,8 @@
 package floatmech
 
 import (
+	"errors"
+
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
@@ -39,106 +41,146 @@ type numStrFracDtoUtil020 struct{}
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil, if the input object is a nil
 // pointer, or if the input object fails validation.
-func (nsiUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFracDto) (bool, error) {
+func (nsfUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFracDto) (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0002000.go",
 		"numStrFracDtoUtil020",
 		"isValidNumStrFracDto()")
 
-	if nsiUtil20 == nil {
+	if nsfUtil20 == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsiUtil20", "", "", "",
+			"nsfUtil20", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}
 
 	if nsFracDto == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsFracDto", "", "", "",
+			"nsfUtil20", "", "", "",
 			"Invalid method input parameter",
 			"Error: Input parameter 'nsFracDto' is a nil pointer")
 	}
 
-	nsFracDto.isValid = false
-	nsFracDto.isPopulated = false
-	nsFracDto.valueIsZero = false
-	nsFracDto.valueIsPlusOne = false
-	nsFracDto.valueIsMinusOne = false
+	if nsFracDto.isValid == false {
 
-	if nsFracDto.numType == nil {
-		nsFracDto.numType = new(NumericValueType).NewNumericValueType()
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsFracDto.isValid == false",
+			"", "", "",
+			"isValid flag signals invalid NumStrFracDto object",
+			"Error: NumStrFracDto object nsFracDto is invalid.\n"+
+				"Re-initialize this NumStrFracDto object.")
+
 	}
 
-	if nsFracDto.decimalSeparatorRunes == nil ||
-		len(nsFracDto.decimalSeparatorRunes) == 0 {
-
+	if nsFracDto.decimalSeparatorRunes == nil {
 		nsFracDto.decimalSeparatorRunes = make([]rune, 1)
-
 		nsFracDto.decimalSeparatorRunes[0] = '.'
 	}
 
-	nsFracDto.numType.SetFractionPart()
+	var err1 error
 
-	if nsFracDto.numericSign == nil {
+	isFracDtoInvalid := true
 
-		nsFracDto.numericSign = new(NumericSignType).NewNumericSignType()
+	var invalidErrMsg string
+
+	if nsFracDto.fracDigitsAbsValueRunes == nil || len(nsFracDto.fracDigitsAbsValueRunes) == 0 {
+
+		invalidErrMsg = "fracDigitsAbsValueRunes is uninitialized"
+
+		isFracDtoInvalid = true
+
+	} else if nsFracDto.isPopulated == false {
+
+		isFracDtoInvalid = true
+
+		invalidErrMsg = "isPopulated flag set to 'false'"
+
+	} else if nsFracDto.numType == nil || nsFracDto.numType.IsNotValid() {
+
+		isFracDtoInvalid = true
+
+		invalidErrMsg = "numType is invalid"
+
+	} else if nsFracDto.numericSign == nil || !nsFracDto.numericSign.IsValid() {
+
+		isFracDtoInvalid = true
+
+		invalidErrMsg = "numericSign is invalid"
+
+	} else {
+
+		isFracDtoInvalid = false
 	}
 
-	nsFracDto.numericSign.SetInvalid()
+	if isFracDtoInvalid {
 
-	nsFracDto.numFractionalDigits = uint(len(nsFracDto.fracDigitsAbsValueRunes))
+		err1 = new(numStrFracDtoUtil030).setInvalid(nsFracDto)
 
-	if nsFracDto.numFractionalDigits == 0 {
-		err := errGenericCfg.GetErrorNativeToFunction(
-			"nsFracDto", "", "", "",
-			"Invalid NumStrFracDto object state",
-			"Error: Input parameter 'nsFracDto' has an empty numeric digits array")
+		return false, errors.Join(errGenericCfg.GetErrorNativeToFunction(
+			"nsiDto.intDigitsAbsValueRunes",
+			"", "", "",
+			invalidErrMsg,
+			"Error: NumStrFracDto object is judged 'invalid'.\n"+
+				"nsFracDto (NumStrFracDto object) has been set to Empty and Invalid"), err1)
 
-		_ = new(numStrFracDtoUtil030).setInvalid(nsFracDto)
-
-		return false, err
 	}
 
-	// Number fractional digits is greater than zero
-	nsFracDto.isPopulated = true
+	lenFracDigits := len(nsFracDto.fracDigitsAbsValueRunes)
 
-	nsFracDto.valueIsZero = true
+	var hasNonZeroDigits = false
 
-	for _, char := range nsFracDto.fracDigitsAbsValueRunes {
+	for i := range lenFracDigits {
 
-		if char >= '1' && char <= '9' {
-			nsFracDto.valueIsZero = false
+		if nsFracDto.fracDigitsAbsValueRunes[i] > '0' &&
+			nsFracDto.fracDigitsAbsValueRunes[i] <= '9' {
+
+			hasNonZeroDigits = true
 		}
 
 	}
 
-	if nsFracDto.hasLeadingMinusSign || (nsFracDto.hasLeadingParenSign && nsFracDto.hasTrailingParenSign) {
+	if hasNonZeroDigits == false {
 
-		if nsFracDto.valueIsZero {
-			nsFracDto.numericSign.SetPositive()
-		} else {
-			nsFracDto.numericSign.SetNegative()
-		}
-
-	}
-
-	if nsFracDto.numFractionalDigits == 1 && nsFracDto.fracDigitsAbsValueRunes[0] == '1' {
-
-		if nsFracDto.numericSign.IsNegative() {
-			nsFracDto.valueIsMinusOne = true
-		} else {
-			nsFracDto.valueIsPlusOne = true
-		}
-	}
-
-	if !nsFracDto.numericSign.IsNegative() {
+		nsFracDto.valueIsZero = true
+		nsFracDto.valueIsPlusOne = false
+		nsFracDto.valueIsMinusOne = false
+		nsFracDto.hasLeadingMinusSign = false
+		nsFracDto.hasLeadingParenSign = false
+		nsFracDto.hasTrailingParenSign = false
 		nsFracDto.numericSign.SetPositive()
+
+	} else {
+		// hasNonZeroDigits == true
+
+		nsFracDto.valueIsZero = false
+
+		if lenFracDigits == 1 &&
+			nsFracDto.fracDigitsAbsValueRunes[0] == '1' {
+
+			if nsFracDto.numericSign.IsPositive() {
+				nsFracDto.valueIsZero = false
+				nsFracDto.valueIsPlusOne = true
+				nsFracDto.valueIsMinusOne = false
+				nsFracDto.hasLeadingMinusSign = false
+				nsFracDto.hasLeadingParenSign = false
+				nsFracDto.hasTrailingParenSign = false
+			} else {
+				// Must be negative
+
+				nsFracDto.valueIsZero = false
+				nsFracDto.valueIsPlusOne = false
+				nsFracDto.valueIsMinusOne = true
+				nsFracDto.numericSign.SetNegative()
+
+			}
+		}
 	}
 
 	nsFracDto.isValid = true
-
+	nsFracDto.isPopulated = true
 	nsFracDto.numType.SetFractionPart()
+	nsFracDto.numFractionalDigits = uint(lenFracDigits)
 
 	return true, nil
 }

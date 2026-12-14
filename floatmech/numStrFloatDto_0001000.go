@@ -70,7 +70,7 @@ func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
 
 	newNumStrFloatDto.intElement = nsFloat.intElement.CloneNoError()
 
-	newNumStrFloatDto.fracElement = nsFloat.fracElement.Clone()
+	newNumStrFloatDto.fracElement = nsFloat.fracElement.CloneNoError()
 
 	newNumStrFloatDto.isValid = nsFloat.isValid
 
@@ -238,7 +238,7 @@ func (nsFloat *NumStrFloatDto) GetFracElementFloatDto() *NumStrFracDto {
 		return new(NumStrFracDto).NewNumStrFracDto()
 	}
 
-	return nsFloat.fracElement.Clone()
+	return nsFloat.fracElement.CloneNoError()
 }
 
 func (nsFloat *NumStrFloatDto) GetIntElementFloatDto() *NumStrIntDto {
