@@ -27,7 +27,9 @@
 
 -- Writing or modifying ***go*** stand alone functions -> load skill `go-coding-style-stand-alone-functions`
 
--- Writing or modifying ***go*** methods **CloneNoError()**, **CloneOnError()**, **CopyIn()** and **CopyOut()** -> load skill `go-copy-methods`
+-- Writing or modifying ***go*** 'copy' methods **CloneNoError()**, **CloneOnError()**, **CopyIn()** and **CopyOut()** -> load skill `go-copy-methods`
+
+-- Writing or modifying ***go*** 'validation' methods ***IsValid()***, ***IsValidNoError()***, ***IsValidOnError()*** -> load skill `go-isvalid-methods`
 
 -- Creating or modifying temporary files -> load skill `go-coding-style-temporary-files`
 
