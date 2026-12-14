@@ -407,23 +407,22 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 // a valid state.
 //
 // If the host DecimalFloat object evaluates as 'valid', it is:
-// (1) Properly initialized
-// (2) Contains a valid floating point value
-// (3) Contains a floating point value which is NOT equal to plus
 //
-//	or minus infinity.
+//   - Properly initialized
 //
-// (4) Contains valid values for 'targetFractionalDigits', precision
+//   - Contains a valid floating point value
 //
-//	and rounding 'mode'.
+//   - Contains a floating point value which is NOT equal to plus
+//     or minus infinity.
 //
-// Input Parameters
-// ----------------
+//   - Contains valid values for internal member variables
+//     'targetFractionalDigits', 'precision' and rounding 'mode'.
+//
+// # Input Parameters
 //
 // # None
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // bool
 // Returns 'true' when the host Decimal Float object is in a valid state.
@@ -453,23 +452,22 @@ func (df *DecimalFloat) IsValidNoError() bool {
 // identifying the defect which triggered the invalid status.
 //
 // If the host DecimalFloat object evaluates as 'valid', it is:
-// (1) Properly initialized
-// (2) Contains a valid floating point value
-// (3) Contains a floating point value which is NOT equal to plus
 //
-//	or minus infinity.
+//   - Properly initialized
 //
-// (4) Contains valid values for 'targetFractionalDigits', precision
+//   - Contains a valid floating point value
 //
-//	and rounding 'mode'.
+//   - Contains a floating point value which is NOT equal to plus
+//     or minus infinity.
 //
-// Input Parameters
-// ----------------
+//   - Contains valid values for 'targetFractionalDigits', precision
+//     and rounding 'mode'.
+//
+// # Input Parameters
 //
 // # None
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // bool
 // Returns 'true' when the host Decimal Float object is in a valid state.
