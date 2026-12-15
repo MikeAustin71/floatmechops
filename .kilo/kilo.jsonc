@@ -1,19 +1,6 @@
 {
   "$schema": "https://app.kilo.ai/config.json",
 
-  // 1. External knowledge base reference
-//  "references": {
-//    "go_knowledge": {
-//      "path": "F:/Go_Knowledge",
-//      "description": "Central Go 1.27 documentation and release specifications",
-//      "hidden": false
-//    }
-//  },
-
-  // 2. Project rules (AGENTS.md is omitted as Kilo auto-discovers it at root)
- // "instructions": [
- //   ".kilo/rules/*.md"
- // ],
 
   // Default main model
   "model": "qwen435B-dev128kb:latest",
@@ -177,20 +164,20 @@
       "variant": "medium",
       "temperature": 0.5,
       "top_p": 0.95,
-      "steps": 30
+      "steps": 200
     },
     "plan": {
       "variant": "medium",
       "temperature": 0.4,
       "top_p": 0.95,
-      "steps": 20
+      "steps": 200
     },
     "compaction": {
       // Fast summarization without reasoning overhead
       "variant": "none",
       "temperature": 0.2,
       "top_p": 0.9,
-      "steps": 20
+      "steps": 200
     }
   }
  }
