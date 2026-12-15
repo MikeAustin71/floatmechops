@@ -42,7 +42,7 @@ func TestNumStrFracDto_CloneNoError_00020(t *testing.T) {
 		return
 	}
 
-	isValid, err := clonedNumStrFracDto.IsValid()
+	isValid, err := clonedNumStrFracDto.IsValidOnError()
 
 	if err == nil && isValid {
 		t.Errorf("expected clone of invalid object to be invalid; got isValid = true")

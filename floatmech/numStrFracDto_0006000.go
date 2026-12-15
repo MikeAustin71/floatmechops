@@ -78,25 +78,25 @@ func (nsfUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, dest *Nu
 	var err error
 	var isValid bool
 
-	isValid, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(source)
+	isValid, err = new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(source)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
 
 	if !isValid {
 
-		err = errors.New("numStrFracDtoUtil020.isValidNumStrFracDto(source)\n" +
+		err = errors.New("numStrFracDtoUtil020.isValidOnErrorNumStrFracDto(source)\n" +
 			"return 'false'")
 
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
-			"isValidNumStrFracDto(source) == 'false'",
+			"isValidOnErrorNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto(source) == 'false'",
 			"Error: 'source' is not a valid numStrFracDto ",
 			err)
 

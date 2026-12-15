@@ -84,7 +84,7 @@ func (nsFracDto *NumStrFracDto) CloneNoError() *NumStrFracDto {
 
 	newNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	nsFracDto.isValid, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	nsFracDto.isValid, err = new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if !nsFracDto.isValid || err != nil {
 
@@ -339,12 +339,12 @@ func (nsFracDto *NumStrFracDto) ExtendFracDigitsWithZero(deltaZerosToAdd uint) e
 		return nil
 	}
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -363,12 +363,12 @@ func (nsFracDto *NumStrFracDto) ExtendFracDigitsWithZero(deltaZerosToAdd uint) e
 
 	nsFracDto.numFractionalDigits = uint(len(nsFracDto.fracDigitsAbsValueRunes))
 
-	nsFracDto.isValid, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	nsFracDto.isValid, err = new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -418,12 +418,12 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingMinusSign() (bool, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -475,12 +475,12 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingPlusSign() (bool, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -532,12 +532,12 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingParenSign() (bool, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -590,12 +590,12 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingTrailingParenSigns() (bool, error) 
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -651,12 +651,12 @@ func (nsFracDto *NumStrFracDto) GetHasTrailingParenSign() (bool, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -687,12 +687,12 @@ func (nsFracDto *NumStrFracDto) GetFracDecimalSeparatorRunes() ([]rune, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	_, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	_, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return runeArray, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -728,12 +728,12 @@ func (nsFracDto *NumStrFracDto) GetFracDecimalSeparatorStr() (string, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	_, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	_, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return "", errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -784,12 +784,12 @@ func (nsFracDto *NumStrFracDto) GetFracNumStrAbsValue() (string, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	_, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	_, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return "", errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -840,12 +840,12 @@ func (nsFracDto *NumStrFracDto) GetFracNumRunesAbsValue() ([]rune, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return make([]rune, 0), errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -904,12 +904,12 @@ func (nsFracDto *NumStrFracDto) GetNumberOfFracDigits() (uint, error) {
 
 	var err error
 
-	nsFracDto.isValid, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	nsFracDto.isValid, err = new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return 0, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -962,12 +962,12 @@ func (nsFracDto *NumStrFracDto) GetNumericSignType() (*NumericSignType, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return invalidNumSignType, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -1018,12 +1018,12 @@ func (nsFracDto *NumStrFracDto) GetValueIsOne() (bool, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -1079,12 +1079,12 @@ func (nsFracDto *NumStrFracDto) GetValueIsZero() (bool, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		return false, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 	}
@@ -1094,12 +1094,81 @@ func (nsFracDto *NumStrFracDto) GetValueIsZero() (bool, error) {
 	return nsFracDto.valueIsZero, nil
 }
 
-func (nsFracDto *NumStrFracDto) IsValid() (bool, error) {
+// IsValidNoError reports whether the host NumStrFracDto object is
+// in a valid state.
+//
+// If the host NumStrFracDto object evaluates as 'valid', it is:
+//
+//   - Properly initialized
+//
+//   - Contains a valid fractional numeric string value
+//
+//   - Contains valid values for internal member variables
+//     'numType', 'numericSign', and
+//     'numFractionalDigits'.
+//
+// # Input Parameters
+//
+// # None
+//
+// # Return Parameters
+//
+// bool
+// Returns 'true' if the host object is valid; otherwise 'false'.
+func (nsFracDto *NumStrFracDto) IsValidNoError() bool {
+
+	if nsFracDto == nil {
+		return false
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
+
+	if err != nil || !isValid {
+		return false
+	}
+
+	return true
+}
+
+// IsValidOnError reports whether the host NumStrFracDto object is
+// in a valid state. This method differs from method
+// IsValidNoError() in that this method returns a boolean value of
+// 'false' plus an error identifying the defect which triggered
+// the invalid status.
+//
+// If the host NumStrFracDto object evaluates as 'valid', it is:
+//
+//   - Properly initialized
+//
+//   - Contains a valid fractional numeric string value
+//
+//   - Contains valid values for internal member variables
+//     'numType', 'numericSign', and
+//     'numFractionalDigits'.
+//
+// # Input Parameters
+//
+// # None
+//
+// # Return Parameters
+//
+// bool
+// Returns 'true' if the host object is valid; otherwise 'false'.
+//
+// error
+// If the host object evaluates as 'invalid', an error message is
+// returned identifying the underlying defect.  Otherwise, this
+// return parameter is set to 'nil'.
+func (nsFracDto *NumStrFracDto) IsValidOnError() (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0001000.go",
 		"NumStrFracDto",
-		"IsValid()")
+		"IsValidOnError()")
 
 	if nsFracDto == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(
@@ -1112,19 +1181,7 @@ func (nsFracDto *NumStrFracDto) IsValid() (bool, error) {
 
 	defer nsFracDto.mu.Unlock()
 
-	isValid, err := new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
-
-	if err != nil {
-		return false, errGenericCfg.GetErrorFromFunctionCall(
-			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
-			"", "",
-			err)
-	}
-
-	nsFracDto.isValid = isValid
-
-	return nsFracDto.isValid, nil
+	return new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 }
 
 // NewNumStrFracDto creates and returns a pointer to a newly
@@ -1375,7 +1432,7 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 			err)
 	}
 
-	numIntDigitsFound := 0
+	numFracDigitsFound := 0
 
 	inputRunes := []rune(pureFracDigitsStr)
 
@@ -1394,7 +1451,7 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 
 			nsFracDto.fracDigitsAbsValueRunes = append(nsFracDto.fracDigitsAbsValueRunes, char)
 
-			numIntDigitsFound++
+			numFracDigitsFound++
 
 			nsFracDto.hasTrailingParenSign = false
 
@@ -1403,7 +1460,7 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 
 		if char == '+' {
 
-			if numIntDigitsFound == 0 &&
+			if numFracDigitsFound == 0 &&
 				!nsFracDto.hasLeadingPlusSign &&
 				!nsFracDto.hasLeadingMinusSign &&
 				!nsFracDto.hasLeadingParenSign &&
@@ -1417,7 +1474,7 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 
 		if char == '-' {
 
-			if numIntDigitsFound == 0 &&
+			if numFracDigitsFound == 0 &&
 				!nsFracDto.hasLeadingPlusSign &&
 				!nsFracDto.hasLeadingMinusSign &&
 				!nsFracDto.hasLeadingParenSign &&
@@ -1431,7 +1488,7 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 
 		if char == '(' {
 
-			if numIntDigitsFound == 0 &&
+			if numFracDigitsFound == 0 &&
 				!nsFracDto.hasLeadingPlusSign &&
 				!nsFracDto.hasLeadingMinusSign &&
 				!nsFracDto.hasLeadingParenSign &&
@@ -1446,7 +1503,7 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 
 		if char == ')' {
 
-			if numIntDigitsFound > 0 &&
+			if numFracDigitsFound > 0 &&
 				!nsFracDto.hasTrailingParenSign {
 
 				nsFracDto.hasTrailingParenSign = true
@@ -1460,12 +1517,12 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 		nsFracDto.fracDigitsAbsValueRunes = append(nsFracDto.fracDigitsAbsValueRunes, '0')
 	}
 
-	_, err = new(numStrFracDtoUtil020).isValidNumStrFracDto(nsFracDto)
+	_, err = new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
 
 	if err != nil {
 		errExit := errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto()",
 			"", "",
 			err)
 

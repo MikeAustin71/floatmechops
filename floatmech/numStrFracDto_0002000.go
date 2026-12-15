@@ -10,41 +10,40 @@ import (
 // NumStrFracDto objects.
 type numStrFracDtoUtil020 struct{}
 
-// isValidNumStrFracDto re-validates the host numStrFracDtoUtil020
-// pointer receiver and the incoming NumStrFracDto object passed as
-// input parameter nsFracDto.
+// isValidOnErrorNumStrFracDto performs validation tests on a single
+// NumStrFracDto object passed as input parameter nsFracDto.
 //
-// On success, the input object's member variables are refreshed and
-// the 'isValid' flag is set to 'true'.  If validation fails, the
-// input object is reset to an invalid state via the
-// numStrFracDtoUtil030.setInvalid() utility method and an error is
-// returned.
+// If the NumStrFracDto object is invalid, a value of 'false' and
+// an error message describing the defect are returned.
 //
-// The method is nil receiver tolerant: calling it on a nil pointer
-// receiver returns an error instead of panicking.
+// If the NumStrFracDto object is valid, values of 'true' and 'nil'
+// are returned.
 //
 // # Input Parameters
 //
 // nsFracDto *NumStrFracDto
-// Pointer to the NumStrFracDto object subject to validation.
+// A pointer to a NumStrFracDto object.  This object will be
+// subjected to testing to determine if it is valid or invalid.
 // This parameter must be a non-nil pointer.
 //
 // # Return Parameters
 //
 // bool
-// Returns 'true' if the input object passes validation; otherwise
-// 'false'.
+// If input parameter 'nsFracDto' evaluates as a valid
+// NumStrFracDto object, a boolean value of 'true' is returned.
+// Otherwise, a value of 'false' is returned.
 //
 // error
-// Returns 'nil' on success.  Returns a non-nil error if the
-// pointer receiver is nil, if the input object is a nil
-// pointer, or if the input object fails validation.
-func (nsfUtil20 *numStrFracDtoUtil020) isValidNumStrFracDto(nsFracDto *NumStrFracDto) (bool, error) {
+// If input parameter 'nsFracDto' evaluates as a valid
+// NumStrFracDto object, the error return will be set to nil.  If
+// 'nsFracDto' is invalid, this returned error object will contain
+// an error message describing the defect.
+func (nsfUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracDto *NumStrFracDto) (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0002000.go",
 		"numStrFracDtoUtil020",
-		"isValidNumStrFracDto()")
+		"isValidOnErrorNumStrFracDto()")
 
 	if nsfUtil20 == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(

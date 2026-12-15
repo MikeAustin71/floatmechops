@@ -648,7 +648,7 @@ func (nsFloat *NumStrFloatDto) SetFractionalPart(fractionalPart *NumStrFracDto) 
 		return errors.New("error: fractionalPart object is invalid")
 	}
 
-	isValid, err := fractionalPart.IsValid()
+	isValid, err := fractionalPart.IsValidOnError()
 
 	if !isValid {
 		return fmt.Errorf("error: fractionalPart object is invalid\n"+
@@ -725,7 +725,7 @@ func (nsFloat *NumStrFloatDto) SetIntegerFractionalParts(integerPart *NumStrIntD
 			"integerPart Error: %s\n", err)
 	}
 
-	_, err = fractionalPart.IsValid()
+	_, err = fractionalPart.IsValidOnError()
 
 	if err != nil {
 		return fmt.Errorf("error: Input parameter 'fractionalPart' is invalid\n"+

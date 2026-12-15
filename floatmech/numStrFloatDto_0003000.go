@@ -101,7 +101,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 		return err
 	}
 
-	_, err2 = nsFloat.fracElement.IsValid()
+	_, err2 = nsFloat.fracElement.IsValidOnError()
 
 	if err2 != nil {
 		err = fmt.Errorf("numStrFloatUtil030.setNumStrFloat()\n"+
