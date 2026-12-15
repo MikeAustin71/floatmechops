@@ -158,11 +158,6 @@ func (nsfUtil70 *numStrFracDtoUtil070) setPureFracDigits(nsFracDto *NumStrFracDt
 		}
 	}
 
-	if tempNSFracDto.hasLeadingParenSign &&
-		tempNSFracDto.hasTrailingParenSign {
-
-	}
-
 	tempNSFracDto.numericSign = new(NumericSignType)
 
 	if tempNSFracDto.hasLeadingMinusSign ||
@@ -208,9 +203,6 @@ func (nsfUtil70 *numStrFracDtoUtil070) setPureFracDigits(nsFracDto *NumStrFracDt
 
 			tempNSFracDto.valueIsPlusOne = false
 			tempNSFracDto.valueIsZero = false
-			tempNSFracDto.hasLeadingMinusSign = false
-			tempNSFracDto.hasLeadingParenSign = false
-			tempNSFracDto.hasTrailingParenSign = false
 			tempNSFracDto.hasLeadingPlusSign = false
 
 		}

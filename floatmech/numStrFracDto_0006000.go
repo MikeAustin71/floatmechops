@@ -114,8 +114,11 @@ func (nsfUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, dest *Nu
 	dest.hasLeadingParenSign = source.hasLeadingParenSign
 	dest.hasTrailingParenSign = source.hasTrailingParenSign
 	dest.hasLeadingPlusSign = source.hasLeadingPlusSign
+
 	lenSrcFracDigitRunes := len(source.fracDigitsAbsValueRunes)
+
 	dest.fracDigitsAbsValueRunes = make([]rune, lenSrcFracDigitRunes)
+
 	for i := range lenSrcFracDigitRunes {
 
 		dest.fracDigitsAbsValueRunes[i] = source.fracDigitsAbsValueRunes[i]
