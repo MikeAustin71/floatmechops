@@ -167,7 +167,7 @@ func (decIntUtil030 *decimalIntUtil030) getNumStrFracDtoFromNumStr(
 
 	numStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := numStrFracDto.SetPureFracDigits(pureFracNumStr)
+	err := numStrFracDto.SetPureFracDigits(pureFracNumStr, ".")
 
 	if err != nil {
 
