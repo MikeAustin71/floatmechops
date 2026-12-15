@@ -4,11 +4,11 @@ import (
 	"testing"
 )
 
-func TestNumStrFracDto_Clone_00010(t *testing.T) {
+func TestNumStrFracDto_CloneNoError_00010(t *testing.T) {
 
 	var nilNumStrFracDto *NumStrFracDto
 
-	clonedNumStrFracDto := nilNumStrFracDto.Clone()
+	clonedNumStrFracDto := nilNumStrFracDto.CloneNoError()
 
 	if clonedNumStrFracDto == nil {
 		t.Errorf("Clone() on nil receiver returned nil pointer; want newly allocated zero-valued object")
@@ -31,11 +31,11 @@ func TestNumStrFracDto_Clone_00010(t *testing.T) {
 	return
 }
 
-func TestNumStrFracDto_Clone_00020(t *testing.T) {
+func TestNumStrFracDto_CloneNoError_00020(t *testing.T) {
 
 	invalidNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	clonedNumStrFracDto := invalidNumStrFracDto.Clone()
+	clonedNumStrFracDto := invalidNumStrFracDto.CloneNoError()
 
 	if clonedNumStrFracDto == nil {
 		t.Errorf("Clone() returned nil pointer; want non-nil invalid object")
@@ -57,7 +57,7 @@ func TestNumStrFracDto_Clone_00020(t *testing.T) {
 	return
 }
 
-func TestNumStrFracDto_Clone_00030(t *testing.T) {
+func TestNumStrFracDto_CloneNoError_00030(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
@@ -68,7 +68,7 @@ func TestNumStrFracDto_Clone_00030(t *testing.T) {
 		return
 	}
 
-	clonedNumStrFracDto := hostNumStrFracDto.Clone()
+	clonedNumStrFracDto := hostNumStrFracDto.CloneNoError()
 
 	if clonedNumStrFracDto == nil {
 		t.Errorf("Clone() returned nil pointer; want non-nil clone")
@@ -119,7 +119,7 @@ func TestNumStrFracDto_Clone_00030(t *testing.T) {
 	return
 }
 
-func TestNumStrFracDto_Clone_00040(t *testing.T) {
+func TestNumStrFracDto_CloneNoError_00040(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
@@ -130,7 +130,7 @@ func TestNumStrFracDto_Clone_00040(t *testing.T) {
 		return
 	}
 
-	clonedNumStrFracDto := hostNumStrFracDto.Clone()
+	clonedNumStrFracDto := hostNumStrFracDto.CloneNoError()
 
 	if clonedNumStrFracDto == nil {
 		t.Errorf("Clone() returned nil pointer; want non-nil clone")
@@ -164,7 +164,7 @@ func TestNumStrFracDto_Clone_00040(t *testing.T) {
 	return
 }
 
-func TestNumStrFracDto_Clone_00050(t *testing.T) {
+func TestNumStrFracDto_CloneNoError_00050(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
@@ -175,7 +175,7 @@ func TestNumStrFracDto_Clone_00050(t *testing.T) {
 		return
 	}
 
-	clonedNumStrFracDto := hostNumStrFracDto.Clone()
+	clonedNumStrFracDto := hostNumStrFracDto.CloneNoError()
 
 	if clonedNumStrFracDto == nil {
 		t.Errorf("Clone() returned nil pointer; want non-nil clone")
@@ -209,7 +209,7 @@ func TestNumStrFracDto_Clone_00050(t *testing.T) {
 	return
 }
 
-func TestNumStrFracDto_Clone_00060(t *testing.T) {
+func TestNumStrFracDto_CloneNoError_00060(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
@@ -220,7 +220,7 @@ func TestNumStrFracDto_Clone_00060(t *testing.T) {
 		return
 	}
 
-	clonedNumStrFracDto := hostNumStrFracDto.Clone()
+	clonedNumStrFracDto := hostNumStrFracDto.CloneNoError()
 
 	if clonedNumStrFracDto == nil {
 		t.Errorf("Clone() returned nil pointer; want non-nil clone")

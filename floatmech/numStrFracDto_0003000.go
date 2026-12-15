@@ -16,15 +16,13 @@ type numStrFracDtoUtil030 struct{}
 // object passed as parameter nsIntDto is also rejected with an
 // error.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // nsIntDto *NumStrFracDto
 // Pointer to the NumStrFracDto object to be placed into an
 // invalid state.  This parameter must be a non-nil pointer.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the

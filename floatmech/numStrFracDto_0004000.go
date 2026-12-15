@@ -17,8 +17,7 @@ type numStrFracDtoUtil040 struct{}
 // object, an empty rune slice, or an over-length rune slice each
 // cause an error to be returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // nsFracDto *NumStrFracDto
 // Pointer to the host NumStrFracDto object receiving the decimal
@@ -30,8 +29,7 @@ type numStrFracDtoUtil040 struct{}
 // object.  This parameter must contain between one and five
 // characters, inclusive.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the

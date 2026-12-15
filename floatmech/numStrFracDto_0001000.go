@@ -7,6 +7,17 @@ import (
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
+// NumStrFracDto holds the parsed components of a fractional
+// numeric string value: the absolute fractional digit characters,
+// the decimal separator characters, the numeric sign indicators,
+// and associated value status flags.
+//
+// The object is guarded by a sync.Mutex so concurrent readers and
+// writers never observe a partially-updated state.  Member
+// variables track validity, populated state, whether the value is
+// zero, plus one, or minus one, and which sign characters
+// (leading minus, leading plus, leading parenthesis, trailing
+// parenthesis) were present on the parsed numeric string.
 type NumStrFracDto struct {
 	mu                      sync.Mutex
 	isValid                 bool
@@ -25,29 +36,33 @@ type NumStrFracDto struct {
 	hasLeadingPlusSign      bool
 }
 
-// CloneNoError returns a newly created *NumStrFracDto object which is
-// an exact clone of the host NumStrFracDto object.
+// CloneNoError returns a newly created *NumStrFracDto object
+// which is an exact clone of the host NumStrFracDto object.
+// This method differs from CloneOnError() in that this method
+// does not return an error.
 //
-// The clone's slice member variable 'fracDigitsAbsValueRunes' is
-// a deep copy of the host's rune slice, created under the host's
-// mutex so concurrent readers and writers of the host never
-// observe a partially-copied value.  The returned clone is a
-// brand-new object owned exclusively by the caller.
+// If errors are encountered, this method returns an invalid
+// clone. A NumStrFracDto object in an invalid state will
+// return 'false' when evaluated by the IsValid() method.
 //
-// The method is 'nil' receiver tolerant: calling CloneNoError() on a nil
-// pointer receiver returns a newly initialized but zero-valued
-// NumStrFracDto object instead of panicking.
+// The clone is created under the host's mutex so concurrent
+// readers and writers of the host never observe a partially
+// copied value. The returned clone is a brand-new object
+// owned exclusively by the caller and is not locked.
 //
 // # Input Parameters
 //
-// # None
+// None.
 //
 // # Return Parameters
 //
 // *NumStrFracDto
 // Pointer to a newly created NumStrFracDto object containing
-// duplicate member variable values to those in the host
-// NumStrFracDto object.
+// duplicate member variable values from the host NumStrFracDto
+// object.
+//
+// Note: If errors were encountered during processing, this
+// NumStrFracDto object will be returned in an invalid state.
 func (nsFracDto *NumStrFracDto) CloneNoError() *NumStrFracDto {
 
 	invalidNumStrFracDto := &NumStrFracDto{}
@@ -85,41 +100,86 @@ func (nsFracDto *NumStrFracDto) CloneNoError() *NumStrFracDto {
 	return newNumStrFracDto
 }
 
-// CopyIn receives an incoming 'NumStrFracDto' object (sourceNumFracDto)
-// and copies that source object's structure member variable values into
-// the corresponding member variables of the host, or receiving,
-// 'NumStrFracDto' object (nsFracDto).
+// CloneOnError returns a newly created *NumStrFracDto object
+// which is an exact clone of the host NumStrFracDto object.
 //
-// The method acquires the host mutex for the duration of the copy and
-// also locks the source object's mutex while reading its member values,
-// so concurrent readers and writers of either object never observe a
-// partially-copied state.  The slice member 'fracDigitsAbsValueRunes'
-// is deep-copied element-by-element; pointers to pointer members such
-// as 'numType' and 'numericSign' are cloned via their respective CloneNoError()
-// methods so that the host never shares memory with the source.
+// The clone is created under the host's mutex so concurrent
+// readers and writers of the host never observe a partially
+// copied value. The returned clone is a brand-new object
+// owned exclusively by the caller and is not locked.
 //
-// The method is safe to call on a zero-valued host.  If the source
-// object is invalid, an error is returned and the host is left in an
-// undefined state.  Upon successful return, the host has been validated
-// and reflects the source's member variable values.
+// # Input Parameters
 //
-// Input Parameters
-// ----------------
+// None.
 //
-// sourceNumFracDto *NumStrFracDto
-// Member variable values from this NumStrFracDto object will be
-// copied into the corresponding member variables of the host,
-// or receiving, NumStrFracDto object.  This parameter must be
-// a non-nil pointer to a valid NumStrFracDto.
+// # Return Parameters
 //
-// Return Parameters
-// -----------------
+// *NumStrFracDto
+// Pointer to a newly created NumStrFracDto object containing
+// duplicate member variable values from the host NumStrFracDto
+// object.
 //
 // error
-// Returns 'nil' on success.  Returns a non-nil error if the
-// pointer receiver is nil, if the source is a nil pointer,
-// if the source object is invalid, or if the post-copy
-// validation of the host fails.
+// If no errors are encountered during processing, this
+// parameter will be set to 'nil'. Otherwise, an appropriate
+// error message will be returned in the error object.
+func (nsFracDto *NumStrFracDto) CloneOnError() (*NumStrFracDto, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"CloneOnError()")
+
+	if nsFracDto == nil {
+		return &NumStrFracDto{}, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: 'nsFracDto' pointer receiver is 'nil'")
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	newNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
+
+	err := new(numStrFracDtoUtil060).cloneInto(nsFracDto, newNumStrFracDto)
+
+	if err != nil {
+		return &NumStrFracDto{}, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil060",
+			"cloneInto()",
+			"cloneInto(nsFracDto, newNumStrFracDto)",
+			"",
+			err)
+	}
+
+	return newNumStrFracDto, nil
+}
+
+// CopyIn receives an incoming NumStrFracDto object
+// (sourceNumFracDto) and copies its structure member variable
+// values into the structure member variables of the host, or
+// receiving, NumStrFracDto object.
+//
+// Both the host mutex and the source object's mutex are
+// acquired for the duration of the copy so concurrent readers
+// and writers never observe a partially updated state.
+//
+// # Input Parameters
+//
+// sourceNumFracDto *NumStrFracDto
+// Member variable values from this NumStrFracDto object will
+// be copied into the corresponding member variables of the
+// host, or receiving, NumStrFracDto object. This parameter
+// must be a non-nil pointer.
+//
+// # Return Parameters
+//
+// error
+// If no errors are encountered during processing, this
+// parameter will be set to 'nil'. Otherwise, an appropriate
+// error message will be returned in the error object.
 func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -164,40 +224,29 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 	return nil
 }
 
-// CopyOut copies the host (source) NumStrFracDto object's structure
-// member variable values into the corresponding member variables of
-// the outgoing 'destinationNumStrFracDto' object.
+// CopyOut receives an outgoing NumStrFracDto object
+// (destinationNumStrFracDto) and copies the host's structure
+// member variable values into the structure member variables
+// of this destinationNumStrFracDto NumStrFracDto object.
 //
-// The method locks the host mutex for the duration of the copy and
-// also locks the destination object's mutex while writing its member
-// values, so concurrent readers and writers of either object never
-// observe a partially-copied state.  The slice member
-// 'fracDigitsAbsValueRunes' is deep-copied element-by-element;
-// pointer members such as 'numType' and 'numericSign' are cloned via
-// their respective CloneNoError() methods so that the destination never
-// shares memory with the host.
+// Both the host mutex and the destination object's mutex are
+// acquired for the duration of the copy so concurrent readers
+// and writers never observe a partially updated state.
 //
-// The method validates the host before copying and returns an error
-// if the host is invalid.  On successful return, the destination
-// object reflects the host's member variable values.
-//
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // destinationNumStrFracDto *NumStrFracDto
 // Member variable values from the host (source) NumStrFracDto
 // object will be copied into corresponding member variables
-// of this destinationNumStrFracDto object.  This parameter
-// must be a non-nil pointer.
+// of the destinationNumStrFracDto NumStrFracDto object. This
+// parameter must be a non-nil pointer.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
-// Returns 'nil' on success.  Returns a non-nil error if the
-// pointer receiver is nil, if the destination is a nil pointer,
-// if the host object is invalid, or if the destination's
-// setInvalid operation fails during the copy.
+// If no errors are encountered during processing, this
+// parameter will be set to 'nil'. Otherwise, an appropriate
+// error message will be returned in the error object.
 func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -255,16 +304,14 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 // If deltaZerosToAdd is zero, the method is a no-op and returns
 // nil without modifying the host.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // deltaZerosToAdd uint
 // The number of '0' (zero) rune characters to append to the
 // end of the host's 'fracDigitsAbsValueRunes' slice.  A value
 // of zero results in no modification of the host object.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -340,13 +387,11 @@ func (nsFracDto *NumStrFracDto) ExtendFracDigitsWithZero(deltaZerosToAdd uint) e
 // method re-validates the host object; if validation fails, an
 // error is returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // bool
 // Returns 'true' if the fractional numeric string has a leading
@@ -399,13 +444,11 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingMinusSign() (bool, error) {
 // method re-validates the host object; if validation fails, an
 // error is returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // bool
 // Returns 'true' if the fractional numeric string has a leading
@@ -458,13 +501,11 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingPlusSign() (bool, error) {
 // method re-validates the host object; if validation fails, an
 // error is returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // bool
 // Returns 'true' if the fractional numeric string has a leading
@@ -517,13 +558,11 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingParenSign() (bool, error) {
 // method re-validates the host object; if validation fails, an
 // error is returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // bool
 // Returns 'true' if both the leading and trailing parenthesis
@@ -581,13 +620,11 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingTrailingParenSigns() (bool, error) 
 // method re-validates the host object; if validation fails, an
 // error is returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // bool
 // Returns 'true' if the fractional numeric string has a trailing
@@ -715,13 +752,11 @@ func (nsFracDto *NumStrFracDto) GetFracDecimalSeparatorStr() (string, error) {
 // method re-validates the host object; if validation fails, an
 // error is returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // string
 // Returns the absolute value of the fractional digits as a
@@ -773,13 +808,11 @@ func (nsFracDto *NumStrFracDto) GetFracNumStrAbsValue() (string, error) {
 // method re-validates the host object; if validation fails, an
 // error is returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // []rune
 // Returns a deep copy of the host's fractional digit rune slice.
@@ -838,13 +871,11 @@ func (nsFracDto *NumStrFracDto) GetFracNumRunesAbsValue() ([]rune, error) {
 // method re-validates the host object; if validation fails, an
 // error is returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // uint
 // Returns the number of fractional digit characters held by the
@@ -897,13 +928,11 @@ func (nsFracDto *NumStrFracDto) GetNumberOfFracDigits() (uint, error) {
 // error is returned and a newly created invalid
 // NumericSignType object is returned in place of the host's sign.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // *NumericSignType// Returns the host object's NumericSignType pointer on success.
 // On error, returns a newly created invalid NumericSignType.
@@ -958,13 +987,11 @@ func (nsFracDto *NumStrFracDto) GetNumericSignType() (*NumericSignType, error) {
 // method re-validates the host object; if validation fails, an
 // error is returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // bool
 // Returns 'true' if the absolute value of the fractional numeric
@@ -1021,13 +1048,11 @@ func (nsFracDto *NumStrFracDto) GetValueIsOne() (bool, error) {
 // method re-validates the host object; if validation fails, an
 // error is returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // bool
 // Returns 'true' if the fractional numeric string's value is
@@ -1069,29 +1094,6 @@ func (nsFracDto *NumStrFracDto) GetValueIsZero() (bool, error) {
 	return nsFracDto.valueIsZero, nil
 }
 
-// IsValid re-validates the host object and reports whether the
-// host NumStrFracDto object is currently in a valid state.
-//
-// The method acquires the host mutex for the duration of the call
-// so concurrent readers and writers of the host never observe a
-// partially-updated state.  The host's 'isValid' member variable
-// is refreshed as a side effect of this call.
-//
-// Input Parameters
-// ----------------
-//
-// # None
-//
-// Return Parameters
-// -----------------
-//
-// bool
-// Returns 'true' if the host object passes validation; otherwise
-// 'false'.
-//
-// error
-// Returns 'nil' on success.  Returns a non-nil error if the
-// pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) IsValid() (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -1133,13 +1135,11 @@ func (nsFracDto *NumStrFracDto) IsValid() (bool, error) {
 // safe to call on a nil pointer receiver.  The returned object is
 // owned exclusively by the caller.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // *NumStrFracDto
 // Returns a pointer to a newly allocated NumStrFracDto object in
@@ -1170,15 +1170,13 @@ func (nsFracDto *NumStrFracDto) NewNumStrFracDto() *NumStrFracDto {
 // operation so concurrent readers and writers of the host never
 // observe a partially-updated state.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // decimalSeparatorStr string
 // The decimal separator character sequence to store on the host
 // object.  This parameter must be a non-empty string.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1229,15 +1227,13 @@ func (nsFracDto *NumStrFracDto) SetDecimalSeparatorStr(decimalSeparatorStr strin
 // operation so concurrent readers and writers of the host never
 // observe a partially-updated state.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // decimalSeparatorRunes []rune
 // The decimal separator rune characters to store on the host
 // object.  This parameter must be a non-empty rune slice.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1281,13 +1277,11 @@ func (nsFracDto *NumStrFracDto) SetDecimalSeparatorRunes(decimalSeparatorRunes [
 // operation so concurrent readers and writers of the host never
 // observe a partially-updated state.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1340,15 +1334,13 @@ func (nsFracDto *NumStrFracDto) SetInvalid() error {
 // operation, re-validates the host after parsing, and leaves the
 // host in an invalid state if parsing or validation fails.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // pureFracDigitsStr string
 // The fractional digit character sequence to parse into the host
 // object.  This parameter must be a non-empty string.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
