@@ -1,7 +1,6 @@
 package floatmech
 
 import (
-	"errors"
 	"sync"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
@@ -1432,111 +1431,19 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 			err)
 	}
 
-	numFracDigitsFound := 0
+	decimalSeparatorStr := "."
 
-	inputRunes := []rune(pureFracDigitsStr)
-
-	lenInputIntDigitsRune := len(inputRunes)
-
-	if lenInputIntDigitsRune == 0 {
-		return errGenericCfg.GetErrorInputParameterOutOfRange(
-			"pureFracDigitsStr", "", "", "",
-			"Invalid method input parameter",
-			"Error: Input parameter 'pureFracDigitsStr' is an empty string")
-	}
-
-	for _, char := range inputRunes {
-
-		if char >= '0' && char <= '9' {
-
-			nsFracDto.fracDigitsAbsValueRunes = append(nsFracDto.fracDigitsAbsValueRunes, char)
-
-			numFracDigitsFound++
-
-			nsFracDto.hasTrailingParenSign = false
-
-			continue
-		}
-
-		if char == '+' {
-
-			if numFracDigitsFound == 0 &&
-				!nsFracDto.hasLeadingPlusSign &&
-				!nsFracDto.hasLeadingMinusSign &&
-				!nsFracDto.hasLeadingParenSign &&
-				!nsFracDto.hasTrailingParenSign {
-
-				nsFracDto.hasLeadingPlusSign = true
-			}
-
-			continue
-		}
-
-		if char == '-' {
-
-			if numFracDigitsFound == 0 &&
-				!nsFracDto.hasLeadingPlusSign &&
-				!nsFracDto.hasLeadingMinusSign &&
-				!nsFracDto.hasLeadingParenSign &&
-				!nsFracDto.hasTrailingParenSign {
-
-				nsFracDto.hasLeadingMinusSign = true
-			}
-
-			continue
-		}
-
-		if char == '(' {
-
-			if numFracDigitsFound == 0 &&
-				!nsFracDto.hasLeadingPlusSign &&
-				!nsFracDto.hasLeadingMinusSign &&
-				!nsFracDto.hasLeadingParenSign &&
-				!nsFracDto.hasTrailingParenSign {
-
-				nsFracDto.hasLeadingParenSign = true
-
-			}
-
-			continue
-		}
-
-		if char == ')' {
-
-			if numFracDigitsFound > 0 &&
-				!nsFracDto.hasTrailingParenSign {
-
-				nsFracDto.hasTrailingParenSign = true
-
-			}
-		}
-
-	} // End of 'for' loop
-
-	if len(nsFracDto.fracDigitsAbsValueRunes) == 0 {
-		nsFracDto.fracDigitsAbsValueRunes = append(nsFracDto.fracDigitsAbsValueRunes, '0')
-	}
-
-	_, err = new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
+	err = new(numStrFracDtoUtil070).setPureFracDigits(nsFracDto, pureFracDigitsStr, decimalSeparatorStr)
 
 	if err != nil {
-		errExit := errGenericCfg.GetErrorFromFunctionCall(
-			"numStrFracDtoUtil020",
-			"isValidOnErrorNumStrFracDto()",
-			"", "",
+
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil070",
+			"setPureFracDigits()",
+			"",
+			"",
 			err)
 
-		errSetInvalid := new(numStrFracDtoUtil030).setInvalid(nsFracDto)
-
-		if errSetInvalid != nil {
-			return errors.Join(errExit, errGenericCfg.GetErrorFromFunctionCall(
-				"numStrFracDtoUtil030",
-				"setInvalid()",
-				"", "",
-				errSetInvalid))
-		}
-
-		return errExit
 	}
 
 	return nil
