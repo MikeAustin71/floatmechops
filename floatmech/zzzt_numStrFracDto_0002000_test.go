@@ -8,7 +8,7 @@ func TestNumStrFracDto_ExtendFracDigitsWithZero_00010(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("123")
+	err := nsFracDto.SetPureFracDigits("123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -53,7 +53,7 @@ func TestNumStrFracDto_ExtendFracDigitsWithZero_00020(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("7")
+	err := nsFracDto.SetPureFracDigits("7", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -112,7 +112,7 @@ func TestNumStrFracDto_GetHasLeadingMinusSign_00010(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("-123")
+	err := nsFracDto.SetPureFracDigits("-123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -138,7 +138,7 @@ func TestNumStrFracDto_GetHasLeadingMinusSign_00020(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("123")
+	err := nsFracDto.SetPureFracDigits("123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -183,7 +183,7 @@ func TestNumStrFracDto_GetHasLeadingPlusSign_00010(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("+123")
+	err := nsFracDto.SetPureFracDigits("+123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -209,7 +209,7 @@ func TestNumStrFracDto_GetHasLeadingPlusSign_00020(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("123")
+	err := nsFracDto.SetPureFracDigits("123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -235,7 +235,7 @@ func TestNumStrFracDto_GetHasLeadingPlusSign_00030(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("-123")
+	err := nsFracDto.SetPureFracDigits("-123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -280,7 +280,7 @@ func TestNumStrFracDto_GetHasLeadingParenSign_00010(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("(123)")
+	err := nsFracDto.SetPureFracDigits("(123)", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -306,7 +306,7 @@ func TestNumStrFracDto_GetHasLeadingParenSign_00020(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("123")
+	err := nsFracDto.SetPureFracDigits("123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -351,7 +351,7 @@ func TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00010(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("(123)")
+	err := nsFracDto.SetPureFracDigits("(123)", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -377,7 +377,7 @@ func TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00020(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("123")
+	err := nsFracDto.SetPureFracDigits("123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -403,7 +403,7 @@ func TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00030(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("(123")
+	err := nsFracDto.SetPureFracDigits("(123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -460,7 +460,7 @@ func TestNumStrFracDto_GetHasTrailingParenSign_00010(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("(123)")
+	err := nsFracDto.SetPureFracDigits("(123)", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -486,7 +486,7 @@ func TestNumStrFracDto_GetHasTrailingParenSign_00020(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("123")
+	err := nsFracDto.SetPureFracDigits("123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -531,7 +531,7 @@ func TestNumStrFracDto_GetFracNumStrAbsValue_00010(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("12345")
+	err := nsFracDto.SetPureFracDigits("12345", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -557,7 +557,7 @@ func TestNumStrFracDto_GetFracNumStrAbsValue_00020(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("0")
+	err := nsFracDto.SetPureFracDigits("0", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -583,7 +583,7 @@ func TestNumStrFracDto_GetFracNumStrAbsValue_00030(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("-123")
+	err := nsFracDto.SetPureFracDigits("-123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -609,7 +609,7 @@ func TestNumStrFracDto_GetFracNumStrAbsValue_00040(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("+1")
+	err := nsFracDto.SetPureFracDigits("+1", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -635,7 +635,7 @@ func TestNumStrFracDto_GetFracNumStrAbsValue_00050(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("12x45")
+	err := nsFracDto.SetPureFracDigits("12x45", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -680,7 +680,7 @@ func TestNumStrFracDto_GetFracNumRunesAbsValue_00010(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("12345")
+	err := nsFracDto.SetPureFracDigits("12345", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -711,7 +711,7 @@ func TestNumStrFracDto_GetFracNumRunesAbsValue_00020(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("0")
+	err := nsFracDto.SetPureFracDigits("0", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -742,7 +742,7 @@ func TestNumStrFracDto_GetFracNumRunesAbsValue_00030(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("-123")
+	err := nsFracDto.SetPureFracDigits("-123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -768,7 +768,7 @@ func TestNumStrFracDto_GetFracNumRunesAbsValue_00040(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("+1")
+	err := nsFracDto.SetPureFracDigits("+1", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -799,7 +799,7 @@ func TestNumStrFracDto_GetFracNumRunesAbsValue_00050(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("12x45")
+	err := nsFracDto.SetPureFracDigits("12x45", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -844,7 +844,7 @@ func TestNumStrFracDto_GetNumberOfFracDigits_00010(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("0")
+	err := nsFracDto.SetPureFracDigits("0", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -870,7 +870,7 @@ func TestNumStrFracDto_GetNumberOfFracDigits_00020(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("7")
+	err := nsFracDto.SetPureFracDigits("7", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -896,7 +896,7 @@ func TestNumStrFracDto_GetNumberOfFracDigits_00030(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("123")
+	err := nsFracDto.SetPureFracDigits("123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -922,7 +922,7 @@ func TestNumStrFracDto_GetNumberOfFracDigits_00040(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("1234567")
+	err := nsFracDto.SetPureFracDigits("1234567", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -948,7 +948,7 @@ func TestNumStrFracDto_GetNumberOfFracDigits_00050(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("-456")
+	err := nsFracDto.SetPureFracDigits("-456", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -974,7 +974,7 @@ func TestNumStrFracDto_GetNumberOfFracDigits_00060(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("(456)")
+	err := nsFracDto.SetPureFracDigits("(456)", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -1000,7 +1000,7 @@ func TestNumStrFracDto_GetNumberOfFracDigits_00070(t *testing.T) {
 
 	nsFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := nsFracDto.SetPureFracDigits("12x45")
+	err := nsFracDto.SetPureFracDigits("12x45", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)

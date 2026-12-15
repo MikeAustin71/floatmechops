@@ -1374,15 +1374,14 @@ func (nsFracDto *NumStrFracDto) SetInvalid() error {
 	return nil
 }
 
-// SetPureFracDigits resets the host object to an invalid state
-// and then parses the provided pure fractional digit string,
-// populating the host's 'fracDigitsAbsValueRunes' slice with the
-// decimal digit characters found and setting the corresponding
-// sign flag member variables.
+// SetPureFracDigits parses the provided pure fractional digit
+// string, populating the host's 'fracDigitsAbsValueRunes' slice
+// with the decimal digit characters found and setting the
+// corresponding sign flag member variables.
 //
 // Leading '+' or '-' signs and a leading '(' sign are recorded in
 // the corresponding sign flag member variables; a trailing ')'
-// sign is recorded when it follows at least one digit.  If no
+// sign is recorded when it follows at least numerical digit.  If no
 // digit characters are found, a single '0' digit is stored so the
 // host always holds at least one fractional digit.
 //
@@ -1396,13 +1395,20 @@ func (nsFracDto *NumStrFracDto) SetInvalid() error {
 // The fractional digit character sequence to parse into the host
 // object.  This parameter must be a non-empty string.
 //
-// # Input Parameters
+// decimalSeparatorStr string
+// The decimal separator string applied to the host object's
+// 'decimalSeparatorRunes' member variable.  Any string value is
+// accepted and is not required to appear within
+// 'pureFracDigitsStr'.  When this parameter is an empty string,
+// a default value of '.' is used.
+//
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
-// pointer receiver is nil, if the input string is empty, or if
-// post-parse validation of the host fails.
-func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) error {
+// pointer receiver is nil, if 'pureFracDigitsStr' is an empty
+// string, or if post-parse validation of the host fails.
+func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string, decimalSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0001000.go",
@@ -1420,18 +1426,7 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string) erro
 
 	defer nsFracDto.mu.Unlock()
 
-	// Set all internal data elements to 'invalid'
-	err := new(numStrFracDtoUtil030).setInvalid(nsFracDto)
-
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrFracDtoUtil030",
-			"setInvalid()",
-			"", "",
-			err)
-	}
-
-	decimalSeparatorStr := "."
+	var err error
 
 	err = new(numStrFracDtoUtil070).setPureFracDigits(nsFracDto, pureFracDigitsStr, decimalSeparatorStr)
 

@@ -89,7 +89,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 		return err
 	}
 
-	err2 = nsFloat.fracElement.SetPureFracDigits(strComponents[1])
+	err2 = nsFloat.fracElement.SetPureFracDigits(strComponents[1], ".")
 
 	if err2 != nil {
 

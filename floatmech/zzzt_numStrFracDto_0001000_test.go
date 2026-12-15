@@ -61,7 +61,7 @@ func TestNumStrFracDto_CloneNoError_00030(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := hostNumStrFracDto.SetPureFracDigits("12345")
+	err := hostNumStrFracDto.SetPureFracDigits("12345", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -123,7 +123,7 @@ func TestNumStrFracDto_CloneNoError_00040(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := hostNumStrFracDto.SetPureFracDigits("-1")
+	err := hostNumStrFracDto.SetPureFracDigits("-1", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -168,7 +168,7 @@ func TestNumStrFracDto_CloneNoError_00050(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := hostNumStrFracDto.SetPureFracDigits("0")
+	err := hostNumStrFracDto.SetPureFracDigits("0", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -213,7 +213,7 @@ func TestNumStrFracDto_CloneNoError_00060(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := hostNumStrFracDto.SetPureFracDigits("7")
+	err := hostNumStrFracDto.SetPureFracDigits("7", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -267,7 +267,7 @@ func TestNumStrFracDto_CopyIn_00010(t *testing.T) {
 
 	sourceNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := sourceNumStrFracDto.SetPureFracDigits("123")
+	err := sourceNumStrFracDto.SetPureFracDigits("123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -320,7 +320,7 @@ func TestNumStrFracDto_CopyIn_00040(t *testing.T) {
 
 	sourceNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := sourceNumStrFracDto.SetPureFracDigits("6789")
+	err := sourceNumStrFracDto.SetPureFracDigits("6789", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -379,7 +379,7 @@ func TestNumStrFracDto_CopyIn_00050(t *testing.T) {
 
 	sourceNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := sourceNumStrFracDto.SetPureFracDigits("-1")
+	err := sourceNumStrFracDto.SetPureFracDigits("-1", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -426,7 +426,7 @@ func TestNumStrFracDto_CopyIn_00060(t *testing.T) {
 
 	sourceNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := sourceNumStrFracDto.SetPureFracDigits("25")
+	err := sourceNumStrFracDto.SetPureFracDigits("25", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -435,7 +435,7 @@ func TestNumStrFracDto_CopyIn_00060(t *testing.T) {
 
 	receivingNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err = receivingNumStrFracDto.SetPureFracDigits("99999")
+	err = receivingNumStrFracDto.SetPureFracDigits("99999", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() on host got error: %v", err)
@@ -496,7 +496,7 @@ func TestNumStrFracDto_CopyOut_00020(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := hostNumStrFracDto.SetPureFracDigits("123")
+	err := hostNumStrFracDto.SetPureFracDigits("123", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -533,7 +533,7 @@ func TestNumStrFracDto_CopyOut_00040(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := hostNumStrFracDto.SetPureFracDigits("6789")
+	err := hostNumStrFracDto.SetPureFracDigits("6789", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -592,7 +592,7 @@ func TestNumStrFracDto_CopyOut_00050(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := hostNumStrFracDto.SetPureFracDigits("-1")
+	err := hostNumStrFracDto.SetPureFracDigits("-1", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
@@ -639,7 +639,7 @@ func TestNumStrFracDto_CopyOut_00060(t *testing.T) {
 
 	hostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	err := hostNumStrFracDto.SetPureFracDigits("7")
+	err := hostNumStrFracDto.SetPureFracDigits("7", ".")
 
 	if err != nil {
 		t.Errorf("SetPureFracDigits() got error: %v", err)
