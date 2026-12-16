@@ -1,0 +1,36 @@
+# ===========================================================
+# Line ending normalization policy for floatmechops
+# ===========================================================
+#
+# This file is authoritative and overrides any local or
+# machine-level 'core.autocrlf' setting in every clone.
+#
+# The Go toolchain tolerates CRLF line endings, but the
+# 'gofmt' tool does NOT. Without this policy, 'gofmt -l'
+# flags every source file on a Windows checkout, which
+# buries genuine formatting defects under noise.
+# ===========================================================
+
+# Default: store LF in the repository; check out with LF.
+* text=auto eol=lf
+
+# Go source is the project's primary artifact. Pin LF
+# explicitly so 'gofmt -l' works as a reliable gate.
+*.go text eol=lf
+
+# Go module and tooling files
+go.mod text eol=lf
+go.sum text eol=lf
+
+# Documentation and configuration
+*.md   text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.txt  text eol=lf
+
+# Never convert these
+*.exe  binary
+*.dll  binary
+*.zip  binary
+*.gz   binary
