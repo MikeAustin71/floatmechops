@@ -13,29 +13,29 @@
 
 ## Skill Triggers
 
--- Writing or modifying ***go*** custom types or methods  -> load skill `go-coding-style-custom-types-and-methods`
+-- Creating, writing, modifying or reviewing ***go*** custom types or methods  -> load skill `go-coding-style-custom-types-and-methods`
 
--- Writing or modifying ***go*** enumerations (a.k.a. ***enums***) -> load skill `go-coding-style-enumerations`
+-- Creating, writing, modifying or reviewing ***go*** enumerations (a.k.a. ***enums***) -> load skill `go-coding-style-enumerations`
 
--- Writing, modifying or reviewing ***go*** error handling operations -> load skill `go-coding-style-error-handling` 
+-- Creating, writing, modifying or reviewing ***go*** error handling operations -> load skill `go-coding-style-error-handling` 
 
--- Writing or modifying ***go*** functions, methods, types, interfaces or packages -> load skill `go-coding-style-source-code-comments`
+-- Creating, writing, modifying or reviewing ***go*** functions, methods, types, interfaces or packages -> load skill `go-coding-style-source-code-comments`
 
--- Creating or modifying project file names or directory locations or creating ***go*** project directory structures -> load skill `go-project-structure`
+-- Creating, writing, modifying or reviewing project file names or directory locations or creating ***go*** project directory structures -> load skill `go-project-structure`
 
--- Creating, naming or modifying directories and/or files in the project directory  -> load skill `go-file-naming-conventions`
+-- Creating, writing, modifying or reviewing directories and/or files in the project directory  -> load skill `go-file-naming-conventions`
 
--- Writing or modifying ***go*** stand alone functions -> load skill `go-coding-style-stand-alone-functions`
+-- Creating, writing, modifying or reviewing ***go*** stand alone functions -> load skill `go-coding-style-stand-alone-functions`
 
--- Writing or modifying ***go*** 'copy' methods **CloneNoError()**, **CloneOnError()**, **CopyIn()** and **CopyOut()** -> load skill `go-copy-methods`
+-- Creating, writing, modifying or reviewing ***go*** 'copy' methods **CloneNoError()**, **CloneOnError()**, **CopyIn()** and **CopyOut()** -> load skill `go-copy-methods`
 
--- Writing or modifying ***go*** 'validation' methods ***IsValid()***, ***IsValidNoError()***, ***IsValidOnError()*** -> load skill `go-isvalid-methods`
+-- Creating, writing, modifying or reviewing ***go*** 'validation' methods ***IsValid()***, ***IsValidNoError()***, ***IsValidOnError()*** -> load skill `go-isvalid-methods`
 
--- Creating or modifying temporary files -> load skill `go-coding-style-temporary-files`
+-- Creating, writing, modifying or reviewing temporary files, temporary directories, TEMP files or TEMP directories -> load skill `go-coding-style-temporary-files`
 
--- Writing or modifying ***go*** tests functions or test files -> load skill `go-coding-test-guidelines`
+-- Creating, writing, modifying or reviewing ***go*** tests functions or test files -> load skill `go-coding-test-guidelines`
 
- -- Writing, modifying or executing ***python*** scripts -> load skill `python-operations`
+ -- Creating, writing, modifying or reviewing or executing ***python*** scripts -> load skill `python-operations`
 
 
 
