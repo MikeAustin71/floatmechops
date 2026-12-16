@@ -10,9 +10,9 @@ import (
 // NumStrIntDto objects.
 type numStrIntDtoUtil020 struct{}
 
-// isValidNumStrIntDto re-validates the host numStrIntDtoUtil020
-// pointer receiver and the incoming NumStrIntDto object passed as
-// input parameter nsiDto.
+// isValidOnErrorNumStrIntDto re-validates the host
+// numStrIntDtoUtil020 pointer receiver and the incoming NumStrIntDto
+// object passed as input parameter nsiDto.
 //
 // On success, the input object's member variables are refreshed and
 // the 'isValid' flag is set to 'true'.  If validation fails, the
@@ -41,12 +41,12 @@ type numStrIntDtoUtil020 struct{}
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil, if the input object is a nil
 // pointer, or if the input object fails validation.
-func (nsiUtil20 *numStrIntDtoUtil020) isValidNumStrIntDto(nsiDto *NumStrIntDto) (bool, error) {
+func (nsiUtil20 *numStrIntDtoUtil020) isValidOnErrorNumStrIntDto(nsiDto *NumStrIntDto) (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0002000.go",
 		"numStrIntDtoUtil020",
-		"isValidNumStrIntDto()")
+		"isValidOnErrorNumStrIntDto()")
 
 	if nsiUtil20 == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(

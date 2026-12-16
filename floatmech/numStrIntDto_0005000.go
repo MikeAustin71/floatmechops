@@ -229,13 +229,13 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 
 	tempNumStrIntDto.isValid = true
 
-	tempNumStrIntDto.isValid, err1 = new(numStrIntDtoUtil020).isValidNumStrIntDto(tempNumStrIntDto)
+	tempNumStrIntDto.isValid, err1 = new(numStrIntDtoUtil020).isValidOnErrorNumStrIntDto(tempNumStrIntDto)
 
 	if err1 != nil {
 
 		err2 = errGenericCfg.GetErrorFromFunctionCall(
 			"numStrIntDtoUtil020",
-			"isValidNumStrIntDto(tempNumStrIntDto)",
+			"isValidOnErrorNumStrIntDto(tempNumStrIntDto)",
 			"The parsed number string was judged invalid",
 			"",
 			err1)

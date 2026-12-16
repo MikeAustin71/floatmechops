@@ -64,19 +64,19 @@ func (nsiDtoUtil030 *numStrIntDtoUtil030) cloneInto(source *NumStrIntDto, dest *
 
 	var err1, err2 error
 
-	isValid, err1 := new(numStrIntDtoUtil020).isValidNumStrIntDto(source)
+	isValid, err1 := new(numStrIntDtoUtil020).isValidOnErrorNumStrIntDto(source)
 
 	if err1 != nil {
 		return fmt.Errorf("numStrIntDtoUtil030.cloneInto()\n"+
 			"Input parameter 'source' failed testing and is invalid.\n"+
-			"Error return from numStrIntDtoUtil020).isValidNumStrIntDto()\n"+
+			"Error return from numStrIntDtoUtil020).isValidOnErrorNumStrIntDto()\n"+
 			"Error = %v", err1)
 	}
 
 	if !isValid {
 		return errors.New("numStrIntDtoUtil030.cloneInto()\n" +
 			"Input parameter 'source' failed testing and is invalid.\n" +
-			"isValid = false - numStrIntDtoUtil020.isValidNumStrIntDto()")
+			"isValid = false - numStrIntDtoUtil020.isValidOnErrorNumStrIntDto()")
 	}
 
 	dest.isValid = source.isValid
