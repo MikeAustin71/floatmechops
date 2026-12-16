@@ -92,7 +92,7 @@ func (nsfU50 *numStrFloatUtil050) normalizeIntDigitStr(rawIntDigitStr string) (n
 			append(normalizedIntDigitDto.intDigitsAbsValueRunes, '0')
 	}
 
-	_, err = normalizedIntDigitDto.IsValid()
+	_, err = normalizedIntDigitDto.IsValidOnError()
 
 	return normalizedIntDigitDto, err
 }

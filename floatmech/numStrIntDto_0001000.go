@@ -1529,16 +1529,79 @@ func (nsIntDto *NumStrIntDto) GetValueIsZero() (bool, error) {
 	return nsIntDto.valueIsZero, nil
 }
 
-// IsValid re-validates the host object and reports whether the
-// host NumStrIntDto object is currently in a valid state.
+// IsValidNoError reports whether the host NumStrIntDto object is
+// currently in a valid state.  This method never returns an error;
+// every failure condition is reported as a boolean value of 'false'.
 //
-// IsValid re-validates the host object and reports whether the
-// host NumStrIntDto object is currently in a valid state.
+// The host NumStrIntDto object is judged 'valid' when it is:
+//
+//   - Properly initialized
+//
+//   - Populated with at least one integer digit character
+//
+//   - Carrying a valid 'numType' member object
+//
+//   - Carrying a valid 'numericSign' member object
 //
 // The method acquires the host mutex for the duration of the call
 // so concurrent readers and writers of the host never observe a
 // partially-updated state.  The host's 'isValid' member variable
 // is refreshed as a side effect of this call.
+//
+// This method is safe to call on a nil pointer receiver.  In that
+// case, a boolean value of 'false' is returned.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// bool
+// Returns 'true' if the host object passes validation; otherwise
+// 'false'.
+func (nsIntDto *NumStrIntDto) IsValidNoError() bool {
+
+	if nsIntDto == nil {
+		return false
+	}
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	isValid, err := new(numStrIntDtoUtil020).isValidOnErrorNumStrIntDto(nsIntDto)
+
+	if err != nil || !isValid {
+		return false
+	}
+
+	return true
+}
+
+// IsValidOnError reports whether the host NumStrIntDto object is
+// currently in a valid state.  This method differs from method
+// IsValidNoError() in that this method returns a boolean value of
+// 'false' plus an error identifying the defect which triggered the
+// invalid status.
+//
+// The host NumStrIntDto object is judged 'valid' when it is:
+//
+//   - Properly initialized
+//
+//   - Populated with at least one integer digit character
+//
+//   - Carrying a valid 'numType' member object
+//
+//   - Carrying a valid 'numericSign' member object
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.  The host's 'isValid' member variable
+// is refreshed as a side effect of this call.
+//
+// This method is safe to call on a nil pointer receiver.  In that
+// case, a boolean value of 'false' plus a non-nil error is returned.
 //
 // # Error Handling Conventions
 //
@@ -1566,7 +1629,7 @@ func (nsIntDto *NumStrIntDto) GetValueIsZero() (bool, error) {
 //
 // # Input Parameters
 //
-// # None
+// None.
 //
 // # Return Parameters
 //
@@ -1575,14 +1638,15 @@ func (nsIntDto *NumStrIntDto) GetValueIsZero() (bool, error) {
 // 'false'.
 //
 // error
-// Returns 'nil' on success.  Returns a non-nil error if the
-// pointer receiver is nil or if the host object is invalid.
-func (nsIntDto *NumStrIntDto) IsValid() (bool, error) {
+// If the host object evaluates as 'invalid', this return parameter
+// contains an error message identifying the underlying defect.
+// Otherwise, this return parameter is set to 'nil'.
+func (nsIntDto *NumStrIntDto) IsValidOnError() (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0001000.go",
 		"NumStrIntDto",
-		"IsValid()")
+		"IsValidOnError()")
 
 	if nsIntDto == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(
@@ -1595,19 +1659,7 @@ func (nsIntDto *NumStrIntDto) IsValid() (bool, error) {
 
 	defer nsIntDto.mu.Unlock()
 
-	var err error
-
-	nsIntDto.isValid, err = new(numStrIntDtoUtil020).isValidOnErrorNumStrIntDto(nsIntDto)
-
-	if err != nil {
-		return false, errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil020",
-			"isValidOnErrorNumStrIntDto()",
-			"", "",
-			err)
-	}
-
-	return nsIntDto.isValid, nil
+	return new(numStrIntDtoUtil020).isValidOnErrorNumStrIntDto(nsIntDto)
 }
 
 // NewNumStrIntDto creates and returns a pointer to a newly

@@ -19,10 +19,10 @@ func TestNumStrIntDto_CloneNoError_00010(t *testing.T) {
 		return
 	}
 
-	cloneIsValid, err := cloneDto.IsValid()
+	cloneIsValid, err := cloneDto.IsValidOnError()
 
 	if err == nil {
-		t.Errorf("IsValid() on clone of nil receiver should have\n"+
+		t.Errorf("IsValidOnError() on clone of nil receiver should have\n"+
 			"returned error. It did NOT return the expected error.\n"+
 			"cloneIsValid= %v Error= nil", cloneIsValid)
 		return
@@ -57,10 +57,10 @@ func TestNumStrIntDto_CloneNoError_00020(t *testing.T) {
 		return
 	}
 
-	cloneIsValid, err := cloneDto.IsValid()
+	cloneIsValid, err := cloneDto.IsValidOnError()
 
 	if err != nil {
-		t.Errorf("IsValid() on clone of valid empty source NumStrIntDto\n"+
+		t.Errorf("IsValidOnError() on clone of valid empty source NumStrIntDto\n"+
 			"SHOULD NOT have returned error. It did return an unexpected error.\n"+
 			"cloneIsValid= %v Error= nil", cloneIsValid)
 		return
@@ -373,15 +373,15 @@ func TestNumStrIntDto_CloneOnError_00010(t *testing.T) {
 		return
 	}
 
-	isValid, err := sourceDto.IsValid()
+	isValid, err := sourceDto.IsValidOnError()
 
 	if err != nil {
-		t.Errorf("IsValid() returned error\nError = %v", err)
+		t.Errorf("IsValidOnError() returned error\nError = %v", err)
 		return
 	}
 
 	if !isValid {
-		t.Errorf("IsValid() returned invalid value\n"+
+		t.Errorf("IsValidOnError() returned invalid value\n"+
 			"isValid = %v", isValid)
 		return
 	}
@@ -393,10 +393,10 @@ func TestNumStrIntDto_CloneOnError_00010(t *testing.T) {
 		return
 	}
 
-	isValid, err = destination.IsValid()
+	isValid, err = destination.IsValidOnError()
 
 	if err != nil {
-		t.Errorf("IsValid() returned error on destination.IsValid()\nError = %v", err)
+		t.Errorf("IsValidOnError() returned error on destination.IsValidOnError()\nError = %v", err)
 		return
 	}
 

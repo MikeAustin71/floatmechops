@@ -333,16 +333,16 @@ func TestNumStrIntDto_SetInvalid_00020(t *testing.T) {
 		return
 	}
 
-	isValid, err := nsIntDto.IsValid()
+	isValid, err := nsIntDto.IsValidOnError()
 
 	if err == nil {
-		t.Errorf("IsValid() should return error after SetInvalid()\n" +
+		t.Errorf("IsValidOnError() should return error after SetInvalid()\n" +
 			"when the object is invalid. Error = nil (unexpected)")
 		return
 	}
 
 	if isValid {
-		t.Errorf("expected IsValid() = false after SetInvalid()\ngot = %v", isValid)
+		t.Errorf("expected IsValidOnError() = false after SetInvalid()\ngot = %v", isValid)
 		return
 	}
 
@@ -376,16 +376,16 @@ func TestNumStrIntDto_SetInvalid_00030(t *testing.T) {
 		return
 	}
 
-	isValid, err := nsIntDto.IsValid()
+	isValid, err := nsIntDto.IsValidOnError()
 
 	if err == nil {
-		t.Errorf("IsValid() should return error after repeated SetInvalid()\n" +
+		t.Errorf("IsValidOnError() should return error after repeated SetInvalid()\n" +
 			"when the object is invalid. Error = nil (unexpected)")
 		return
 	}
 
 	if isValid {
-		t.Errorf("expected IsValid() = false after repeated SetInvalid()\ngot = %v", isValid)
+		t.Errorf("expected IsValidOnError() = false after repeated SetInvalid()\ngot = %v", isValid)
 		return
 	}
 
@@ -406,16 +406,16 @@ func TestNumStrIntDto_SetInvalid_00040(t *testing.T) {
 		return
 	}
 
-	isValid, err := nsIntDto.IsValid()
+	isValid, err := nsIntDto.IsValidOnError()
 
 	if err == nil {
-		t.Errorf("IsValid() should return error after SetInvalid()\n" +
+		t.Errorf("IsValidOnError() should return error after SetInvalid()\n" +
 			"on already invalid object. Error = nil (unexpected)")
 		return
 	}
 
 	if isValid {
-		t.Errorf("expected IsValid() = false after SetInvalid()\non already invalid object\ngot = %v", isValid)
+		t.Errorf("expected IsValidOnError() = false after SetInvalid()\non already invalid object\ngot = %v", isValid)
 		return
 	}
 

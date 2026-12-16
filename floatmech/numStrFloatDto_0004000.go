@@ -33,7 +33,7 @@ func (nsfU40 *numStrFloatUtil040) isValidNumStrFloatDto(nsFloat *NumStrFloatDto)
 
 	var isValidIntElement, isValidFracElement bool
 
-	isValidIntElement, _ = nsFloat.intElement.IsValid()
+	isValidIntElement, _ = nsFloat.intElement.IsValidOnError()
 
 	isValidFracElement, _ = nsFloat.fracElement.IsValidOnError()
 

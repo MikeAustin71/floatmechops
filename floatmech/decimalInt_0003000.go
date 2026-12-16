@@ -107,12 +107,12 @@ func (decIntUtil030 *decimalIntUtil030) getNumStrIntDtoFromNumStr(
 			err)
 	}
 
-	isValid, err := numStrIntDto.IsValid()
+	isValid, err := numStrIntDto.IsValidOnError()
 
 	if err != nil {
 		return &NumStrIntDto{}, errGenericCfg.GetErrorFromFunctionCall(
 			"NumStrIntDto",
-			"IsValid()",
+			"IsValidOnError()",
 			"",
 			"",
 			err)
@@ -123,7 +123,7 @@ func (decIntUtil030 *decimalIntUtil030) getNumStrIntDtoFromNumStr(
 			fmt.Sprintf("pureIntNumStr = %s", pureIntNumStr),
 			"", "", "",
 			"After call to NumStrIntDto.SetPureIntDigits(pureIntNumStr)\n"+
-				"NumStrIntDto.IsValid() returned 'false'",
+				"NumStrIntDto.IsValidOnError() returned 'false'",
 			"'pureIntNumStr' generated and invalid NumStrIntDto object")
 	}
 
