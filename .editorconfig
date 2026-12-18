@@ -1,0 +1,43 @@
+# ===========================================================
+# .editorconfig policy for floatmechops
+# ===========================================================
+# https://editorconfig.org
+root = true
+
+# Baseline defaults (aligned with .gitattributes)
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Go source and module files (aligned with gofmt)
+[*.go]
+indent_style = tab
+indent_size = 2
+tab_width = 2
+
+[{go.mod,go.sum}]
+indent_style = tab
+indent_size = 2
+tab_width = 2
+
+# Makefiles require tabs
+[Makefile]
+indent_style = tab
+
+# YAML and JSON
+[*.{yml,yaml,json}]
+indent_size = 2
+
+# Markdown: preserve intentional trailing double-spaces
+[*.md]
+trim_trailing_whitespace = false
+
+# Golden test fixtures: do not auto-modify whitespace/EOF on save
+[**/testdata/**]
+end_of_line = unset
+trim_trailing_whitespace = unset
+insert_final_newline = unset
