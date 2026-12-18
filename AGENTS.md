@@ -7,6 +7,13 @@
 - Never create, modify, or delete files outside the active project root directory. Do not write temporary files to `%TEMP%` or `AppData`.
 - To Create temporary files -> load skill `go-coding-style-temporary-files`
 
+## **Line Endings & Go Formatting**
+
+- **Always use LF (`\n`) line endings** and **UTF-8 (no BOM)** encoding when creating or modifying any text or source file (`.go`, `go.mod`, `.md`, `.json`, `.yml`, `.yaml`, `.txt`, `.editorconfig`, `.gitattributes`, etc.). Never emit **CRLF (`\r\n`)** line endings.
+- **Follow repository `.editorconfig` and `.gitattributes` policies** (when present) for indentation, final newlines, and encoding. On Windows, do not create or overwrite files via PowerShell `>` or `Out-File` redirection, which defaults to UTF-16LE/CRLF.
+- **Run `gofmt -w` on edited `.go` files**: Immediately after creating or modifying any `.go` file, run `gofmt -w <path-to-file>` (or `gofmt -w .` after multi-file edits).
+ - **Verify before finishing**: Before concluding any task that created or modified `.go` files, run `gofmt -l .` and confirm it reports zero files.
+
 ## Skill Routing
 - **Go (`.go` / `go.mod`) tasks**: Load skill `go-127-standards` before writing or refactoring Go code.
 - **Go `math` or `math/big` tasks**: Load skill `go-math-packages` when importing or using the `math` or `math/big` packages.
