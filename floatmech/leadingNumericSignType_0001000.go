@@ -354,7 +354,7 @@ func (lnst *LeadingNumericSignType) IsImpliedPlusSign() bool {
 		return false
 	}
 
-	if lnst.getSignState() == ImpliedPlusSign {
+	if new(leadingNumericSignTypeUtil050).getSignState(lnst) == ImpliedPlusSign {
 		return true
 	}
 
@@ -416,7 +416,7 @@ func (lnst *LeadingNumericSignType) IsLeadingMinus() bool {
 		return false
 	}
 
-	if lnst.getSignState() == LeadingMinusSign {
+	if new(leadingNumericSignTypeUtil050).getSignState(lnst) == LeadingMinusSign {
 		return true
 	}
 
@@ -449,7 +449,7 @@ func (lnst *LeadingNumericSignType) IsLeadingPlus() bool {
 		return false
 	}
 
-	if lnst.getSignState() == LeadingPlusSign {
+	if new(leadingNumericSignTypeUtil050).getSignState(lnst) == LeadingPlusSign {
 		return true
 	}
 
@@ -482,7 +482,7 @@ func (lnst *LeadingNumericSignType) IsLeadingTrailingParen() bool {
 		return false
 	}
 
-	if lnst.getSignState() == LeadingTrailingParenSigns {
+	if new(leadingNumericSignTypeUtil050).getSignState(lnst) == LeadingTrailingParenSigns {
 		return true
 	}
 
@@ -629,7 +629,7 @@ func (lnst *LeadingNumericSignType) SetImpliedPlusSign() {
 
 	defer lnst.mu.Unlock()
 
-	lnst.setSignState(ImpliedPlusSign)
+	new(leadingNumericSignTypeUtil050).setSignState(lnst, ImpliedPlusSign)
 }
 
 // SetInvalidLeadingSign sets the host object's sign state to
@@ -652,7 +652,7 @@ func (lnst *LeadingNumericSignType) SetInvalidLeadingSign() {
 
 	defer lnst.mu.Unlock()
 
-	lnst.setSignState(InvalidLeadingSign)
+	new(leadingNumericSignTypeUtil050).setSignState(lnst, InvalidLeadingSign)
 }
 
 // SetLeadingMinusSign sets the host object's sign state to
@@ -675,7 +675,7 @@ func (lnst *LeadingNumericSignType) SetLeadingMinusSign() {
 
 	defer lnst.mu.Unlock()
 
-	lnst.setSignState(LeadingMinusSign)
+	new(leadingNumericSignTypeUtil050).setSignState(lnst, LeadingMinusSign)
 }
 
 // SetLeadingPlusSign sets the host object's sign state to
@@ -698,7 +698,7 @@ func (lnst *LeadingNumericSignType) SetLeadingPlusSign() {
 
 	defer lnst.mu.Unlock()
 
-	lnst.setSignState(LeadingPlusSign)
+	new(leadingNumericSignTypeUtil050).setSignState(lnst, LeadingPlusSign)
 }
 
 // SetLeadingTrailingParenSigns sets the host object's sign
@@ -721,7 +721,7 @@ func (lnst *LeadingNumericSignType) SetLeadingTrailingParenSigns() {
 
 	defer lnst.mu.Unlock()
 
-	lnst.setSignState(LeadingTrailingParenSigns)
+	new(leadingNumericSignTypeUtil050).setSignState(lnst, LeadingTrailingParenSigns)
 }
 
 // String
@@ -752,66 +752,13 @@ func (lnst *LeadingNumericSignType) String() string {
 		return "InvalidLeadingSign"
 	}
 
-	if int(lnst.getSignState()) < 1 ||
-		int(lnst.getSignState()) >= len(LeadingNumericSignStateNames) {
+	foundSignState := new(leadingNumericSignTypeUtil050).getSignState(lnst)
+
+	if int(foundSignState) < 1 ||
+		int(foundSignState) >= len(LeadingNumericSignStateNames) {
 
 		return "InvalidLeadingSign"
 	}
 
-	return LeadingNumericSignStateNames[lnst.getSignState()]
-}
-
-// getSignState returns the host object's encapsulated sign
-// state value.  The method is nil receiver tolerant: calling it
-// on a nil pointer receiver returns InvalidLeadingSign.
-//
-// This method assumes the host mutex is already locked by the
-// calling method.  It does not acquire the host mutex itself,
-// preventing a self-deadlock on the non-reentrant sync.Mutex.
-//
-// # Input Parameters
-//
-// None.
-//
-// # Return Parameters
-//
-// LeadingNumericSignState
-// Returns the host object's encapsulated sign state value.
-func (lnst *LeadingNumericSignType) getSignState() LeadingNumericSignState {
-
-	if lnst == nil {
-		return InvalidLeadingSign
-	}
-
-	return lnst.signState
-}
-
-// setSignState stores the incoming sign state value on the host
-// object and refreshes the host object's 'isValid' flag.
-//
-// This method assumes the host mutex is already locked by the
-// calling method.  It does not acquire the host mutex itself,
-// preventing a self-deadlock on the non-reentrant sync.Mutex.
-//
-// # Input Parameters
-//
-// signState LeadingNumericSignState
-// The enumerated sign state value to store on the host object.
-//
-// # Return Parameters
-//
-// None.
-func (lnst *LeadingNumericSignType) setSignState(signState LeadingNumericSignState) {
-
-	if lnst == nil {
-		return
-	}
-
-	lnst.signState = signState
-
-	if signState == InvalidLeadingSign {
-		lnst.isValid = false
-	} else {
-		lnst.isValid = true
-	}
+	return LeadingNumericSignStateNames[foundSignState]
 }
