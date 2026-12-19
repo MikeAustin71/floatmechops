@@ -23,8 +23,7 @@ type numStrIntDtoUtil030 struct{}
 // The method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // source *NumStrIntDto
 // Pointer to the NumStrIntDto object whose member variable
@@ -37,8 +36,7 @@ type numStrIntDtoUtil030 struct{}
 // the source object's member variable values.  This
 // parameter must be a non-nil pointer.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the

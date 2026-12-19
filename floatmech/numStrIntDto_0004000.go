@@ -19,8 +19,7 @@ type numStrIntDtoUtil040 struct{}
 // object, an empty rune slice, or an over-length rune slice each
 // cause an error to be returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // nsIntDto *NumStrIntDto
 // Pointer to the host NumStrIntDto object receiving the
@@ -32,8 +31,7 @@ type numStrIntDtoUtil040 struct{}
 // object.  This parameter must contain between one and five
 // characters, inclusive.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -98,13 +96,11 @@ func (nsiUtil40 *numStrIntDtoUtil040) setThousandsSeparatorRunes(
 // The method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // *NumStrIntDto
 // Pointer to a newly allocated NumStrIntDto object in a valid

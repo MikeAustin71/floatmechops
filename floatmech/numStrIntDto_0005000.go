@@ -25,8 +25,7 @@ type numStrIntDtoUtil050 struct{}
 // The method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // nsIntDto *NumStrIntDto
 // Pointer to the host NumStrIntDto object receiving the parsed
@@ -36,8 +35,7 @@ type numStrIntDtoUtil050 struct{}
 // The integer digit character sequence to parse into the host
 // object.  This parameter must be a non-empty string.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -271,16 +269,14 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 // The method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // nsIntDto *NumStrIntDto
 // Pointer to the host NumStrIntDto object being reset to the
 // zero and valid state.  This parameter must be a non-nil
 // pointer.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the

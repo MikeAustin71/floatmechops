@@ -23,15 +23,13 @@ type numStrIntDtoUtil020 struct{}
 // The method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // nsiDto *NumStrIntDto
 // Pointer to the NumStrIntDto object subject to validation.
 // This parameter must be a non-nil pointer.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // bool
 // Returns 'true' if the input object passes validation; otherwise
