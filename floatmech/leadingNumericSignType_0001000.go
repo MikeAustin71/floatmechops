@@ -53,8 +53,8 @@ var LeadingNumericSignStateNames = [...]string{
 	"LeadingTrailingParen",
 }
 
-// AreEqual reports whether the host NumericSignType value and
-// the guest NumericSignType value hold the same sign state.
+// AreEqual reports whether the host LeadingNumericSignType value and
+// the guest LeadingNumericSignType value hold the same sign state.
 //
 // # Input Parameters
 //
