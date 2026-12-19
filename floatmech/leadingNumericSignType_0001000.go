@@ -53,6 +53,39 @@ var LeadingNumericSignStateNames = [...]string{
 	"LeadingTrailingParen",
 }
 
+func (lnst *LeadingNumericSignType) AreEqual(guestValue *LeadingNumericSignType) (bool, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"leadingNumericSignType_0001000.go",
+		"LeadingNumericSignType",
+		"AreEqual()")
+
+	if lnst == nil {
+		return false,
+			errGenericCfg.GetErrorInputParameterNilPointer(
+				"lnst", "", "", "",
+				"Invalid method pointer receiver",
+				"Error: Pointer receiver is 'nil'")
+	}
+
+	lnst.mu.Lock()
+
+	defer lnst.mu.Unlock()
+
+	if guestValue == nil {
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"guestValue", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'guestValue' is a nil pointer")
+	}
+
+	if *lnst == *guestValue {
+		return true, nil
+	}
+
+	return false, nil
+}
+
 // CloneNoError returns a newly created *LeadingNumericSignType
 // object which is an exact clone of the host object.  This
 // method differs from method CloneOnError() in that this method
