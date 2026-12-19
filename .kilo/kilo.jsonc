@@ -1,183 +1,65 @@
 {
   "$schema": "https://app.kilo.ai/config.json",
 
+  "permission": {
+    // 1. Block all external directory access except read-only Go docs
+    "external_directory": {
+      "*": "ask",
+      "F:/Go_Knowledge/**": "allow"
+    },
 
-  // Default main model
-  "model": "qwen435B-dev128kb:latest",
-
-  // Reuse loaded model for small tasks to prevent VRAM swapping
-  "small_model": "qwen435B-dev64kb:latest",
-
-  "provider": {
-    "ollama": {
-      "name": "Ollama Local",
-      "npm": "@ai-sdk/openai-compatible",
-      "options": {
-        "baseURL": "http://localhost:11434/v1",
-        "timeout": false
-      },
-      "models": {
-        "gemma4-dev:64kb": {
-          "id": "gemma4-dev:64kb",
-          "name": "Gemma 64kb 4-31",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": {
-            "context": 65536,
-            "output": 16384
-          },
-          "variants": {
-            "none":   { "reasoningEffort": "none" },
-            "low":    { "reasoningEffort": "low" },
-            "medium": { "reasoningEffort": "medium" },
-            "high":   { "reasoningEffort": "high" }
-          }
-        },
-        "gemma4-dev:32kb": {
-          "id": "gemma4-dev:32kb",
-          "name": "Gemma 32kb 4-31",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": {
-            "context": 32768,
-            "output": 16384
-          },
-          "variants": {
-            "none":   { "reasoningEffort": "none" },
-            "low":    { "reasoningEffort": "low" },
-            "medium": { "reasoningEffort": "medium" },
-            "high":   { "reasoningEffort": "high" }
-          }
-        },
-        "qwen38-dev:64kb": {
-          "id": "qwen38-dev:64kb",
-          "name": "Qwen 3.8 27B Dev (64K)",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": {
-            "context": 65536,
-            "output": 32768
-          },
-          "variants": {
-            "none":   { "reasoningEffort": "none" },
-            "low":    { "reasoningEffort": "low" },
-            "medium": { "reasoningEffort": "medium" },
-            "xhigh":  { "reasoningEffort": "xhigh" }
-          }
-        },
-        "qwen38-dev:32kb": {
-          "id": "qwen38-dev:32kb",
-          "name": "Qwen 3.8 27B Dev (32K)",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": {
-            "context": 32768,
-            "output": 16384
-          },
-          "variants": {
-            "none":   { "reasoningEffort": "none" },
-            "low":    { "reasoningEffort": "low" },
-            "medium": { "reasoningEffort": "medium" },
-            "high":   { "reasoningEffort": "high" },
-            "xhigh":  { "reasoningEffort": "xhigh" }
-          }
-        },
-        "qwen435B-dev:512kb": {
-          "id": "qwen435B-dev:512kb",
-          "name": "Qwen 4-35B Dev (512kb)",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": {
-            "context": 524288,
-            "output":  262144
-          },
-          "variants": {
-            "none":   { "reasoningEffort": "none" },
-            "low":    { "reasoningEffort": "low" },
-            "medium": { "reasoningEffort": "medium" },
-            "high": { "reasoningEffort": "high" },
-            "xhigh":  { "reasoningEffort": "xhigh" },
-            "max":  { "reasoningEffort": "max" }
-          }
-        },
-        "qwen435B-dev:256kb": {
-          "id": "qwen435B-dev:256kb",
-          "name": "Qwen 4-35B Dev (256kb)",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": {
-            "context": 262144,
-            "output":  131072
-          },
-          "variants": {
-            "none":   { "reasoningEffort": "none" },
-            "low":    { "reasoningEffort": "low" },
-            "medium": { "reasoningEffort": "medium" },
-            "high": { "reasoningEffort": "high" },
-            "xhigh":  { "reasoningEffort": "xhigh" },
-            "max":  { "reasoningEffort": "max" }
-          }
-        },
-        "qwen435B-dev128kb:latest": {
-          "id": "qwen435B-dev128kb:latest",
-          "name": "Qwen 4-35B Dev (128K)",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": {
-            "context": 131072,
-            "output": 65536
-          },
-          "variants": {
-            "none":   { "reasoningEffort": "none" },
-            "low":    { "reasoningEffort": "low" },
-            "medium": { "reasoningEffort": "medium" },
-            "high": { "reasoningEffort": "high" },
-            "xhigh":  { "reasoningEffort": "xhigh" },
-            "max":  { "reasoningEffort": "max" }
-          }
-        },
-        "qwen435B-dev64kb:latest": {
-          "id": "qwen435B-dev64kb:latest",
-          "name": "Qwen 4-35B Dev (64K)",
-          "tool_call": true,
-          "reasoning": true,
-          "limit": {
-            "context": 65536,
-            "output": 32768
-          },
-          "variants": {
-            "none":   { "reasoningEffort": "none" },
-            "low":    { "reasoningEffort": "low" },
-            "medium": { "reasoningEffort": "medium" },
-            "high": { "reasoningEffort": "high" },
-            "xhigh":  { "reasoningEffort": "xhigh" },
-            "max":  { "reasoningEffort": "max" }
-          }
-        }
-      }
-    }
+  // 2. Allow reading project files and Go docs; protect secrets & JetBrains metadata
+  "read": {
+    "*": "allow",
+    "F:/Go_Knowledge/**": "allow",
+    "*.env": "ask",
+    "*.env.*": "ask",
+    "*.env.example": "allow",
+    "**/.idea/**": "deny",
+    ".idea/**": "deny"
   },
 
-  "agent": {
-    "code": {
-      "model": "ollama/qwen38-dev:64kb",
-      "variant": "medium",
-      "temperature": 0.5,
-      "top_p": 0.95,
-      "steps": 400
-    },
-    "plan": {
-      "variant": "medium",
-      "temperature": 0.4,
-      "top_p": 0.95,
-      "steps": 400
-    },
-    "compaction": {
-      // Fast summarization without reasoning overhead
-      "variant": "none",
-      "temperature": 0.2,
-      "top_p": 0.9,
-      "steps": 400
-    }
-  }
+  // 3. Allow file edits inside the workspace ONLY (external edits still trigger external_directory: "ask")
+  "edit": {
+    "*": "allow",
+    "F:/Go_Knowledge/**": "deny",
+    "**/.idea/**": "deny",
+    ".idea/**": "deny"
+  },
+
+  // 4. Granular Go & Git command allowlist (prevents repetitive prompts without unrestricted shell access)
+  "bash": {
+    "*": "ask",
+    "cd *": "allow",
+    "git status*": "allow",
+    "git diff*": "allow",
+    "git log*": "allow",
+    "gofmt *": "allow",
+    "go vet *": "allow",
+    "go version*": "allow",
+    "go doc *": "allow",
+    "go list *": "allow",
+    "go test *": "allow",
+    "go build -o *": "ask",
+    "go build ./..." : "allow",
+    "go build .": "allow",
+    "go mod tidy": "allow",
+    "go mod verify": "allow"
+  },
+
+  // 5. Safe local inspection & skill tools
+  "glob": "allow",
+  "grep": "allow",
+  "list": "allow",
+  "lsp": "allow",
+  "skill": "allow",
+  "todowrite": "allow",
+  "todoread": "allow",
+
+  // 7. Keep network & subagent spawning gated
+  "webfetch": "deny",
+  "websearch": "deny",
+  "task": "ask"
  }
+
+}
