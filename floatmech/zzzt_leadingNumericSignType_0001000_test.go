@@ -124,12 +124,6 @@ func TestLeadingNumericSignType_SettersAndPredicates(t *testing.T) {
 				return
 			}
 
-			if lnst.IsInvalidLeadingSign() != tt.expectInvalid {
-				t.Errorf("IsInvalidLeadingSign() = %v, want %v",
-					lnst.IsInvalidLeadingSign(), tt.expectInvalid)
-				return
-			}
-
 			if lnst.String() != tt.expectStringVal {
 				t.Errorf("String() = %q, want %q",
 					lnst.String(), tt.expectStringVal)
@@ -177,11 +171,6 @@ func TestLeadingNumericSignType_NilReceiver(t *testing.T) {
 
 	if lnst.IsLeadingTrailingParen() != false {
 		t.Errorf("nil receiver IsLeadingTrailingParen() = true, want false")
-		return
-	}
-
-	if lnst.IsInvalidLeadingSign() != true {
-		t.Errorf("nil receiver IsInvalidLeadingSign() = false, want true")
 		return
 	}
 

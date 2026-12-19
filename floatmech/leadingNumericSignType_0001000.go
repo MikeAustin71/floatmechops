@@ -394,35 +394,6 @@ func (lnst *LeadingNumericSignType) IsImpliedPlusSign() bool {
 	return false
 }
 
-// IsInvalidLeadingSign reports whether the host object fails
-// validation.
-//
-// # Input Parameters
-//
-// None.
-//
-// # Return Parameters
-//
-// bool
-// Returns 'true' if the host object is nil or does not reflect
-// a valid enumerated leading sign state; otherwise 'false'.
-func (lnst *LeadingNumericSignType) IsInvalidLeadingSign() bool {
-
-	if lnst == nil {
-		return true
-	}
-
-	lnst.mu.Lock()
-
-	defer lnst.mu.Unlock()
-
-	if lnst.isValid {
-		return false
-	}
-
-	return true
-}
-
 // IsLeadingMinus reports whether the host object's sign state
 // equals LeadingMinusSign.
 //
