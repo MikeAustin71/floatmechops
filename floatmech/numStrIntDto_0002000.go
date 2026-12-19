@@ -91,7 +91,7 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidOnErrorNumStrIntDto(nsiDto *NumStrI
 
 		isIntDtoInvalid = true
 
-	} else if nsiDto.numType == nil || nsiDto.numType.IsNotValid() {
+	} else if nsiDto.numType == nil || !nsiDto.numType.IsValidNoError() {
 
 		invalidErrMsg = "nsiDto.numType is invalid"
 

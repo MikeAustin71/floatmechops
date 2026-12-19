@@ -93,7 +93,7 @@ func (nsfUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracDto *Nu
 
 		invalidErrMsg = "isPopulated flag set to 'false'"
 
-	} else if nsFracDto.numType == nil || nsFracDto.numType.IsNotValid() {
+	} else if nsFracDto.numType == nil || !nsFracDto.numType.IsValidNoError() {
 
 		isFracDtoInvalid = true
 

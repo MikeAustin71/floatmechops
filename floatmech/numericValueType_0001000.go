@@ -1,6 +1,10 @@
 package floatmech
 
-import "errors"
+import (
+	"errors"
+
+	ePref "github.com/MikeAustin71/errpref/v2"
+)
 
 // NumericValueType
 //
@@ -13,7 +17,7 @@ type NumericValueType int
 // Enumerated constants representing the possible kinds of a
 // numeric value.
 const (
-	NotValidNumValueType NumericValueType = iota
+	InvalidNumericValueType NumericValueType = iota
 	IntegerValue
 	FloatingPointValue
 	FractionPartValue
@@ -25,31 +29,65 @@ const (
 // Maps NumericValueType values to their string representations.
 // Index 0 represents the uninitialized / invalid state.
 var NumericValueTypeNames = [...]string{
-	"INVALID",
+	"InvalidNumericValueType",
 	"IntegerValue",
 	"FloatingPointValue",
 	"FractionPartValue",
 	"ScientificNotation",
 }
 
-// Clone
+func (nvt *NumericValueType) AreEqual(guestValue *NumericValueType) (bool, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"leadingNumericSignType_0001000.go",
+		"LeadingNumericSignType",
+		"AreEqual()")
+
+	if nvt == nil {
+		return false,
+			errGenericCfg.GetErrorInputParameterNilPointer(
+				"nvt", "", "", "",
+				"Invalid method pointer receiver",
+				"Error: Pointer receiver 'nvt' is 'nil'")
+	}
+
+	// TODO
+	// After the refactor and upgrade place locks here:
+	//
+	// 	nvt.mu.Lock()
+	//
+	//	defer nvt.mu.Unlock()
+
+	if guestValue == nil {
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"guestValue", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'guestValue' is a nil pointer")
+	}
+
+	if *nvt == *guestValue {
+		return true, nil
+	}
+
+	return false, nil
+}
+
+// CloneNoError
 //
 // Returns a new NumericValueType pointer holding the same value as
-// the receiver.
+// the host NumericValueType object.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // *NumericValueType
 //
-//	Returns a new NumericValueType pointer holding the same value as
-//	the receiver.
-func (nvt *NumericValueType) Clone() *NumericValueType {
+// Returns a new NumericValueType pointer. This NumericValueType
+// object holding the same value as the host NumericValueType.
+func (nvt *NumericValueType) CloneNoError() *NumericValueType {
 
 	if nvt == nil {
 		return new(NumericValueType)
@@ -202,33 +240,47 @@ func (nvt *NumericValueType) IsInteger() bool {
 	return false
 }
 
-// IsNotValid
+// IsValidNoError reports whether the host object is currently in
+// a valid state.  This method never returns an error; every
+// failure condition is reported as a boolean value of 'false'.
 //
-// Returns true if the NumericValueType value is nil or is not one of
-// the defined constants.
+// The host object is judged 'valid' when the 'isValid' flag is
+// set to 'true'.
 //
-// Input Parameters
-// ----------------
+// This method is safe to call on a nil pointer receiver.  In
+// that case, a boolean value of 'false' is returned.
 //
-// # None
+// # Input Parameters
 //
-// Return Parameters
-// -----------------
+// None.
+//
+// # Return Parameters
 //
 // bool
-//
-//	Returns true if the value is nil or out of range, otherwise false.
-func (nvt *NumericValueType) IsNotValid() bool {
+// Returns 'true' if the host object passes validation;
+// otherwise 'false'.
+func (nvt *NumericValueType) IsValidNoError() bool {
 
 	if nvt == nil {
-		return true
+		return false
 	}
 
+	// TODO - ADD LOCKS!
+	/*
+		lnst.mu.Lock()
+
+		defer lnst.mu.Unlock()
+	*/
+
+	// TODO - CREATE Private helper method :
+	// isValidOnErrorNumericValueType()
+	// Replace this test with call to
+	// isValidOnErrorNumericValueType()
 	if int(*nvt) < 1 || int(*nvt) >= len(NumericValueTypeNames) {
-		return true
+		return false
 	}
 
-	return false
+	return true
 }
 
 // IsScientificNotation
@@ -307,7 +359,7 @@ func (nvt *NumericValueType) IsValid() bool {
 
 // NewNumericValueType
 //
-// Returns a new NumericValueType initialized to NotValidNumValueType.
+// Returns a new NumericValueType initialized to InvalidNumericValueType.
 //
 // Input Parameters
 // ----------------
@@ -328,7 +380,7 @@ func (nvt *NumericValueType) NewNumericValueType() *NumericValueType {
 
 	var newNumericValueType NumericValueType
 
-	newNumericValueType = NotValidNumValueType
+	newNumericValueType = InvalidNumericValueType
 
 	return &newNumericValueType
 }
@@ -420,7 +472,7 @@ func (nvt *NumericValueType) SetInvalid() {
 		return
 	}
 
-	*nvt = NotValidNumValueType
+	*nvt = InvalidNumericValueType
 
 	return
 }
