@@ -53,6 +53,20 @@ var LeadingNumericSignStateNames = [...]string{
 	"LeadingTrailingParen",
 }
 
+// AreEqual reports whether the host NumericSignType value and
+// the guest NumericSignType value hold the same sign state.
+//
+// # Input Parameters
+//
+// guestValue *NumericSignType
+// The guest value whose sign state is compared to that of the
+// host value for equality.
+//
+// # Return Parameters
+//
+// bool
+//
+// Returns true if both sign values are equal, otherwise false.
 func (lnst *LeadingNumericSignType) AreEqual(guestValue *LeadingNumericSignType) (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
