@@ -1108,7 +1108,7 @@ func (nsFracDto *NumStrFracDto) GetValueIsZero() (bool, error) {
 //
 // # Input Parameters
 //
-// # None
+// None.
 //
 // # Return Parameters
 //
@@ -1151,7 +1151,7 @@ func (nsFracDto *NumStrFracDto) IsValidNoError() bool {
 //
 // # Input Parameters
 //
-// # None
+// None.
 //
 // # Return Parameters
 //
