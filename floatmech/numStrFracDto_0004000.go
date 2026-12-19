@@ -1,6 +1,8 @@
 package floatmech
 
 import (
+	"fmt"
+
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
@@ -67,17 +69,28 @@ func (nsiUtil40 *numStrFracDtoUtil040) setDecimalSeparatorRunes(
 			"Error: Input parameter 'decimalSeparatorRunes' is an empty rune slice")
 	}
 
-	if lenDecSepRunes > 5 {
+	if lenDecSepRunes > maxDecimalSeparatorRunes {
 		return errGenericCfg.GetErrorInputParameterOutOfRange(
 			"decimalSeparatorRunes", "", "", "",
 			"Invalid method input parameter",
-			"Error: Input parameter 'decimalSeparatorRunes' exceeds maximum rune length of 5")
+			fmt.Sprintf("Error: Input parameter 'decimalSeparatorRunes' exceeds maximum rune length of %d",
+				maxDecimalSeparatorRunes))
 	}
 
 	nsFracDto.decimalSeparatorRunes = make([]rune, lenDecSepRunes)
 
 	for i := range lenDecSepRunes {
 		nsFracDto.decimalSeparatorRunes[i] = decimalSeparatorRunes[i]
+	}
+
+	_, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
+
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidOnErrorNumStrFracDto()",
+			"", "",
+			err)
 	}
 
 	return nil

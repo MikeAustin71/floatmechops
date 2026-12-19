@@ -1,6 +1,8 @@
 package floatmech
 
 import (
+	"fmt"
+
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
@@ -143,6 +145,14 @@ func (nsfUtil70 *numStrFracDtoUtil070) setPureFracDigits(nsFracDto *NumStrFracDt
 	}
 
 	tempNSFracDto.decimalSeparatorRunes = []rune(decimalSeparatorStr)
+
+	if len(tempNSFracDto.decimalSeparatorRunes) > maxDecimalSeparatorRunes {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparatorStr", "", "", "",
+			"Invalid method input parameter",
+			fmt.Sprintf("Error: Input parameter 'decimalSeparatorStr' exceeds maximum rune length of %d",
+				maxDecimalSeparatorRunes))
+	}
 
 	if len(tempNSFracDto.decimalSeparatorRunes) == 0 {
 		tempNSFracDto.decimalSeparatorRunes = make([]rune, 1)

@@ -67,20 +67,61 @@
 ## Recommendations for Improvement
 
 1. **Clarify (or enforce) validation semantics of separator setters.**
-   `SetDecimalSeparatorStr()` and `SetDecimalSeparatorRunes()` mutate
-   state without validating the object. Callers (and tests) can easily
-   assume a successful set implies a valid object. Either document that
-   validation only occurs on the next getter call, or validate eagerly
-   within the setters.
+   — **RESOLVED (Eager Validation Strategy Implemented).**
+   The shared internal util method
+   `numStrFracDtoUtil040.setDecimalSeparatorRunes()` now performs full
+   object validation via
+   `numStrFracDtoUtil020.isValidOnErrorNumStrFracDto()` immediately
+   after storing the separator rune slice, wrapping any validation
+   failure with `GetErrorFromFunctionCall` before returning. Because
+   both public setters — `SetDecimalSeparatorStr()` and
+   `SetDecimalSeparatorRunes()` — delegate to this single util method,
+   one change enforces the policy for both entry points. Setting a
+   valid separator on a zero-valued/invalid object now returns an
+   error immediately rather than leaving the object invalid until the
+   next getter call.
+
+   **Source Code Files Modified:**
+   - `floatmech/numStrFracDto_0004000.go` — eager validation added
+     to `numStrFracDtoUtil040.setDecimalSeparatorRunes()`;
+     `fmt` import added for the shared-constant error message.
 
 2. **Fix copy-paste error label in `GetFracDecimalSeparatorStr()`.**
+   — **RESOLVED.**
    The error configuration in
-   `floatmech/numStrFracDto_0001000.go` (line 716) names
-   `thisFunction` as `"GetFracDecimalSeparatorRunes()"`, which
-   mislabels error output for callers diagnosing failures.
+   `floatmech/numStrFracDto_0001000.go` now names `thisFunction` as
+   `"GetFracDecimalSeparatorStr()"`, matching the method it configures.
+
+   **Source Code Files Modified:**
+   - `floatmech/numStrFracDto_0001000.go` — corrected
+     `thisFunction` label in `GetFracDecimalSeparatorStr()`.
 
 3. **Reconcile inconsistent separator length bounds.**
-   `SetDecimalSeparatorStr()` / `SetDecimalSeparatorRunes()` enforce a
-   maximum of 5 runes (via `numStrFracDtoUtil040`), while
-   `SetPureFracDigits()` accepts any-length decimal separator strings.
-   The two entry points should share the same bounds policy.
+   — **RESOLVED.**
+   A package constant `maxDecimalSeparatorRunes = 5` was introduced and
+   is enforced by both entry points:
+   `numStrFracDtoUtil040.setDecimalSeparatorRunes()` (backing both
+   public separator setters) and `numStrFracDtoUtil070
+   .setPureFracDigits()` (the `SetPureFracDigits()` parse path). The
+   check in `setPureFracDigits()` converts the incoming string to a
+   rune slice before comparing length, so the bound is applied to rune
+   length, not byte length — string length and rune-array length may
+   differ for multi-byte separators.
+
+   **Source Code Files Modified:**
+   - `floatmech/numStrMathConstants_0001000.go` — new file; defines
+     package constant `maxDecimalSeparatorRunes = 5` (intended for use
+     by other number string types).
+   - `floatmech/numStrFracDto_0007000.go` — rune-length bound
+     enforced on `decimalSeparatorStr` in
+     `setPureFracDigits()`; `fmt` import added.
+   - `floatmech/numStrFracDto_0004000.go` — hardcoded `5` replaced
+     with `maxDecimalSeparatorRunes`; `fmt` import added.
+
+### Post-Resolution Verification (All Recommendations)
+
+| Check | Result |
+|-------|--------|
+| `gofmt -l .` | Zero files reported |
+| `go vet ./...` | No issues |
+| `go test ./... -count=1` | All packages pass (`ok github.com/MikeAustin71/floatmechops/floatmech`) |
