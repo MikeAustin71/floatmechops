@@ -6,8 +6,53 @@ import (
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
+// numStrFracDtoUtil070 provides internal parsing utilities for
+// NumStrFracDto objects.
 type numStrFracDtoUtil070 struct{}
 
+// setPureFracDigits parses the incoming pure fractional digit
+// string and populates the host NumStrFracDto object's
+// 'fracDigitsAbsValueRunes' slice with the decimal digit characters
+// found while recording leading and trailing sign characters in the
+// corresponding sign flag member variables.
+//
+// Leading '+', '-' and '(' sign characters are recorded only when
+// they precede any non-zero digit.  A trailing ')' character is
+// recorded once at least one digit has been seen.  If no digit
+// characters are found, a single '0' digit is stored so the host
+// always holds at least one fractional digit.
+//
+// The decimal separator character sequence is taken from the
+// 'decimalSeparatorStr' parameter.  An empty separator defaults to
+// a single '.' character.
+//
+// The method is nil receiver tolerant: calling it on a nil pointer
+// receiver returns an error instead of panicking.
+//
+// # Input Parameters
+//
+// nsFracDto *NumStrFracDto
+// Pointer to the host NumStrFracDto object receiving the parsed
+// fractional digits.  This parameter must be a non-nil pointer.
+//
+// pureFracDigitsStr string
+// The fractional digit character sequence to parse into the host
+// object.  This parameter must be a non-empty string.
+//
+// decimalSeparatorStr string
+// The decimal separator character sequence to store on the host
+// object.  An empty string defaults to a single '.' separator
+// character.  The separator must contain no more than five
+// characters, inclusive.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if the input object is a nil
+// pointer, if the input digit string is empty, if the decimal
+// separator exceeds the maximum rune length, or if post-parse
+// validation of the host fails.
 func (nsfUtil70 *numStrFracDtoUtil070) setPureFracDigits(nsFracDto *NumStrFracDto, pureFracDigitsStr string, decimalSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
