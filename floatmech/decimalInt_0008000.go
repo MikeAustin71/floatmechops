@@ -127,7 +127,7 @@ func (dIntU080 *decimalIntUtil080) setDecIntElementAsInteger(decInt *DecimalInt,
 
 	numSignType, _ := numStrIntDto.GetNumericSignType()
 
-	if !numSignType.IsValid() {
+	if !numSignType.IsValidNoError() {
 		return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n" +
 			"Error: The Numeric Sign Type returned from NumStrIntDto.GetNumericSignType()\n" +
 			"is invalid.\nSetting 'decInt' to invalid and empty.")
@@ -316,7 +316,7 @@ func (dIntU080 *decimalIntUtil080) setDecIntFloatPointValue(decInt *DecimalInt,
 
 	numSignType, _ := numStrIntDto.GetNumericSignType()
 
-	if !numSignType.IsValid() {
+	if !numSignType.IsValidNoError() {
 		return fmt.Errorf("numStrIntDtoUitl020.setDecIntFromNumStr()\n" +
 			"Error: The Numeric Sign Type returned from NumStrIntDto.GetNumericSignType()\n" +
 			"is invalid.\nSetting 'decInt' to invalid and empty.")

@@ -86,7 +86,7 @@ func (nsfU20 *numStrFloatUtil020) normalizeRawNumStrWithReqFracDigits(rawNumStr 
 
 	}
 
-	numSign = numStrFloat.numericSign.Clone()
+	numSign = numStrFloat.numericSign.CloneNoError()
 
 	return normalizedNumStr, numSign, nil
 }

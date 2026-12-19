@@ -99,7 +99,7 @@ func (nsfUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracDto *Nu
 
 		invalidErrMsg = "numType is invalid"
 
-	} else if nsFracDto.numericSign == nil || !nsFracDto.numericSign.IsValid() {
+	} else if nsFracDto.numericSign == nil || !nsFracDto.numericSign.IsValidNoError() {
 
 		isFracDtoInvalid = true
 

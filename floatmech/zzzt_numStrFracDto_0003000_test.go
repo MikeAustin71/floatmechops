@@ -918,9 +918,9 @@ func TestNumStrFracDto_GetNumericSignType_00070(t *testing.T) {
 		return
 	}
 
-	if *numSignType != InvalidSignValue {
+	if *numSignType != InvalidNumericSignType {
 		t.Errorf("expected numeric sign = InvalidSignValue (%d) on nil receiver, got %d",
-			InvalidSignValue, *numSignType)
+			InvalidNumericSignType, *numSignType)
 		return
 	}
 
@@ -943,9 +943,9 @@ func TestNumStrFracDto_GetNumericSignType_00080(t *testing.T) {
 		return
 	}
 
-	if *numSignType != InvalidSignValue {
+	if *numSignType != InvalidNumericSignType {
 		t.Errorf("expected numeric sign = InvalidSignValue (%d) on zero-valued object, got %d",
-			InvalidSignValue, *numSignType)
+			InvalidNumericSignType, *numSignType)
 		return
 	}
 
@@ -1033,9 +1033,9 @@ func TestNumStrFracDto_GetNumericSignType_00100(t *testing.T) {
 		return
 	}
 
-	if *numSignType != InvalidSignValue {
+	if *numSignType != InvalidNumericSignType {
 		t.Errorf("expected numeric sign = InvalidSignValue (%d) after SetInvalid(), got %d",
-			InvalidSignValue, *numSignType)
+			InvalidNumericSignType, *numSignType)
 		return
 	}
 

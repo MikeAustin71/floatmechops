@@ -27,7 +27,7 @@ func (nsfU40 *numStrFloatUtil040) isValidNumStrFloatDto(nsFloat *NumStrFloatDto)
 
 	nsFloat.isValid = false
 
-	nsFloat.numericSign.SetInvalid()
+	nsFloat.numericSign.SetInvalidNumericSign()
 
 	nsFloat.numType.SetInvalid()
 

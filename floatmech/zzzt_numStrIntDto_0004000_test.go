@@ -655,7 +655,7 @@ func TestNumStrIntDto_GetNumericSignType_00010(t *testing.T) {
 		return
 	}
 
-	if actualNumSignType.IsValid() {
+	if actualNumSignType.IsValidNoError() {
 		t.Errorf("expected returned NumericSignType to be invalid\n" +
 			"got valid NumericSignType")
 		return

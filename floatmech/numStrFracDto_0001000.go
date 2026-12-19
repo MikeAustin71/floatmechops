@@ -948,7 +948,7 @@ func (nsFracDto *NumStrFracDto) GetNumericSignType() (*NumericSignType, error) {
 
 	invalidNumSignType := new(NumericSignType)
 
-	invalidNumSignType.SetInvalid()
+	invalidNumSignType.SetInvalidNumericSign()
 
 	if nsFracDto == nil {
 		return invalidNumSignType, errGenericCfg.GetErrorInputParameterNilPointer(

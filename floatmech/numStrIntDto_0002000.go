@@ -97,7 +97,7 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidOnErrorNumStrIntDto(nsiDto *NumStrI
 
 		isIntDtoInvalid = true
 
-	} else if nsiDto.numericSign == nil || !nsiDto.numericSign.IsValid() {
+	} else if nsiDto.numericSign == nil || !nsiDto.numericSign.IsValidNoError() {
 
 		invalidErrMsg = "nsiDto.numericSign is invalid"
 

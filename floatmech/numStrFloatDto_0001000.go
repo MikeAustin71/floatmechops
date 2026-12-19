@@ -332,7 +332,7 @@ func (nsFloat *NumStrFloatDto) GetNumSign() (numSignType *NumericSignType, err e
 
 	} else {
 
-		numSignType.SetInvalid()
+		numSignType.SetInvalidNumericSign()
 
 	}
 

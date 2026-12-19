@@ -61,7 +61,7 @@ func (nsiDU060 *numStrIntDtoUtil060) setEmptyAndInvalid(nsIntDto *NumStrIntDto) 
 	nsIntDto.numType = new(NumericValueType)
 	nsIntDto.numType.SetInvalid()
 	nsIntDto.numericSign = new(NumericSignType)
-	nsIntDto.numericSign.SetInvalid()
+	nsIntDto.numericSign.SetInvalidNumericSign()
 	nsIntDto.hasLeadingMinusSign = false
 	nsIntDto.hasLeadingParenSign = false
 	nsIntDto.hasTrailingParenSign = false

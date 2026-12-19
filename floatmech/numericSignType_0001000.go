@@ -1,6 +1,10 @@
 package floatmech
 
-import "errors"
+import (
+	"errors"
+
+	ePref "github.com/MikeAustin71/errpref/v2"
+)
 
 // NumericSignType
 //
@@ -11,7 +15,7 @@ type NumericSignType int
 //
 // Enumerated constants representing the possible sign states of a numeric value.
 const (
-	InvalidSignValue NumericSignType = iota
+	InvalidNumericSignType NumericSignType = iota
 	NegativeSignValue
 	PositiveSignValue
 )
@@ -20,7 +24,7 @@ const (
 //
 // Maps NumericSignType values to their string representations.
 var NumericSignTypeNames = [...]string{
-	"Invalid Sign",
+	"Invalid Numeric Sign Type",
 	"Negative",
 	"Positive",
 }
@@ -28,54 +32,59 @@ var NumericSignTypeNames = [...]string{
 // AreEqual reports whether the host NumericSignType value and
 // the guest NumericSignType value hold the same sign state.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // guestValue *NumericSignType
 // The guest value whose sign state is compared to that of the
 // host value for equality.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // bool
 //
 // Returns true if both sign values are equal, otherwise false.
-func (nst *NumericSignType) AreEqual(guestValue *NumericSignType) bool {
+func (nst *NumericSignType) AreEqual(guestValue *NumericSignType) (bool, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numericSignType_0001000.go",
+		"NumericSignType",
+		"AreEqual()")
 
 	if nst == nil {
-		return false
+		return false,
+			errGenericCfg.GetErrorInputParameterNilPointer(
+				"nst", "", "", "",
+				"Invalid method pointer receiver",
+				"Error: Pointer receiver is 'nil'")
 	}
 
 	if int(*nst) == int(*guestValue) {
-		return true
+		return true, nil
 	}
 
-	return false
+	return false, nil
 }
 
-// Clone returns a new NumericSignType pointer containing a copy
+// CloneNoError returns a new NumericSignType pointer containing a copy
 // of the receiver's value.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // *NumericSignType
 // Returns a pointer to a new NumericSignType value copied from
 // the receiver. If the receiver is nil, returns a pointer to
-// InvalidSignValue.
-func (nst *NumericSignType) Clone() *NumericSignType {
+// InvalidNumericSignType.
+func (nst *NumericSignType) CloneNoError() *NumericSignType {
 
 	var numSignType NumericSignType
 
 	if nst == nil {
 
-		numSignType = InvalidSignValue
+		numSignType = InvalidNumericSignType
 
 		return &numSignType
 	}
@@ -89,15 +98,13 @@ func (nst *NumericSignType) Clone() *NumericSignType {
 // (sourceNumSignType)	and copies its value into the host, or
 // receiving, NumericSignType object.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // sourceNumSignType *NumericSignType
 // Value from this NumericSignType object will be copied into
 // the host, or receiving, NumericSignType object.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns nil on success, or an error if the receiver or input
@@ -120,15 +127,13 @@ func (nst *NumericSignType) CopyIn(sourceNumSignType *NumericSignType) error {
 // CopyOut copies the host NumericSignType value into the value
 // of the destination NumericSignType object.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // destinationNumSignType *NumericSignType
 // The host NumericSignType value will be copied into the value
 // of that destination NumericSignType object.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns nil on success, or an error if the receiver or that
@@ -204,7 +209,7 @@ func (nst *NumericSignType) IsPositive() bool {
 	return false
 }
 
-// IsValid
+// IsValidNoError
 //
 // Returns true if the NumericSignType value is NegativeSignValue or
 // PositiveSignValue.
@@ -220,7 +225,7 @@ func (nst *NumericSignType) IsPositive() bool {
 // bool
 //
 //	Returns true if the value is a valid sign state, otherwise false.
-func (nst *NumericSignType) IsValid() bool {
+func (nst *NumericSignType) IsValidNoError() bool {
 
 	if nst == nil {
 		return false
@@ -241,7 +246,7 @@ func (nst *NumericSignType) IsValid() bool {
 }
 
 // NewNumericSignType creates and returns a new NumericSignType
-// value initialized to InvalidSignValue.
+// value initialized to InvalidNumericSignType.
 //
 // Input Parameters
 // ----------------
@@ -254,19 +259,19 @@ func (nst *NumericSignType) IsValid() bool {
 // *NumericSignType
 //
 // Returns a pointer to a new NumericSignType value that is
-// initialized to InvalidSignValue.
+// initialized to InvalidNumericSignType.
 func (nst *NumericSignType) NewNumericSignType() *NumericSignType {
 
 	var numSignType NumericSignType
 
-	numSignType = InvalidSignValue
+	numSignType = InvalidNumericSignType
 
 	return &numSignType
 }
 
-// SetInvalid
+// SetInvalidNumericSign
 //
-// Sets the NumericSignType value to InvalidSignValue.
+// Sets the NumericSignType value to InvalidNumericSignType.
 //
 // Input Parameters
 // ----------------
@@ -277,13 +282,13 @@ func (nst *NumericSignType) NewNumericSignType() *NumericSignType {
 // -----------------
 //
 // None
-func (nst *NumericSignType) SetInvalid() {
+func (nst *NumericSignType) SetInvalidNumericSign() {
 
 	if nst == nil {
 		return
 	}
 
-	*nst = InvalidSignValue
+	*nst = InvalidNumericSignType
 }
 
 // SetNegative
