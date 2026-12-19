@@ -442,6 +442,12 @@ Keep individual test functions when:
 - The project already has an established individual-function test for the
   same method and consistency is preferred.
 
+## 3.5 User Comment - 2026-12-18 18:03-Hours Local Time
+
+This recommendation has been implemented. Skill **`go-coding-test-guidelines`** has been modified to specify Table-Driven Test Design.
+
+
+
 ---
 
 ## 4. Summary of Recommended Actions
