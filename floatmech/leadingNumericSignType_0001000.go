@@ -754,8 +754,10 @@ func (lnst *LeadingNumericSignType) String() string {
 
 	foundSignState := new(leadingNumericSignTypeUtil050).getSignState(lnst)
 
-	if int(foundSignState) < 1 ||
-		int(foundSignState) >= len(LeadingNumericSignStateNames) {
+	intFoundState := int(foundSignState)
+
+	if intFoundState < 1 ||
+		intFoundState >= len(LeadingNumericSignStateNames) {
 
 		return "InvalidLeadingSign"
 	}
