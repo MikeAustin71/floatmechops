@@ -84,7 +84,7 @@ func (lnst *LeadingNumericSignType) CloneNoError() *LeadingNumericSignType {
 
 	invalidLeadingNumericSignType := new(LeadingNumericSignType)
 
-	err := new(leadingNumericSignTypeUtil080).
+	err := new(leadingNumericSignTypeUtil040).
 		setInvalidLeadingNumericSignType(invalidLeadingNumericSignType)
 
 	if err != nil {
@@ -148,13 +148,13 @@ func (lnst *LeadingNumericSignType) CloneOnError() (*LeadingNumericSignType, err
 
 	invalidLeadingNumericSignType := new(LeadingNumericSignType)
 
-	err := new(leadingNumericSignTypeUtil080).
+	err := new(leadingNumericSignTypeUtil040).
 		setInvalidLeadingNumericSignType(invalidLeadingNumericSignType)
 
 	if err != nil {
 		return invalidLeadingNumericSignType,
 			errGenericCfg.GetErrorFromFunctionCall(
-				"leadingNumericSignTypeUtil080",
+				"leadingNumericSignTypeUtil040",
 				"setInvalidLeadingNumericSignType()",
 				"",
 				"",
@@ -328,12 +328,8 @@ func (lnst *LeadingNumericSignType) CopyOut(copyDestination *LeadingNumericSignT
 	return nil
 }
 
-// NewLeadingNumericSignType creates and returns a pointer to a
-// newly allocated LeadingNumericSignType object whose member
-// variables are initialized to a valid state with the sign state
-// set to LeadingMinusSign.
-//
-// The returned object is owned exclusively by the caller.
+// IsImpliedPlusSign reports whether the host object's sign state
+// equals ImpliedPlusSign.
 //
 // # Input Parameters
 //
@@ -341,41 +337,13 @@ func (lnst *LeadingNumericSignType) CopyOut(copyDestination *LeadingNumericSignT
 //
 // # Return Parameters
 //
-// *LeadingNumericSignType
-// Pointer to a newly allocated LeadingNumericSignType object in
-// a valid state with the sign state set to LeadingMinusSign.
-func (lnst *LeadingNumericSignType) NewLeadingNumericSignType() *LeadingNumericSignType {
-
-	newLeadingNumericSignType := new(LeadingNumericSignType)
-
-	err := new(leadingNumericSignTypeUtil070).
-		setDefaultLeadingNumericSignType(newLeadingNumericSignType)
-
-	if err != nil {
-		return newLeadingNumericSignType
-	}
-
-	return newLeadingNumericSignType
-}
-
-// String
-//
-// Returns the string representation of the host
-// LeadingNumericSignType sign state.
-//
-// # Input Parameters
-//
-// None.
-//
-// # Return Parameters
-//
-// string
-// Returns the string representation of the host sign state, or
-// "InvalidLeadingSign" if the host object is nil or invalid.
-func (lnst *LeadingNumericSignType) String() string {
+// bool
+// Returns 'true' if the host sign state is ImpliedPlusSign;
+// otherwise 'false'.
+func (lnst *LeadingNumericSignType) IsImpliedPlusSign() bool {
 
 	if lnst == nil {
-		return "InvalidLeadingSign"
+		return false
 	}
 
 	lnst.mu.Lock()
@@ -383,16 +351,43 @@ func (lnst *LeadingNumericSignType) String() string {
 	defer lnst.mu.Unlock()
 
 	if !lnst.isValid {
-		return "InvalidLeadingSign"
+		return false
 	}
 
-	if int(lnst.getSignState()) < 1 ||
-		int(lnst.getSignState()) >= len(LeadingNumericSignStateNames) {
-
-		return "InvalidLeadingSign"
+	if lnst.getSignState() == ImpliedPlusSign {
+		return true
 	}
 
-	return LeadingNumericSignStateNames[lnst.getSignState()]
+	return false
+}
+
+// IsInvalidLeadingSign reports whether the host object fails
+// validation.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// bool
+// Returns 'true' if the host object is nil or does not reflect
+// a valid enumerated leading sign state; otherwise 'false'.
+func (lnst *LeadingNumericSignType) IsInvalidLeadingSign() bool {
+
+	if lnst == nil {
+		return true
+	}
+
+	lnst.mu.Lock()
+
+	defer lnst.mu.Unlock()
+
+	if lnst.isValid {
+		return false
+	}
+
+	return true
 }
 
 // IsLeadingMinus reports whether the host object's sign state
@@ -461,39 +456,6 @@ func (lnst *LeadingNumericSignType) IsLeadingPlus() bool {
 	return false
 }
 
-// IsImpliedPlusSign reports whether the host object's sign state
-// equals ImpliedPlusSign.
-//
-// # Input Parameters
-//
-// None.
-//
-// # Return Parameters
-//
-// bool
-// Returns 'true' if the host sign state is ImpliedPlusSign;
-// otherwise 'false'.
-func (lnst *LeadingNumericSignType) IsImpliedPlusSign() bool {
-
-	if lnst == nil {
-		return false
-	}
-
-	lnst.mu.Lock()
-
-	defer lnst.mu.Unlock()
-
-	if !lnst.isValid {
-		return false
-	}
-
-	if lnst.getSignState() == ImpliedPlusSign {
-		return true
-	}
-
-	return false
-}
-
 // IsLeadingTrailingParen reports whether the host object's sign
 // state equals LeadingTrailingParenSigns.
 //
@@ -525,35 +487,6 @@ func (lnst *LeadingNumericSignType) IsLeadingTrailingParen() bool {
 	}
 
 	return false
-}
-
-// IsInvalidLeadingSign reports whether the host object fails
-// validation.
-//
-// # Input Parameters
-//
-// None.
-//
-// # Return Parameters
-//
-// bool
-// Returns 'true' if the host object is nil or does not reflect
-// a valid enumerated leading sign state; otherwise 'false'.
-func (lnst *LeadingNumericSignType) IsInvalidLeadingSign() bool {
-
-	if lnst == nil {
-		return true
-	}
-
-	lnst.mu.Lock()
-
-	defer lnst.mu.Unlock()
-
-	if lnst.isValid {
-		return false
-	}
-
-	return true
 }
 
 // IsValidNoError reports whether the host object is currently in
@@ -646,6 +579,82 @@ func (lnst *LeadingNumericSignType) IsValidOnError() (bool, error) {
 		isValidOnErrorLeadingNumericSignType(lnst)
 }
 
+// NewLeadingNumericSignType creates and returns a pointer to a
+// newly allocated LeadingNumericSignType object whose member
+// variables are initialized to a valid state with the sign state
+// set to LeadingMinusSign.
+//
+// The returned object is owned exclusively by the caller.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// *LeadingNumericSignType
+// Pointer to a newly allocated LeadingNumericSignType object in
+// a valid state with the sign state set to LeadingMinusSign.
+func (lnst *LeadingNumericSignType) NewLeadingNumericSignType() *LeadingNumericSignType {
+
+	newLeadingNumericSignType := new(LeadingNumericSignType)
+
+	err := new(leadingNumericSignTypeUtil030).
+		setDefaultLeadingNumericSignType(newLeadingNumericSignType)
+
+	if err != nil {
+		return newLeadingNumericSignType
+	}
+
+	return newLeadingNumericSignType
+}
+
+// SetImpliedPlusSign sets the host object's sign state to
+// ImpliedPlusSign.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// None.
+func (lnst *LeadingNumericSignType) SetImpliedPlusSign() {
+
+	if lnst == nil {
+		return
+	}
+
+	lnst.mu.Lock()
+
+	defer lnst.mu.Unlock()
+
+	lnst.setSignState(ImpliedPlusSign)
+}
+
+// SetInvalidLeadingSign sets the host object's sign state to
+// InvalidLeadingSign.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// None.
+func (lnst *LeadingNumericSignType) SetInvalidLeadingSign() {
+
+	if lnst == nil {
+		return
+	}
+
+	lnst.mu.Lock()
+
+	defer lnst.mu.Unlock()
+
+	lnst.setSignState(InvalidLeadingSign)
+}
+
 // SetLeadingMinusSign sets the host object's sign state to
 // LeadingMinusSign.
 //
@@ -692,29 +701,6 @@ func (lnst *LeadingNumericSignType) SetLeadingPlusSign() {
 	lnst.setSignState(LeadingPlusSign)
 }
 
-// SetImpliedPlusSign sets the host object's sign state to
-// ImpliedPlusSign.
-//
-// # Input Parameters
-//
-// None.
-//
-// # Return Parameters
-//
-// None.
-func (lnst *LeadingNumericSignType) SetImpliedPlusSign() {
-
-	if lnst == nil {
-		return
-	}
-
-	lnst.mu.Lock()
-
-	defer lnst.mu.Unlock()
-
-	lnst.setSignState(ImpliedPlusSign)
-}
-
 // SetLeadingTrailingParenSigns sets the host object's sign
 // state to LeadingTrailingParenSigns.
 //
@@ -738,8 +724,10 @@ func (lnst *LeadingNumericSignType) SetLeadingTrailingParenSigns() {
 	lnst.setSignState(LeadingTrailingParenSigns)
 }
 
-// SetInvalidLeadingSign sets the host object's sign state to
-// InvalidLeadingSign.
+// String
+//
+// Returns the string representation of the host
+// LeadingNumericSignType sign state.
 //
 // # Input Parameters
 //
@@ -747,18 +735,30 @@ func (lnst *LeadingNumericSignType) SetLeadingTrailingParenSigns() {
 //
 // # Return Parameters
 //
-// None.
-func (lnst *LeadingNumericSignType) SetInvalidLeadingSign() {
+// string
+// Returns the string representation of the host sign state, or
+// "InvalidLeadingSign" if the host object is nil or invalid.
+func (lnst *LeadingNumericSignType) String() string {
 
 	if lnst == nil {
-		return
+		return "InvalidLeadingSign"
 	}
 
 	lnst.mu.Lock()
 
 	defer lnst.mu.Unlock()
 
-	lnst.setSignState(InvalidLeadingSign)
+	if !lnst.isValid {
+		return "InvalidLeadingSign"
+	}
+
+	if int(lnst.getSignState()) < 1 ||
+		int(lnst.getSignState()) >= len(LeadingNumericSignStateNames) {
+
+		return "InvalidLeadingSign"
+	}
+
+	return LeadingNumericSignStateNames[lnst.getSignState()]
 }
 
 // getSignState returns the host object's encapsulated sign

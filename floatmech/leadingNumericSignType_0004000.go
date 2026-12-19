@@ -4,9 +4,9 @@ import (
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
-// leadingNumericSignTypeUtil080 provides internal invalidation
+// leadingNumericSignTypeUtil040 provides internal invalidation
 // utilities for LeadingNumericSignType objects.
-type leadingNumericSignTypeUtil080 struct{}
+type leadingNumericSignTypeUtil040 struct{}
 
 // setInvalidLeadingNumericSignType resets the incoming
 // LeadingNumericSignType object to an invalid state by clearing
@@ -28,17 +28,17 @@ type leadingNumericSignTypeUtil080 struct{}
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil or if the input object is a nil
 // pointer.
-func (lnstUtil80 *leadingNumericSignTypeUtil080) setInvalidLeadingNumericSignType(
+func (lnstUtil40 *leadingNumericSignTypeUtil040) setInvalidLeadingNumericSignType(
 	lnst *LeadingNumericSignType) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"leadingNumericSignType_0004000.go",
-		"leadingNumericSignTypeUtil080",
+		"leadingNumericSignTypeUtil040",
 		"setInvalidLeadingNumericSignType()")
 
-	if lnstUtil80 == nil {
+	if lnstUtil40 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"lnstUtil80", "", "", "",
+			"lnstUtil40", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}
