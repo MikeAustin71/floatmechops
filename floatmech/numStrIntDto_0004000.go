@@ -71,7 +71,7 @@ func (nsiUtil40 *numStrIntDtoUtil040) setThousandsSeparatorRunes(
 			"Error: Input parameter 'thousandsSeparatorRunes' is an empty rune slice")
 	}
 
-	if lenThousandsSepRunes > 5 {
+	if lenThousandsSepRunes > maxThousandsSeparatorRunes {
 		return errGenericCfg.GetErrorInputParameterOutOfRange(
 			"thousandsSeparatorRunes", "", "", "",
 			"Invalid method input parameter",
