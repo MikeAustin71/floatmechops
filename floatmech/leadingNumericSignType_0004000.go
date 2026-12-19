@@ -55,7 +55,7 @@ func (lnstUtil40 *leadingNumericSignTypeUtil040) setInvalidLeadingNumericSignTyp
 	defer lnst.mu.Unlock()
 
 	lnst.isValid = false
-	lnst.signState = InvalidLeadingSign
+	lnst.signState = InvalidLeadingNumericSignState
 
 	return nil
 }

@@ -25,11 +25,11 @@ func (lnstUtil50 *leadingNumericSignTypeUtil050) getSignState(
 	lnst *LeadingNumericSignType) LeadingNumericSignState {
 
 	if lnstUtil50 == nil {
-		return InvalidLeadingSign
+		return InvalidLeadingNumericSignState
 	}
 
 	if lnst == nil {
-		return InvalidLeadingSign
+		return InvalidLeadingNumericSignState
 	}
 
 	return lnst.signState
@@ -68,7 +68,7 @@ func (lnstUtil50 *leadingNumericSignTypeUtil050) setSignState(
 
 	lnst.signState = signState
 
-	if signState == InvalidLeadingSign {
+	if signState == InvalidLeadingNumericSignState {
 		lnst.isValid = false
 	} else {
 		lnst.isValid = true

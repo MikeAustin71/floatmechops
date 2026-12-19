@@ -27,14 +27,14 @@ type LeadingNumericSignType struct {
 // this enumeration represents the invalid state.
 type LeadingNumericSignState int
 
-// InvalidLeadingSign, LeadingMinusSign, LeadingPlusSign,
+// InvalidLeadingNumericSignState, LeadingMinusSign, LeadingPlusSign,
 // ImpliedPlusSign, LeadingTrailingParenSigns
 //
 // Enumerated constants representing the possible leading sign
 // states of a numeric string.  The invalid state is the zero
 // value of this enumeration.
 const (
-	InvalidLeadingSign LeadingNumericSignState = iota
+	InvalidLeadingNumericSignState LeadingNumericSignState = iota
 	LeadingMinusSign
 	LeadingPlusSign
 	ImpliedPlusSign // There is no sign present but a plus sign is implied
@@ -633,7 +633,7 @@ func (lnst *LeadingNumericSignType) SetImpliedPlusSign() {
 }
 
 // SetInvalidLeadingSign sets the host object's sign state to
-// InvalidLeadingSign.
+// InvalidLeadingNumericSignState.
 //
 // # Input Parameters
 //
@@ -652,7 +652,7 @@ func (lnst *LeadingNumericSignType) SetInvalidLeadingSign() {
 
 	defer lnst.mu.Unlock()
 
-	new(leadingNumericSignTypeUtil050).setSignState(lnst, InvalidLeadingSign)
+	new(leadingNumericSignTypeUtil050).setSignState(lnst, InvalidLeadingNumericSignState)
 }
 
 // SetLeadingMinusSign sets the host object's sign state to
