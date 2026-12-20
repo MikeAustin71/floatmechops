@@ -144,7 +144,7 @@ func TestNumericSignType_SetPositive(t *testing.T) {
 }
 
 func TestNumericSignTypeNames(t *testing.T) {
-	want := [...]string{"Invalid Sign", "Negative", "Positive"}
+	want := [...]string{"Invalid Numeric Sign Type", "Negative", "Positive"}
 	if len(NumericSignTypeNames) != len(want) {
 		t.Fatalf("len(NumericSignTypeNames) = %d, want %d", len(NumericSignTypeNames), len(want))
 	}
