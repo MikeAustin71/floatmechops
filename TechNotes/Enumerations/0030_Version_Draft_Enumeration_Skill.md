@@ -240,7 +240,9 @@ func (nst *NumericSignType) SetPositiveSign()
 
 ## 8. Pointer Receivers, Nil-Safety, and the Identical-Pointer Guard
 
-All methods on the container struct type use **pointer receivers**, except the enumeration-type `String()` method, which uses a value receiver (Section 4). Pointer receivers are always tested for a nil value first:
+All methods on the container struct type use **pointer receivers**, except the enumeration-type `String()` method, which uses a value receiver (Section 4). Pointer receivers are always tested for a nil value first.
+
+**Two-object methods MUST use the global lock-order helpers** (Section 9) rather than hand-rolled lock sequences. The `AreEqual()` example below shows the full method shape: nil checks first, then the identical-pointer guard, then `lockPair()`/`unlockPair()`:
 
 ```go
 func (nst *NumericSignType) AreEqual(guestValue *NumericSignType) (bool, error) {
@@ -269,15 +271,11 @@ func (nst *NumericSignType) AreEqual(guestValue *NumericSignType) (bool, error) 
         return true, nil
     }
 
-    nst.mu.Lock()
+    lockPair(nst, guestValue)
 
-    defer nst.mu.Unlock()
+    defer unlockPair(nst, guestValue)
 
-    if nst.signState == guestValue.signState {
-        return true, nil
-    }
-
-    return false, nil
+    return nst.signState == guestValue.signState, nil
 }
 ```
 
@@ -306,9 +304,64 @@ Rules:
 ## 9. Mutex and Locking Conventions
 
 - Every method that reads or mutates the host object acquires the host's `mu` before access and releases it via `defer nst.mu.Unlock()`.
-- Cross-object copies (`CopyIn`, `CopyOut`, `CloneOnError`) lock **both** the host and the peer object while reading/writing member values so neither side ever observes a partially-copied state — but only after the identical-pointer guard (Section 8) has passed.
+- **Two-object methods MUST acquire locks in a globally consistent order via the `lockPair()`/`unlockPair()` helpers** (Section 9.1). Hand-rolled lock sequences in two-object methods (locking the host, then the peer) create a lock-ordering deadlock hazard: when two concurrent callers swap the host and peer roles between the same pair of objects (e.g., goroutine A calls `a.CopyIn(b)` while goroutine B calls `b.CopyOut(a)`), each goroutine holds one mutex and waits for the other, producing a permanent deadlock. This defect was observed in the wild in the first concurrency test suite run.
+- Cross-object copies (`CopyIn`, `CopyOut`, `AreEqual`) lock **both** the host and the peer object while reading/writing member values so neither side ever observes a partially-copied state — but only after the identical-pointer guard (Section 8) has passed.
 - A returned clone is a brand-new object whose mutex is left unlocked and untouched; the caller owns it exclusively.
 - **`Util050` accessors do NOT lock** — they assume the calling public method already holds the host's mutex. This prevents a self-deadlock on the non-reentrant `sync.Mutex`. The calling method's doc comment must document this contract, and the accessor method must document that it assumes the mutex is already locked.
+
+### 9.1 Global Lock-Order Helpers (lockPair / unlockPair)
+
+Every enumeration container source file (`..._0001000.go`) that contains a two-object public method (`AreEqual`, `CopyIn`, `CopyOut`) MUST declare the following two private helpers, placed after the string array declaration and before the first public method:
+
+```go
+// lockPair acquires the mutexes of two distinct NumericSignType
+// objects in a globally consistent order so concurrent callers
+// can never deadlock against each other.  The lower-addressed
+// object's mutex is always acquired first, regardless of which
+// object is the host and which is the guest, because a fixed
+// global lock order makes deadlock impossible.
+//
+// This helper must only be called when both pointers are
+// non-nil and distinct.  Callers are responsible for verifying
+// those conditions before invoking this function.
+func lockPair(a *NumericSignType, b *NumericSignType) {
+
+    if reflect.ValueOf(a).Pointer() < reflect.ValueOf(b).Pointer() {
+        a.mu.Lock()
+
+        b.mu.Lock()
+
+        return
+    }
+
+    b.mu.Lock()
+
+    a.mu.Lock()
+}
+
+// unlockPair releases the mutexes acquired by the lockPair()
+// helper.  Because Go's sync.Mutex is a LIFO stack for deferred
+// unlocks, this function is called via defer from the methods
+// that acquire the locks, guaranteeing both mutexes are
+// released in the reverse order of acquisition.
+//
+// This helper must only be called after a successful call to
+// lockPair() with the same two object pointers.
+func unlockPair(a *NumericSignType, b *NumericSignType) {
+
+    a.mu.Unlock()
+
+    b.mu.Unlock()
+}
+```
+
+Rules:
+
+- The ordering key is the **object address**, obtained via `reflect.ValueOf(pointer).Pointer()`. Direct pointer comparison (`a < b`) is a compile error in Go; the `reflect` package import is required in the main source file.
+- The lower-addressed object's mutex is **always** acquired first. This yields one global lock order shared by every two-object method, making deadlock structurally impossible regardless of which object is the host.
+- `unlockPair()` unlocks in reverse acquisition order. It is always invoked via `defer` immediately after `lockPair()`, so the two defers release both mutexes when the method returns.
+- Callers must perform the nil checks and the identical-pointer guard (Section 8) **before** calling `lockPair()`, because the helpers assume both pointers are non-nil and distinct.
+- The method doc comment of every two-object method must document the lock-order guarantee (see the `AreEqual()` example in Section 8).
 
 ---
 
@@ -396,3 +449,20 @@ Per skill **`go-coding-test-guidelines`**, all public methods on the container s
 - The enumerated-state trio: `Get<EnumField>()`/`Set<EnumField>()` on valid, invalidated, and nil receivers; `New<EnumerationType>FromState()` with valid, invalid, and out-of-range constants plus a nil receiver.
 - `IsValidNoError()`/`IsValidOnError()`/`String()` across valid, invalid, and nil states.
 - Clone independence: mutating a clone must not affect the host, and vice versa.
+- Nil-receiver and nil-input error paths for every public method and every private utility method (the utility types are unexported but testable from in-package tests).
+
+### 15.1 Concurrency Test Requirements
+
+Every enumeration container must be accompanied by a **dedicated concurrency test file** (e.g., `zzzt_numericSignType_0003000_test.go`) designed to be run under the race detector (`go test -race`). This is the only reliable way to prove the mutex architecture works and to surface lock-ordering defects. Required test scenarios:
+
+1. **Concurrent read/write against a shared object** — N goroutines × M iterations calling `Set<EnumConstant>()`, `Is<EnumConstant>()`, `String()`, `Get<EnumField>()`, and `CloneNoError()`/`CloneOnError()` on a single shared object, followed by a final consistency assertion.
+2. **Concurrent cross-copying** — N goroutines invoking `CopyIn()`/`CopyOut()` between two shared objects in mixed directions, proving the global lock order prevents deadlock and that neither object becomes invalid.
+3. **Concurrent state transitions** — N goroutines toggling valid → invalid → valid on a shared object, proving the `isValid` flag transitions remain consistent and never deadlock.
+4. **Concurrent equality/copy mix** — N goroutines calling `AreEqual()`, `CopyIn()`, `CopyOut()`, and `CloneNoError()` against two shared objects simultaneously.
+
+Test file layout rules:
+
+- Keep each test file under **1,000 lines**. Split additional tests into a new numbered test file (`zzzt_<enumName>_0002000_test.go`, `_0003000_test.go`, …) rather than growing one file beyond the limit.
+- Concurrency tests must use bounded workloads (fixed goroutine count and iteration count) so they complete quickly under `-race` and fail fast on deadlock via the test timeout.
+- Every `t.Errorf()` call must be followed by `return`, and each test function must end with a trailing `return`, per skill **`go-coding-test-guidelines`**.
+- Concurrency tests should run the full package suite with `-race` during verification; a passing `-race` run is the acceptance criterion for the mutex architecture.

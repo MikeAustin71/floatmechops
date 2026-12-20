@@ -1,6 +1,7 @@
 package floatmech
 
 import (
+	"reflect"
 	"sync"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
@@ -47,6 +48,46 @@ var NumericSignStateNames = [...]string{
 	"Positive",
 }
 
+// lockPair acquires the mutexes of two distinct NumericSignType
+// objects in a globally consistent order so concurrent callers
+// can never deadlock against each other.  The lower-addressed
+// object's mutex is always acquired first, regardless of which
+// object is the host and which is the guest, because a fixed
+// global lock order makes deadlock impossible.
+//
+// This helper must only be called when both pointers are
+// non-nil and distinct.  Callers are responsible for verifying
+// those conditions before invoking this function.
+func lockPair(a *NumericSignType, b *NumericSignType) {
+
+	if reflect.ValueOf(a).Pointer() < reflect.ValueOf(b).Pointer() {
+		a.mu.Lock()
+
+		b.mu.Lock()
+
+		return
+	}
+
+	b.mu.Lock()
+
+	a.mu.Lock()
+}
+
+// unlockPair releases the mutexes acquired by the lockPair()
+// helper.  Because Go's sync.Mutex is a LIFO stack for deferred
+// unlocks, this function is called via defer from the methods
+// that acquire the locks, guaranteeing both mutexes are
+// released in the reverse order of acquisition.
+//
+// This helper must only be called after a successful call to
+// lockPair() with the same two object pointers.
+func unlockPair(a *NumericSignType, b *NumericSignType) {
+
+	a.mu.Unlock()
+
+	b.mu.Unlock()
+}
+
 // String returns the string representation of the host
 // NumericSignState enumerated sign state constant.
 //
@@ -82,6 +123,12 @@ func (nss NumericSignState) String() string {
 // instance, the method returns 'true' without acquiring any
 // locks, preventing a self-deadlock on the non-reentrant
 // sync.Mutex.
+//
+// When the host and guest are distinct objects, this method
+// acquires both mutexes through the private lockPair() helper,
+// which enforces a global lock order by object address.  This
+// prevents deadlock when two concurrent callers swap the host
+// and guest roles between the same pair of objects.
 //
 // # Input Parameters
 //
@@ -124,11 +171,11 @@ func (nst *NumericSignType) AreEqual(guestValue *NumericSignType) (bool, error) 
 		return true, nil
 	}
 
-	if nst.signState == guestValue.signState {
-		return true, nil
-	}
+	lockPair(nst, guestValue)
 
-	return false, nil
+	defer unlockPair(nst, guestValue)
+
+	return nst.signState == guestValue.signState, nil
 }
 
 // CloneNoError returns a newly created *NumericSignType object
@@ -277,6 +324,11 @@ func (nst *NumericSignType) CloneOnError() (*NumericSignType, error) {
 // would otherwise self-deadlock on the non-reentrant
 // sync.Mutex.
 //
+// The method acquires both object mutexes through the private
+// lockPair() helper, which enforces a global lock order by
+// object address, so concurrent cross-copying between any pair
+// of objects can never deadlock.
+//
 // The method acquires the host mutex for the duration of the
 // copy and also locks the source object's mutex while reading
 // its member values, so concurrent readers and writers of
@@ -311,10 +363,6 @@ func (nst *NumericSignType) CopyIn(copySource *NumericSignType) error {
 			"Error: Pointer receiver is 'nil'")
 	}
 
-	nst.mu.Lock()
-
-	defer nst.mu.Unlock()
-
 	if copySource == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"copySource", "", "", "",
@@ -326,9 +374,9 @@ func (nst *NumericSignType) CopyIn(copySource *NumericSignType) error {
 		return nil
 	}
 
-	copySource.mu.Lock()
+	lockPair(nst, copySource)
 
-	defer copySource.mu.Unlock()
+	defer unlockPair(nst, copySource)
 
 	err := new(numericSignTypeUtil060).cloneInto(copySource, nst)
 
@@ -387,10 +435,6 @@ func (nst *NumericSignType) CopyOut(copyDestination *NumericSignType) error {
 			"Error: Pointer receiver is 'nil'")
 	}
 
-	nst.mu.Lock()
-
-	defer nst.mu.Unlock()
-
 	if copyDestination == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"copyDestination", "", "", "",
@@ -402,9 +446,9 @@ func (nst *NumericSignType) CopyOut(copyDestination *NumericSignType) error {
 		return nil
 	}
 
-	copyDestination.mu.Lock()
+	lockPair(nst, copyDestination)
 
-	defer copyDestination.mu.Unlock()
+	defer unlockPair(nst, copyDestination)
 
 	err := new(numericSignTypeUtil060).cloneInto(nst, copyDestination)
 
