@@ -324,11 +324,11 @@ func (nsFloat *NumStrFloatDto) GetNumSign() (numSignType *NumericSignType, err e
 
 	if nsFloat.numericSign.IsNegative() {
 
-		numSignType.SetNegative()
+		numSignType.SetNegativeSign()
 
 	} else if nsFloat.numericSign.IsPositive() {
 
-		numSignType.SetPositive()
+		numSignType.SetPositiveSign()
 
 	} else {
 

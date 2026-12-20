@@ -145,7 +145,7 @@ func (nsfUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracDto *Nu
 		nsFracDto.hasLeadingMinusSign = false
 		nsFracDto.hasLeadingParenSign = false
 		nsFracDto.hasTrailingParenSign = false
-		nsFracDto.numericSign.SetPositive()
+		nsFracDto.numericSign.SetPositiveSign()
 
 	} else {
 		// hasNonZeroDigits == true
@@ -168,7 +168,7 @@ func (nsfUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracDto *Nu
 				nsFracDto.valueIsZero = false
 				nsFracDto.valueIsPlusOne = false
 				nsFracDto.valueIsMinusOne = true
-				nsFracDto.numericSign.SetNegative()
+				nsFracDto.numericSign.SetNegativeSign()
 
 			}
 		}

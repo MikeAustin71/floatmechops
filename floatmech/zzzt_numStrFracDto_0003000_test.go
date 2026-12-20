@@ -98,9 +98,9 @@ func TestNumStrFracDto_CloneOnError_00030(t *testing.T) {
 		return
 	}
 
-	if *numSignType != NegativeSignValue {
-		t.Errorf("expected clone numeric sign = NegativeSignValue (%d), got %d",
-			NegativeSignValue, *numSignType)
+	if numSignType.String() != "Negative" {
+		t.Errorf("expected clone numeric sign = %s, got %s",
+			NegativeSign.String(), numSignType.String())
 		return
 	}
 
@@ -733,9 +733,9 @@ func TestNumStrFracDto_GetNumericSignType_00010(t *testing.T) {
 		return
 	}
 
-	if *numSignType != NegativeSignValue {
-		t.Errorf("expected numeric sign = NegativeSignValue (%d), got %d",
-			NegativeSignValue, *numSignType)
+	if numSignType.String() != "Negative" {
+		t.Errorf("expected numeric sign = %s, got %s",
+			NegativeSign.String(), numSignType.String())
 		return
 	}
 
@@ -765,9 +765,9 @@ func TestNumStrFracDto_GetNumericSignType_00020(t *testing.T) {
 		return
 	}
 
-	if *numSignType != PositiveSignValue {
-		t.Errorf("expected numeric sign = PositiveSignValue (%d), got %d",
-			PositiveSignValue, *numSignType)
+	if numSignType.String() != PositiveSign.String() {
+		t.Errorf("expected numeric sign = %s, got %s",
+			PositiveSign.String(), numSignType.String())
 		return
 	}
 
@@ -797,9 +797,9 @@ func TestNumStrFracDto_GetNumericSignType_00030(t *testing.T) {
 		return
 	}
 
-	if *numSignType != NegativeSignValue {
-		t.Errorf("expected numeric sign = NegativeSignValue (%d) for '(123)', got %d",
-			NegativeSignValue, *numSignType)
+	if numSignType.String() != "Negative" {
+		t.Errorf("expected numeric sign = %s for '(123)', got %s",
+			NegativeSign.String(), numSignType.String())
 		return
 	}
 
@@ -829,9 +829,9 @@ func TestNumStrFracDto_GetNumericSignType_00040(t *testing.T) {
 		return
 	}
 
-	if *numSignType != PositiveSignValue {
-		t.Errorf("expected numeric sign = PositiveSignValue (%d) for zero value, got %d",
-			PositiveSignValue, *numSignType)
+	if numSignType.String() != PositiveSign.String() {
+		t.Errorf("expected numeric sign = %s for zero value, got %s",
+			PositiveSign.String(), numSignType.String())
 		return
 	}
 
@@ -861,9 +861,9 @@ func TestNumStrFracDto_GetNumericSignType_00050(t *testing.T) {
 		return
 	}
 
-	if *numSignType != PositiveSignValue {
-		t.Errorf("expected numeric sign = PositiveSignValue (%d) for '+1', got %d",
-			PositiveSignValue, *numSignType)
+	if numSignType.String() != PositiveSign.String() {
+		t.Errorf("expected numeric sign = %s for '+1', got %s",
+			PositiveSign.String(), numSignType.String())
 		return
 	}
 
@@ -893,9 +893,9 @@ func TestNumStrFracDto_GetNumericSignType_00060(t *testing.T) {
 		return
 	}
 
-	if *numSignType != NegativeSignValue {
-		t.Errorf("expected numeric sign = NegativeSignValue (%d) for '-1', got %d",
-			NegativeSignValue, *numSignType)
+	if numSignType.String() != "Negative" {
+		t.Errorf("expected numeric sign = %s for '-1', got %s",
+			NegativeSign.String(), numSignType.String())
 		return
 	}
 
@@ -918,9 +918,9 @@ func TestNumStrFracDto_GetNumericSignType_00070(t *testing.T) {
 		return
 	}
 
-	if *numSignType != InvalidNumericSignType {
-		t.Errorf("expected numeric sign = InvalidSignValue (%d) on nil receiver, got %d",
-			InvalidNumericSignType, *numSignType)
+	if numSignType.String() != InvalidNumericSignState.String() {
+		t.Errorf("expected numeric sign = %s on nil receiver, got %s",
+			InvalidNumericSignState.String(), numSignType.String())
 		return
 	}
 
@@ -943,9 +943,9 @@ func TestNumStrFracDto_GetNumericSignType_00080(t *testing.T) {
 		return
 	}
 
-	if *numSignType != InvalidNumericSignType {
-		t.Errorf("expected numeric sign = InvalidSignValue (%d) on zero-valued object, got %d",
-			InvalidNumericSignType, *numSignType)
+	if numSignType.String() != InvalidNumericSignState.String() {
+		t.Errorf("expected numeric sign = %s on zero-valued object, got %s",
+			InvalidNumericSignState.String(), numSignType.String())
 		return
 	}
 
@@ -995,8 +995,8 @@ func TestNumStrFracDto_GetNumericSignType_00090(t *testing.T) {
 	}
 
 	if *cloneSignType != *numSignType {
-		t.Errorf("expected clone numeric sign (%d) to equal host numeric sign (%d)",
-			*numSignType, *cloneSignType)
+		t.Errorf("expected clone numeric sign (%s) to equal host numeric sign (%s)",
+			numSignType.String(), cloneSignType.String())
 		return
 	}
 
@@ -1033,9 +1033,9 @@ func TestNumStrFracDto_GetNumericSignType_00100(t *testing.T) {
 		return
 	}
 
-	if *numSignType != InvalidNumericSignType {
-		t.Errorf("expected numeric sign = InvalidSignValue (%d) after SetInvalid(), got %d",
-			InvalidNumericSignType, *numSignType)
+	if numSignType.String() != InvalidNumericSignState.String() {
+		t.Errorf("expected numeric sign = %s after SetInvalid(), got %s",
+			InvalidNumericSignState.String(), numSignType.String())
 		return
 	}
 

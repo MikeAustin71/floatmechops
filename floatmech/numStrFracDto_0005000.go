@@ -63,7 +63,7 @@ func (nsiUtil50 *numStrFracDtoUtil050) setValidZeroNumStrFracDto(nsFracDto *NumS
 	nsFracDto.numType = new(NumericValueType)
 	nsFracDto.numType.SetFractionPart()
 	nsFracDto.numericSign = new(NumericSignType)
-	nsFracDto.numericSign.SetPositive()
+	nsFracDto.numericSign.SetPositiveSign()
 	nsFracDto.hasLeadingMinusSign = false
 	nsFracDto.hasLeadingParenSign = false
 	nsFracDto.hasTrailingParenSign = false

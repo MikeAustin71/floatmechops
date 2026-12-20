@@ -141,16 +141,16 @@ func (nsiUtil20 *numStrIntDtoUtil020) isValidOnErrorNumStrIntDto(nsiDto *NumStrI
 	if nsiDto.hasLeadingMinusSign || nsiDto.hasLeadingTrailingParenSigns {
 
 		if nsiDto.valueIsZero {
-			nsiDto.numericSign.SetPositive()
+			nsiDto.numericSign.SetPositiveSign()
 		} else {
-			nsiDto.numericSign.SetNegative()
+			nsiDto.numericSign.SetNegativeSign()
 		}
 
 	}
 
 	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '0' {
 		nsiDto.valueIsZero = true
-		nsiDto.numericSign.SetPositive()
+		nsiDto.numericSign.SetPositiveSign()
 	}
 
 	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '1' {

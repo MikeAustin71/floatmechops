@@ -26,8 +26,7 @@ type DecimalInt struct {
 	hasLeadingParenSign         bool
 	hasTrailingParenSign        bool
 	hasLeadingTrailingParenSign bool
-	numSignType                 NumericSignType // -1, 0, or 1
-
+	numSignType                 *NumericSignType
 }
 
 func (decInt *DecimalInt) CloneNoError() *DecimalInt {

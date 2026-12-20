@@ -210,19 +210,19 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 
 	if tempNumStrIntDto.hasLeadingPlusSign {
 
-		tempNumStrIntDto.numericSign.SetPositive()
+		tempNumStrIntDto.numericSign.SetPositiveSign()
 
 	} else if tempNumStrIntDto.hasLeadingTrailingParenSigns {
 
-		tempNumStrIntDto.numericSign.SetNegative()
+		tempNumStrIntDto.numericSign.SetNegativeSign()
 
 	} else if tempNumStrIntDto.hasLeadingMinusSign {
 
-		tempNumStrIntDto.numericSign.SetNegative()
+		tempNumStrIntDto.numericSign.SetNegativeSign()
 
 	} else {
 
-		tempNumStrIntDto.numericSign.SetPositive()
+		tempNumStrIntDto.numericSign.SetPositiveSign()
 	}
 
 	tempNumStrIntDto.isValid = true
@@ -323,7 +323,7 @@ func (nsiUtil50 *numStrIntDtoUtil050) setNumStrIntDtoZeroAndValid(
 	nsIntDto.intDigitsAbsValueRunes[0] = '0'
 	nsIntDto.isPopulated = true
 	nsIntDto.numType.SetInteger()
-	nsIntDto.numericSign.SetPositive()
+	nsIntDto.numericSign.SetPositiveSign()
 	nsIntDto.valueIsZero = true
 
 	return nil

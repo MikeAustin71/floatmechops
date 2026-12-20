@@ -128,11 +128,11 @@ func TestNumStrIntDto_CloneNoError_00030(t *testing.T) {
 
 	if !cloneSignType.IsPositive() {
 		t.Errorf("expected clone sign to be positive\n"+
-			"got sign = %v", *cloneSignType)
+			"got sign = %s", cloneSignType.String())
 		return
 	}
 
-	cloneSignType.SetNegative()
+	cloneSignType.SetNegativeSign()
 
 	hostSignType, err := nsIntDto.GetNumericSignType()
 
@@ -284,7 +284,7 @@ func TestNumStrIntDto_CloneNoError_00050(t *testing.T) {
 
 	if !cloneSignType.IsPositive() {
 		t.Errorf("expected clone sign to be positive (zero treated as positive)\n"+
-			"got sign = %v", *cloneSignType)
+			"got sign = %s", cloneSignType.String())
 		return
 	}
 
@@ -500,7 +500,7 @@ func TestNumStrIntDto_CopyIn_00030(t *testing.T) {
 
 	if !actualSignType.IsPositive() {
 		t.Errorf("expected destination sign to be positive\n"+
-			"got sign = %v", *actualSignType)
+			"got sign = %s", actualSignType.String())
 		return
 	}
 
@@ -825,7 +825,7 @@ func TestNumStrIntDto_CopyOut_00030(t *testing.T) {
 
 	if !actualSignType.IsPositive() {
 		t.Errorf("expected destination sign to be positive\n"+
-			"got sign = %v", *actualSignType)
+			"got sign = %s", actualSignType.String())
 		return
 	}
 

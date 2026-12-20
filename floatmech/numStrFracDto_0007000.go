@@ -219,10 +219,10 @@ func (nsfUtil70 *numStrFracDtoUtil070) setPureFracDigits(nsFracDto *NumStrFracDt
 		(tempNSFracDto.hasLeadingParenSign &&
 			tempNSFracDto.hasTrailingParenSign) {
 
-		tempNSFracDto.numericSign.SetNegative()
+		tempNSFracDto.numericSign.SetNegativeSign()
 
 	} else {
-		tempNSFracDto.numericSign.SetPositive()
+		tempNSFracDto.numericSign.SetPositiveSign()
 	}
 
 	if !foundNoZeroDigit {

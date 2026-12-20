@@ -48,11 +48,11 @@ func (nsfU40 *numStrFloatUtil040) isValidNumStrFloatDto(nsFloat *NumStrFloatDto)
 	if nsFloat.intElement.hasLeadingMinusSign || (nsFloat.intElement.hasLeadingParenSign &&
 		nsFloat.fracElement.hasTrailingParenSign) {
 
-		nsFloat.numericSign.SetNegative()
+		nsFloat.numericSign.SetNegativeSign()
 
 	} else {
 
-		nsFloat.numericSign.SetPositive()
+		nsFloat.numericSign.SetPositiveSign()
 	}
 
 	if nsFloat.intElement.valueIsZero && nsFloat.fracElement.valueIsZero {

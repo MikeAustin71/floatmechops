@@ -118,9 +118,9 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 
 	if nsFloat.intElement.hasLeadingMinusSign || (nsFloat.intElement.hasLeadingParenSign &&
 		nsFloat.fracElement.hasTrailingParenSign) {
-		nsFloat.numericSign.SetNegative()
+		nsFloat.numericSign.SetNegativeSign()
 	} else {
-		nsFloat.numericSign.SetPositive()
+		nsFloat.numericSign.SetPositiveSign()
 	}
 
 	err2 = nsFloat.fracElement.SetDecimalSeparatorRunes(decSepRunes)
