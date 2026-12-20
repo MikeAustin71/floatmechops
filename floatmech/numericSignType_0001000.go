@@ -6,8 +6,9 @@ import (
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
-// NumericSignType encapsulates the sign state of a numeric value
-// as Negative, Zero or Positive.
+// NumericSignType encapsulates the enumerated sign state of a
+// numeric value as Negative or Positive.  A zero numeric value
+// is treated as having a Positive sign state.
 //
 // The object is guarded by a sync.Mutex so concurrent readers
 // and writers never observe a partially-updated state.  The
@@ -51,7 +52,8 @@ var NumericSignStateNames = [...]string{
 //
 // The method safely indexes into the
 // [NumericSignStateNames] array.  Out-of-range values return
-// "InvalidNumericSign".
+// "InvalidNumericSign".  A nil pointer receiver is not
+// applicable because this method has a value receiver.
 //
 // # Input Parameters
 //
@@ -75,6 +77,11 @@ func (nss NumericSignState) String() string {
 
 // AreEqual reports whether the host NumericSignType object and
 // the guest NumericSignType object hold the same sign state.
+//
+// If the host and guest parameters reference the same object
+// instance, the method returns 'true' without acquiring any
+// locks, preventing a self-deadlock on the non-reentrant
+// sync.Mutex.
 //
 // # Input Parameters
 //
@@ -106,15 +113,15 @@ func (nst *NumericSignType) AreEqual(guestValue *NumericSignType) (bool, error) 
 				"Error: Pointer receiver is 'nil'")
 	}
 
-	nst.mu.Lock()
-
-	defer nst.mu.Unlock()
-
 	if guestValue == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(
 			"guestValue", "", "", "",
 			"Invalid method input parameter",
 			"Error: Input parameter 'guestValue' is a nil pointer")
+	}
+
+	if nst == guestValue {
+		return true, nil
 	}
 
 	if nst.signState == guestValue.signState {
@@ -265,6 +272,11 @@ func (nst *NumericSignType) CloneOnError() (*NumericSignType, error) {
 // values into the corresponding member variables of the host,
 // or receiving, 'NumericSignType' object.
 //
+// If the source and destination parameters reference the same
+// object instance, the copy is a no-op.  Locking both objects
+// would otherwise self-deadlock on the non-reentrant
+// sync.Mutex.
+//
 // The method acquires the host mutex for the duration of the
 // copy and also locks the source object's mutex while reading
 // its member values, so concurrent readers and writers of
@@ -310,6 +322,10 @@ func (nst *NumericSignType) CopyIn(copySource *NumericSignType) error {
 			"Error: Input parameter 'copySource' is a nil pointer")
 	}
 
+	if copySource == nst {
+		return nil
+	}
+
 	copySource.mu.Lock()
 
 	defer copySource.mu.Unlock()
@@ -331,6 +347,11 @@ func (nst *NumericSignType) CopyIn(copySource *NumericSignType) error {
 // CopyOut copies the host (source) NumericSignType object's
 // member variable values into the corresponding member
 // variables of the outgoing 'copyDestination' object.
+//
+// If the source and destination parameters reference the same
+// object instance, the copy is a no-op.  Locking both objects
+// would otherwise self-deadlock on the non-reentrant
+// sync.Mutex.
 //
 // The method locks the host mutex for the duration of the copy
 // and also locks the destination object's mutex while writing
@@ -375,6 +396,10 @@ func (nst *NumericSignType) CopyOut(copyDestination *NumericSignType) error {
 			"copyDestination", "", "", "",
 			"Invalid method input parameter",
 			"Error: Input parameter 'copyDestination' is a nil pointer")
+	}
+
+	if copyDestination == nst {
+		return nil
 	}
 
 	copyDestination.mu.Lock()
@@ -624,9 +649,9 @@ func (nst *NumericSignType) IsValidOnError() (bool, error) {
 // # Return Parameters
 //
 // *NumericSignType
-// Pointer to a newly allocated NumericSignType object initialized
-// from the incoming sign state constant.  On error, an invalid
-// object is returned in place of a valid object.
+// Pointer to a newly allocated NumericSignType object
+// initialized from the incoming sign state constant.  If the
+// pointer receiver is nil, this return parameter is nil.
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
