@@ -89,9 +89,8 @@ func TestNumericSignType_ConcurrentReadWrite_00030(t *testing.T) {
 // TestNumericSignType_ConcurrentCopy_00030 exercises concurrent
 // CopyIn() and CopyOut() operations between two shared objects.
 // The test is designed to be run under the race detector.  It
-// verifies that the identical-pointer guards prevent self-
-// deadlocks and that no data races occur during concurrent
-// cross-copying.
+// verifies that the identical-pointer guards prevent self-deadlocks
+// and that no data races occur during concurrent cross-copying.
 func TestNumericSignType_ConcurrentCopy_00030(t *testing.T) {
 
 	const numGoroutines = 8
