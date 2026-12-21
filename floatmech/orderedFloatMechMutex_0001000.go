@@ -65,6 +65,7 @@ func (om *orderedFloatMechMutex) lockID() uint64 {
 
 	newID := nextOrderedFloatMechMutexID.Add(1)
 
+	// If om.id = 0 - assign om.id the new value of 'newID'
 	if om.id.CompareAndSwap(0, newID) {
 		return newID
 	}
