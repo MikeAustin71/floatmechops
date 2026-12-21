@@ -123,7 +123,7 @@ func (df *DecimalFloat) CloneOnError() (*DecimalFloat, error) {
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"decimalFloat_0001000.go",
 		"DecimalFloat",
-		"Clone()")
+		"CloneOnError()")
 
 	if df == nil {
 
@@ -148,9 +148,9 @@ func (df *DecimalFloat) CloneOnError() (*DecimalFloat, error) {
 			"Error: Pointer Receiver 'df' is a nil pointer")
 	}
 
-	df.mu.Lock()
+	df.mu.Lock() // Lock orderedFloatMechMutex object
 
-	defer df.mu.Unlock()
+	defer df.mu.Unlock() // Defer unlocking orderedFloatMechMutex object
 
 	cloned := new(DecimalFloat)
 
@@ -259,6 +259,8 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) (err error) {
 			"Error: Input parameter 'copySource' is a nil pointer")
 	}
 
+	// Host Decimal Float Object and 'copyDestination' object are
+	// the same object.
 	if copySource == df {
 		// err = nil
 		return err
@@ -266,6 +268,8 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) (err error) {
 
 	lockFuncPtr := new(decimalFloatUtil070)
 
+	// Lock both Host and 'copySource' orderedFloatMechMutex
+	// objects in proper sequence.
 	err2 := lockFuncPtr.lockPairDecimalFloatTypes(df, copySource)
 
 	if err2 != nil {
@@ -284,12 +288,17 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) (err error) {
 
 	defer func() {
 
+		// Defer unlocking of both Host and 'copySource'
+		// orderedFloatMechMutex objects. The object pair
+		// will be unlocked in proper sequence on exit.
 		unlockErr = lockFuncPtr.unlockPairDecimalFloatTypes(df, copySource)
 
 		err = errors.Join(err, unlockErr)
 
 	}()
 
+	// Perform the copy operation. 'copySource' will be
+	// validated by 'cloneInto()'.
 	err2 = new(decimalFloatUtil060).cloneInto(copySource, df)
 
 	if err2 != nil {
@@ -336,6 +345,8 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) (err error) {
 // message.
 func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) (err error) {
 
+	err = nil
+
 	// NewErrorGenericConfig()
 	//
 	// func (egc *ErrorGenericFactory) NewErrorGenericConfig(
@@ -371,10 +382,6 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) (err error) {
 
 	}
 
-	df.mu.Lock()
-
-	defer df.mu.Unlock()
-
 	if copyDestination == nil {
 
 		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
@@ -396,11 +403,47 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) (err error) {
 			"Error: Input parameter 'copyDestination' is a nil pointer")
 	}
 
-	copyDestination.mu.Lock()
+	// Host Decimal Float Object and 'copyDestination' object are
+	// the same object.
+	if copyDestination == df {
+		// err = nil
+		return err
+	}
 
-	defer copyDestination.mu.Unlock()
+	lockFuncPtr := new(decimalFloatUtil070)
 
-	err2 := new(decimalFloatUtil060).cloneInto(df, copyDestination)
+	// Lock both Host and 'copySource' orderedFloatMechMutex
+	// objects in proper sequence.
+	err2 := lockFuncPtr.lockPairDecimalFloatTypes(df, copyDestination)
+
+	if err2 != nil {
+
+		err = errGenericCfg.GetErrorFromFunctionCall(
+			"decimalFloatUtil100",
+			"lockPairDecimalFloatTypes((df, copySource)",
+			"",
+			"'lock' operation failed",
+			err2)
+
+		return err
+	}
+
+	var unlockErr error
+
+	defer func() {
+
+		// Defer unlocking of both Host and 'copyDestination'
+		// orderedFloatMechMutex objects. The object pair
+		// will be unlocked in proper sequence on exit.
+		unlockErr = lockFuncPtr.unlockPairDecimalFloatTypes(df, copyDestination)
+
+		err = errors.Join(err, unlockErr)
+
+	}()
+
+	// Perform the copy operation. 'df' (copy source) will
+	// be validated by 'cloneInto()'.
+	err2 = new(decimalFloatUtil060).cloneInto(df, copyDestination)
 
 	if err2 != nil {
 

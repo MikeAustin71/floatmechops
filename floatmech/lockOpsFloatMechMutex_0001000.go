@@ -3,7 +3,8 @@ package floatmech
 import ePref "github.com/MikeAustin71/errpref/v2"
 
 // lockOpsFloatMechMutex encapsulates methods designed to lock and
-// unlock mutexes contained in orderedFloatMechMutex objects.
+// unlock pairs orderedFloatMechMutex objects.
+//
 // Type orderedFloatMechMutex is located in source code file
 // orderedFloatMechMutex_0001000.go.
 type lockOpsFloatMechMutex struct{}

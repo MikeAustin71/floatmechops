@@ -8,14 +8,14 @@ func (decFloatU070 *decimalFloatUtil070) lockPairDecimalFloatTypes(
 	a *DecimalFloat, b *DecimalFloat) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"decimalFloat_0010000.go",
-		"decimalFloatUtil100",
+		"decimalFloat_0007000.go",
+		"decimalFloatUtil070",
 		"lockPairDecimalFloatTypes()")
 
 	if decFloatU070 == nil {
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"decFloatU100", "", "", "",
+			"decFloatU070", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver 'decFloatU100' is 'nil'")
 	}
@@ -83,8 +83,8 @@ func (decFloatU070 *decimalFloatUtil070) unlockPairDecimalFloatTypes(
 	a *DecimalFloat, b *DecimalFloat) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"decimalFloat_0010000.go",
-		"decimalFloatUtil100",
+		"decimalFloat_0007000.go",
+		"decFloatU070",
 		"unlockPairDecimalFloatTypes()")
 
 	if decFloatU070 == nil {

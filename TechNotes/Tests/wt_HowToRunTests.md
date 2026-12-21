@@ -1,10 +1,10 @@
 # Running Tests: floatmech
 
-Open a command prompt in this directory (*strmech*) and run the
+Open a command prompt in this directory (*floatmech*) and run the
 following commands.
 
 ## Test Execution WITHOUT Code Coverage
-Run this in *strmech* directory:
+Run this in *floatmech* directory:
 
 ### Windows Command Without Coverage
   `go test -v > zzzzz_tests.txt`
@@ -12,8 +12,9 @@ Run this in *strmech* directory:
 ### Linux Command Without Coverage
 `go test -v | tee zzzzz_tests.txt`
 
-This will generate test results in the *strmech* 
-directory which are stored in the text file, `zzzzz_tests.txt`. 
+This will generate test results in the *floatmech* 
+directory which are stored in the text file, `zzzzz_tests.txt`.
+This file is NOT committed to the source code repository.
 
 ## Running Tests with code coverage
 

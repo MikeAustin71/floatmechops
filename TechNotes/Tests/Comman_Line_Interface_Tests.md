@@ -15,23 +15,59 @@ Make sure you are in the directory:
 
 ## Run These Tests
 
-### 1. Verify no struct containing orderedMutex / sync.Mutex is ever copied by value
+### 1. Verify no struct containing ***orderedFloatMechMutex*** or ***sync.Mutex*** is ever copied by value. Run this command from the main ***go*** source code directory:
 
+```bash
 go vet ./...
+```
+
+
 
 ### 2. Run with the race detector, bypassing test cache, repeated 10x, with a tight timeout
 
+```bash
 go test -race -count=10 -timeout=30s .
+```
+
+
 
 ### 3. Stress across different GOMAXPROCS thread counts
 
+Run these 4 commands separately from the main ***go*** source code directory.
+
+##### Command No 1
+
+```bash
 go test -race -cpu=1 -count=3 -timeout=60s .
+```
+
+##### Command No 2
+
 go test -race -cpu=2 -count=3 -timeout=60s .
+
+##### Command No 3
+
 go test -race -cpu=4 -count=3 -timeout=60s .
+
+##### Command No. 4
+
 go test -race -cpu=8 -count=3 -timeout=60s .
 
+
+
+#### Only Run These When No AI or CPU Stress Operation is Running
+
+Command No. 5
+
+```bash
 go test -race -cpu=12 -count=3 -timeout=60s .
-go test -race -cpu=16 -count=3 -timeout=60s .
+```
+
+Command No. 6
+
+```bash
+go test -race -cpu=14 -count=3 -timeout=60s .
+```
 
 
 

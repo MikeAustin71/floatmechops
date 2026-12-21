@@ -40,8 +40,8 @@ type decimalFloatUtil100 struct{}
 func (decFloatU100 *decimalFloatUtil100) isValidOnErrorDecimalFloat(decFloat *DecimalFloat) (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"decimal_0007000.go",
-		"decimalFloatUtil070",
+		"decimalFloat_0010000.go",
+		"decimalFloatUtil100",
 		"isValidDecimalFloat()")
 
 	if decFloatU100 == nil {
