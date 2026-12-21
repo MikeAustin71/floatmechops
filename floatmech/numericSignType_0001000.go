@@ -97,10 +97,10 @@ func (nss NumericSignState) String() string {
 //
 // # Return Parameters
 //
-// bool
+// areEqual bool
 // Returns true if both sign values are equal, otherwise false.
 //
-// error
+// err error
 // Returns nil on success.  Returns a non-nil error if the
 // pointer receiver is nil or if the guest value is a nil
 // pointer.
@@ -354,7 +354,7 @@ func (nst *NumericSignType) CloneOnError() (*NumericSignType, error) {
 //
 // # Return Parameters
 //
-// error
+// err error
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil, if the source is a nil pointer, or
 // if the source object fails validation.
@@ -387,6 +387,7 @@ func (nst *NumericSignType) CopyIn(copySource *NumericSignType) (err error) {
 	}
 
 	if copySource == nst {
+		// err = nil
 		return err
 	}
 
@@ -398,7 +399,7 @@ func (nst *NumericSignType) CopyIn(copySource *NumericSignType) (err error) {
 
 		err = errGenericCfg.GetErrorFromFunctionCall(
 			"numericSignTypeUtil070",
-			"lockPairNumericSignTypes(nst, copyDestination)",
+			"lockPairNumericSignTypes(nst, copySource)",
 			"",
 			"'lock' operation failed",
 			err2)
@@ -456,7 +457,7 @@ func (nst *NumericSignType) CopyIn(copySource *NumericSignType) (err error) {
 //
 // # Return Parameters
 //
-// error
+// err error
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil, if the destination is a nil pointer,
 // or if the host object fails validation.

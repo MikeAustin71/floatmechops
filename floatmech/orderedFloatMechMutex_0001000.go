@@ -18,19 +18,45 @@ type orderedFloatMechMutex struct {
 	id atomic.Uint64
 }
 
-// Lock acquires the underlying sync.Mutex.
+// Lock acquires the underlying sync.Mutex and engages a lock.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// None.
 func (om *orderedFloatMechMutex) Lock() {
 	om.mu.Lock()
 }
 
-// Unlock releases the underlying sync.Mutex.
+// Unlock releases the underlying sync.Mutex lock.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// None.
 func (om *orderedFloatMechMutex) Unlock() {
 	om.mu.Unlock()
 }
 
 // lockID returns the permanent, unique, non-zero lock-ordering
-// identifier for this orderedFloatMechMutex.  Zero-initialized instances
-// are atomically assigned an ID on first call.
+// identifier for this orderedFloatMechMutex.  Zero-initialized
+// instances are atomically assigned an ID on first call.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// uint64
+// The returned uint64 contains the ID encapsulated in the
+// orderedFloatMechMutex instance.
 func (om *orderedFloatMechMutex) lockID() uint64 {
 
 	if id := om.id.Load(); id != 0 {
