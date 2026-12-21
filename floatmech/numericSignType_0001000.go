@@ -1,8 +1,7 @@
 package floatmech
 
 import (
-	"reflect"
-	"sync"
+	"errors"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
@@ -17,7 +16,7 @@ import (
 // currently evaluates as valid.  The encapsulated sign state
 // value is stored in the private member variable 'signState'.
 type NumericSignType struct {
-	mu        sync.Mutex
+	mu        orderedFloatMechMutex
 	isValid   bool
 	signState NumericSignState
 }
@@ -46,46 +45,6 @@ var NumericSignStateNames = [...]string{
 	"InvalidNumericSign",
 	"Negative",
 	"Positive",
-}
-
-// lockPair acquires the mutexes of two distinct NumericSignType
-// objects in a globally consistent order so concurrent callers
-// can never deadlock against each other.  The lower-addressed
-// object's mutex is always acquired first, regardless of which
-// object is the host and which is the guest, because a fixed
-// global lock order makes deadlock impossible.
-//
-// This helper must only be called when both pointers are
-// non-nil and distinct.  Callers are responsible for verifying
-// those conditions before invoking this function.
-func lockPair(a *NumericSignType, b *NumericSignType) {
-
-	if reflect.ValueOf(a).Pointer() < reflect.ValueOf(b).Pointer() {
-		a.mu.Lock()
-
-		b.mu.Lock()
-
-		return
-	}
-
-	b.mu.Lock()
-
-	a.mu.Lock()
-}
-
-// unlockPair releases the mutexes acquired by the lockPair()
-// helper.  Because Go's sync.Mutex is a LIFO stack for deferred
-// unlocks, this function is called via defer from the methods
-// that acquire the locks, guaranteeing both mutexes are
-// released in the reverse order of acquisition.
-//
-// This helper must only be called after a successful call to
-// lockPair() with the same two object pointers.
-func unlockPair(a *NumericSignType, b *NumericSignType) {
-
-	a.mu.Unlock()
-
-	b.mu.Unlock()
 }
 
 // String returns the string representation of the host
@@ -145,37 +104,87 @@ func (nss NumericSignState) String() string {
 // Returns nil on success.  Returns a non-nil error if the
 // pointer receiver is nil or if the guest value is a nil
 // pointer.
-func (nst *NumericSignType) AreEqual(guestValue *NumericSignType) (bool, error) {
+func (nst *NumericSignType) AreEqual(guestValue *NumericSignType) (areEqual bool, err error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numericSignType_0001000.go",
 		"NumericSignType",
 		"AreEqual()")
 
+	areEqual = false
+
+	err = nil
+
 	if nst == nil {
-		return false,
-			errGenericCfg.GetErrorInputParameterNilPointer(
-				"nst", "", "", "",
-				"Invalid method pointer receiver",
-				"Error: Pointer receiver is 'nil'")
+
+		err = errGenericCfg.GetErrorInputParameterNilPointer(
+			"nst", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nst' is 'nil'")
+
+		return areEqual, err
 	}
 
 	if guestValue == nil {
-		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+
+		err = errGenericCfg.GetErrorInputParameterNilPointer(
 			"guestValue", "", "", "",
 			"Invalid method input parameter",
 			"Error: Input parameter 'guestValue' is a nil pointer")
+
+		return areEqual, err
 	}
 
 	if nst == guestValue {
-		return true, nil
+
+		areEqual = true
+
+		return areEqual, err
 	}
 
-	lockPair(nst, guestValue)
+	lockFuncPtr := new(numericSignTypeUtil070)
 
-	defer unlockPair(nst, guestValue)
+	err = lockFuncPtr.lockPairNumericSignTypes(nst, guestValue)
 
-	return nst.signState == guestValue.signState, nil
+	if err != nil {
+
+		areEqual = false
+
+		return areEqual, err
+	}
+
+	var unlockErr error
+
+	defer func() {
+
+		unlockErr = lockFuncPtr.unlockPairNumericSignTypes(nst, guestValue)
+
+		err = errors.Join(err, unlockErr)
+
+	}()
+
+	if !nst.isValid {
+
+		areEqual = false
+
+		return areEqual, err
+	}
+
+	if !guestValue.isValid {
+
+		areEqual = false
+
+		return areEqual, err
+	}
+
+	if nst.signState == guestValue.signState {
+
+		areEqual = true
+
+		err = nil
+	}
+
+	return areEqual, err
 }
 
 // CloneNoError returns a newly created *NumericSignType object
@@ -349,7 +358,9 @@ func (nst *NumericSignType) CloneOnError() (*NumericSignType, error) {
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil, if the source is a nil pointer, or
 // if the source object fails validation.
-func (nst *NumericSignType) CopyIn(copySource *NumericSignType) error {
+func (nst *NumericSignType) CopyIn(copySource *NumericSignType) (err error) {
+
+	err = nil
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numericSignType_0001000.go",
@@ -357,39 +368,67 @@ func (nst *NumericSignType) CopyIn(copySource *NumericSignType) error {
 		"CopyIn()")
 
 	if nst == nil {
-		return errGenericCfg.GetErrorInputParameterNilPointer(
+		err = errGenericCfg.GetErrorInputParameterNilPointer(
 			"nst", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
+
+		return err
 	}
 
 	if copySource == nil {
-		return errGenericCfg.GetErrorInputParameterNilPointer(
+
+		err = errGenericCfg.GetErrorInputParameterNilPointer(
 			"copySource", "", "", "",
 			"Invalid method input parameter",
 			"Error: Input parameter 'copySource' is a nil pointer")
+
+		return err
 	}
 
 	if copySource == nst {
-		return nil
+		return err
 	}
 
-	lockPair(nst, copySource)
+	lockFuncPtr := new(numericSignTypeUtil070)
 
-	defer unlockPair(nst, copySource)
+	err2 := lockFuncPtr.lockPairNumericSignTypes(nst, copySource)
 
-	err := new(numericSignTypeUtil060).cloneInto(copySource, nst)
+	if err2 != nil {
 
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
+		err = errGenericCfg.GetErrorFromFunctionCall(
+			"numericSignTypeUtil070",
+			"lockPairNumericSignTypes(nst, copyDestination)",
+			"",
+			"'lock' operation failed",
+			err2)
+
+		return err
+	}
+
+	var unlockErr error
+
+	defer func() {
+
+		unlockErr = lockFuncPtr.unlockPairNumericSignTypes(nst, copySource)
+
+		err = errors.Join(err, unlockErr)
+
+	}()
+
+	err2 = new(numericSignTypeUtil060).cloneInto(copySource, nst)
+
+	if err2 != nil {
+
+		err = errGenericCfg.GetErrorFromFunctionCall(
 			"numericSignTypeUtil060",
 			"cloneInto()",
 			"",
 			"",
-			err)
+			err2)
 	}
 
-	return nil
+	return err
 }
 
 // CopyOut copies the host (source) NumericSignType object's
@@ -421,7 +460,9 @@ func (nst *NumericSignType) CopyIn(copySource *NumericSignType) error {
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil, if the destination is a nil pointer,
 // or if the host object fails validation.
-func (nst *NumericSignType) CopyOut(copyDestination *NumericSignType) error {
+func (nst *NumericSignType) CopyOut(copyDestination *NumericSignType) (err error) {
+
+	err = nil
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numericSignType_0001000.go",
@@ -446,22 +487,46 @@ func (nst *NumericSignType) CopyOut(copyDestination *NumericSignType) error {
 		return nil
 	}
 
-	lockPair(nst, copyDestination)
+	lockFuncPtr := new(numericSignTypeUtil070)
 
-	defer unlockPair(nst, copyDestination)
+	err2 := lockFuncPtr.lockPairNumericSignTypes(nst, copyDestination)
 
-	err := new(numericSignTypeUtil060).cloneInto(nst, copyDestination)
+	if err2 != nil {
 
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
+		err = errGenericCfg.GetErrorFromFunctionCall(
+			"numericSignTypeUtil070",
+			"lockPairNumericSignTypes(nst, copyDestination)",
+			"",
+			"'lock' operation failed",
+			err2)
+
+		return err
+	}
+
+	var unlockErr error
+
+	defer func() {
+
+		unlockErr = lockFuncPtr.unlockPairNumericSignTypes(
+			nst, copyDestination)
+
+		err = errors.Join(err, unlockErr)
+
+	}()
+
+	err2 = new(numericSignTypeUtil060).cloneInto(nst, copyDestination)
+
+	if err2 != nil {
+
+		err = errGenericCfg.GetErrorFromFunctionCall(
 			"numericSignTypeUtil060",
 			"cloneInto()",
 			"",
 			"",
-			err)
+			err2)
 	}
 
-	return nil
+	return err
 }
 
 // GetSignState returns the host object's encapsulated
