@@ -216,13 +216,11 @@ func (nvt *NumericValueType) IsFractionPartValue() bool {
 //
 // Returns true if the NumericValueType value is IntegerValue.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // bool
 //
