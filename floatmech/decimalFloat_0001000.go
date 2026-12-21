@@ -20,7 +20,7 @@ const (
 )
 
 type DecimalFloat struct {
-	mu                     orderedFloatMechMutex
+	mu                     orderedFloatMechMutex // Encapsulates sync.Mutex
 	val                    *big.Float
 	isValid                bool
 	targetFractionalDigits uint
@@ -264,7 +264,7 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) (err error) {
 		return err
 	}
 
-	lockFuncPtr := new(decimalFloatUtil100)
+	lockFuncPtr := new(decimalFloatUtil070)
 
 	err2 := lockFuncPtr.lockPairDecimalFloatTypes(df, copySource)
 
@@ -459,7 +459,7 @@ func (df *DecimalFloat) IsValidNoError() bool {
 
 	defer df.mu.Unlock()
 
-	isValid, err := new(decimalFloatUtil070).isValidOnErrorDecimalFloat(
+	isValid, err := new(decimalFloatUtil100).isValidOnErrorDecimalFloat(
 		df)
 
 	if err != nil || !isValid {
@@ -543,7 +543,7 @@ func (df *DecimalFloat) IsValidOnError() (bool, error) {
 
 	defer df.mu.Unlock()
 
-	return new(decimalFloatUtil070).isValidOnErrorDecimalFloat(
+	return new(decimalFloatUtil100).isValidOnErrorDecimalFloat(
 		df)
 }
 

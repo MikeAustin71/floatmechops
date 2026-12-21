@@ -1,128 +1,105 @@
 package floatmech
 
-import ePref "github.com/MikeAustin71/errpref/v2"
+import (
+	"fmt"
+
+	ePref "github.com/MikeAustin71/errpref/v2"
+)
 
 type decimalFloatUtil100 struct{}
 
-func (decFloatU100 *decimalFloatUtil100) lockPairDecimalFloatTypes(
-	a *DecimalFloat, b *DecimalFloat) error {
-
-	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"decimalFloat_0010000.go",
-		"decimalFloatUtil100",
-		"lockPairDecimalFloatTypes()")
-
-	if decFloatU100 == nil {
-
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"decFloatU100", "", "", "",
-			"Invalid method pointer receiver",
-			"Error: Pointer receiver 'decFloatU100' is 'nil'")
-	}
-
-	if a == nil {
-
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"a", "", "", "",
-			"Invalid method input parameter",
-			"Error: Input parameter 'a' (*DecimalFloat) is a nil pointer")
-	}
-
-	if b == nil {
-
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"b", "", "", "",
-			"Invalid method input parameter",
-			"Error: Input parameter 'b' (*DecimalFloat) is a nil pointer")
-	}
-
-	err := new(lockOpsFloatMechMutex).lockOrderedFloatMechMutexPair(&a.mu, &b.mu)
-
-	if err != nil {
-
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"lockOpsFloatMechMutex",
-			"lockOrderedFloatMechMutexPair(&a.mu, &b.mu)",
-			"",
-			"",
-			err)
-
-	}
-
-	return nil
-}
-
-// unlockPairNumericSignTypes releases the mutexes acquired by the
-// decimalFloatUtil100.lockPairDecimalFloatTypes() helper.  Because
-// Go's sync.Mutex is a LIFO stack for deferred unlocks, this
-// function is called via defer from the methods that acquire the
-// locks, guaranteeing both mutexes are released in the reverse order
-// of acquisition.
+// isValidOnErrorDecimalFloat performs validation tests on a single
+// DecimalFloat object passed as input parameter 'decFloat'.
 //
-// This helper must only be called after a successful call to
-// decimalFloatUtil100.lockPairDecimalFloatTypes() with the same two
-// object pointers.
+// If the DecimalFloat object is invalid, a value of 'false' and an
+// error message describing the defect are returned.
 //
-// # Input Parameters
+// If the DecimalFloat object is valid, a values of 'true' and 'nil'
+// are returned.
 //
-// a *DecimalFloat
-// Pointer to an instance of Decimal Float. The orderedFloatMechMutex
-// object, a.mu, will be unlocked in the proper sequence with b.mu.
+// Input Parameters
+// ----------------
 //
-// b *DecimalFloat
-// Pointer to an instance of Decimal Float. The orderedFloatMechMutex
-// object, b.mu, will be unlocked in the proper sequence with a.mu.
+// decFloat *DecimalFloat
+// A pointer to a DecimalFloat object. This object will be subjected
+// to testing to determine if it is valid or invalid.
 //
-// # Return Parameters
+// Return Parameters
+// -----------------
+//
+// bool
+// If input parameter 'decFloat' evaluates as a valid DecimalFloat
+// object, a boolean value of 'true' is returned. Otherwise, a value
+// of false is returned.
 //
 // error
-// Set to 'nil' if the method completes successfully and no error
-// conditions are encountered. Otherwise, this parameter returns
-// an 'error' object encapsulating an appropriate error message.
-func (decFloatU100 *decimalFloatUtil100) unlockPairDecimalFloatTypes(
-	a *DecimalFloat, b *DecimalFloat) error {
+// If input parameter 'decFloat' evaluates as a valid DecimalFloat
+// object, the error return will be set to nil. If 'decFloat' is
+// invalid, this returned error object will contain an error message
+// describing the defect.
+func (decFloatU100 *decimalFloatUtil100) isValidOnErrorDecimalFloat(decFloat *DecimalFloat) (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"decimalFloat_0010000.go",
-		"decimalFloatUtil100",
-		"unlockPairDecimalFloatTypes()")
+		"decimal_0007000.go",
+		"decimalFloatUtil070",
+		"isValidDecimalFloat()")
 
 	if decFloatU100 == nil {
 
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"decFloatU100", "", "", "",
-			"Invalid method pointer receiver",
-			"Error: Pointer receiver 'decFloatU100' is 'nil'")
-	}
-
-	if a == nil {
-
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"a", "", "", "",
-			"Invalid method input parameter",
-			"Error: Input parameter 'a' (*DecimalFloat) is a nil pointer")
-	}
-
-	if b == nil {
-
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"b", "", "", "",
-			"Invalid method input parameter",
-			"Error: Input parameter 'b' (*DecimalFloat) is a nil pointer")
-	}
-
-	err := new(lockOpsFloatMechMutex).unlockOrderedFloatMechMutexPair(&a.mu, &b.mu)
-
-	if err != nil {
-
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"lockOpsFloatMechMutex",
-			"unlockOrderedFloatMechMutexPair(&a.mu, &b.mu)",
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"decFloatU070 == nil",
 			"",
 			"",
-			err)
+			"",
+			"Invalid Pointer Receiver",
+			"Error: Pointer Receiver 'decFloatU070' is a nil pointer")
 
 	}
 
-	return nil
+	if decFloat == nil {
+
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"decFloat == nil",
+			"",
+			"",
+			"",
+			"'decFloat' is nil",
+			"Error: Input parameter 'decFloat' is a nil pointer")
+	}
+
+	if decFloat.isValid == false {
+
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"decFloat.isValid == false",
+			"", "", "",
+			"'decFloat' has NOT been properly initialized.",
+			"Error: 'decFloat' DecimalFloat object is uninitialized and invalid")
+
+	}
+
+	if decFloat.val == nil {
+
+		decFloat.isValid = false
+
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"decFloat.val == nil",
+			"", "", "",
+			"'decFloat.val' is a nil pointer.\n"+
+				"This signals the Decimal Float object is uninitialized",
+			"Error: 'decFloat' DecimalFloat object is uninitialized and invalid")
+
+	}
+
+	if decFloat.val.IsInf() {
+
+		decFloat.isValid = false
+
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			fmt.Sprintf("decFloat.val = %s", decFloat.val.String()),
+			"", "", "",
+			"'decFloat.val' = Infinity.\n",
+			"Error: 'decFloat' has a value of 'Infinity' and is invalid")
+	}
+
+	return true, nil
 }

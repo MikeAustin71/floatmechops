@@ -85,7 +85,7 @@ func (decFloatU060 *decimalFloatUtil060) cloneInto(source *DecimalFloat, dest *D
 			"Error: Input parameter 'dest' is a nil pointer")
 	}
 
-	isValid, err := new(decimalFloatUtil070).isValidOnErrorDecimalFloat(source)
+	isValid, err := new(decimalFloatUtil100).isValidOnErrorDecimalFloat(source)
 
 	if !isValid || err != nil {
 
