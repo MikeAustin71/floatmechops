@@ -18,11 +18,11 @@ directory which are stored in the text file, `zzzzz_tests.txt`.
 ## Running Tests with code coverage
 
 First pull down and install the `cover` package.
- 
+
 `go get golang.org/x/tools/cmd/cover`
-  
+
 Next, follow the test execution protocol.  
-  
+
 ## Test Execution With Code Coverage
 Run this in *strmech* directory:
 
@@ -70,3 +70,9 @@ go test -race -cpu=8 -count=3 -timeout=60s .
 # Mike ran these as well
 go test -race -cpu=12 -count=3 -timeout=60s .
 go test -race -cpu=16 -count=3 -timeout=60s .
+
+### 3. Customized Tests
+
+```go
+go test -race -run '^TestNumericSignType_PairPoolNoDeadlockOrRace'
+```
