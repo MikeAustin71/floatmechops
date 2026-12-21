@@ -1,10 +1,10 @@
 package floatmech
 
 import (
+	"errors"
 	"fmt"
 	"math/big"
 	"math/bits"
-	"sync"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
@@ -20,7 +20,7 @@ const (
 )
 
 type DecimalFloat struct {
-	mu                     sync.Mutex
+	mu                     orderedFloatMechMutex
 	val                    *big.Float
 	isValid                bool
 	targetFractionalDigits uint
@@ -44,13 +44,11 @@ type DecimalFloat struct {
 // clone is a brand-new object owned exclusively by the caller and is
 // not locked.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // *DecimalFloat
 // Pointer to a newly created DecimalFloat object containing
@@ -97,13 +95,11 @@ func (df *DecimalFloat) CloneNoError() *DecimalFloat {
 // The returned clone is a brand-new object owned exclusively by
 // the caller and is not locked.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // *DecimalFloat
 // Pointer to a newly created DecimalFloat object containing
@@ -189,19 +185,22 @@ func (df *DecimalFloat) CloneOnError() (*DecimalFloat, error) {
 // structure member variables of the host, or receiving,
 // 'DecimalFloat' object.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // copySource *DecimalFloat
-// 'Member variable values from this DecimalFloat object will
+// Member variable values from this DecimalFloat object will
 // be copied into the corresponding member variables of the
-// host, or receiving, DecimalFloat object.'
+// host, or receiving, DecimalFloat object.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// error
-func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
+// err error
+// If this method completes successfully, this error parameter is set
+// to 'nil'. Otherwise, it is configured with an appropriate error
+// message.
+func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) (err error) {
+
+	err = nil
 
 	// NewErrorGenericConfig()
 	//
@@ -239,10 +238,6 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 			"Error: Pointer Receiver 'df' is a nil pointer")
 	}
 
-	df.mu.Lock()
-
-	defer df.mu.Unlock()
-
 	if copySource == nil {
 
 		// func (egc *ErrorGenericFactory) GetErrorInputParameterNilPointer(
@@ -264,13 +259,40 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 			"Error: Input parameter 'copySource' is a nil pointer")
 	}
 
-	copySource.mu.Lock()
+	if copySource == df {
+		// err = nil
+		return err
+	}
 
-	defer copySource.mu.Unlock()
+	lockFuncPtr := new(decimalFloatUtil100)
 
-	err := new(decimalFloatUtil060).cloneInto(copySource, df)
+	err2 := lockFuncPtr.lockPairDecimalFloatTypes(df, copySource)
 
-	if err != nil {
+	if err2 != nil {
+
+		err = errGenericCfg.GetErrorFromFunctionCall(
+			"decimalFloatUtil100",
+			"lockPairDecimalFloatTypes((df, copySource)",
+			"",
+			"'lock' operation failed",
+			err2)
+
+		return err
+	}
+
+	var unlockErr error
+
+	defer func() {
+
+		unlockErr = lockFuncPtr.unlockPairDecimalFloatTypes(df, copySource)
+
+		err = errors.Join(err, unlockErr)
+
+	}()
+
+	err2 = new(decimalFloatUtil060).cloneInto(copySource, df)
+
+	if err2 != nil {
 
 		// GetErrorFromFunctionCall()
 		//
@@ -283,15 +305,15 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 		//
 		// Adds error context to errors returned by other
 		// Functions.
-		return errGenericCfg.GetErrorFromFunctionCall(
+		err = errGenericCfg.GetErrorFromFunctionCall(
 			"decimalFloatUtil060",
 			"cloneInto(copySource, df)",
 			"Copy copySource -> df (a.k.a. Copy Destination)",
 			"Copy operation failed",
-			err)
+			err2)
 	}
 
-	return nil
+	return err
 }
 
 // CopyOut receives an outgoing 'DecimalFloat' object (copyDestination)
@@ -299,19 +321,20 @@ func (df *DecimalFloat) CopyIn(copySource *DecimalFloat) error {
 // the structure member variables of this copyDestination 'DecimalFloat'
 // object.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-//	copyDestination *DecimalFloat
-//	  Member variable values from the host (source) DecimalFloat
-//	  object will be copied into corresponding member variables
-//	  of the copyDestination DecimalFloat object.
+// copyDestination *DecimalFloat
+// Member variable values from the host (source) DecimalFloat
+// object will be copied into corresponding member variables
+// of the copyDestination DecimalFloat object.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-//	error
-func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
+// err error
+// If this method completes successfully, this error parameter is set
+// to 'nil'. Otherwise, it is configured with an appropriate error
+// message.
+func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) (err error) {
 
 	// NewErrorGenericConfig()
 	//
@@ -377,9 +400,9 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 
 	defer copyDestination.mu.Unlock()
 
-	err := new(decimalFloatUtil060).cloneInto(df, copyDestination)
+	err2 := new(decimalFloatUtil060).cloneInto(df, copyDestination)
 
-	if err != nil {
+	if err2 != nil {
 
 		// GetErrorFromFunctionCall()
 		//
@@ -392,15 +415,15 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 		//
 		// Adds error context to errors returned by other
 		// Functions.
-		return errGenericCfg.GetErrorFromFunctionCall(
+		err = errGenericCfg.GetErrorFromFunctionCall(
 			"decimalFloatUtil060",
 			"cloneInto(df, copyDestination)",
 			"Copy df (a.k.a. 'source) -> copyDestination",
 			"Copy operation failed",
-			err)
+			err2)
 	}
 
-	return nil
+	return err
 }
 
 // IsValidNoError reports whether the host DecimalFloat object is in
@@ -420,7 +443,7 @@ func (df *DecimalFloat) CopyOut(copyDestination *DecimalFloat) error {
 //
 // # Input Parameters
 //
-// # None
+// None.
 //
 // # Return Parameters
 //
@@ -465,7 +488,7 @@ func (df *DecimalFloat) IsValidNoError() bool {
 //
 // # Input Parameters
 //
-// # None
+// None.
 //
 // # Return Parameters
 //
@@ -535,8 +558,7 @@ func (df *DecimalFloat) IsValidOnError() (bool, error) {
 // floating point precision retains the requested number of
 // fractional digits.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // floatNumStr string
 // A floating point numeric string value used to construct the
@@ -556,8 +578,7 @@ func (df *DecimalFloat) IsValidOnError() (bool, error) {
 // Rounding mode applied when the parsed value is rounded to
 // the working precision.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // *DecimalFloat
 // Pointer to the newly constructed DecimalFloat object
@@ -716,13 +737,14 @@ func (df *DecimalFloat) NewFromFloatNumStr(
 // decimal point maintained by the DecimalFloat floating point
 // numerical value.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // targetFractionalDigits uint
 // The number of fractional digits of accuracy that will be
 // maintained an output on demand by the host DecimalFloat
 // object.
+//
+// # Return Parameters
 //
 // error
 // If no processing errors are encountered, this return parameter
@@ -786,55 +808,58 @@ func (df *DecimalFloat) SetTargetFractionalDigits(targetFractionalDigits uint) e
 	return nil
 }
 
-//		PowDecimal raises baseStr to a non-negative integer exponent (exp) and returns:
-//	 	1. A fixed-point decimal string rounded to reqFracDigits fractional places.
-//	 	2. A high-precision *big.Float representing that exact rounded result.
+// PowDecimal raises baseStr to a non-negative integer exponent (exp)
+// and returns:
+// 1. A fixed-point decimal string rounded to reqFracDigits
+// fractional places.
 //
-//		Special Cases:
-//			- Any valid base raised to exp == 0 (including "0"^0 and "-2.5"^0) returns 1.
-//	  	- exp == 1 performs direct rational rounding without an exponentiation loop.
-//	  	- Moderate inputs (exp <= 250 and reqFracDigits <= 1000) use exact [big.Rat]
-//	    	arithmetic; larger inputs automatically switch to guard-buffered [big.Float]
-//	    	exponentiation by squaring.
+// 2. A high-precision *big.Float representing that exact rounded
+// result.
 //
-//		Input Parameters
-//		----------------
+// Special Cases:
+//   - Any valid base raised to exp == 0 (including "0"^0 and "-2.5"^0)
+//     returns 1.
+//   - exp == 1 performs direct rational rounding without an
+//     exponentiation loop.
+//   - Moderate inputs (exp <= 250 and reqFracDigits <= 1000) use exact
+//     [big.Rat] arithmetic; larger inputs automatically switch to
+//     guard-buffered [big.Float] exponentiation by squaring.
 //
-//		baseStr string
-//			Input Format Requirements (baseStr):
+// # Input Parameters
 //
-//			baseStr must be a non-empty base-10 decimal or scientific notation string with no
-//			whitespace, underscores ('_'), or fraction slashes ('/').
+// baseStr string
+// Input Format Requirements (baseStr):
+// baseStr must be a non-empty base-10 decimal or scientific notation string with no
+// whitespace, underscores ('_'), or fraction slashes ('/').
 //
-//			Allowable scientific notation strings follow the structure:
+// Allowable scientific notation strings follow the structure:
 //
-//			[Sign][Mantissa][ExponentMarker][ExponentSign][ExponentDigits]
+// [Sign][Mantissa][ExponentMarker][ExponentSign][ExponentDigits]
+// Where:
+//   - Sign (optional): '+' or '-' at index 0 only.
+//   - Mantissa (required): Base-10 digits ('0'-'9') with at most one decimal point
+//     ('.'). Leading or trailing decimal points (e.g., ".5" or "5.") are permitted.
+//   - ExponentMarker (required for scientific notation): 'e' or 'E'.
+//   - ExponentSign (optional): '+' or '-' immediately following 'e' or 'E'.
+//   - ExponentDigits (required): Base-10 integer digits representing a signed
+//     exponent within [-maxSciExp, maxSciExp] ([-10000, 10000]).
 //
-//			Where:
-//	  		- Sign (optional): '+' or '-' at index 0 only.
-//	  		- Mantissa (required): Base-10 digits ('0'-'9') with at most one decimal point
-//	    		('.'). Leading or trailing decimal points (e.g., ".5" or "5.") are permitted.
-//	  		- ExponentMarker (required for scientific notation): 'e' or 'E'.
-//	  		- ExponentSign (optional): '+' or '-' immediately following 'e' or 'E'.
-//	  		- ExponentDigits (required): Base-10 integer digits representing a signed
-//	    		exponent within [-maxSciExp, maxSciExp] ([-10000, 10000]).
+// Valid Examples:
+// "-2.5", "0", "-1.25e-10", "2.5E+4", ".5e-3", "1e10000"
 //
-//			Valid Examples:
+// Invalid Examples:
+// " -2.5"      (leading/trailing whitespace)
+// "1_000.5e2"  (underscore separators)
+// "1/3"        (rational fraction slash)
+// "12-3.4e5"   (minus sign not at index 0)
+// "1.25e1-0"   (exponent minus sign not immediately after 'e'/'E')
+// "1e10001"    (exponent exceeds [-maxSciExp, maxSciExp])
 //
-//				"-2.5", "0", "-1.25e-10", "2.5E+4", ".5e-3", "1e10000"
+// # Return Parameters
 //
-//			Invalid Examples:
-//
-//				" -2.5"      (leading/trailing whitespace)
-//				"1_000.5e2"  (underscore separators)
-//				"1/3"        (rational fraction slash)
-//				"12-3.4e5"   (minus sign not at index 0)
-//				"1.25e1-0"   (exponent minus sign not immediately after 'e'/'E')
-//				"1e10001"    (exponent exceeds [-maxSciExp, maxSciExp])
-//
-//		error
-//			Returns an error if baseStr violates the format or exponent bounds above, or if
-//			reqFracDigits exceeds maxFracDigits (1,000,000).
+// error
+// Returns an error if baseStr violates the format or exponent bounds above, or if
+// reqFracDigits exceeds maxFracDigits (1,000,000).
 func (df *DecimalFloat) PowDecimal(
 	baseStr string, exp uint, reqFracDigits uint) (string, *big.Float, error) {
 
@@ -1092,13 +1117,11 @@ func (df *DecimalFloat) PowDecimal(
 // The result is rendered at the host's
 // 'targetFractionalDigits' fractional digit count.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// # None
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // string
 // Base-10 fixed-point decimal string of the host value, or
