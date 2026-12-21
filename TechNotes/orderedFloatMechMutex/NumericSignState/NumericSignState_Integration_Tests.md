@@ -2274,12 +2274,36 @@ It allows the test to verify internal state consistency after all workers finish
 
 The implementation above is based on your supplied source. I have not compiled or executed it against your complete project.
 
+
+
 # Question No. 2
+
+For some reason there were a number of text errors in the response. Random asteriks ('*'). Can you verify whether this command is accurate:  
+
+```bash
+"go test -race -run '^TestNumericSignType_PairPoolNoDeadlockOrRace$' -count=10 -timeout=60s"
+```
+
+
+
+# Copilot Response No. 2
 
 Yes, Mike. **I've verified that the command is syntactically correct.**
 
 ```bash
-go test -race -run '^TestNumericSignType_PairPoolNoDeadlockOrRace
+go test -race -run '^TestNumericSignType_PairPoolNoDeadlockOrRace'
+```
+
+
+
+### Actual Test Run
+
+```go
+PS D:\GoProjects\MikeAustin71\floatmechops\floatmech> go test -race -run '^TestNumericSignType_PairPoolNoDeadlockOrRace'
+
+PASS
+ok      github.com/MikeAustin71/floatmechops/floatmech  1.313s
+PS D:\GoProjects\MikeAustin71\floatmechops\floatmech>
 ```
 
 
@@ -2300,11 +2324,9 @@ These options are supported by the official [Go testing documentation](https://p
 
 Your test contains an **internal 15-second timeout**:
 
-
-
+```go
 timer := time.NewTimer(15 * time.Second)
-
-
+```
 
 That timeout applies separately to each execution of the test.
 
@@ -2345,3 +2367,549 @@ The command-line `-timeout=60s` applies to the overall test process, including a
 One qualification: I've verified the command syntax, but I haven't executed it against your `floatmech` project.
 
 And yes, I apologize for the stray asterisks in my previous response. Those were formatting errors, not intentional Go syntax.
+
+
+
+# Copilot Question No. 3
+
+Regarding your recommendation:
+
+```text
+One improvement I'd recommend: Add deterministic AB-BA copy tests separately. Randomized testing provides broad coverage, but a dedicated test can guarantee that opposing CopyIn() and CopyOut() operations execute concurrently.
+```
+
+Please describe how you would these tests. How many test functions etc.
+
+
+
+# Copilot Response No. 3
+
+Mike, I recommend **four dedicated test functions**, organized into one new test file.
+
+The objective would be to complement your existing randomized pool test with controlled concurrency scenarios that specifically exercise the ordered pair-locking mechanisms used by `NumericSignType`.
+
+Importantly, I would **not modify your existing pool test**.
+
+# 1. Proposed Test Organization
+
+**New filename:**
+
+```
+zzzt_numericSignType_0002000_test.go
+```
+
+| Test   | Purpose                                   | Goroutines |
+| ------ | ----------------------------------------- | ---------- |
+| Test 1 | Opposing `CopyIn()` operations            | 2          |
+| Test 2 | Opposing `CopyOut()` operations           | 2          |
+| Test 3 | Mixed `CopyIn()` / `CopyOut()` operations | 2          |
+| Test 4 | Self-copy operations                      | 2          |
+
+I would use approximately **5,000 iterations per test**, similar to your existing `TestOrderedMutex_FreshPairABBA()`.
+
+------
+
+# 2. Test 1: Opposing CopyIn Operations
+
+**Proposed function:**
+
+```
+TestNumericSignType_CopyInABBA
+```
+
+### Objective
+
+Verify that two goroutines can simultaneously execute opposing `CopyIn()` operations without deadlocking.
+
+### Setup
+
+Create two valid objects:
+
+- Object A: `PositiveSign`
+- Object B: `NegativeSign`
+
+Launch two goroutines simultaneously.
+
+**Goroutine 1:**
+
+```go
+err := a.CopyIn(b)
+```
+
+**Goroutine 2:**
+
+```go
+err := b.CopyIn(a)
+```
+
+
+
+### Expected Behavior
+
+Both operations should complete without errors.
+
+Because the two operations are serialized by the ordered mutexes, the final states should agree.
+
+Depending on which operation acquires the locks first:
+
+- Both objects become positive, or
+- Both objects become negative.
+
+### Validation
+
+1. Neither operation returns an error.
+2. Both goroutines complete within the timeout.
+3. Both objects remain valid.
+4. Both objects have identical sign states.
+
+**This is the classic AB-BA deadlock scenario.**
+
+------
+
+# 3. Test 2: Opposing CopyOut Operations
+
+**Proposed function:**
+
+```
+TestNumericSignType_CopyOutABBA
+```
+
+### Objective
+
+Verify that opposing `CopyOut()` operations acquire their pair-locks consistently.
+
+### Setup
+
+Again, initialize:
+
+- Object A: `PositiveSign`
+- Object B: `NegativeSign`
+
+**Goroutine 1:**
+
+```gp
+err := a.CopyOut(b)
+```
+
+
+
+**Goroutine 2:**
+
+```go
+err := b.CopyOut(a)
+```
+
+
+
+### Expected Behavior
+
+Both operations should complete successfully.
+
+The final sign states should match.
+
+### Validation
+
+1. No unexpected errors.
+2. No deadlock.
+3. Both objects remain valid.
+4. Both objects contain identical sign states.
+
+This test specifically exercises the `CopyOut()` implementation independently of `CopyIn()`.
+
+------
+
+# 4. Test 3: Mixed CopyIn and CopyOut Operations
+
+**Proposed function:**
+
+```
+TestNumericSignType_MixedCopyABBA
+```
+
+### Objective
+
+Verify that `CopyIn()` and `CopyOut()` interact correctly when invoked concurrently against the same two objects.
+
+### Setup
+
+Initialize:
+
+- Object A: `PositiveSign`
+- Object B: `NegativeSign`
+
+**Goroutine 1:**
+
+```go
+err := a.CopyIn(b)
+```
+
+**Goroutine 2:**
+
+```go
+err := a.CopyOut(b)
+```
+
+Notice the important difference.
+
+The first operation copies B into A.
+
+The second copies A into B.
+
+These operations require both mutexes but perform opposite data transfers.
+
+### Expected Behavior
+
+Both operations complete successfully.
+
+The final objects should have identical sign states.
+
+### Validation
+
+1. No errors.
+2. No deadlocks.
+3. Both objects remain valid.
+4. Final sign states agree.
+
+This test is especially valuable because it exercises two different public methods that share the underlying ordered-locking infrastructure.
+
+------
+
+# 5. Test 4: Self-Copy Operations
+
+**Proposed function:**
+
+```
+TestNumericSignType_SelfCopyConcurrent
+```
+
+### Objective
+
+Verify that self-copy operations do not attempt to acquire the same non-reentrant mutex twice.
+
+### Setup
+
+Create one valid object:
+
+```
+a := new(NumericSignType).NewNumericSignType()
+```
+
+Launch two goroutines.
+
+**Goroutine 1:**
+
+```go
+err := a.CopyIn(a)
+```
+
+**Goroutine 2:**
+
+```go
+err := a.CopyOut(a)
+```
+
+
+
+### Expected Behavior
+
+Both methods should immediately recognize that their source and destination reference the same object.
+
+Neither method should acquire a pair of locks.
+
+### Validation
+
+1. Both operations return `nil`.
+2. No deadlock occurs.
+3. The object's sign state remains unchanged.
+4. The object remains valid.
+
+I would repeat this test with both positive and negative initial states.
+
+------
+
+# 6. Test Execution Strategy
+
+I recommend using the same general structure as your existing `TestOrderedMutex_FreshPairABBA()`.
+
+Each test would:
+
+1. Execute 5,000 iterations.
+2. Create fresh objects for each iteration.
+3. Initialize those objects to known valid states.
+4. Create a shared `start` channel.
+5. Launch two goroutines.
+6. Release both goroutines using `close(start)`.
+7. Wait for both operations to finish.
+8. Validate errors and final states.
+9. Continue to the next iteration.
+
+A separate supervisory goroutine would manage the iterations, while the main test goroutine enforces a timeout.
+
+### Important Technical Distinction
+
+A shared start channel guarantees that both goroutines are released by the same synchronization event.
+
+**It does not guarantee that both goroutines begin acquiring their mutexes at precisely the same instant.**
+
+However, repeating the scenario thousands of times significantly increases the opportunity for competing lock acquisitions.
+
+The tests would therefore be deterministic in their operation selection and expected invariants, but not in their precise goroutine scheduling.
+
+------
+
+# 7. Timeout and Race Detection
+
+I recommend:
+
+- 5,000 iterations per test.
+- A 15-second internal timeout per test, subject to adjustment for race-detector overhead.
+- A buffered error channel.
+- Independent `sync.WaitGroup` synchronization for each iteration.
+- No `t.Fatal()` calls from worker goroutines.
+
+For the initial execution:
+
+```go
+go test -race -run '^TestNumericSignType_(CopyInABBA|CopyOutABBA|MixedCopyABBA|SelfCopyConcurrent)$' -count=1 -timeout=120s
+```
+
+Once successful, increase the repetition count.
+
+------
+
+# 8. One Additional Design Consideration
+
+There is a subtle but important distinction between testing your mutex infrastructure and testing your public `NumericSignType` methods.
+
+Your existing mutex tests verify:
+
+- Lock ordering.
+- Unique lock identifiers.
+- Concurrent initialization.
+- AB-BA protection.
+- Mutex release.
+
+These proposed tests would verify that the **public copy methods correctly integrate with that infrastructure**.
+
+For example, a future modification to `CopyIn()` could accidentally introduce an additional lock acquisition that creates a deadlock, even though `lockOrderedFloatMechMutexPair()` remains correct.
+
+The dedicated integration tests would help detect such regressions.
+
+------
+
+## My Recommendation
+
+I would proceed with **four test functions in one new file**:
+
+```
+zzzt_numericSignType_0002000_test.go
+```
+
+Keep each test independent, with fresh objects, controlled starting conditions, and explicit post-operation invariants.
+
+I would also include a final mutex reacquisition check in each test to verify that both objects remain accessible.
+
+**One refinement:** Rather than duplicating all the goroutine synchronization code four times, I would consider a small, private test helper that manages synchronized startup, error collection, and timeout handling. Each test function would still define its own operations and validation criteria.
+
+That would give us four focused tests with minimal duplicated infrastructure, while preserving the testing style you've already established in `floatmech`. -count=1 -timeout=120s
+
+
+
+Once successful, increase the repetition count.
+
+------
+
+# 8. One Additional Design Consideration
+
+There is a subtle but important distinction between testing your mutex infrastructure and testing your public `NumericSignType` methods.
+
+Your existing mutex tests verify:
+
+- Lock ordering.
+- Unique lock identifiers.
+- Concurrent initialization.
+- AB-BA protection.
+- Mutex release.
+
+These proposed tests would verify that the **public copy methods correctly integrate with that infrastructure**.
+
+For example, a future modification to `CopyIn()` could accidentally introduce an additional lock acquisition that creates a deadlock, even though `lockOrderedFloatMechMutexPair()` remains correct.
+
+The dedicated integration tests would help detect such regressions.
+
+------
+
+## My Recommendation
+
+I would proceed with **four test functions in one new file**:
+
+```
+zzzt_numericSignType_0002000_test.go
+```
+
+Keep each test independent, with fresh objects, controlled starting conditions, and explicit post-operation invariants.
+
+I would also include a final mutex reacquisition check in each test to verify that both objects remain accessible.
+
+**One refinement:** Rather than duplicating all the goroutine synchronization code four times, I would consider a small, private test helper that manages synchronized startup, error collection, and timeout handling. Each test function would still define its own operations and validation criteria.
+
+That would give us four focused tests with minimal duplicated infrastructure, while preserving the testing style you've already established in `floatmech`.
+
+
+
+# Copilot Question No. 4
+
+Ok, please proceed to generate the four tests for one test file. That test file must be named ***zzzt_numericSignType_0005000_test.go***. If the tests go over 1,500 lines, increment the numbering and create more test files.
+
+Make sure the " small, private test helper" has a unique name as this project will have a lot of helper methods. 
+
+Due to the formatting issues thus far, please output your response in Typora fenced-markdown format. 
+
+# Copilot Response No 4
+
+Mike, I've generated the four concurrency tests in the exact filename you requested.
+
+File: zzzt_numericSignType_0005000_test.go
+
+Download:zzzt_numericSignType_0005000_test.go
+
+The file contains 171 lines, so no additional test files are necessary.
+
+Typora-Ready Documentation
+
+# NumericSignType AB-BA Concurrency Integration Tests
+
+## Source File
+
+Filename: zzzt_numericSignType_0005000_test.go
+
+Package: floatmech
+
+## Test Functions
+
+### 1. TestNumericSignType_CopyInABBA
+
+Tests concurrent operations:
+
+```go
+a.CopyIn(b)
+b.CopyIn(a)
+```
+
+Verifies:
+
+- No AB-BA deadlock.
+- Both operations complete without errors.
+- Both objects remain valid.
+- Final sign states are identical.
+
+### 2. TestNumericSignType_CopyOutABBA
+
+Tests concurrent operations:
+
+```go
+a.CopyOut(b)
+b.CopyOut(a)
+```
+
+Verifies:
+
+- No AB-BA deadlock.
+- Both operations complete without errors.
+- Both objects remain valid.
+- Final sign states are identical.
+
+### 3. TestNumericSignType_MixedCopyABBA
+
+Tests concurrent operations:
+
+```go
+a.CopyIn(b)
+a.CopyOut(b)
+```
+
+Verifies:
+
+- No deadlock between different copy methods.
+- Both operations complete without errors.
+- Both objects remain valid.
+- Final sign states are identical.
+
+### 4. TestNumericSignType_SelfCopyConcurrent
+
+Tests concurrent operations:
+
+```go
+a.CopyIn(a)
+a.CopyOut(a)
+```
+
+Verifies:
+
+- No self-deadlock.
+- Both operations return nil.
+- Original sign states remain unchanged.
+- Objects remain valid.
+
+## Private Test Helpers
+
+Two uniquely named private helpers are included:
+
+1. numericSignTypeABBA0005000Run()
+2. numericSignTypeABBA0005000CheckEqual()
+
+The numeric identifier 0005000 distinguishes these helpers
+from other test helpers in the floatmech project.
+
+## Test Configuration
+
+- Iterations per test: 5,000
+- Total iterations: 20,000
+- Concurrent workers per iteration: 2
+- Objects: Freshly initialized each iteration
+- Initial states: Alternating PositiveSign and NegativeSign
+- Internal timeout: 30 seconds per test
+- Synchronization: Shared start channel and sync.WaitGroup
+- Error handling: Buffered channels
+
+## Execution
+
+Run from the directory containing the floatmech package.
+
+### Initial Race Test
+
+```bash
+go test -race -run '^TestNumericSignType_(CopyInABBA|CopyOutABBA|MixedCopyABBA|SelfCopyConcurrent)$' -count=1 -timeout=180s
+```
+
+### Repeated Race Test
+
+```bash
+go test -race -run '^TestNumericSignType_(CopyInABBA|CopyOutABBA|MixedCopyABBA|SelfCopyConcurrent)$' -count=10 -timeout=600s
+```
+
+## Important Testing Limitations
+
+The shared start channel synchronizes worker release.
+
+It does not guarantee simultaneous mutex acquisition.
+
+The tests exercise predetermined opposing operations,
+but actual goroutine scheduling remains nondeterministic.
+
+These tests complement, rather than replace, the randomized
+NumericSignType pool concurrency test.
+
+Validation Status
+Four test functions: Generated.
+Unique private helper names: Implemented.
+File length: 171 lines.
+Requested filename: Correct.
+Compilation: Not verified.
+Race detector: Not executed.
+
+The execution environment does not have Go or gofmt installed, so I cannot honestly claim that the tests have passed.
+
+Recommendation: Run the initial race test first. If it passes, proceed with the repeated race test.
+
+The implementation keeps your existing tests unchanged and adds the four focused concurrency scenarios we discussed.
