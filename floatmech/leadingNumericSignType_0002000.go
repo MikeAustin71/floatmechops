@@ -5,8 +5,64 @@ import (
 )
 
 // leadingNumericSignTypeUtil020 provides internal validation
-// utilities for LeadingNumericSignType objects.
+// and conversion utilities for LeadingNumericSignType objects.
 type leadingNumericSignTypeUtil020 struct{}
+
+// newLeadingNumericSignTypeFromState creates and returns a
+// pointer to a newly allocated LeadingNumericSignType object
+// whose sign state is initialized from the incoming enumerated
+// [LeadingNumericSignState] constant.
+//
+// If the incoming sign state constant is
+// [InvalidLeadingNumericSignState], the returned object is
+// placed in an invalid state.  Otherwise, the returned object
+// is placed in a valid state with the incoming sign state
+// value.
+//
+// The method is nil receiver tolerant: calling it on a nil
+// pointer receiver returns an error instead of panicking.
+//
+// # Input Parameters
+//
+// signState LeadingNumericSignState
+// The enumerated sign state constant used to initialize the
+// sign state of the returned LeadingNumericSignType object.
+//
+// # Return Parameters
+//
+// *LeadingNumericSignType
+// Pointer to a newly allocated LeadingNumericSignType object
+// initialized from the incoming sign state constant.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (lnstUtil20 *leadingNumericSignTypeUtil020) newLeadingNumericSignTypeFromState(
+	signState LeadingNumericSignState) (*LeadingNumericSignType, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"leadingNumericSignType_0002000.go",
+		"leadingNumericSignTypeUtil020",
+		"newLeadingNumericSignTypeFromState()")
+
+	if lnstUtil20 == nil {
+		return nil, errGenericCfg.GetErrorInputParameterNilPointer(
+			"lnstUtil20", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	newLeadingNumericSignType := new(LeadingNumericSignType)
+
+	newLeadingNumericSignType.isValid = true
+	newLeadingNumericSignType.signState = signState
+
+	if signState == InvalidLeadingNumericSignState {
+		newLeadingNumericSignType.isValid = false
+	}
+
+	return newLeadingNumericSignType, nil
+}
 
 // isValidOnErrorLeadingNumericSignType performs validation tests
 // on a single LeadingNumericSignType object passed as input
