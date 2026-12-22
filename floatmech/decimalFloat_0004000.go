@@ -12,10 +12,10 @@ type decimalFloatUtil040 struct {
 }
 
 // validateFloatNumStr validates the structural format of a decimal
-// number string and classifies it as either a FloatingPointValue or a
-// ScientificNotationValue. It rejects empty strings, leading or trailing
-// whitespace, misplaced minus signs, and scientific notation exponents
-// outside the range [-maxSciExp, maxSciExp].
+// number string and classifies it as either a FloatingPointValueState
+// or a ScientificNotationValueState. It rejects empty strings, leading
+// or trailing whitespace, misplaced minus signs, and scientific notation
+// exponents outside the range [-maxSciExp, maxSciExp].
 //
 // Input Parameters
 // ----------------
@@ -28,22 +28,22 @@ type decimalFloatUtil040 struct {
 // Return Parameters
 // -----------------
 //
-// NumericValueType
-// Returns FloatingPointValue or ScientificNotationValue indicating the
-// classified numeric type of the validated string.
+// NumericValueTypeState
+// Returns FloatingPointValueState or ScientificNotationValueState
+// indicating the classified numeric type of the validated string.
 //
 // error
 // Returns an error if the string fails any validation check; otherwise
 // returns nil.
 func (df4 *decimalFloatUtil040) validateFloatNumStr(
-	floatNumStr string) (NumericValueType, error) {
+	floatNumStr string) (NumericValueTypeState, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"decimalFloat_0004000.go",
 		"decimalFloatUtil040",
 		"validateFloatNumStr()")
 
-	numValueType := NumericValueType(0)
+	numValueType := InvalidNumericValueTypeState
 
 	if len(floatNumStr) == 0 {
 
@@ -126,7 +126,7 @@ func (df4 *decimalFloatUtil040) validateFloatNumStr(
 				fmt.Sprintf("scientific notation exponent %d exceeds allowed range [-%d, %d]", sciExp, maxSciExp, maxSciExp))
 		}
 
-		numValueType = NumericValueType(ScientificNotationValue)
+		numValueType = ScientificNotationValueState
 	}
 
 	// For scientific notation, the mantissa (base), '-' is only
@@ -145,8 +145,8 @@ func (df4 *decimalFloatUtil040) validateFloatNumStr(
 			fmt.Sprintf("minus sign must be in the first string position: %q", floatNumStr))
 	}
 
-	if !numValueType.IsScientificNotation() {
-		numValueType = NumericValueType(FloatingPointValue)
+	if numValueType != ScientificNotationValueState {
+		numValueType = FloatingPointValueState
 	}
 
 	return numValueType, nil

@@ -712,13 +712,13 @@ func (df *DecimalFloat) NewFromFloatNumStr(
 			err)
 	}
 
-	if numValueType.IsInteger() {
+	if numValueType == IntegerValueState {
 
-		numValueType.SetFloatingPoint()
+		numValueType = FloatingPointValueState
 
 	}
 
-	if numValueType.IsFloatingPoint() {
+	if numValueType == FloatingPointValueState {
 
 		numStrStatus, err := new(numStrFloatHelperUtil020).analyzeNumStrFloat(floatNumStr)
 
@@ -750,11 +750,11 @@ func (df *DecimalFloat) NewFromFloatNumStr(
 		return decFloat, nil
 	}
 
-	if !numValueType.IsScientificNotation() {
+	if numValueType != ScientificNotationValueState {
 
 		return &DecimalFloat{},
 			errGenericCfg.GetErrorNativeToFunction(
-				"if !numValueType.IsScientificNotation()",
+				"if numValueType != ScientificNotationValueState",
 				"",
 				"",
 				"",

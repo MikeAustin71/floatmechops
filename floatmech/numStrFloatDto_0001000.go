@@ -74,9 +74,9 @@ func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
 
 	newNumStrFloatDto.isValid = nsFloat.isValid
 
-	newNumStrFloatDto.numType = nsFloat.numType
+	newNumStrFloatDto.numType = nsFloat.numType.CloneNoError()
 
-	newNumStrFloatDto.numericSign = nsFloat.numericSign
+	newNumStrFloatDto.numericSign = nsFloat.numericSign.CloneNoError()
 
 	newNumStrFloatDto.valueIsZero = nsFloat.valueIsZero
 

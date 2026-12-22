@@ -57,7 +57,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 	nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 
 	nsFloat.isValid = false
-	nsFloat.numType.SetInvalid()
+	nsFloat.numType.SetInvalidNumericValueType()
 	nsFloat.numericSign.SetInvalidNumericSign()
 	nsFloat.valueIsZero = false
 	nsFloat.valueIsPlusOne = false
@@ -172,7 +172,7 @@ errExit:
 	nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 
 	nsFloat.isValid = false
-	nsFloat.numType.SetInvalid()
+	nsFloat.numType.SetInvalidNumericValueType()
 	nsFloat.numericSign.SetInvalidNumericSign()
 	nsFloat.valueIsZero = false
 	nsFloat.valueIsPlusOne = false
