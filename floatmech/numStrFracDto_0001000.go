@@ -1185,7 +1185,12 @@ func (nsFracDto *NumStrFracDto) IsValidOnError() (bool, error) {
 
 // NewNumStrFracDto creates and returns a pointer to a newly
 // allocated NumStrFracDto object whose member variables have been
-// initialized to an invalid state.
+// initialized to a valid zero state.
+//
+// The returned object reports 'isValid' == true, 'isPopulated' ==
+// true and 'valueIsZero' == true, its numeric value is the single
+// fractional digit '0', its numeric type is fraction part, its
+// numeric sign is positive, and its decimal separator is '.'.
 //
 // This method does not read or modify the receiver and is therefore
 // safe to call on a nil pointer receiver.  The returned object is
@@ -1199,7 +1204,7 @@ func (nsFracDto *NumStrFracDto) IsValidOnError() (bool, error) {
 //
 // *NumStrFracDto
 // Returns a pointer to a newly allocated NumStrFracDto object in
-// an invalid state.
+// a valid zero state.
 func (nsFracDto *NumStrFracDto) NewNumStrFracDto() *NumStrFracDto {
 
 	if nsFracDto == nil {
@@ -1208,7 +1213,7 @@ func (nsFracDto *NumStrFracDto) NewNumStrFracDto() *NumStrFracDto {
 
 	newNumStrFracDto := new(NumStrFracDto)
 
-	err := new(numStrFracDtoUtil030).setInvalid(newNumStrFracDto)
+	err := new(numStrFracDtoUtil050).setValidZeroNumStrFracDto(newNumStrFracDto)
 
 	if err != nil {
 		return new(NumStrFracDto)

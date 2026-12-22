@@ -35,6 +35,8 @@ func TestNumStrFracDto_CloneNoError_00020(t *testing.T) {
 
 	invalidNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
+	_ = invalidNumStrFracDto.SetInvalid()
+
 	clonedNumStrFracDto := invalidNumStrFracDto.CloneNoError()
 
 	if clonedNumStrFracDto == nil {
@@ -306,6 +308,8 @@ func TestNumStrFracDto_CopyIn_00030(t *testing.T) {
 
 	invalidSourceNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
+	_ = invalidSourceNumStrFracDto.SetInvalid()
+
 	err := receivingNumStrFracDto.CopyIn(invalidSourceNumStrFracDto)
 
 	if err == nil {
@@ -516,6 +520,8 @@ func TestNumStrFracDto_CopyOut_00020(t *testing.T) {
 func TestNumStrFracDto_CopyOut_00030(t *testing.T) {
 
 	invalidHostNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
+
+	_ = invalidHostNumStrFracDto.SetInvalid()
 
 	destinationNumStrFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
