@@ -1,7 +1,7 @@
 package floatmech
 
 import (
-	"sync"
+	"errors"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
@@ -10,7 +10,7 @@ import (
 // a number string, including the absolute value digit characters,
 // the numeric sign, and any thousands separator characters.
 type NumStrIntDto struct {
-	mu                           sync.Mutex
+	mu                           orderedFloatMechMutex
 	isValid                      bool
 	isPopulated                  bool // Opposite of isEmpty
 	numType                      *NumericValueType
@@ -196,19 +196,10 @@ func (nsIntDto *NumStrIntDto) CloneOnError() (*NumStrIntDto, error) {
 // member variable values into the corresponding member variables of
 // the host, or receiving, 'NumStrIntDto' object (nsIntDto).
 //
-// The method acquires the host mutex for the duration of the copy and
-// also locks the source object's mutex while reading its member
-// values, so concurrent readers and writers of either object never
-// observe a partially-copied state.  The slice member
-// 'intDigitsAbsValueRunes' is deep-copied element-by-element;
-// pointers to pointer members such as 'numType' and 'numericSign'
-// are cloned via their respective CloneNoError() methods so that the host
-// never shares memory with the source.
-//
-// The method is safe to call on a zero-valued host.  If the source
-// object is invalid, an error is returned and the host is left in an
-// undefined state.  Upon successful return, the host has been
-// validated and reflects the source's member variable values.
+// Both the host mutex and the source object's mutex are
+// acquired in globally consistent lock order so concurrent
+// readers and writers never observe a partially-copied state
+// and deadlock conditions are eliminated.
 //
 // # Input Parameters
 //
@@ -225,7 +216,9 @@ func (nsIntDto *NumStrIntDto) CloneOnError() (*NumStrIntDto, error) {
 // pointer receiver is nil, if the source is a nil pointer,
 // if the source object is invalid, or if the post-copy
 // validation of the host fails.
-func (nsIntDto *NumStrIntDto) CopyIn(sourceNumStrIntDto *NumStrIntDto) error {
+func (nsIntDto *NumStrIntDto) CopyIn(sourceNumStrIntDto *NumStrIntDto) (err error) {
+
+	err = nil
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0001000.go",
@@ -239,10 +232,6 @@ func (nsIntDto *NumStrIntDto) CopyIn(sourceNumStrIntDto *NumStrIntDto) error {
 			"Error: Pointer receiver is 'nil'")
 	}
 
-	nsIntDto.mu.Lock()
-
-	defer nsIntDto.mu.Unlock()
-
 	if sourceNumStrIntDto == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"sourceNumStrIntDto", "", "", "",
@@ -250,40 +239,52 @@ func (nsIntDto *NumStrIntDto) CopyIn(sourceNumStrIntDto *NumStrIntDto) error {
 			"Error: Input parameter 'sourceNumStrIntDto' is a nil pointer")
 	}
 
-	sourceNumStrIntDto.mu.Lock()
+	if sourceNumStrIntDto == nsIntDto {
+		return err
+	}
 
-	defer sourceNumStrIntDto.mu.Unlock()
+	lockFuncPtr := new(numStrIntDtoUtil070)
 
-	err := new(numStrIntDtoUtil030).cloneInto(sourceNumStrIntDto, nsIntDto)
+	err2 := lockFuncPtr.lockPairNumStrIntDtoTypes(nsIntDto, sourceNumStrIntDto)
 
-	if err != nil {
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil070",
+			"lockPairNumStrIntDtoTypes()",
+			"",
+			"Lock operation failed",
+			err2)
+	}
+
+	var unlockErr error
+
+	defer func() {
+		unlockErr = lockFuncPtr.unlockPairNumStrIntDtoTypes(nsIntDto, sourceNumStrIntDto)
+		err = errors.Join(err, unlockErr)
+	}()
+
+	err2 = new(numStrIntDtoUtil030).cloneInto(sourceNumStrIntDto, nsIntDto)
+
+	if err2 != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrIntDtoUtil030",
 			"cloneInto()",
 			"",
 			"",
-			err)
+			err2)
 	}
 
-	return nil
+	return err
 }
 
 // CopyOut copies the host (source) NumStrIntDto object's structure
 // member variable values into the corresponding member variables of
 // the outgoing 'destinationNumStrIntDto' object.
 //
-// The method locks the host mutex for the duration of the copy and
-// also locks the destination object's mutex while writing its member
-// values, so concurrent readers and writers of either object never
-// observe a partially-copied state.  The slice member
-// 'intDigitsAbsValueRunes' is deep-copied element-by-element;
-// pointer members such as 'numType' and 'numericSign' are cloned via
-// their respective CloneNoError() methods so that the destination never
-// shares memory with the host.
-//
-// The method validates the host before copying and returns an error
-// if the host is invalid.  On successful return, the destination
-// object reflects the host's member variable values.
+// Both the host mutex and the destination object's mutex are
+// acquired in globally consistent lock order so concurrent
+// readers and writers never observe a partially-copied state
+// and deadlock conditions are eliminated.
 //
 // # Input Parameters
 //
@@ -300,7 +301,9 @@ func (nsIntDto *NumStrIntDto) CopyIn(sourceNumStrIntDto *NumStrIntDto) error {
 // pointer receiver is nil, if the destination is a nil pointer,
 // if the host object is invalid, or if the post-copy validation
 // of the destination fails.
-func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) error {
+func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) (err error) {
+
+	err = nil
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0001000.go",
@@ -314,10 +317,6 @@ func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) err
 			"Error: Pointer receiver is 'nil'")
 	}
 
-	nsIntDto.mu.Lock()
-
-	defer nsIntDto.mu.Unlock()
-
 	if destinationNumStrIntDto == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"destinationNumStrIntDto", "", "", "",
@@ -325,23 +324,43 @@ func (nsIntDto *NumStrIntDto) CopyOut(destinationNumStrIntDto *NumStrIntDto) err
 			"Error: Input parameter 'destinationNumStrIntDto' is a nil pointer")
 	}
 
-	destinationNumStrIntDto.mu.Lock()
+	if destinationNumStrIntDto == nsIntDto {
+		return err
+	}
 
-	defer destinationNumStrIntDto.mu.Unlock()
+	lockFuncPtr := new(numStrIntDtoUtil070)
 
-	err := new(numStrIntDtoUtil030).cloneInto(nsIntDto, destinationNumStrIntDto)
+	err2 := lockFuncPtr.lockPairNumStrIntDtoTypes(nsIntDto, destinationNumStrIntDto)
 
-	if err != nil {
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil070",
+			"lockPairNumStrIntDtoTypes()",
+			"",
+			"Lock operation failed",
+			err2)
+	}
+
+	var unlockErr error
+
+	defer func() {
+		unlockErr = lockFuncPtr.unlockPairNumStrIntDtoTypes(nsIntDto, destinationNumStrIntDto)
+		err = errors.Join(err, unlockErr)
+	}()
+
+	err2 = new(numStrIntDtoUtil030).cloneInto(nsIntDto, destinationNumStrIntDto)
+
+	if err2 != nil {
 
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrIntDtoUtil030",
 			"cloneInto()",
 			"",
 			"",
-			err)
+			err2)
 	}
 
-	return nil
+	return err
 }
 
 // GetHasLeadingMinusSign returns the value of the host object's
