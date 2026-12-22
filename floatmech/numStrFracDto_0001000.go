@@ -1,7 +1,7 @@
 package floatmech
 
 import (
-	"sync"
+	"errors"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
@@ -18,7 +18,7 @@ import (
 // (leading minus, leading plus, leading parenthesis, trailing
 // parenthesis) were present on the parsed numeric string.
 type NumStrFracDto struct {
-	mu                      sync.Mutex
+	mu                      orderedFloatMechMutex
 	isValid                 bool
 	isPopulated             bool
 	numType                 *NumericValueType
@@ -162,8 +162,9 @@ func (nsFracDto *NumStrFracDto) CloneOnError() (*NumStrFracDto, error) {
 // receiving, NumStrFracDto object.
 //
 // Both the host mutex and the source object's mutex are
-// acquired for the duration of the copy so concurrent readers
-// and writers never observe a partially updated state.
+// acquired in globally consistent lock order so concurrent
+// readers and writers never observe a partially updated state
+// and deadlock conditions are eliminated.
 //
 // # Input Parameters
 //
@@ -179,7 +180,9 @@ func (nsFracDto *NumStrFracDto) CloneOnError() (*NumStrFracDto, error) {
 // If no errors are encountered during processing, this
 // parameter will be set to 'nil'. Otherwise, an appropriate
 // error message will be returned in the error object.
-func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
+func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) (err error) {
+
+	err = nil
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0001000.go",
@@ -193,10 +196,6 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 			"Error: 'nsFracDto' pointer receiver is 'nil'")
 	}
 
-	nsFracDto.mu.Lock()
-
-	defer nsFracDto.mu.Unlock()
-
 	if sourceNumFracDto == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"sourceNumFracDto", "", "", "",
@@ -204,23 +203,43 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 			"Error: Input parameter 'sourceNumFracDto' is a nil pointer")
 	}
 
-	// Check Source is Valid
-	sourceNumFracDto.mu.Lock()
+	// Identical-Pointer Guard
+	if sourceNumFracDto == nsFracDto {
+		return err
+	}
 
-	defer sourceNumFracDto.mu.Unlock()
+	lockFuncPtr := new(numStrFracDtoUtil070)
 
-	err := new(numStrFracDtoUtil060).cloneInto(sourceNumFracDto, nsFracDto)
+	err2 := lockFuncPtr.lockPairNumStrFracDtoTypes(nsFracDto, sourceNumFracDto)
 
-	if err != nil {
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil070",
+			"lockPairNumStrFracDtoTypes()",
+			"",
+			"Lock operation failed",
+			err2)
+	}
+
+	var unlockErr error
+
+	defer func() {
+		unlockErr = lockFuncPtr.unlockPairNumStrFracDtoTypes(nsFracDto, sourceNumFracDto)
+		err = errors.Join(err, unlockErr)
+	}()
+
+	err2 = new(numStrFracDtoUtil060).cloneInto(sourceNumFracDto, nsFracDto)
+
+	if err2 != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil060",
 			"cloneInto()",
-			"cloneInto(nsFracDto, destinationNumStrFracDto)",
+			"cloneInto(sourceNumFracDto, nsFracDto)",
 			"",
-			err)
+			err2)
 	}
 
-	return nil
+	return err
 }
 
 // CopyOut receives an outgoing NumStrFracDto object
@@ -229,8 +248,9 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 // of this destinationNumStrFracDto NumStrFracDto object.
 //
 // Both the host mutex and the destination object's mutex are
-// acquired for the duration of the copy so concurrent readers
-// and writers never observe a partially updated state.
+// acquired in globally consistent lock order so concurrent
+// readers and writers never observe a partially updated state
+// and deadlock conditions are eliminated.
 //
 // # Input Parameters
 //
@@ -246,7 +266,9 @@ func (nsFracDto *NumStrFracDto) CopyIn(sourceNumFracDto *NumStrFracDto) error {
 // If no errors are encountered during processing, this
 // parameter will be set to 'nil'. Otherwise, an appropriate
 // error message will be returned in the error object.
-func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto) error {
+func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto) (err error) {
+
+	err = nil
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0001000.go",
@@ -260,10 +282,6 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 			"Error: Pointer receiver is 'nil'")
 	}
 
-	nsFracDto.mu.Lock()
-
-	defer nsFracDto.mu.Unlock()
-
 	if destinationNumStrFracDto == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"destinationNumStrFracDto", "", "", "",
@@ -271,22 +289,42 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 			"Error: Input parameter 'destinationNumStrFracDto' is a nil pointer")
 	}
 
-	destinationNumStrFracDto.mu.Lock()
+	if destinationNumStrFracDto == nsFracDto {
+		return err
+	}
 
-	defer destinationNumStrFracDto.mu.Unlock()
+	lockFuncPtr := new(numStrFracDtoUtil070)
 
-	err := new(numStrFracDtoUtil060).cloneInto(nsFracDto, destinationNumStrFracDto)
+	err2 := lockFuncPtr.lockPairNumStrFracDtoTypes(nsFracDto, destinationNumStrFracDto)
 
-	if err != nil {
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil070",
+			"lockPairNumStrFracDtoTypes()",
+			"",
+			"Lock operation failed",
+			err2)
+	}
+
+	var unlockErr error
+
+	defer func() {
+		unlockErr = lockFuncPtr.unlockPairNumStrFracDtoTypes(nsFracDto, destinationNumStrFracDto)
+		err = errors.Join(err, unlockErr)
+	}()
+
+	err2 = new(numStrFracDtoUtil060).cloneInto(nsFracDto, destinationNumStrFracDto)
+
+	if err2 != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil060",
 			"cloneInto()",
 			"cloneInto(nsFracDto, destinationNumStrFracDto)",
 			"",
-			err)
+			err2)
 	}
 
-	return nil
+	return err
 }
 
 // ExtendFracDigitsWithZero appends the specified number of '0'
@@ -1433,7 +1471,7 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string, deci
 
 	var err error
 
-	err = new(numStrFracDtoUtil070).setPureFracDigits(nsFracDto, pureFracDigitsStr, decimalSeparatorStr)
+	err = new(numStrFracDtoUtil080).setPureFracDigits(nsFracDto, pureFracDigitsStr, decimalSeparatorStr)
 
 	if err != nil {
 
