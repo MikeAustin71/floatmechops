@@ -3,14 +3,15 @@ package floatmech
 import (
 	"errors"
 	"fmt"
-	"sync"
+
+	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
 // NumStrFloatDto is a data transfer object designed to
 // describe the elements of a number string representing a
 // floating point numeric value.
 type NumStrFloatDto struct {
-	mu                              sync.Mutex
+	mu                              orderedFloatMechMutex
 	isValid                         bool
 	numType                         *NumericValueType
 	numericSign                     *NumericSignType
@@ -23,72 +24,283 @@ type NumStrFloatDto struct {
 	hasLeadingAndTrailingParenSigns bool
 }
 
-// Clone returns a deep copy of the NumStrFloatDto object. It allocates a new
-// NumStrFloatDto and deep-copies the integer and fractional element sub-DTOs,
-// allocates new rune slices for the decimal and thousands separators, and
-// copies all scalar state fields. Nil sub-elements are initialized to new
-// default instances before cloning so that the resulting DTO is fully
-// populated and usable.
+// CloneNoError returns a newly created *NumStrFloatDto object
+// which is an exact clone of the host NumStrFloatDto object.
+// This method differs from CloneOnError() in that this method
+// does not return an error.
 //
-// Input Parameters
-// ----------------
+// If errors are encountered, this method returns an invalid
+// clone.  An invalid NumStrFloatDto object will return 'false'
+// when evaluated by the IsValid() method.
 //
-// nsFloat *NumStrFloatDto
-// 'nsFloat' is the receiver object whose state is cloned. A nil receiver is
-// not accepted and will cause a nil pointer dereference.
+// The clone is created under the host's mutex so concurrent
+// readers and writers of the host never observe a partially
+// copied value.  The returned clone is a brand-new object
+// owned exclusively by the caller and is not locked.
 //
-// Return Parameters
-// -----------------
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
 //
 // *NumStrFloatDto
-// Returns a fully initialized deep copy of the receiver.
-func (nsFloat *NumStrFloatDto) Clone() *NumStrFloatDto {
+// Pointer to a newly created NumStrFloatDto object containing
+// duplicate member variable values from the host NumStrFloatDto
+// object.
+//
+// Note: If errors were encountered during processing, this
+// NumStrFloatDto object will be returned in an invalid state.
+func (nsFloat *NumStrFloatDto) CloneNoError() *NumStrFloatDto {
+
+	invalidNumStrFloatDto := new(NumStrFloatDto)
+
+	new(numStrFloatUtil060).setInvalid(invalidNumStrFloatDto)
 
 	if nsFloat == nil {
-		return new(NumStrFloatDto).NewNumStrFloatDto()
+		return invalidNumStrFloatDto
 	}
 
 	nsFloat.mu.Lock()
 
 	defer nsFloat.mu.Unlock()
 
-	_, err := new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	newNumStrFloatDto := new(NumStrFloatDto).NewNumStrFloatDto()
+
+	err := new(numStrFloatUtil080).cloneInto(nsFloat, newNumStrFloatDto)
 
 	if err != nil {
-		return new(NumStrFloatDto).NewNumStrFloatDto()
+		return invalidNumStrFloatDto
 	}
 
-	if nsFloat.intElement == nil {
-		nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
+	return newNumStrFloatDto
+}
+
+// CloneOnError returns a newly created *NumStrFloatDto object
+// which is an exact clone of the host NumStrFloatDto object.
+//
+// The clone is created under the host's mutex so concurrent
+// readers and writers of the host never observe a partially
+// copied value.  The returned clone is a brand-new object
+// owned exclusively by the caller and is not locked.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// *NumStrFloatDto
+// Pointer to a newly created NumStrFloatDto object containing
+// duplicate member variable values from the host NumStrFloatDto
+// object.
+//
+// error
+// If no errors are encountered during processing, this
+// parameter will be set to 'nil'.  Otherwise, an appropriate
+// error message will be returned in the error object.
+func (nsFloat *NumStrFloatDto) CloneOnError() (*NumStrFloatDto, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFloatDto_0001000.go",
+		"NumStrFloatDto",
+		"CloneOnError()")
+
+	if nsFloat == nil {
+		return &NumStrFloatDto{}, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFloat", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: 'nsFloat' pointer receiver is 'nil'")
 	}
 
-	if nsFloat.fracElement == nil {
-		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
-	}
+	nsFloat.mu.Lock()
+
+	defer nsFloat.mu.Unlock()
 
 	newNumStrFloatDto := new(NumStrFloatDto).NewNumStrFloatDto()
 
-	newNumStrFloatDto.intElement = nsFloat.intElement.CloneNoError()
+	err := new(numStrFloatUtil080).cloneInto(nsFloat, newNumStrFloatDto)
 
-	newNumStrFloatDto.fracElement = nsFloat.fracElement.CloneNoError()
+	if err != nil {
+		return &NumStrFloatDto{}, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil080",
+			"cloneInto()",
+			"",
+			"",
+			err)
+	}
 
-	newNumStrFloatDto.isValid = nsFloat.isValid
+	return newNumStrFloatDto, nil
+}
 
-	newNumStrFloatDto.numType = nsFloat.numType.CloneNoError()
+// CopyIn receives an incoming NumStrFloatDto object
+// (sourceNumStrFloatDto) and copies its structure member variable
+// values into the structure member variables of the host, or
+// receiving, NumStrFloatDto object.
+//
+// Both the host mutex and the source object's mutex are
+// acquired in globally consistent lock order so concurrent
+// readers and writers never observe a partially updated state
+// and deadlock conditions are eliminated.
+//
+// # Input Parameters
+//
+// sourceNumStrFloatDto *NumStrFloatDto
+// Member variable values from this NumStrFloatDto object will
+// be copied into the corresponding member variables of the
+// host, or receiving, NumStrFloatDto object.  This parameter
+// must be a non-nil pointer.
+//
+// # Return Parameters
+//
+// error
+// If no errors are encountered during processing, this
+// parameter will be set to 'nil'.  Otherwise, an appropriate
+// error message will be returned in the error object.
+func (nsFloat *NumStrFloatDto) CopyIn(sourceNumStrFloatDto *NumStrFloatDto) (err error) {
 
-	newNumStrFloatDto.numericSign = nsFloat.numericSign.CloneNoError()
+	err = nil
 
-	newNumStrFloatDto.valueIsZero = nsFloat.valueIsZero
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFloatDto_0001000.go",
+		"NumStrFloatDto",
+		"CopyIn()")
 
-	newNumStrFloatDto.valueIsPlusOne = nsFloat.valueIsPlusOne
+	if nsFloat == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFloat", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: 'nsFloat' pointer receiver is 'nil'")
+	}
 
-	newNumStrFloatDto.valueIsMinusOne = nsFloat.valueIsMinusOne
+	if sourceNumStrFloatDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"sourceNumStrFloatDto", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'sourceNumStrFloatDto' is a nil pointer")
+	}
 
-	newNumStrFloatDto.hasLeadingMinusSign = nsFloat.hasLeadingMinusSign
+	if sourceNumStrFloatDto == nsFloat {
+		return err
+	}
 
-	newNumStrFloatDto.hasLeadingAndTrailingParenSigns = nsFloat.hasLeadingAndTrailingParenSigns
+	lockFuncPtr := new(numStrFloatUtil070)
 
-	return newNumStrFloatDto
+	err2 := lockFuncPtr.lockPairNumStrFloatDtoTypes(nsFloat, sourceNumStrFloatDto)
+
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil070",
+			"lockPairNumStrFloatDtoTypes()",
+			"",
+			"Lock operation failed",
+			err2)
+	}
+
+	var unlockErr error
+
+	defer func() {
+		unlockErr = lockFuncPtr.unlockPairNumStrFloatDtoTypes(nsFloat, sourceNumStrFloatDto)
+		err = errors.Join(err, unlockErr)
+	}()
+
+	err2 = new(numStrFloatUtil080).cloneInto(sourceNumStrFloatDto, nsFloat)
+
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil080",
+			"cloneInto()",
+			"",
+			"",
+			err2)
+	}
+
+	return err
+}
+
+// CopyOut receives an outgoing NumStrFloatDto object
+// (destinationNumStrFloatDto) and copies the host's structure
+// member variable values into the structure member variables
+// of this destinationNumStrFloatDto NumStrFloatDto object.
+//
+// Both the host mutex and the destination object's mutex are
+// acquired in globally consistent lock order so concurrent
+// readers and writers never observe a partially updated state
+// and deadlock conditions are eliminated.
+//
+// # Input Parameters
+//
+// destinationNumStrFloatDto *NumStrFloatDto
+// Member variable values from the host (source) NumStrFloatDto
+// object will be copied into corresponding member variables
+// of the destinationNumStrFloatDto NumStrFloatDto object.
+// This parameter must be a non-nil pointer.
+//
+// # Return Parameters
+//
+// error
+// If no errors are encountered during processing, this
+// parameter will be set to 'nil'.  Otherwise, an appropriate
+// error message will be returned in the error object.
+func (nsFloat *NumStrFloatDto) CopyOut(destinationNumStrFloatDto *NumStrFloatDto) (err error) {
+
+	err = nil
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFloatDto_0001000.go",
+		"NumStrFloatDto",
+		"CopyOut()")
+
+	if nsFloat == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFloat", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	if destinationNumStrFloatDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"destinationNumStrFloatDto", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'destinationNumStrFloatDto' is a nil pointer")
+	}
+
+	if destinationNumStrFloatDto == nsFloat {
+		return err
+	}
+
+	lockFuncPtr := new(numStrFloatUtil070)
+
+	err2 := lockFuncPtr.lockPairNumStrFloatDtoTypes(nsFloat, destinationNumStrFloatDto)
+
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil070",
+			"lockPairNumStrFloatDtoTypes()",
+			"",
+			"Lock operation failed",
+			err2)
+	}
+
+	var unlockErr error
+
+	defer func() {
+		unlockErr = lockFuncPtr.unlockPairNumStrFloatDtoTypes(nsFloat, destinationNumStrFloatDto)
+		err = errors.Join(err, unlockErr)
+	}()
+
+	err2 = new(numStrFloatUtil080).cloneInto(nsFloat, destinationNumStrFloatDto)
+
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil080",
+			"cloneInto()",
+			"",
+			"",
+			err2)
+	}
+
+	return err
 }
 
 // ExtendFracDigitsWithZero appends deltaExtension zero digits to the

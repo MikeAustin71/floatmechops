@@ -1,0 +1,115 @@
+package floatmech
+
+import ePref "github.com/MikeAustin71/errpref/v2"
+
+// numStrFloatUtil080 provides internal deep-copy
+// utilities for NumStrFloatDto objects.
+type numStrFloatUtil080 struct{}
+
+// cloneInto deep-copies the validated member variable values
+// of the source NumStrFloatDto object into the destination
+// NumStrFloatDto object.
+//
+// The source object is re-validated before the copy
+// proceeds.  The pointer members 'intElement', 'fracElement',
+// 'numType' and 'numericSign' are deep-copied via their
+// respective CloneNoError() methods, so the destination
+// object never shares memory with the source object.
+//
+// The method is nil receiver tolerant: calling it on a nil
+// pointer receiver returns an error instead of panicking.
+//
+// # Input Parameters
+//
+// source *NumStrFloatDto
+// Pointer to the NumStrFloatDto object whose member
+// variable values are copied into the destination object.
+// This parameter must be a non-nil pointer to a valid
+// NumStrFloatDto object.
+//
+// dest *NumStrFloatDto
+// Pointer to the destination NumStrFloatDto object
+// receiving the source object's member variable values.
+// This parameter must be a non-nil pointer.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if
+// the pointer receiver is nil, if either input object is
+// a nil pointer, if the source object fails validation,
+// or if any copy operation fails.
+func (nsfUtil080 *numStrFloatUtil080) cloneInto(
+	source *NumStrFloatDto,
+	dest *NumStrFloatDto) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).
+		NewErrorGenericConfig(
+			"numStrFloatDto_0008000.go",
+			"numStrFloatUtil080",
+			"cloneInto()")
+
+	if nsfUtil080 == nil {
+
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsfUtil080", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	if source == nil {
+
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"source", "", "", "",
+			"Invalid method input parameter 'source'",
+			"Error: Input parameter 'source' is a nil pointer")
+	}
+
+	if dest == nil {
+
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"dest", "", "", "",
+			"Invalid method input parameter 'dest'",
+			"Error: Input parameter 'dest' is a nil pointer")
+	}
+
+	_, err := new(numStrFloatUtil040).
+		isValidNumStrFloatDto(source)
+
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidNumStrFloatDto()",
+			"", "",
+			err)
+	}
+
+	if source.intElement != nil {
+
+		dest.intElement = source.intElement.CloneNoError()
+	}
+
+	if source.fracElement != nil {
+
+		dest.fracElement = source.fracElement.CloneNoError()
+	}
+
+	if source.numType != nil {
+
+		dest.numType = source.numType.CloneNoError()
+	}
+
+	if source.numericSign != nil {
+
+		dest.numericSign = source.numericSign.CloneNoError()
+	}
+
+	dest.isValid = source.isValid
+	dest.valueIsZero = source.valueIsZero
+	dest.valueIsPlusOne = source.valueIsPlusOne
+	dest.valueIsMinusOne = source.valueIsMinusOne
+	dest.hasLeadingMinusSign = source.hasLeadingMinusSign
+	dest.hasLeadingAndTrailingParenSigns = source.hasLeadingAndTrailingParenSigns
+
+	return nil
+}
