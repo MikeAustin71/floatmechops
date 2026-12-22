@@ -17,15 +17,13 @@ type decimalFloatUtil100 struct{}
 // If the DecimalFloat object is valid, a values of 'true' and 'nil'
 // are returned.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // decFloat *DecimalFloat
 // A pointer to a DecimalFloat object. This object will be subjected
 // to testing to determine if it is valid or invalid.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // bool
 // If input parameter 'decFloat' evaluates as a valid DecimalFloat

@@ -8,27 +8,29 @@ import (
 
 type decimalFloatUtil090 struct{}
 
-// setValidZeroDecFloat receives an instance of DecimalFloat and proceeds to
-// set that with a value of zero and returns the object qualifying as a valid
-// Decimal Float object.
+// setValidZeroDecFloat receives an instance of DecimalFloat and
+// proceeds to configure that object with a value of zero and
+// returns the object qualifying as a valid Decimal Float object.
 //
-// Therefore, this method sets input parameter 'decFloat' to a value of zero
-// with 256-bits of precision. 'mode' is set to 'big.ToNearestEven'.
+// This method therefore sets input parameter 'decFloat' to a value
+// of zero with 256-bits of precision. 'mode' is set to
+// 'big.ToNearestEven'.
 //
-// When returned, 'decFloat' is configured as a valid DecimalFloat object.
+// When returned, 'decFloat' is configured as a valid DecimalFloat
+// object.
 //
-// Input parameters
-// ----------------
+// # Input parameters
 //
 // decFloat *DecimalFloat
+// A pointer to a *DecimalFloat object. If this  input parameter is
+// a 'nil' pointer, an error is returned.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
-// If errors are encountered during processing an appropriate error message
-// is returned. Otherwise, this return parameter is set to 'nil' signaling
-// there were no errors identified.
+// If errors are encountered during processing an appropriate error
+// message is returned. Otherwise, this return parameter is set to
+// 'nil' signaling there were no errors identified.
 func (decFloatU090 *decimalFloatUtil090) setValidZeroDecFloat(decFloat *DecimalFloat) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -44,8 +46,7 @@ func (decFloatU090 *decimalFloatUtil090) setValidZeroDecFloat(decFloat *DecimalF
 			"",
 			"",
 			"Invalid Pointer Receiver",
-			"Error: Pointer Receiver 'decFloatU070' is a nil pointer")
-
+			"Error: Pointer Receiver 'decFloatU090' is a nil pointer")
 	}
 
 	if decFloat == nil {
