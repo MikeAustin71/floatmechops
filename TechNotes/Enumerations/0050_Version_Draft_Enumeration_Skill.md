@@ -92,7 +92,7 @@ type NumericSignState int
 - Enumeration constant numbering **always begins with a value of `0`** using `iota`. To date the only known exception is type ***RoundingType***.
 - The **zero value (`0`) is always reserved for the invalid state**. To date the only known exception is type ***RoundingType*** (see Section 3.4).
 - The invalid-state constant is always named for the enumeration type to avoid name collisions across the package. Example: ***InvalidNumericSignState***, ***InvalidLeadingNumericSignState***.
-- An enumeration whose zero value must *not* be the invalid state (for example one whose constant `0` is a meaningful, externally-standard value) must define the invalid state as an **explicit, non-`iota` negative constant** rather than re-numbering the meaningful constants. See Section 3.4.
+- An enumeration whose zero value must *not* be the invalid state (for example one whose constant `0` is a meaningful, externally-standard value) must keep the meaningful constants on plain `iota` numbering starting at `0` and **append the invalid sentinel last**, so the valid constants stay 1:1 compatible with the external standard. See Section 3.4.
 
 ```go
 // InvalidNumericSignState, NegativeSign, PositiveSign
@@ -123,24 +123,30 @@ const (
 
 ### 3.4 Exception: Enums Whose Zero Value Is Meaningful (***RoundingType***)
 
-Type ***RoundingType*** is the standing exception to the rule that the zero value is the invalid state. Its constant `0` is `ToNearestEvenVal`, an IEEE 754-2008 defined mode that **must** retain the value `0` so the enum can be converted to and from `math/big.RoundingMode` without arithmetic. That constraint outranks the numbering rule.
+Type ***RoundingType*** is the standing exception to the rule that the zero value is the invalid state. Its constant `0` is `ToNearestEvenVal`, an IEEE 754-2008 defined mode that **must** retain the value `0` so the enum mirrors `math/big.RoundingMode` constant-for-constant without arithmetic. That constraint outranks the numbering rule.
 
 Rules for this exception:
 
-- **Never re-number the standard constants.** The value `0` stays `ToNearestEvenVal`; `iota` numbering continues from there in the order dictated by the external standard.
-- **The invalid state is a negative constant.** Assign it explicitly as `-1` (do **not** append an `Invalid...` constant at the end of the block, and do not use `iota` for it):
+- **Never re-number the standard constants.** The value `0` stays `ToNearestEvenVal`; `iota` numbering continues from there in the order dictated by the external standard (here, `math/big.RoundingMode`).
+- **The invalid state is appended last and carries the value that immediately follows the valid range.** With `iota` starting at `0` for `ToNearestEvenVal`, the trailing `InvalidRoundingTypeState` lands at `6` — one past `ToPositiveInfVal`. Do **not** assign it an explicit negative value and do not put it first in the block; its position after the last valid constant is what keeps the valid constants 1:1 compatible with the external standard:
 
   ```go
-  // InvalidRoundingType marks a [RoundingType] value that has not been
-  // set or that lies outside the valid constant range.  Its value is -1
-  // because the constant value 0 is reserved for
-  // [ToNearestEvenVal] (IEEE 754-2008 roundTiesToEven) and must remain 0.
-  const InvalidRoundingType RoundingType = -1
+  const (
+      ToNearestEvenVal RoundingTypeState = iota // == 0, big.ToNearestEven
+      ToNearestAwayVal                           // == 1
+      ToZeroVal                                    // == 2
+      AwayFromZeroVal                                // == 3
+      ToNegativeInfVal                                // == 4
+      ToPositiveInfVal                                    // == 5
+      InvalidRoundingTypeState                       // == 6, no big.Math equivalent
+  )
   ```
 
-- **Validity tests become a range check**, not a zero check. The `Util020` validator must accept only constants in `[InvalidRoundingType+1, len(RoundingTypeNames)-1]`.
-- **The string array must be laid out so index 0 is still the invalid-state name.** With `ToNearestEvenVal` pinned at `0` this is impossible by direct indexing; resolve it by keeping the array indexed by constant value and handling the invalid state separately in `String()`, or by documenting the divergence in the array's doc comment. Whichever approach is chosen, the choice must be recorded in the array's doc comment.
+  The first spec must pin its value explicitly with `= iota` so the `iota` index of every following spec is well-defined regardless of future edits.
+- **Validity tests become a range check**, not a zero check. The `Util020` validator must accept only constants in `[0, len(RoundingTypeNames)-1]`, treating `InvalidRoundingTypeState` as out-of-range.
+- **The string array is indexed by constant value** and covers only the valid constants. The invalid sentinel is handled as a special case in the enum-type `String()` method (compared against `InvalidRoundingTypeState` before any indexing), and the array's doc comment records that the invalid state has no entry.
 - **A new exception may be added only with an explicit written justification** recorded in this document. Absent that justification, the zero value is invalid.
+- **`iota` pitfall:** an explicit value on the *first* const spec shifts the `iota` index of every following spec. Writing `InvalidRoundingTypeState = -1` first forces `ToNearestEvenVal = iota - 1` to keep the valid value at `0`. If the invalid state is instead appended last (the shipped design), the block reads naturally with no arithmetic adjustments.
 
 ---
 
