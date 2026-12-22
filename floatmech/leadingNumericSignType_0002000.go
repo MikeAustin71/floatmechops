@@ -5,11 +5,16 @@ import (
 )
 
 // leadingNumericSignTypeUtil020 provides internal validation
-// and conversion utilities for LeadingNumericSignType objects.
+// and construction utilities for [LeadingNumericSignType]
+// objects.
+//
+// All methods on this utility type are nil receiver tolerant:
+// calling any method on a nil pointer receiver returns an error
+// instead of panicking.
 type leadingNumericSignTypeUtil020 struct{}
 
 // newLeadingNumericSignTypeFromState creates and returns a
-// pointer to a newly allocated LeadingNumericSignType object
+// pointer to a newly allocated [LeadingNumericSignType] object
 // whose sign state is initialized from the incoming enumerated
 // [LeadingNumericSignState] constant.
 //
@@ -31,8 +36,9 @@ type leadingNumericSignTypeUtil020 struct{}
 // # Return Parameters
 //
 // *LeadingNumericSignType
-// Pointer to a newly allocated LeadingNumericSignType object
-// initialized from the incoming sign state constant.
+// Pointer to a newly allocated [LeadingNumericSignType] object
+// initialized from the incoming sign state constant.  If the
+// pointer receiver is nil, this return parameter is nil.
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -65,14 +71,14 @@ func (lnstUtil20 *leadingNumericSignTypeUtil020) newLeadingNumericSignTypeFromSt
 }
 
 // isValidOnErrorLeadingNumericSignType performs validation tests
-// on a single LeadingNumericSignType object passed as input
+// on a single [LeadingNumericSignType] object passed as input
 // parameter lnst.
 //
 // The object is judged 'valid' when its 'isValid' flag is set to
 // 'true' and its encapsulated sign state matches one of the four
-// valid enumerated leading sign states: LeadingMinusSign,
-// LeadingPlusSign, ImpliedPlusSign or
-// LeadingTrailingParenSigns.
+// valid enumerated leading sign states: [LeadingMinusSign],
+// [LeadingPlusSign], [ImpliedPlusSign] or
+// [LeadingTrailingParenSigns].
 //
 // The method is nil receiver tolerant: calling it on a nil
 // pointer receiver returns an error instead of panicking.
@@ -80,7 +86,7 @@ func (lnstUtil20 *leadingNumericSignTypeUtil020) newLeadingNumericSignTypeFromSt
 // # Input Parameters
 //
 // lnst *LeadingNumericSignType
-// A pointer to a LeadingNumericSignType object.  This object
+// A pointer to a [LeadingNumericSignType] object.  This object
 // will be subjected to testing to determine if it is valid or
 // invalid.  This parameter must be a non-nil pointer.
 //
@@ -88,7 +94,7 @@ func (lnstUtil20 *leadingNumericSignTypeUtil020) newLeadingNumericSignTypeFromSt
 //
 // bool
 // If input parameter 'lnst' evaluates as a valid
-// LeadingNumericSignType object, a boolean value of 'true' is
+// [LeadingNumericSignType] object, a boolean value of 'true' is
 // returned.  Otherwise, a value of 'false' is returned.
 //
 // error

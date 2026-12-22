@@ -5,12 +5,16 @@ import (
 )
 
 // leadingNumericSignTypeUtil030 provides internal state-update
-// utilities for LeadingNumericSignType objects.
+// utilities for [LeadingNumericSignType] objects.
+//
+// All methods on this utility type are nil receiver tolerant:
+// calling any method on a nil pointer receiver returns an error
+// instead of panicking.
 type leadingNumericSignTypeUtil030 struct{}
 
 // setDefaultLeadingNumericSignType resets the incoming
-// LeadingNumericSignType object to a valid state with its
-// encapsulated sign state set to LeadingMinusSign.
+// [LeadingNumericSignType] object to a valid state with its
+// encapsulated sign state set to [LeadingMinusSign].
 //
 // The method is nil receiver tolerant: calling it on a nil
 // pointer receiver returns an error instead of panicking.  A nil
@@ -19,7 +23,7 @@ type leadingNumericSignTypeUtil030 struct{}
 // # Input Parameters
 //
 // lnst *LeadingNumericSignType
-// Pointer to the LeadingNumericSignType object being reset to
+// Pointer to the [LeadingNumericSignType] object being reset to
 // the default state.  This parameter must be a non-nil pointer.
 //
 // # Return Parameters

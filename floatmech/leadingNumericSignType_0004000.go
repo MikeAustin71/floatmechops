@@ -5,12 +5,16 @@ import (
 )
 
 // leadingNumericSignTypeUtil040 provides internal invalidation
-// utilities for LeadingNumericSignType objects.
+// utilities for [LeadingNumericSignType] objects.
+//
+// All methods on this utility type are nil receiver tolerant:
+// calling any method on a nil pointer receiver returns an error
+// instead of panicking.
 type leadingNumericSignTypeUtil040 struct{}
 
 // setInvalidLeadingNumericSignType resets the incoming
-// LeadingNumericSignType object to an invalid state by clearing
-// its member variable values.
+// [LeadingNumericSignType] object to an invalid state by
+// clearing its member variable values.
 //
 // The method is nil receiver tolerant: calling it on a nil
 // pointer receiver returns an error instead of panicking.  A nil
@@ -19,7 +23,7 @@ type leadingNumericSignTypeUtil040 struct{}
 // # Input Parameters
 //
 // lnst *LeadingNumericSignType
-// Pointer to the LeadingNumericSignType object being reset to
+// Pointer to the [LeadingNumericSignType] object being reset to
 // the invalid state.  This parameter must be a non-nil pointer.
 //
 // # Return Parameters

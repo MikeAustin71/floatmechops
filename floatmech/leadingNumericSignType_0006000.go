@@ -5,32 +5,37 @@ import (
 )
 
 // leadingNumericSignTypeUtil060 provides internal deep-copy
-// utilities for LeadingNumericSignType objects.
+// utilities for [LeadingNumericSignType] objects.
+//
+// All methods on this utility type are nil receiver tolerant:
+// calling any method on a nil pointer receiver returns an error
+// instead of panicking.
 type leadingNumericSignTypeUtil060 struct{}
 
 // cloneInto deep-copies the validated member variable values of
-// the source LeadingNumericSignType object into the destination
-// LeadingNumericSignType object.
+// the source [LeadingNumericSignType] object into the
+// destination [LeadingNumericSignType] object.
 //
 // The source object is re-validated before the copy proceeds.
 // The copy is a plain value copy of the 'isValid' and 'signState'
 // member variables so the destination object never shares memory
-// with the source object.  The destination object's sync.Mutex is
-// intentionally left unlocked and untouched so the returned clone
-// is freely usable by its new owner.
+// with the source object.  The destination object's
+// [orderedFloatMechMutex] is intentionally left unlocked and
+// untouched so the returned clone is freely usable by its new
+// owner.
 //
-// The method is nil receiver tolerant: calling it on a nil pointer
-// receiver returns an error instead of panicking.
+// The method is nil receiver tolerant: calling it on a nil
+// pointer receiver returns an error instead of panicking.
 //
 // # Input Parameters
 //
 // source *LeadingNumericSignType
-// Pointer to the LeadingNumericSignType object whose member
+// Pointer to the [LeadingNumericSignType] object whose member
 // variable values are copied into the destination object.  This
 // parameter must be a non-nil pointer to a valid object.
 //
 // dest *LeadingNumericSignType
-// Pointer to the destination LeadingNumericSignType object
+// Pointer to the destination [LeadingNumericSignType] object
 // receiving the source object's member variable values.  This
 // parameter must be a non-nil pointer.
 //
