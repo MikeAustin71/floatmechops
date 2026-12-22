@@ -5,20 +5,24 @@ import (
 )
 
 // numericSignTypeUtil060 provides internal deep-copy utilities
-// for NumericSignType objects.
+// for [NumericSignType] objects.
+//
+// All methods on this utility type are nil receiver tolerant:
+// calling any method on a nil pointer receiver returns an error
+// instead of panicking.
 type numericSignTypeUtil060 struct{}
 
 // cloneInto deep-copies the validated member variable values of
-// the source NumericSignType object into the destination
-// NumericSignType object.
+// the source [NumericSignType] object into the destination
+// [NumericSignType] object.
 //
 // The source object is re-validated before the copy proceeds.
 // The copy is a plain value copy of the 'isValid' and
 // 'signState' member variables so the destination object never
 // shares memory with the source object.  The destination
-// object's sync.Mutex is intentionally left unlocked and
-// untouched so the returned clone is freely usable by its new
-// owner.
+// object's [orderedFloatMechMutex] is intentionally left
+// unlocked and untouched so the returned clone is freely usable
+// by its new owner.
 //
 // The method is nil receiver tolerant: calling it on a nil
 // pointer receiver returns an error instead of panicking.
@@ -26,12 +30,12 @@ type numericSignTypeUtil060 struct{}
 // # Input Parameters
 //
 // source *NumericSignType
-// Pointer to the NumericSignType object whose member variable
+// Pointer to the [NumericSignType] object whose member variable
 // values are copied into the destination object.  This
 // parameter must be a non-nil pointer to a valid object.
 //
 // dest *NumericSignType
-// Pointer to the destination NumericSignType object receiving
+// Pointer to the destination [NumericSignType] object receiving
 // the source object's member variable values.  This parameter
 // must be a non-nil pointer.
 //

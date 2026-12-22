@@ -10,11 +10,12 @@ import (
 // numeric value as Negative or Positive.  A zero numeric value
 // is treated as having a Positive sign state.
 //
-// The object is guarded by a sync.Mutex so concurrent readers
-// and writers never observe a partially-updated state.  The
-// 'isValid' flag tracks whether the encapsulated sign state
-// currently evaluates as valid.  The encapsulated sign state
-// value is stored in the private member variable 'signState'.
+// The object is guarded by an [orderedFloatMechMutex] so
+// concurrent readers and writers never observe a partially-
+// updated state.  The 'isValid' flag tracks whether the
+// encapsulated sign state currently evaluates as valid.  The
+// encapsulated sign state value is stored in the private member
+// variable 'signState'.
 type NumericSignType struct {
 	mu        orderedFloatMechMutex
 	isValid   bool
@@ -75,30 +76,38 @@ func (nss NumericSignState) String() string {
 	return NumericSignStateNames[nss]
 }
 
-// AreEqual reports whether the host NumericSignType object and
-// the guest NumericSignType object hold the same sign state.
+// AreEqual reports whether the host [NumericSignType] object
+// and the guest [NumericSignType] object hold the same sign
+// state.
 //
 // If the host and guest parameters reference the same object
 // instance, the method returns 'true' without acquiring any
 // locks, preventing a self-deadlock on the non-reentrant
-// sync.Mutex.
+// [orderedFloatMechMutex].
 //
 // When the host and guest are distinct objects, this method
-// acquires both mutexes through the private lockPair() helper,
-// which enforces a global lock order by object address.  This
-// prevents deadlock when two concurrent callers swap the host
-// and guest roles between the same pair of objects.
+// acquires both mutexes through the private
+// [numericSignTypeUtil070.lockPairNumericSignTypes] helper,
+// which enforces a global lock order based on each mutex's
+// unique lockID().  This prevents deadlock when two concurrent
+// callers swap the host and guest roles between the same pair
+// of objects.
+//
+// Two objects are judged equal only when both pass validation
+// and both hold identical sign state values.
 //
 // # Input Parameters
 //
 // guestValue *NumericSignType
 // The guest value whose sign state is compared to that of the
-// host value for equality.
+// host value for equality.  This parameter must be a non-nil
+// pointer.
 //
 // # Return Parameters
 //
 // areEqual bool
-// Returns true if both sign values are equal, otherwise false.
+// Returns true if both objects are valid and hold equal sign
+// state values; otherwise false.
 //
 // err error
 // Returns nil on success.  Returns a non-nil error if the
@@ -323,19 +332,20 @@ func (nst *NumericSignType) CloneOnError() (*NumericSignType, error) {
 	return cloned, nil
 }
 
-// CopyIn receives an incoming 'NumericSignType' object
+// CopyIn receives an incoming [NumericSignType] object
 // (copySource) and copies that source object's member variable
 // values into the corresponding member variables of the host,
-// or receiving, 'NumericSignType' object.
+// or receiving, [NumericSignType] object.
 //
 // If the source and destination parameters reference the same
 // object instance, the copy is a no-op.  Locking both objects
 // would otherwise self-deadlock on the non-reentrant
-// sync.Mutex.
+// [orderedFloatMechMutex].
 //
 // The method acquires both object mutexes through the private
-// lockPair() helper, which enforces a global lock order by
-// object address, so concurrent cross-copying between any pair
+// [numericSignTypeUtil070.lockPairNumericSignTypes] helper,
+// which enforces a global lock order based on each mutex's
+// unique lockID(), so concurrent cross-copying between any pair
 // of objects can never deadlock.
 //
 // The method acquires the host mutex for the duration of the
@@ -432,14 +442,20 @@ func (nst *NumericSignType) CopyIn(copySource *NumericSignType) (err error) {
 	return err
 }
 
-// CopyOut copies the host (source) NumericSignType object's
+// CopyOut copies the host (source) [NumericSignType] object's
 // member variable values into the corresponding member
 // variables of the outgoing 'copyDestination' object.
 //
 // If the source and destination parameters reference the same
 // object instance, the copy is a no-op.  Locking both objects
 // would otherwise self-deadlock on the non-reentrant
-// sync.Mutex.
+// [orderedFloatMechMutex].
+//
+// The method acquires both object mutexes through the private
+// [numericSignTypeUtil070.lockPairNumericSignTypes] helper,
+// which enforces a global lock order based on each mutex's
+// unique lockID(), so concurrent cross-copying between any pair
+// of objects can never deadlock.
 //
 // The method locks the host mutex for the duration of the copy
 // and also locks the destination object's mutex while writing

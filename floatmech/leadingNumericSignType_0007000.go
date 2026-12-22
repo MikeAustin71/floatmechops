@@ -13,7 +13,7 @@ type leadingNumericSignTypeUtil070 struct{}
 // lockPairLeadingNumericSignTypes acquires the mutexes of two
 // distinct [LeadingNumericSignType] objects in a globally
 // consistent order so concurrent callers can never deadlock
-// against each other.  The lower-addressed object's mutex is
+// against each other.  The mutex with the lower lockID() is
 // always acquired first, regardless of which object is the host
 // and which is the guest, because a fixed global lock order
 // makes deadlock impossible.
