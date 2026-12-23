@@ -73,7 +73,7 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 
 	var err1, err2 error
 
-	tempNumStrIntDto := new(NumStrIntDto)
+	tempNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
 	err1 = new(numStrIntDtoUtil060).setEmptyAndInvalid(tempNumStrIntDto)
 
@@ -92,6 +92,8 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 	inputRunes := []rune(pureIntDigitsStr)
 
 	foundZeroDigit := false
+
+	tempNumStrIntDto.intDigitsAbsValueRunes = make([]rune, 0)
 
 	for _, char := range inputRunes {
 
@@ -307,24 +309,7 @@ func (nsiUtil50 *numStrIntDtoUtil050) setNumStrIntDtoZeroAndValid(
 
 	}
 
-	err := new(numStrIntDtoUtil060).setEmptyAndInvalid(nsIntDto)
-
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil060",
-			"setEmptyAndValid",
-			"",
-			"",
-			err)
-	}
-
-	nsIntDto.isValid = true
-	nsIntDto.intDigitsAbsValueRunes = make([]rune, 1)
-	nsIntDto.intDigitsAbsValueRunes[0] = '0'
-	nsIntDto.isPopulated = true
-	nsIntDto.numType.SetInteger()
-	nsIntDto.numericSign.SetPositiveSign()
-	nsIntDto.valueIsZero = true
+	nsIntDto = new(numStrIntDtoUtil090).getValidAndZeroNumStrIntDto()
 
 	return nil
 }

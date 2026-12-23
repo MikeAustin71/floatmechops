@@ -49,18 +49,7 @@ func (nsiUtil30 *numStrFracDtoUtil030) setInvalid(nsFracDto *NumStrFracDto) erro
 			"Error: Input parameter 'nsIntDto' is a nil pointer")
 	}
 
-	err := new(numStrFracDtoUtil050).setValidZeroNumStrFracDto(nsFracDto)
-
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrFracDtoUtil050",
-			"setValidZeroNumStrFracDto(nsFracDto)",
-			"",
-			"",
-			err)
-	}
-
-	nsFracDto.isValid = false
+	nsFracDto = new(numStrFracDtoUtil090).getInvalidNumStrFracDto()
 
 	return nil
 }

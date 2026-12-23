@@ -1,14 +1,47 @@
 package floatmech
 
-import "errors"
+import (
+	ePref "github.com/MikeAustin71/errpref/v2"
+)
 
+// numStrFloatUtil060 provides internal state-reset utilities for
+// NumStrFloatDto objects.
 type numStrFloatUtil060 struct{}
 
+// setInvalid resets the host NumStrFloatDto object to a fully
+// invalid, empty state.
+//
+// # Input Parameters
+//
+// nsFloat *NumStrFloatDto
+// Pointer to the NumStrFloatDto object which will be placed into
+// an invalid state.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil or if the target object is a nil
+// pointer.
 func (nsfU60 *numStrFloatUtil060) setInvalid(nsFloat *NumStrFloatDto) error {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFloatDto_0006000.go",
+		"numStrFloatUtil060",
+		"setInvalid()")
+
 	if nsfU60 == nil {
-		return errors.New("numStrFloatUtil060.setInvalid()\n" +
-			"pointer receiver is nil\n")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsfU60", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	if nsFloat == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFloat", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'nsFloat' is a nil pointer")
 	}
 
 	nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()

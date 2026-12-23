@@ -1249,13 +1249,7 @@ func (nsFracDto *NumStrFracDto) NewNumStrFracDto() *NumStrFracDto {
 		return new(NumStrFracDto)
 	}
 
-	newNumStrFracDto := new(NumStrFracDto)
-
-	err := new(numStrFracDtoUtil050).setValidZeroNumStrFracDto(newNumStrFracDto)
-
-	if err != nil {
-		return new(NumStrFracDto)
-	}
+	newNumStrFracDto := new(numStrFracDtoUtil100).getValidAndZeroNumStrFracDto()
 
 	return newNumStrFracDto
 }

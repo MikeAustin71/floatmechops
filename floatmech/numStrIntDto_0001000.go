@@ -1658,19 +1658,7 @@ func (nsIntDto *NumStrIntDto) IsValidOnError() (bool, error) {
 // a valid state with a numeric value of zero.
 func (nsIntDto *NumStrIntDto) NewNumStrIntDto() *NumStrIntDto {
 
-	newNumStrIntDto, err := new(numStrIntDtoUtil040).newZeroNumStrIntDto()
-
-	if err != nil {
-		invalidNumStrIntDto := new(NumStrIntDto)
-
-		err := new(numStrIntDtoUtil060).setEmptyAndInvalid(invalidNumStrIntDto)
-
-		if err != nil {
-			return invalidNumStrIntDto
-		}
-
-		return invalidNumStrIntDto
-	}
+	newNumStrIntDto := new(numStrIntDtoUtil090).getValidAndZeroNumStrIntDto()
 
 	return newNumStrIntDto
 }

@@ -53,24 +53,7 @@ func (nsiDU060 *numStrIntDtoUtil060) setEmptyAndInvalid(nsIntDto *NumStrIntDto) 
 			"Error: Input parameter 'nsIntDto' is a nil pointer")
 	}
 
-	nsIntDto.isValid = false
-	nsIntDto.isPopulated = false // false = Is Empty
-	nsIntDto.valueIsZero = false
-	nsIntDto.valueIsPlusOne = false
-	nsIntDto.valueIsMinusOne = false
-	nsIntDto.numType = new(NumericValueType)
-	nsIntDto.numType.SetInvalidNumericValueType()
-	nsIntDto.numericSign = new(NumericSignType)
-	nsIntDto.numericSign.SetInvalidNumericSign()
-	nsIntDto.hasLeadingMinusSign = false
-	nsIntDto.hasLeadingParenSign = false
-	nsIntDto.hasTrailingParenSign = false
-	nsIntDto.hasLeadingTrailingParenSigns = false
-	nsIntDto.hasLeadingPlusSign = false
-	nsIntDto.intDigitsAbsValueRunes = make([]rune, 0)
-	nsIntDto.numIntegerDigits = 0
-	nsIntDto.thousandsSeparatorRunes = make([]rune, 1)
-	nsIntDto.thousandsSeparatorRunes[0] = ','
+	nsIntDto = new(numStrIntDtoUtil080).getInvalidNumStrIntDto()
 
 	return nil
 }

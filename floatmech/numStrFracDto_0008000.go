@@ -87,7 +87,7 @@ func (nsfUtil80 *numStrFracDtoUtil080) setPureFracDigits(nsFracDto *NumStrFracDt
 			"Error: Input parameter 'pureFracDigitsStr' is an empty string")
 	}
 
-	tempNSFracDto := new(NumStrFracDto)
+	tempNSFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
 	// Set all internal data elements to 'valid' and 'zero'
 	err := new(numStrFracDtoUtil050).setValidZeroNumStrFracDto(tempNSFracDto)

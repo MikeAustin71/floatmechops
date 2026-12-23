@@ -1,55 +1,94 @@
 package floatmech
 
 import (
-	"errors"
-	"fmt"
 	"strings"
+
+	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
+// numStrFloatUtil030 provides internal state-population utilities
+// for NumStrFloatDto objects.
 type numStrFloatUtil030 struct{}
 
+// setNumStrFloat resets the host NumStrFloatDto object and then
+// parses the provided base number string, populating the host's
+// 'intElement' (NumStrIntDto) and 'fracElement' (NumStrFracDto)
+// member objects from the two components of 'baseStr'.
+//
+// # Input Parameters
+//
+// nsFloat *NumStrFloatDto
+// Pointer to the host NumStrFloatDto object which will receive
+// the parsed values.
+//
+// baseStr string
+// The base number string to parse.  This parameter must be a
+// non-empty string.
+//
+// decimalSeparatorStr string
+// The decimal separator character sequence used to split
+// 'baseStr' into its integer and fractional components.  This
+// parameter must be a non-empty string.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if any input parameter is invalid,
+// or if the post-parse validation of the host fails.
 func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseStr string, decimalSeparatorStr string) error {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFloatDto_0003000.go",
+		"numStrFloatUtil030",
+		"setNumStrFloat()")
+
 	if nsfU30 == nil {
-		return errors.New("nil numStrFloatUtil030")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsfU30", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	if nsFloat == nil {
-		return fmt.Errorf("numStrFloatUtil030.setNumStrFloat()\n" +
-			"Input parameter 'nsFloat' is nil\n")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFloat", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'nsFloat' is a nil pointer")
 	}
 
 	if len(baseStr) == 0 {
-		return errors.New("numStrFloatUtil030.setNumStrFloat()\n" +
-			"Input parameter 'baseStr' is empty\n")
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"baseStr", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'baseStr' is an empty string")
 	}
 
 	if len(decimalSeparatorStr) == 0 {
-		return errors.New("numStrFloatUtil030.setNumStrFloat()\n" +
-			"Input parameter 'decimalSeparatorStr' is empty\n")
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparatorStr", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'decimalSeparatorStr' is an empty string")
 	}
 
 	decSepRunes := []rune(decimalSeparatorStr)
 
 	lenDecSepRunes := len(decSepRunes)
 
-	if lenDecSepRunes == 0 {
-		return errors.New("error: Input parameter decimalSeparatorStr is an empty string")
-	}
-
 	if lenDecSepRunes > 5 {
-		return fmt.Errorf("numStrFloatUtil030.setNumStrFloat()\n"+
-			"error: Decimal Separator Runes is too long.\n"+
-			"Maximum Decimal Separator Runes length is 5\n"+
-			"Input Decimal Separator Runes length is %d\n", lenDecSepRunes)
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparatorStr", "", "", "",
+			"Decimal separator runes exceeds maximum length",
+			"Error: Maximum decimal separator runes length is 5")
 	}
 
 	strComponents := strings.Split(baseStr, decimalSeparatorStr)
 
 	if len(strComponents) != 2 {
-		return fmt.Errorf("numStrFloatUtil030.setNumStrFloat()\n"+
-			"error: 'baseStr' is invalid\n"+
-			"'baseStr': %s\n", baseStr)
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"baseStr", "", "", "",
+			"Invalid method input parameter",
+			"Error: 'baseStr' must contain exactly one decimal separator")
 	}
 
 	nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
@@ -65,51 +104,48 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 	nsFloat.hasLeadingMinusSign = false
 	nsFloat.hasLeadingAndTrailingParenSigns = false
 
-	var err, err2 error
+	err := nsFloat.intElement.SetPureIntDigits(strComponents[0])
 
-	err2 = nsFloat.intElement.SetPureIntDigits(strComponents[0])
-
-	if err2 != nil {
-		err = fmt.Errorf("numStrFloatUtil030.setNumStrFloat()\n"+
-			"error: 'base integer string' is invalid\n"+
-			"'baseStr': %s\n"+
-			"Error from 'intElement': %v", baseStr, err2.Error())
-
-		return err
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrIntDto",
+			"SetPureIntDigits()",
+			"Invalid base integer string",
+			"",
+			err)
 	}
 
-	_, err2 = nsFloat.intElement.IsValidOnError()
+	_, err = nsFloat.intElement.IsValidOnError()
 
-	if err2 != nil {
-
-		err = fmt.Errorf("numStrFloatUtil030.setNumStrFloat()\n"+
-			"error: 'Integer Element' of 'baseStr' is invalid\n"+
-			"Error %v", err2)
-
-		return err
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrIntDto",
+			"IsValidOnError()",
+			"Integer element of 'baseStr' is invalid",
+			"",
+			err)
 	}
 
-	err2 = nsFloat.fracElement.SetPureFracDigits(strComponents[1], ".")
+	err = nsFloat.fracElement.SetPureFracDigits(strComponents[1], ".")
 
-	if err2 != nil {
-
-		err = fmt.Errorf("numStrFloatUtil030.setNumStrFloat()\n"+
-			"error: 'base frac string' is invalid\n"+
-			"'baseStr': %s\n"+
-			"Error from 'fracElement': %v", baseStr, err2.Error())
-
-		return err
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrFracDto",
+			"SetPureFracDigits()",
+			"Invalid base fractional string",
+			"",
+			err)
 	}
 
-	_, err2 = nsFloat.fracElement.IsValidOnError()
+	_, err = nsFloat.fracElement.IsValidOnError()
 
-	if err2 != nil {
-		err = fmt.Errorf("numStrFloatUtil030.setNumStrFloat()\n"+
-			"error: 'Fraction part of floating point number string' is invalid\n"+
-			"'baseStr': %s\n"+
-			"Error from 'fracElement': %v", baseStr, err2.Error())
-
-		goto errExit
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrFracDto",
+			"IsValidOnError()",
+			"Fraction part of floating point number string is invalid",
+			"",
+			err)
 	}
 
 	nsFloat.isValid = true
@@ -123,14 +159,15 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 		nsFloat.numericSign.SetPositiveSign()
 	}
 
-	err2 = nsFloat.fracElement.SetDecimalSeparatorRunes(decSepRunes)
+	err = nsFloat.fracElement.SetDecimalSeparatorRunes(decSepRunes)
 
-	if err2 != nil {
-		err = fmt.Errorf("numStrFloatUtil030.setNumStrFloat()\n"+
-			"Error returned by nsFloat.fracElement.SetDecimalSeparatorRunes()\n"+
-			"Error: %v", err2.Error())
-
-		goto errExit
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrFracDto",
+			"SetDecimalSeparatorRunes()",
+			"",
+			"",
+			err)
 	}
 
 	if nsFloat.intElement.valueIsZero && nsFloat.fracElement.valueIsZero {
@@ -164,21 +201,4 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 	}
 
 	return nil
-
-errExit:
-
-	nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
-
-	nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
-
-	nsFloat.isValid = false
-	nsFloat.numType.SetInvalidNumericValueType()
-	nsFloat.numericSign.SetInvalidNumericSign()
-	nsFloat.valueIsZero = false
-	nsFloat.valueIsPlusOne = false
-	nsFloat.valueIsMinusOne = false
-	nsFloat.hasLeadingMinusSign = false
-	nsFloat.hasLeadingAndTrailingParenSigns = false
-
-	return err
 }
