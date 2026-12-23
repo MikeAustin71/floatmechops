@@ -2,19 +2,55 @@ package floatmech
 
 type numStrFracDtoUtil090 struct{}
 
-func (nsfUtil50 *numStrFracDtoUtil090) getInvalidNumStrFracDto() *NumStrFracDto {
+// setInvalidNumStrFracDto receives a pointer to an instance of
+// NumStrFracDto and transforms that instance to an invalid state.
+//
+// # Invalid State - Definition
+// BE ADVISED, Creating an instance of NumStrFracDto (nsFracDto) in
+// an invalid state means that:
+// - numStrFracDto.isValid = false
+// - numStrFracDto.isPopulated = false
+// - numStrFracDto.numType (NumericValueType) = Invalid
+// - numStrFracDto.numericSign (NumericSignType) = Invalid
+// - numStrFracDto.fracDigitsAbsValueRunes = make([]rune, 0)
+// - numStrFracDto.decimalSeparatorRunes = make([]rune, 0)
+//
+// Also, note that a nil pointer receiver guard is not present and
+// not required for this method.
+//
+// # Input Parameters
+//
+// numStrFracDto *NumStrFracDto
+// A pointer to an instance of NumStrFracDto. This instance will be
+// reconfigured as an invalid instance in an invalid state.
+//
+// # Return Parameters
+//
+// None.
+func (nsfUtil50 *numStrFracDtoUtil090) setInvalidNumStrFracDto(numStrFracDto *NumStrFracDto) {
 
-	newInvalidNumStrFracDto := new(numStrFracDtoUtil100).getValidAndZeroNumStrFracDto()
+	// nil pointer receiver guard NOT needed.
 
-	newInvalidNumStrFracDto.isValid = false
-	newInvalidNumStrFracDto.isPopulated = false
-	newInvalidNumStrFracDto.valueIsZero = false
-	newInvalidNumStrFracDto.valueIsPlusOne = false
-	newInvalidNumStrFracDto.valueIsMinusOne = false
-	newInvalidNumStrFracDto.numType = new(NumericValueType)
-	newInvalidNumStrFracDto.numType.SetInvalidNumericValueType()
-	newInvalidNumStrFracDto.numericSign = new(NumericSignType)
-	newInvalidNumStrFracDto.numericSign.SetInvalidNumericSign()
+	if numStrFracDto == nil {
+		// Nothing to do.
+		return
+	}
 
-	return newInvalidNumStrFracDto
+	new(numStrFracDtoUtil100).setValidAndZeroNumStrFracDto(numStrFracDto)
+
+	numStrFracDto.isValid = false
+	numStrFracDto.isPopulated = false
+	numStrFracDto.valueIsZero = false
+	numStrFracDto.valueIsPlusOne = false
+	numStrFracDto.valueIsMinusOne = false
+	numStrFracDto.numType = new(NumericValueType)
+	numStrFracDto.numType.SetInvalidNumericValueType()
+	numStrFracDto.numericSign = new(NumericSignType)
+	numStrFracDto.numericSign.SetInvalidNumericSign()
+
+	numStrFracDto.fracDigitsAbsValueRunes = make([]rune, 0)
+	numStrFracDto.numFractionalDigits = 0
+	numStrFracDto.decimalSeparatorRunes = make([]rune, 0)
+
+	return
 }

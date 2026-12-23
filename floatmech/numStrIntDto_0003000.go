@@ -115,7 +115,7 @@ func (nsiDtoUtil030 *numStrIntDtoUtil030) cloneInto(source *NumStrIntDto, dest *
 		dest.intDigitsAbsValueRunes[i] = rune(source.intDigitsAbsValueRunes[i])
 	}
 
-	lenSourceRuneArray = len(dest.thousandsSeparatorRunes)
+	lenSourceRuneArray = len(source.thousandsSeparatorRunes)
 
 	dest.thousandsSeparatorRunes = make([]rune, lenSourceRuneArray)
 

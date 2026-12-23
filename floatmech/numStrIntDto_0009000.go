@@ -2,35 +2,56 @@ package floatmech
 
 type numStrIntDtoUtil090 struct{}
 
-func (nsiDU090 *numStrIntDtoUtil090) getValidAndZeroNumStrIntDto() *NumStrIntDto {
+// setValidAndZeroNumStrIntDto receives a pointer to an instance of
+// NumStrIntDto and proceeds to reconfigure that instance as a
+// NumStrIntDto instance in a valid state with a numeric value of
+// zero.
+//
+// A nil pointer receiver guard is not present and not required by
+// this method.
+//
+// # Input Parameters
+//
+// numStrIntDto *NumStrIntDto
+// Pointer to an instance of NumStrIntDto which will be reconfigured
+// as a NumStrIntDto valid instance with a zero numeric value. The
+// 'thousands' separator character will be reset to (",") .
+//
+// # Return Parameters
+//
+// None.
+func (nsiDU090 *numStrIntDtoUtil090) setValidAndZeroNumStrIntDto(numStrIntDto *NumStrIntDto) {
 
-	newValidZeroNumStrIntDto := &NumStrIntDto{}
+	if numStrIntDto == nil {
+		// Nothing to do.
+		return
+	}
 
-	newValidZeroNumStrIntDto.isValid = true
-	newValidZeroNumStrIntDto.isPopulated = true
+	numStrIntDto.isValid = true
+	numStrIntDto.isPopulated = true
 
-	newValidZeroNumStrIntDto.numType = new(NumericValueType)
-	newValidZeroNumStrIntDto.numType.SetInteger()
+	numStrIntDto.numType = new(NumericValueType)
+	numStrIntDto.numType.SetInteger()
 
-	newValidZeroNumStrIntDto.numericSign = new(NumericSignType)
-	newValidZeroNumStrIntDto.numericSign.SetPositiveSign()
+	numStrIntDto.numericSign = new(NumericSignType)
+	numStrIntDto.numericSign.SetPositiveSign()
 
-	newValidZeroNumStrIntDto.intDigitsAbsValueRunes = make([]rune, 1)
+	numStrIntDto.intDigitsAbsValueRunes = make([]rune, 1)
 
-	newValidZeroNumStrIntDto.numIntegerDigits = 1
-	newValidZeroNumStrIntDto.intDigitsAbsValueRunes[0] = '0'
+	numStrIntDto.numIntegerDigits = 1
+	numStrIntDto.intDigitsAbsValueRunes[0] = '0'
 
-	newValidZeroNumStrIntDto.thousandsSeparatorRunes = make([]rune, 1)
-	newValidZeroNumStrIntDto.thousandsSeparatorRunes[0] = ','
+	numStrIntDto.thousandsSeparatorRunes = make([]rune, 1)
+	numStrIntDto.thousandsSeparatorRunes[0] = ','
 
-	newValidZeroNumStrIntDto.valueIsZero = true
-	newValidZeroNumStrIntDto.valueIsPlusOne = false
-	newValidZeroNumStrIntDto.valueIsMinusOne = false
-	newValidZeroNumStrIntDto.hasLeadingMinusSign = false
-	newValidZeroNumStrIntDto.hasLeadingParenSign = false
-	newValidZeroNumStrIntDto.hasTrailingParenSign = false
-	newValidZeroNumStrIntDto.hasLeadingTrailingParenSigns = false
-	newValidZeroNumStrIntDto.hasLeadingPlusSign = false
+	numStrIntDto.valueIsZero = true
+	numStrIntDto.valueIsPlusOne = false
+	numStrIntDto.valueIsMinusOne = false
+	numStrIntDto.hasLeadingMinusSign = false
+	numStrIntDto.hasLeadingParenSign = false
+	numStrIntDto.hasTrailingParenSign = false
+	numStrIntDto.hasLeadingTrailingParenSigns = false
+	numStrIntDto.hasLeadingPlusSign = false
 
-	return newValidZeroNumStrIntDto
+	return
 }

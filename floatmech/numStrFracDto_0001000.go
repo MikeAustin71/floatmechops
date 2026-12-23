@@ -1245,13 +1245,13 @@ func (nsFracDto *NumStrFracDto) IsValidOnError() (bool, error) {
 // a valid zero state.
 func (nsFracDto *NumStrFracDto) NewNumStrFracDto() *NumStrFracDto {
 
-	if nsFracDto == nil {
-		return new(NumStrFracDto)
-	}
+	// Pointer receiver guard NOT needed.
 
-	newNumStrFracDto := new(numStrFracDtoUtil100).getValidAndZeroNumStrFracDto()
+	newValidZeroNumStrFracDto := new(NumStrFracDto)
 
-	return newNumStrFracDto
+	new(numStrFracDtoUtil100).setValidAndZeroNumStrFracDto(newValidZeroNumStrFracDto)
+
+	return newValidZeroNumStrFracDto
 }
 
 // SetDecimalSeparatorStr sets the host object's decimal separator

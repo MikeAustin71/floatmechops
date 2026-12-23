@@ -55,7 +55,7 @@ func (nsiUtil50 *numStrFracDtoUtil050) setValidZeroNumStrFracDto(nsFracDto *NumS
 			"Error: Input parameter 'nsIntDto' is a nil pointer")
 	}
 
-	nsFracDto = new(numStrFracDtoUtil100).getValidAndZeroNumStrFracDto()
+	new(numStrFracDtoUtil100).setValidAndZeroNumStrFracDto(nsFracDto)
 
 	return nil
 }

@@ -309,7 +309,7 @@ func (nsiUtil50 *numStrIntDtoUtil050) setNumStrIntDtoZeroAndValid(
 
 	}
 
-	nsIntDto = new(numStrIntDtoUtil090).getValidAndZeroNumStrIntDto()
+	new(numStrIntDtoUtil090).setValidAndZeroNumStrIntDto(nsIntDto)
 
 	return nil
 }

@@ -20,6 +20,17 @@ type numStrIntDtoUtil060 struct{}
 // The method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.
 //
+// # Invalid State - Definition
+// BE ADVISED, Creating an instance of NumStrIntDto (nsFracDto) in
+// an invalid state means that:
+// - numStrIntDto.isValid = false
+// - numStrIntDto.isPopulated = false
+// - numStrIntDto.numType (NumericValueType) = Invalid
+// - numStrIntDto.numericSign (NumericSignType) = Invalid
+// - numStrIntDto.intDigitsAbsValueRunes = make([]rune, 0)
+// - numStrIntDto.thousandsSeparatorRunes = make([]rune, 0)
+// - numStrIntDto.valueIsZero = false
+//
 // # Input Parameters
 //
 // nsIntDto *NumStrIntDto
@@ -53,7 +64,7 @@ func (nsiDU060 *numStrIntDtoUtil060) setEmptyAndInvalid(nsIntDto *NumStrIntDto) 
 			"Error: Input parameter 'nsIntDto' is a nil pointer")
 	}
 
-	nsIntDto = new(numStrIntDtoUtil080).getInvalidNumStrIntDto()
+	new(numStrIntDtoUtil080).setInvalidNumStrIntDto(nsIntDto)
 
 	return nil
 }
