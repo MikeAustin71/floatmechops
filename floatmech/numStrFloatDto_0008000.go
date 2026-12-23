@@ -74,12 +74,12 @@ func (nsfUtil080 *numStrFloatUtil080) cloneInto(
 	}
 
 	_, err := new(numStrFloatUtil040).
-		isValidNumStrFloatDto(source)
+		isValidOnErrorNumStrFloatDto(source)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFloatUtil040",
-			"isValidNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto()",
 			"", "",
 			err)
 	}

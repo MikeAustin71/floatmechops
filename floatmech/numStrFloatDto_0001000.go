@@ -31,7 +31,7 @@ type NumStrFloatDto struct {
 //
 // If errors are encountered, this method returns an invalid
 // clone.  An invalid NumStrFloatDto object will return 'false'
-// when evaluated by the IsValid() method.
+// when evaluated by the IsValidNoError() method.
 //
 // The clone is created under the host's mutex so concurrent
 // readers and writers of the host never observe a partially
@@ -395,7 +395,7 @@ func (nsFloat *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRunes, 
 
 	defer nsFloat.mu.Unlock()
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return make([]rune, 0),
@@ -485,7 +485,7 @@ func (nsFloat *NumStrFloatDto) GetNumFractionalDigits() (uint, error) {
 
 	var err error
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return 0, err
@@ -506,7 +506,7 @@ func (nsFloat *NumStrFloatDto) GetNumIntegerDigits() (uint, error) {
 
 	var err error
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return 0, err
@@ -528,7 +528,7 @@ func (nsFloat *NumStrFloatDto) GetNumSign() (numSignType *NumericSignType, err e
 
 	numSignType = new(NumericSignType)
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return numSignType, err
@@ -563,7 +563,7 @@ func (nsFloat *NumStrFloatDto) GetSignedFloatNumStr() (string, error) {
 
 	var err error
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return "", err
@@ -592,7 +592,7 @@ func (nsFloat *NumStrFloatDto) GetThousandsSeparatorStr() (string, error) {
 
 	var err error
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return "", err
@@ -605,21 +605,107 @@ func (nsFloat *NumStrFloatDto) GetThousandsSeparatorStr() (string, error) {
 	return string(nsFloat.intElement.thousandsSeparatorRunes), nil
 }
 
-func (nsFloat *NumStrFloatDto) IsValid() (bool, error) {
+// IsValidNoError reports whether the host NumStrFloatDto object
+// is in a valid state.
+//
+// If the host NumStrFloatDto object evaluates as 'valid', it is:
+//
+//   - Properly initialized
+//
+//   - Carrying a valid 'intElement' (NumStrIntDto) member object
+//
+//   - Carrying a valid 'fracElement' (NumStrFracDto) member object
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.
+//
+// This method is safe to call on a nil pointer receiver.  In that
+// case, a boolean value of 'false' is returned.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// bool
+// Returns 'true' if the host object passes validation; otherwise
+// 'false'.
+func (nsFloat *NumStrFloatDto) IsValidNoError() bool {
 
 	if nsFloat == nil {
-		return false, errors.New("error: NumStrFloatDto object is invalid")
+		return false
 	}
 
 	nsFloat.mu.Lock()
 
 	defer nsFloat.mu.Unlock()
 
-	var err error
+	isValid, err := new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	if err != nil || !isValid {
+		return false
+	}
 
-	return nsFloat.isValid, err
+	return true
+}
+
+// IsValidOnError reports whether the host NumStrFloatDto object
+// is in a valid state.  This method differs from method
+// IsValidNoError() in that this method returns a boolean value of
+// 'false' plus an error identifying the defect which triggered
+// the invalid status.
+//
+// The host NumStrFloatDto object is judged 'valid' when it is:
+//
+//   - Properly initialized
+//
+//   - Carrying a valid 'intElement' (NumStrIntDto) member object
+//
+//   - Carrying a valid 'fracElement' (NumStrFracDto) member object
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.
+//
+// This method is safe to call on a nil pointer receiver.  In that
+// case, a boolean value of 'false' plus a non-nil error is
+// returned.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// bool
+// Returns 'true' if the host object passes validation; otherwise
+// 'false'.
+//
+// error
+// If the host object evaluates as 'invalid', this return parameter
+// contains an error message identifying the underlying defect.
+// Otherwise, this return parameter is set to 'nil'.
+func (nsFloat *NumStrFloatDto) IsValidOnError() (bool, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFloatDto_0001000.go",
+		"NumStrFloatDto",
+		"IsValidOnError()")
+
+	if nsFloat == nil {
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFloat", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	nsFloat.mu.Lock()
+
+	defer nsFloat.mu.Unlock()
+
+	return new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 }
 
 func (nsFloat *NumStrFloatDto) ValueIsZero() (bool, error) {
@@ -634,7 +720,7 @@ func (nsFloat *NumStrFloatDto) ValueIsZero() (bool, error) {
 
 	var err error
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return false, err
@@ -655,7 +741,7 @@ func (nsFloat *NumStrFloatDto) ValueIsPlusOne() (bool, error) {
 
 	var err error
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return false, err
@@ -676,7 +762,7 @@ func (nsFloat *NumStrFloatDto) ValueIsMinusOne() (bool, error) {
 
 	var err error
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return false, err
@@ -697,7 +783,7 @@ func (nsFloat *NumStrFloatDto) HasLeadingMinusSign() (bool, error) {
 
 	var err error
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return false, err
@@ -718,7 +804,7 @@ func (nsFloat *NumStrFloatDto) LeadingAndTrailingParenSigns() (bool, error) {
 
 	var err error
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return false, err
@@ -739,7 +825,7 @@ func (nsFloat *NumStrFloatDto) IsNegativeValue() (bool, error) {
 
 	var err error
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return false, err
@@ -815,7 +901,7 @@ func (nsFloat *NumStrFloatDto) NumIntegerDigits() (uint, error) {
 
 	var err error
 
-	nsFloat.isValid, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	nsFloat.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	if err != nil {
 		return 0, err
@@ -871,7 +957,7 @@ func (nsFloat *NumStrFloatDto) SetFractionalPart(fractionalPart *NumStrFracDto) 
 
 	if nsFloat.intElement != nil {
 
-		nsFloat.isValid, _ = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+		nsFloat.isValid, _ = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	}
 
@@ -903,7 +989,7 @@ func (nsFloat *NumStrFloatDto) SetIntegerPart(integerPart *NumStrIntDto) error {
 
 	if nsFloat.fracElement != nil {
 
-		nsFloat.isValid, _ = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+		nsFloat.isValid, _ = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	}
 
@@ -948,7 +1034,7 @@ func (nsFloat *NumStrFloatDto) SetIntegerFractionalParts(integerPart *NumStrIntD
 
 	nsFloat.fracElement = fractionalPart
 
-	_, err = new(numStrFloatUtil040).isValidNumStrFloatDto(nsFloat)
+	_, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloat)
 
 	return err
 }
