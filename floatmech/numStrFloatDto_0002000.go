@@ -37,7 +37,11 @@ type numStrFloatUtil020 struct{}
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil, if any input parameter is invalid,
 // or if a subordinate operation fails.
-func (nsfU20 *numStrFloatUtil020) normalizeRawNumStrWithReqFracDigits(rawNumStr string, decimalSeparatorStr string, requiredFracDigits uint) (normalizedNumStr string, numSign *NumericSignType, err error) {
+func (nsfU20 *numStrFloatUtil020) normalizeRawNumStrWithReqFracDigits(
+	rawNumStr string,
+	decimalSeparatorStr string,
+	thousandsSeparatorStr string,
+	requiredFracDigits uint) (normalizedNumStr string, numSign *NumericSignType, err error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0002000.go",
@@ -73,7 +77,7 @@ func (nsfU20 *numStrFloatUtil020) normalizeRawNumStrWithReqFracDigits(rawNumStr 
 
 	numStrFloat := new(NumStrFloatDto).NewNumStrFloatDto()
 
-	err = new(numStrFloatUtil030).setNumStrFloat(numStrFloat, rawNumStr, decimalSeparatorStr)
+	err = new(numStrFloatUtil030).setNumStrFloat(numStrFloat, rawNumStr, decimalSeparatorStr, thousandsSeparatorStr)
 
 	if err != nil {
 		return "",

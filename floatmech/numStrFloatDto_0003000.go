@@ -1,6 +1,7 @@
 package floatmech
 
 import (
+	"fmt"
 	"strings"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
@@ -36,7 +37,8 @@ type numStrFloatUtil030 struct{}
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil, if any input parameter is invalid,
 // or if the post-parse validation of the host fails.
-func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseStr string, decimalSeparatorStr string) error {
+func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
+	nsFloat *NumStrFloatDto, baseStr string, decimalSeparatorStr string, thousandsSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0003000.go",
@@ -75,11 +77,32 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 
 	lenDecSepRunes := len(decSepRunes)
 
-	if lenDecSepRunes > 5 {
+	if lenDecSepRunes > maxDecimalSeparatorRunes {
 		return errGenericCfg.GetErrorInputParameterOutOfRange(
 			"decimalSeparatorStr", "", "", "",
 			"Decimal separator runes exceeds maximum length",
-			"Error: Maximum decimal separator runes length is 5")
+			fmt.Sprintf("Error: Maximum decimal separator runes length is %d", maxDecimalSeparatorRunes))
+	}
+
+	if len(thousandsSeparatorStr) == 0 {
+
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"thousandsSeparatorStr", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'thousandsSeparatorStr' is an empty string")
+
+	}
+
+	thousandsSeparatorRunes := []rune(thousandsSeparatorStr)
+
+	lenThousandsSeparatorRunes := len(thousandsSeparatorRunes)
+
+	if lenThousandsSeparatorRunes > maxThousandsSeparatorRunes {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"thousandsSeparatorStr", "", "", "",
+			"Thousands Separator runes exceeds maximum length",
+			fmt.Sprintf("Error: Maximum decimal separator runes length is %d",
+				maxThousandsSeparatorRunes))
 	}
 
 	strComponents := strings.Split(baseStr, decimalSeparatorStr)
@@ -169,6 +192,8 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(nsFloat *NumStrFloatDto, baseSt
 			"",
 			err)
 	}
+
+	err = nsFloat.intElement.SetThousandsSeparatorRunes(thousandsSeparatorRunes)
 
 	if nsFloat.intElement.valueIsZero && nsFloat.fracElement.valueIsZero {
 		nsFloat.valueIsZero = true

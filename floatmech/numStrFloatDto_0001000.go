@@ -54,7 +54,7 @@ func (nsFloatDto *NumStrFloatDto) CloneNoError() *NumStrFloatDto {
 
 	invalidNumStrFloatDto := new(NumStrFloatDto)
 
-	new(numStrFloatUtil060).setInvalid(invalidNumStrFloatDto)
+	new(numStrFloatUtil090).setInvalidNumStrFloatDto(invalidNumStrFloatDto)
 
 	if nsFloatDto == nil {
 		return invalidNumStrFloatDto
@@ -1269,7 +1269,11 @@ func (nsFloatDto *NumStrFloatDto) NewNumStrFloatDto() *NumStrFloatDto {
 // string, *NumericSignType, error
 // Returns the normalized number string, the numeric sign, and a
 // non-nil error if the receiver is nil or an operation fails.
-func (nsFloatDto *NumStrFloatDto) NormalizeRawNumStrWithReqFracDigits(rawNumStr string, decimalSeparatorStr string, requiredFracDigits uint) (string, *NumericSignType, error) {
+func (nsFloatDto *NumStrFloatDto) NormalizeRawNumStrWithReqFracDigits(
+	rawNumStr string,
+	decimalSeparatorStr string,
+	thousandsSeparatorStr string,
+	requiredFracDigits uint) (string, *NumericSignType, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0001000.go",
@@ -1287,7 +1291,7 @@ func (nsFloatDto *NumStrFloatDto) NormalizeRawNumStrWithReqFracDigits(rawNumStr 
 
 	defer nsFloatDto.mu.Unlock()
 
-	return new(numStrFloatUtil020).normalizeRawNumStrWithReqFracDigits(rawNumStr, decimalSeparatorStr, requiredFracDigits)
+	return new(numStrFloatUtil020).normalizeRawNumStrWithReqFracDigits(rawNumStr, decimalSeparatorStr, thousandsSeparatorStr, requiredFracDigits)
 }
 
 // NormalizeSetNumStrFloatDto normalizes a raw floating point number
@@ -1314,7 +1318,11 @@ func (nsFloatDto *NumStrFloatDto) NormalizeRawNumStrWithReqFracDigits(rawNumStr 
 // Returns 'nil' on success.  Returns a non-nil error if the
 // receiver is nil, the input is invalid, or the underlying set
 // operation fails.
-func (nsFloatDto *NumStrFloatDto) NormalizeSetNumStrFloatDto(rawNumStr string, decimalSeparatorStr string, requiredFracDigits uint) error {
+func (nsFloatDto *NumStrFloatDto) NormalizeSetNumStrFloatDto(
+	rawNumStr string,
+	decimalSeparatorStr string,
+	thousandsSeparatorStr string,
+	requiredFracDigits uint) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0001000.go",
@@ -1332,7 +1340,7 @@ func (nsFloatDto *NumStrFloatDto) NormalizeSetNumStrFloatDto(rawNumStr string, d
 
 	defer nsFloatDto.mu.Unlock()
 
-	baseNumStr, numSignType, err := new(numStrFloatUtil020).normalizeRawNumStrWithReqFracDigits(rawNumStr, decimalSeparatorStr, requiredFracDigits)
+	baseNumStr, numSignType, err := new(numStrFloatUtil020).normalizeRawNumStrWithReqFracDigits(rawNumStr, decimalSeparatorStr, thousandsSeparatorStr, requiredFracDigits)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
@@ -1354,7 +1362,7 @@ func (nsFloatDto *NumStrFloatDto) NormalizeSetNumStrFloatDto(rawNumStr string, d
 		baseNumStr = "-" + baseNumStr
 	}
 
-	err = new(numStrFloatUtil030).setNumStrFloat(nsFloatDto, baseNumStr, decimalSeparatorStr)
+	err = new(numStrFloatUtil030).setNumStrFloat(nsFloatDto, baseNumStr, decimalSeparatorStr, thousandsSeparatorStr)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
@@ -1783,7 +1791,7 @@ func (nsFloatDto *NumStrFloatDto) SetInvalid() error {
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
 // receiver is nil or the underlying set operation fails.
-func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(baseStr string, decimalSeparatorStr string) error {
+func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(baseStr string, decimalSeparatorStr string, thousandsSeparator string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0001000.go",
@@ -1801,7 +1809,7 @@ func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(baseStr string, decimalSeparato
 
 	defer nsFloatDto.mu.Unlock()
 
-	err := new(numStrFloatUtil030).setNumStrFloat(nsFloatDto, baseStr, decimalSeparatorStr)
+	err := new(numStrFloatUtil030).setNumStrFloat(nsFloatDto, baseStr, decimalSeparatorStr, thousandsSeparator)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(

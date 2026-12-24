@@ -63,7 +63,7 @@ func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr st
 				"ERROR: Input parameter 'floatNumStr' is an empty string")
 	}
 
-	err = numStrStatus.SetNumStrFloat(floatNumStr, ".")
+	err = numStrStatus.SetNumStrFloat(floatNumStr, ".", ",")
 
 	if err != nil {
 

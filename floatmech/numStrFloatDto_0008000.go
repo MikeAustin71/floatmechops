@@ -84,14 +84,38 @@ func (nsfUtil080 *numStrFloatUtil080) cloneInto(
 			err)
 	}
 
-	if source.intElement != nil {
+	if dest.intElement == nil {
 
-		dest.intElement = source.intElement.CloneNoError()
+		dest.intElement = new(NumStrIntDto).NewNumStrIntDto()
 	}
 
-	if source.fracElement != nil {
+	err = source.intElement.CopyOut(dest.intElement)
 
-		dest.fracElement = source.fracElement.CloneNoError()
+	if err != nil {
+
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrIntDto",
+			"CopyOut()",
+			"source.intElement.CopyOut(dest.intElement)",
+			"",
+			err)
+	}
+
+	if dest.fracElement == nil {
+
+		dest.fracElement = new(NumStrFracDto).NewNumStrFracDto()
+	}
+
+	err = source.fracElement.CopyOut(dest.fracElement)
+
+	if err != nil {
+
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrIntDto",
+			"CopyOut()",
+			"source.intElement.CopyOut(dest.intElement)",
+			"",
+			err)
 	}
 
 	if source.numType != nil {

@@ -57,7 +57,7 @@ func (nsiDtoUtil030 *numStrIntDtoUtil030) cloneInto(source *NumStrIntDto, dest *
 
 	if dest == nil {
 		return errors.New("numStrIntDtoUtil030.cloneInto()\n" +
-			"Input parameter 'dest' is a nil pointer")
+			"Output parameter 'dest' is a nil pointer")
 	}
 
 	var err1, err2 error

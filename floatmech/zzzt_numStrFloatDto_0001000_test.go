@@ -16,7 +16,10 @@ func TestNumStrFloatDto_00010(t *testing.T) {
 
 	decimalSeparatorStr := "."
 
-	err := numFloatStr.SetNumStrFloat(initialFloatStr, decimalSeparatorStr)
+	thousandsSeparatorStr := ","
+
+	err := numFloatStr.SetNumStrFloat(
+		initialFloatStr, decimalSeparatorStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetNumStrFloat failed with error\n"+
