@@ -2,6 +2,7 @@ package floatmech
 
 import (
 	"errors"
+	"fmt"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
@@ -1221,6 +1222,76 @@ func (nsFloatDto *NumStrFloatDto) IsNegativeValue() (bool, error) {
 	return nsFloatDto.numericSign.IsNegative(), nil
 }
 
+// NewFromNumStr receives a number string containing a floating point
+// value and returns a new and fully formatted instance of
+// NumStrFloatDto.
+//
+// # Input Parameters
+//
+// numStrFloat
+// The number string which will be parsed to extract integer and
+// fractional numeric digits used to construct a floating point
+// numerical value.
+//
+// decimalSeparatorStr string
+// The decimal separator character or characters used to separate
+// integer digits from fractional digits in a floating point number
+// string. The USA decimal separator is the period or decimal point
+// ('.').
+//
+// thousandsSeparator string
+// The character or characters used to separate thousands in
+// formatted text output or displays. The USA thousands separator is
+// the comma (',').
+//
+// # Return Parameters
+//
+// *NumStrFloatDto
+// If this method completes successfully, this returned parameter will
+// contain a pointer to a valid NumStrFloatDto containing the numerical
+// floating point value represented by input parameter numStrFloat.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// receiver is nil or the underlying conversion operation fails.
+func (nsFloatDto *NumStrFloatDto) NewFromNumStr(
+	numStrFloat string,
+	decimalSeparatorStr string,
+	thousandsSeparator string) (*NumStrFloatDto, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFloatDto_0001000.go",
+		"NumStrFloatDto",
+		"SetNumStrFloat()")
+
+	newNumStrFloatDto := new(NumStrFloatDto)
+
+	if nsFloatDto == nil {
+		return newNumStrFloatDto, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFloat", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	nsFloatDto.mu.Lock()
+
+	defer nsFloatDto.mu.Unlock()
+
+	err := new(numStrFloatUtil030).setNumStrFloat(newNumStrFloatDto, numStrFloat, decimalSeparatorStr, thousandsSeparator)
+
+	if err != nil {
+
+		return newNumStrFloatDto, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil030",
+			"NewFromNumStr()",
+			fmt.Sprintf("numStrFloat = %s", numStrFloat),
+			"",
+			err)
+	}
+
+	return newNumStrFloatDto, nil
+}
+
 // NewNumStrFloatDto creates and returns a pointer to a newly
 // allocated NumStrFloatDto object initialized to an invalid state.
 //
@@ -1773,17 +1844,28 @@ func (nsFloatDto *NumStrFloatDto) SetInvalid() error {
 	return nil
 }
 
-// SetNumStrFloat parses a base number string and stores the result
-// on the host.
+// SetNumStrFloat parses a number string (numStrFloat) and stores the
+// resulting floating point numerical value in the host
+// NumStrFloatDto instance.
 //
 // Input Parameters
 // ----------------
 //
-// baseStr string
-// The base number string to parse.
+// numStrFloat string
+// The number string which will be parsed to extract integer and
+// fractional numeric digits used to construct a floating point
+// numerical value.
 //
 // decimalSeparatorStr string
-// The decimal separator string.
+// The decimal separator character or characters used to separate
+// integer digits from fractional digits in a floating point number
+// string. The USA decimal separator is the period or decimal point
+// ('.').
+//
+// thousandsSeparator string
+// The character or characters used to separate thousands in
+// formatted text output or displays. The USA thousands separator is
+// the comma (',').
 //
 // Return Parameters
 // -----------------
@@ -1791,7 +1873,7 @@ func (nsFloatDto *NumStrFloatDto) SetInvalid() error {
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
 // receiver is nil or the underlying set operation fails.
-func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(baseStr string, decimalSeparatorStr string, thousandsSeparator string) error {
+func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(numStrFloat string, decimalSeparatorStr string, thousandsSeparator string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0001000.go",
@@ -1809,7 +1891,7 @@ func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(baseStr string, decimalSeparato
 
 	defer nsFloatDto.mu.Unlock()
 
-	err := new(numStrFloatUtil030).setNumStrFloat(nsFloatDto, baseStr, decimalSeparatorStr, thousandsSeparator)
+	err := new(numStrFloatUtil030).setNumStrFloat(nsFloatDto, numStrFloat, decimalSeparatorStr, thousandsSeparator)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
