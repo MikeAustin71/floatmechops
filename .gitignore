@@ -104,3 +104,5 @@ Thumbs.db
 .env
 settings.local.json
 zzzzz_tests.txt
+zzzzz_coverage
+zzzzz_test_summary.txt

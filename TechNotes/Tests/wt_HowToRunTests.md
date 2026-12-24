@@ -1,6 +1,6 @@
 # Running Tests: floatmech
 
-Open a command prompt in this directory (*floatmech*) and run the
+Open a command prompt in this directory (***floatmech***) and run the
 following commands.
 
 ## Test Execution WITHOUT Code Coverage
@@ -18,14 +18,12 @@ This file is NOT committed to the source code repository.
 
 ## Running Tests with code coverage
 
-First pull down and install the `cover` package.
+DO NOT pull down and install the `cover` package.
 
-`go get golang.org/x/tools/cmd/cover`
-
-Next, follow the test execution protocol.  
+Follow the test execution protocol.  
 
 ## Test Execution With Code Coverage
-Run this in *strmech* directory:
+Run this in *floatmech* directory:
 
 ### Windows Command With Coverage
 `go test -cover -v > zzzzz_tests.txt`
