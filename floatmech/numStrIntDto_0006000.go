@@ -43,18 +43,18 @@ type numStrIntDtoUtil060 struct{}
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil or if the input object is a nil
 // pointer.
-func (nsiDU060 *numStrIntDtoUtil060) setEmptyAndInvalid(nsIntDto *NumStrIntDto) error {
+func (nsiDtoUtil060 *numStrIntDtoUtil060) setEmptyAndInvalid(nsIntDto *NumStrIntDto) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0006000.go",
 		"numStrIntDtoUtil060",
 		"setEmptyAndValid()")
 
-	if nsiDU060 == nil {
+	if nsiDtoUtil060 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsiDU060", "", "", "",
+			"nsiDtoUtil060", "", "", "",
 			"Invalid method pointer receiver",
-			"Error: Pointer receiver is 'nil'")
+			"Error: Pointer receiver 'nsiDtoUtil060' is a 'nil' pointer")
 	}
 
 	if nsIntDto == nil {

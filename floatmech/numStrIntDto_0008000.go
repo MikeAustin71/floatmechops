@@ -7,15 +7,16 @@ type numStrIntDtoUtil080 struct{}
 // invalid of NumStrIntDto in an invalid state.
 //
 // # Invalid State - Definition
-// BE ADVISED, Creating an instance of NumStrIntDto (nsFracDto) in
+//
+// BE ADVISED, configuring an instance of NumStrIntDto (nsFracDto) in
 // an invalid state means that:
-// - numStrIntDto.isValid = false
-// - numStrIntDto.isPopulated = false
-// - numStrIntDto.numType (NumericValueType) = Invalid
-// - numStrIntDto.numericSign (NumericSignType) = Invalid
-// - numStrIntDto.intDigitsAbsValueRunes = make([]rune, 0)
-// - numStrIntDto.thousandsSeparatorRunes = make([]rune, 0)
-// - numStrIntDto.valueIsZero = false
+// - NumStrIntDto.isValid = false
+// - NumStrIntDto.isPopulated = false
+// - NumStrIntDto.numType (NumericValueType) = Invalid
+// - NumStrIntDto.numericSign (NumericSignType) = Invalid
+// - NumStrIntDto.intDigitsAbsValueRunes = make([]rune, 0)
+// - NumStrIntDto.thousandsSeparatorRunes = make([]rune, 0)
+// - NumStrIntDto.valueIsZero = false
 //
 // Protection against a nil pointer receiver is not present and not
 // required by this method.
@@ -25,7 +26,7 @@ type numStrIntDtoUtil080 struct{}
 // numStrIntDto *NumStrFracDto
 // Pointer to the NumStrFracDto object to be placed into an
 // invalid state.  This parameter must be a non-nil pointer.
-func (nsiDU080 *numStrIntDtoUtil080) setInvalidNumStrIntDto(numStrIntDto *NumStrIntDto) {
+func (nsiDtoUtil080 *numStrIntDtoUtil080) setInvalidNumStrIntDto(numStrIntDto *NumStrIntDto) {
 
 	// nil pointer receiver guard not needed
 

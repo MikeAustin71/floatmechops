@@ -20,7 +20,7 @@ type numStrFracDtoUtil100 struct{}
 // # Return Parameters
 //
 // None.
-func (nsfUtil100 *numStrFracDtoUtil100) setValidAndZeroNumStrFracDto(numStrFracDto *NumStrFracDto) {
+func (nsFracDtoUtil100 *numStrFracDtoUtil100) setValidAndZeroNumStrFracDto(numStrFracDto *NumStrFracDto) {
 
 	// nil pointer receiver guard NOT needed.
 

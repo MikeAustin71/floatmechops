@@ -23,14 +23,14 @@ type numStrFloatUtil060 struct{}
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil or if the target object is a nil
 // pointer.
-func (nsfU60 *numStrFloatUtil060) setInvalid(nsFloat *NumStrFloatDto) error {
+func (nsfDtoU60 *numStrFloatUtil060) setInvalid(nsFloat *NumStrFloatDto) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0006000.go",
 		"numStrFloatUtil060",
 		"setInvalid()")
 
-	if nsfU60 == nil {
+	if nsfDtoU60 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"nsfU60", "", "", "",
 			"Invalid method pointer receiver",
@@ -49,7 +49,9 @@ func (nsfU60 *numStrFloatUtil060) setInvalid(nsFloat *NumStrFloatDto) error {
 
 	nsFloat.isValid = false
 	nsFloat.numType = new(NumericValueType).NewNumericValueType()
+	nsFloat.numType.SetInvalidNumericValueType()
 	nsFloat.numericSign = new(NumericSignType).NewNumericSignType()
+	nsFloat.numericSign.SetInvalidNumericSign()
 	nsFloat.valueIsZero = false
 	nsFloat.valueIsPlusOne = false
 	nsFloat.valueIsMinusOne = false

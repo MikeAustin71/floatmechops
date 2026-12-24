@@ -38,7 +38,7 @@ type numStrFracDtoUtil040 struct{}
 // pointer receiver is nil, if the input object is a nil
 // pointer, if the input rune slice is empty, or if the input
 // rune slice exceeds the maximum length of five characters.
-func (nsiUtil40 *numStrFracDtoUtil040) setDecimalSeparatorRunes(
+func (nsFracDtoUtil40 *numStrFracDtoUtil040) setDecimalSeparatorRunes(
 	nsFracDto *NumStrFracDto, decimalSeparatorRunes []rune) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -46,7 +46,7 @@ func (nsiUtil40 *numStrFracDtoUtil040) setDecimalSeparatorRunes(
 		"numStrFracDtoUtil040",
 		"setDecimalSeparatorRunes()")
 
-	if nsiUtil40 == nil {
+	if nsFracDtoUtil40 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"nsiUtil40", "", "", "",
 			"Invalid method pointer receiver",

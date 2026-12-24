@@ -47,7 +47,7 @@ func (nsiDtoUtil030 *numStrIntDtoUtil030) cloneInto(source *NumStrIntDto, dest *
 
 	if nsiDtoUtil030 == nil {
 		return errors.New("nsiDtoUtil030.cloneInto()\n" +
-			"cloneInto() has a nil pointer receiver")
+			"'nsiDtoUtil030' is a nil pointer receiver")
 	}
 
 	if source == nil {

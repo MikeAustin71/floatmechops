@@ -53,18 +53,18 @@ type numStrFracDtoUtil080 struct{}
 // pointer, if the input digit string is empty, if the decimal
 // separator exceeds the maximum rune length, or if post-parse
 // validation of the host fails.
-func (nsfUtil80 *numStrFracDtoUtil080) setPureFracDigits(nsFracDto *NumStrFracDto, pureFracDigitsStr string, decimalSeparatorStr string) error {
+func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(nsFracDto *NumStrFracDto, pureFracDigitsStr string, decimalSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0008000.go",
 		"numStrFracDtoUtil080",
 		"setPureFracDigits()")
 
-	if nsfUtil80 == nil {
+	if nsFracDtoUtil80 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsFracDto", "", "", "",
+			"nsFracDtoUtil80", "", "", "",
 			"Invalid method pointer receiver",
-			"Error: Pointer receiver is 'nil'")
+			"Error: Pointer receiver 'nsFracDtoUtil80' is 'nil'")
 	}
 
 	if nsFracDto == nil {

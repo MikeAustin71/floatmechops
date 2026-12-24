@@ -38,14 +38,14 @@ type numStrFracDtoUtil020 struct{}
 // NumStrFracDto object, the error return will be set to nil.  If
 // 'nsFracDto' is invalid, this returned error object will contain
 // an error message describing the defect.
-func (nsfUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracDto *NumStrFracDto) (bool, error) {
+func (nsFracDtoUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracDto *NumStrFracDto) (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0002000.go",
 		"numStrFracDtoUtil020",
 		"isValidOnErrorNumStrFracDto()")
 
-	if nsfUtil20 == nil {
+	if nsFracDtoUtil20 == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(
 			"nsfUtil20", "", "", "",
 			"Invalid method pointer receiver",

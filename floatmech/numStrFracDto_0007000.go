@@ -4,7 +4,7 @@ import ePref "github.com/MikeAustin71/errpref/v2"
 
 type numStrFracDtoUtil070 struct{}
 
-func (nsfUtil70 *numStrFracDtoUtil070) lockPairNumStrFracDtoTypes(
+func (nsFracDtoUtil70 *numStrFracDtoUtil070) lockPairNumStrFracDtoTypes(
 	a *NumStrFracDto, b *NumStrFracDto) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -12,12 +12,12 @@ func (nsfUtil70 *numStrFracDtoUtil070) lockPairNumStrFracDtoTypes(
 		"numStrFracDtoUtil070",
 		"lockPairNumStrFracDtoTypes()")
 
-	if nsfUtil70 == nil {
+	if nsFracDtoUtil70 == nil {
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsfUtil70", "", "", "",
+			"nsFracDtoUtil70", "", "", "",
 			"Invalid method pointer receiver",
-			"Error: Pointer receiver 'nsfUtil70' is 'nil'")
+			"Error: Pointer receiver 'nsFracDtoUtil70' is 'nil'")
 	}
 
 	if a == nil {
@@ -52,7 +52,7 @@ func (nsfUtil70 *numStrFracDtoUtil070) lockPairNumStrFracDtoTypes(
 	return nil
 }
 
-func (nsfUtil70 *numStrFracDtoUtil070) unlockPairNumStrFracDtoTypes(
+func (nsFracDtoUtil70 *numStrFracDtoUtil070) unlockPairNumStrFracDtoTypes(
 	a *NumStrFracDto, b *NumStrFracDto) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -60,12 +60,12 @@ func (nsfUtil70 *numStrFracDtoUtil070) unlockPairNumStrFracDtoTypes(
 		"numStrFracDtoUtil070",
 		"unlockPairNumStrFracDtoTypes()")
 
-	if nsfUtil70 == nil {
+	if nsFracDtoUtil70 == nil {
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsfUtil70", "", "", "",
+			"nsFracDtoUtil70", "", "", "",
 			"Invalid method pointer receiver",
-			"Error: Pointer receiver 'nsfUtil70' is 'nil'")
+			"Error: Pointer receiver 'nsFracDtoUtil70' is 'nil'")
 	}
 
 	if a == nil {

@@ -34,14 +34,14 @@ type numStrFracDtoUtil050 struct{}
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil or if the input object is a nil
 // pointer.
-func (nsiUtil50 *numStrFracDtoUtil050) setValidZeroNumStrFracDto(nsFracDto *NumStrFracDto) error {
+func (nsFracDtoUtil50 *numStrFracDtoUtil050) setValidZeroNumStrFracDto(nsFracDto *NumStrFracDto) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0005000.go",
 		"numStrFracDtoUtil050",
 		"setValidZeroNumStrFracDto()")
 
-	if nsiUtil50 == nil {
+	if nsFracDtoUtil50 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"nsiUtil50", "", "", "",
 			"Invalid method pointer receiver",

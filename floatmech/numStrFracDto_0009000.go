@@ -8,12 +8,12 @@ type numStrFracDtoUtil090 struct{}
 // # Invalid State - Definition
 // BE ADVISED, Creating an instance of NumStrFracDto (nsFracDto) in
 // an invalid state means that:
-// - numStrFracDto.isValid = false
-// - numStrFracDto.isPopulated = false
-// - numStrFracDto.numType (NumericValueType) = Invalid
-// - numStrFracDto.numericSign (NumericSignType) = Invalid
-// - numStrFracDto.fracDigitsAbsValueRunes = make([]rune, 0)
-// - numStrFracDto.decimalSeparatorRunes = make([]rune, 0)
+// - NumStrFracDto.isValid = false
+// - NumStrFracDto.isPopulated = false
+// - NumStrFracDto.numType (NumericValueType) = Invalid
+// - NumStrFracDto.numericSign (NumericSignType) = Invalid
+// - NumStrFracDto.fracDigitsAbsValueRunes = make([]rune, 0)
+// - NumStrFracDto.decimalSeparatorRunes = make([]rune, 0)
 //
 // Also, note that a nil pointer receiver guard is not present and
 // not required for this method.
@@ -27,7 +27,7 @@ type numStrFracDtoUtil090 struct{}
 // # Return Parameters
 //
 // None.
-func (nsfUtil50 *numStrFracDtoUtil090) setInvalidNumStrFracDto(numStrFracDto *NumStrFracDto) {
+func (nsFracUtil90 *numStrFracDtoUtil090) setInvalidNumStrFracDto(numStrFracDto *NumStrFracDto) {
 
 	// nil pointer receiver guard NOT needed.
 

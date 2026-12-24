@@ -42,7 +42,7 @@ type numStrIntDtoUtil050 struct{}
 // pointer receiver is nil, if the input object is a nil
 // pointer, if the input string is empty, or if post-parse
 // validation of the host fails.
-func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
+func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 	nsIntDto *NumStrIntDto, pureIntDigitsStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -50,11 +50,11 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 		"numStrIntDtoUtil050",
 		"setPureIntDigits()")
 
-	if nsiUtil50 == nil {
+	if nsiDtoUtil050 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsiUtil50", "", "", "",
+			"nsiDtoUtil050", "", "", "",
 			"Invalid method pointer receiver",
-			"Error: Pointer receiver is 'nil'")
+			"Error: Pointer receiver 'nsiDtoUtil050' is a 'nil' pointer")
 	}
 
 	if nsIntDto == nil {
@@ -285,7 +285,7 @@ func (nsiUtil50 *numStrIntDtoUtil050) setPureIntDigits(
 // pointer receiver is nil, if the input object is a nil
 // pointer, or if the underlying empty and invalid reset
 // fails.
-func (nsiUtil50 *numStrIntDtoUtil050) setNumStrIntDtoZeroAndValid(
+func (nsiDtoUtil050 *numStrIntDtoUtil050) setNumStrIntDtoZeroAndValid(
 	nsIntDto *NumStrIntDto) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -293,11 +293,11 @@ func (nsiUtil50 *numStrIntDtoUtil050) setNumStrIntDtoZeroAndValid(
 		"numStrIntDtoUtil050",
 		"setNumStrIntDtoZeroAndValid()")
 
-	if nsiUtil50 == nil {
+	if nsiDtoUtil050 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsiUtil50", "", "", "",
+			"nsiDtoUtil050", "", "", "",
 			"Invalid method pointer receiver",
-			"Error: Pointer receiver is 'nil'")
+			"Error: Pointer receiver 'nsiDtoUtil050' is a 'nil' pointer")
 	}
 
 	if nsIntDto == nil {

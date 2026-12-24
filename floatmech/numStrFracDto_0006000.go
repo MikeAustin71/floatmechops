@@ -44,14 +44,14 @@ type numStrFracDtoUtil060 struct{}
 // pointer receiver is nil, if either input object is a nil
 // pointer, if the source object fails validation, or if any
 // copy operation fails.
-func (nsfUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, dest *NumStrFracDto) error {
+func (nsFracDtoUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, dest *NumStrFracDto) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0006000.go",
 		"numStrFracDtoUtil060",
 		"cloneInto()")
 
-	if nsfUtil60 == nil {
+	if nsFracDtoUtil60 == nil {
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"nsfUtil60", "", "", "",

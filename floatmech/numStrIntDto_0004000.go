@@ -38,7 +38,7 @@ type numStrIntDtoUtil040 struct{}
 // pointer receiver is nil, if the input object is a nil
 // pointer, if the input rune slice is empty, or if the input
 // rune slice exceeds the maximum length of five characters.
-func (nsiUtil40 *numStrIntDtoUtil040) setThousandsSeparatorRunes(
+func (nsiDtoUtil040 *numStrIntDtoUtil040) setThousandsSeparatorRunes(
 	nsIntDto *NumStrIntDto, thousandsSeparatorRunes []rune) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -46,7 +46,7 @@ func (nsiUtil40 *numStrIntDtoUtil040) setThousandsSeparatorRunes(
 		"numStrIntDtoUtil040",
 		"setThousandsSeparatorRunes()")
 
-	if nsiUtil40 == nil {
+	if nsiDtoUtil040 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"nsiUtil40", "", "", "",
 			"Invalid method pointer receiver",
@@ -110,7 +110,7 @@ func (nsiUtil40 *numStrIntDtoUtil040) setThousandsSeparatorRunes(
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil or if zero-state initialization of
 // the new object fails.
-func (nsiUtil40 *numStrIntDtoUtil040) newZeroNumStrIntDto() (*NumStrIntDto, error) {
+func (nsiDtoUtil040 *numStrIntDtoUtil040) newZeroNumStrIntDto() (*NumStrIntDto, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0004000.go",
@@ -121,7 +121,7 @@ func (nsiUtil40 *numStrIntDtoUtil040) newZeroNumStrIntDto() (*NumStrIntDto, erro
 
 	var err1, err2 error
 
-	if nsiUtil40 == nil {
+	if nsiDtoUtil040 == nil {
 
 		err1 = errGenericCfg.GetErrorInputParameterNilPointer(
 			"nsiUtil40", "", "", "",

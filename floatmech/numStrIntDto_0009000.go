@@ -20,7 +20,7 @@ type numStrIntDtoUtil090 struct{}
 // # Return Parameters
 //
 // None.
-func (nsiDU090 *numStrIntDtoUtil090) setValidAndZeroNumStrIntDto(numStrIntDto *NumStrIntDto) {
+func (nsiDtoUtil090 *numStrIntDtoUtil090) setValidAndZeroNumStrIntDto(numStrIntDto *NumStrIntDto) {
 
 	if numStrIntDto == nil {
 		// Nothing to do.
