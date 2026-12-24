@@ -1370,6 +1370,17 @@ func (nsFracDto *NumStrFracDto) SetDecimalSeparatorRunes(decimalSeparatorRunes [
 // operation so concurrent readers and writers of the host never
 // observe a partially-updated state.
 //
+// # Invalid State - Definition
+// BE ADVISED, Creating an instance of NumStrFracDto (nsFracDto) in
+// an invalid state means that:
+// - numStrFracDto.isValid = false
+// - numStrFracDto.isPopulated = false
+// - numStrFracDto.numType (NumericValueType) = Invalid
+// - numStrFracDto.numericSign (NumericSignType) = Invalid
+// - numStrFracDto.fracDigitsAbsValueRunes = make([]rune, 0)
+// - numStrFracDto.decimalSeparatorRunes = make([]rune, 0)
+// - numStrFracDto.valueIsZero = false
+//
 // # Input Parameters
 //
 // None.

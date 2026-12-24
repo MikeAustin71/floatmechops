@@ -1673,6 +1673,17 @@ func (nsIntDto *NumStrIntDto) NewNumStrIntDto() *NumStrIntDto {
 // operation so concurrent readers and writers of the host never
 // observe a partially-updated state.
 //
+// # Invalid State - Definition
+// BE ADVISED, Creating an instance of NumStrIntDto (nsFracDto) in
+// an invalid state means that:
+// - numStrIntDto.isValid = false
+// - numStrIntDto.isPopulated = false
+// - numStrIntDto.numType (NumericValueType) = Invalid
+// - numStrIntDto.numericSign (NumericSignType) = Invalid
+// - numStrIntDto.intDigitsAbsValueRunes = make([]rune, 0)
+// - numStrIntDto.thousandsSeparatorRunes = make([]rune, 0)
+// - numStrIntDto.valueIsZero = false
+//
 // # Input Parameters
 //
 // None.
