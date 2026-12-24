@@ -35,6 +35,7 @@
     "git diff*": "allow",
     "git log*": "allow",
     "gofmt *": "allow",
+    "go fmt *": "allow",
     "go vet *": "allow",
     "go version*": "allow",
     "go doc *": "allow",
