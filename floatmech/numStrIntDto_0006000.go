@@ -11,17 +11,17 @@ type numStrIntDtoUtil060 struct{}
 // to their default or zero values.
 //
 // Upon completion, the input object's 'isValid' flag is set to
-// 'false', its 'intDigitsAbsValueRunes' slice is set to a zero
-// length slice, its 'numType' and 'numericSign' member pointers
-// are replaced with newly allocated invalid objects, and its
-// 'thousandsSeparatorRunes' slice is reset to a single comma ','
-// character.
+// 'false', its 'intDigitsAbsValueRunes' and
+// 'thousandsSeparatorRunes' slices are set to zero-length rune
+// slices, and its 'numType' and 'numericSign' member pointers
+// are replaced with newly allocated invalid objects.
 //
 // The method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.
 //
 // # Invalid State - Definition
-// BE ADVISED, Creating an instance of NumStrIntDto (nsFracDto) in
+//
+// BE ADVISED, creating an instance of NumStrIntDto in
 // an invalid state means that:
 // - numStrIntDto.isValid = false
 // - numStrIntDto.isPopulated = false

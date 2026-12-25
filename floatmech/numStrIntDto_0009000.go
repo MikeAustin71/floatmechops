@@ -1,5 +1,7 @@
 package floatmech
 
+// numStrIntDtoUtil090 provides internal zero-state
+// initialization utilities for NumStrIntDto objects.
 type numStrIntDtoUtil090 struct{}
 
 // setValidAndZeroNumStrIntDto receives a pointer to an instance of
@@ -14,8 +16,9 @@ type numStrIntDtoUtil090 struct{}
 //
 // numStrIntDto *NumStrIntDto
 // Pointer to an instance of NumStrIntDto which will be reconfigured
-// as a NumStrIntDto valid instance with a zero numeric value. The
-// 'thousands' separator character will be reset to (",") .
+// as a valid NumStrIntDto instance with a numeric value of zero. The
+// 'thousandsSeparatorRunes' slice will be reset to a single comma
+// (',') character.
 //
 // # Return Parameters
 //

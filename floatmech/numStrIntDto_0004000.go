@@ -48,7 +48,7 @@ func (nsiDtoUtil040 *numStrIntDtoUtil040) setThousandsSeparatorRunes(
 
 	if nsiDtoUtil040 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsiUtil40", "", "", "",
+			"nsiDtoUtil040", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}

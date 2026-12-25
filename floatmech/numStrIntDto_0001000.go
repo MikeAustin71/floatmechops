@@ -12,7 +12,7 @@ import (
 type NumStrIntDto struct {
 	mu                           orderedFloatMechMutex
 	isValid                      bool
-	isPopulated                  bool // Opposite of isEmpty
+	isPopulated                  bool // True when at least one integer digit has been parsed
 	numType                      *NumericValueType
 	numericSign                  *NumericSignType
 	numIntegerDigits             uint
@@ -418,7 +418,7 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingMinusSign() (bool, error) {
 
 	if !nsIntDto.isValid {
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -483,7 +483,7 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingPlusSign() (bool, error) {
 
 	if !nsIntDto.isValid {
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -548,7 +548,7 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingParenSign() (bool, error) {
 
 	if !nsIntDto.isValid {
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -614,7 +614,7 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingTrailingParenSigns() (bool, error) {
 
 	if !nsIntDto.isValid {
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -683,7 +683,7 @@ func (nsIntDto *NumStrIntDto) GetHasTrailingParenSign() (bool, error) {
 
 	if !nsIntDto.isValid {
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -749,7 +749,7 @@ func (nsIntDto *NumStrIntDto) GetIntNumRunesAbsValue() ([]rune, error) {
 
 	if !nsIntDto.isValid {
 		return make([]rune, 0), errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -794,7 +794,7 @@ func (nsIntDto *NumStrIntDto) GetIntNumStrAbsValueStr() (string, error) {
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0001000.go",
 		"NumStrIntDto",
-		"GetIntNumStrAbsValue()")
+		"GetIntNumStrAbsValueStr()")
 
 	if nsIntDto == nil {
 		return "", errGenericCfg.GetErrorInputParameterNilPointer(
@@ -821,7 +821,7 @@ func (nsIntDto *NumStrIntDto) GetIntNumStrAbsValueStr() (string, error) {
 
 	if !nsIntDto.isValid {
 		return "", errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -885,7 +885,7 @@ func (nsIntDto *NumStrIntDto) GetIsNegativeValue() (bool, error) {
 
 	if !nsIntDto.isValid {
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -953,7 +953,7 @@ func (nsIntDto *NumStrIntDto) GetIsPopulated() (bool, error) {
 
 	if !nsIntDto.isValid {
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -1017,7 +1017,7 @@ func (nsIntDto *NumStrIntDto) GetIsPositiveValue() (bool, error) {
 
 	if !nsIntDto.isValid {
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -1090,7 +1090,7 @@ func (nsIntDto *NumStrIntDto) GetNumericSignType() (*NumericSignType, error) {
 
 	if !nsIntDto.isValid {
 		return invalidNumSignType, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -1156,7 +1156,7 @@ func (nsIntDto *NumStrIntDto) GetSignedNumStr() (string, error) {
 
 	if !nsIntDto.isValid {
 		return "", errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -1228,7 +1228,7 @@ func (nsIntDto *NumStrIntDto) GetThousandsSeparatorStr() (string, error) {
 
 	if !nsIntDto.isValid {
 		return "", errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -1295,7 +1295,7 @@ func (nsIntDto *NumStrIntDto) GetThousandsSeparatorRunes() ([]rune, error) {
 
 	if !nsIntDto.isValid {
 		return make([]rune, 0), errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -1366,7 +1366,7 @@ func (nsIntDto *NumStrIntDto) GetValueIsMinusOne() (bool, error) {
 
 	if !nsIntDto.isValid {
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -1431,7 +1431,7 @@ func (nsIntDto *NumStrIntDto) GetValueIsPlusOne() (bool, error) {
 
 	if !nsIntDto.isValid {
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -1496,7 +1496,7 @@ func (nsIntDto *NumStrIntDto) GetValueIsZero() (bool, error) {
 
 	if !nsIntDto.isValid {
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsIntDto.isValid= false",
+			"nsIntDto.isValid",
 			"", "", "",
 			"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'",
 			"The current NumStrDto instance is invalid.")
@@ -1665,15 +1665,15 @@ func (nsIntDto *NumStrIntDto) NewNumStrIntDto() *NumStrIntDto {
 }
 
 // SetInvalid places the host object into an invalid state by
-// resetting its internal member variables, marking the object as
-// invalid.
+// resetting its internal member variables to empty and invalid
+// values.
 //
 // The method acquires the host mutex for the duration of the
 // operation so concurrent readers and writers of the host never
 // observe a partially-updated state.
 //
 // # Invalid State - Definition
-// BE ADVISED, Creating an instance of NumStrIntDto (nsFracDto) in
+// BE ADVISED, Creating an instance of NumStrIntDto in
 // an invalid state means that:
 // - numStrIntDto.isValid = false
 // - numStrIntDto.isPopulated = false

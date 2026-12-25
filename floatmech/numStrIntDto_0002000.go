@@ -10,13 +10,13 @@ import (
 // NumStrIntDto objects.
 type numStrIntDtoUtil020 struct{}
 
-// isValidOnErrorNumStrIntDto re-validates the host
-// numStrIntDtoUtil020 pointer receiver and the incoming NumStrIntDto
+// isValidOnErrorNumStrIntDto validates the incoming NumStrIntDto
 // object passed as input parameter nsiDto.
 //
-// On success, the input object's member variables are refreshed and
-// the 'isValid' flag is set to 'true'.  If validation fails, the
-// input object is reset to an invalid state via the
+// On success, the input object's member variables are refreshed
+// (its 'numIntegerDigits', sign and value flags are recomputed)
+// and its 'isValid' flag is set to 'true'.  If validation fails,
+// the input object is reset to an invalid state via the
 // numStrIntDtoUtil060.setEmptyAndInvalid() utility method and an
 // error is returned.
 //

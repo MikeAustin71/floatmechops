@@ -1,14 +1,16 @@
 package floatmech
 
+// numStrIntDtoUtil080 provides internal invalidation
+// utilities for NumStrIntDto objects.
 type numStrIntDtoUtil080 struct{}
 
 // setInvalidNumStrIntDto receives a pointer to an instance of
 // NumStrIntDto and proceeds to reconfigure that instance as an
-// invalid of NumStrIntDto in an invalid state.
+// invalid instance of NumStrIntDto.
 //
 // # Invalid State - Definition
 //
-// BE ADVISED, configuring an instance of NumStrIntDto (nsFracDto) in
+// BE ADVISED, configuring an instance of NumStrIntDto in
 // an invalid state means that:
 // - NumStrIntDto.isValid = false
 // - NumStrIntDto.isPopulated = false
@@ -23,9 +25,13 @@ type numStrIntDtoUtil080 struct{}
 //
 // # Input Parameters
 //
-// numStrIntDto *NumStrFracDto
-// Pointer to the NumStrFracDto object to be placed into an
+// numStrIntDto *NumStrIntDto
+// Pointer to the NumStrIntDto object to be placed into an
 // invalid state.  This parameter must be a non-nil pointer.
+//
+// # Return Parameters
+//
+// None.
 func (nsiDtoUtil080 *numStrIntDtoUtil080) setInvalidNumStrIntDto(numStrIntDto *NumStrIntDto) {
 
 	// nil pointer receiver guard not needed
