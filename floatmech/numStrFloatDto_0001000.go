@@ -304,24 +304,22 @@ func (nsFloatDto *NumStrFloatDto) CopyOut(destinationNumStrFloatDto *NumStrFloat
 }
 
 // ExtendFracDigitsWithZero appends deltaExtension zero digits to the
-// fractional part of the floating point number string value. This is useful
-// when normalizing a value to a fixed number of decimal places. A nil
-// fractional element is initialized to a new default instance before
-// delegating to the underlying NewNumStrFracDto.
+// fractional part of the floating point number string value. This is
+// useful when normalizing a value to a fixed number of decimal places.
+// A nil fractional element is initialized to a new default instance
+// before delegating to the underlying NewNumStrFracDto.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // deltaExtension uint
-// 'deltaExtension' is the number of zero digits to append to the fractional
-// part of the number.
+// The number of zero digits to append to the fractional part of
+// the floating point number.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
-// Returns nil on success, or a wrapped error if the fractional element
-// cannot be extended.
+// Returns nil on success, or a wrapped error if the fractional
+// element cannot be extended.
 func (nsFloatDto *NumStrFloatDto) ExtendFracDigitsWithZero(deltaExtension uint) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -358,23 +356,26 @@ func (nsFloatDto *NumStrFloatDto) ExtendFracDigitsWithZero(deltaExtension uint) 
 	return nil
 }
 
-// GetAbsValFloatNumStr returns the absolute value (unsigned) of the stored
-// floating point number as a string. The result is formed by concatenating
-// the integer digit absolute value, the decimal separator, and the fractional
-// digit absolute value, with no leading sign. A valid NumStrFloatDto is
-// required.	A nil receiver or an invalid object returns an error.
+// GetAbsValFloatNumStr returns the absolute value (unsigned) of the
+// stored floating point number as a string. The result is formed by
+// concatenating the integer digit absolute value, the decimal
+// separator, and the fractional digit absolute value, with no leading
+// sign. A valid NumStrFloatDto is required. A nil receiver or an
+// invalid object returns an error.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// string, error
-// Returns the unsigned number string on success, or an empty string and an
-// error if the receiver is nil or the object is invalid.
+// string
+// The unsigned number string representing the absolute value of the
+// floating point number stored by the host NumStrFloatDto instance.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) GetAbsValFloatNumStr() (string, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -410,17 +411,24 @@ func (nsFloatDto *NumStrFloatDto) GetAbsValFloatNumStr() (string, error) {
 // floating point number as three separate rune slices: the integer
 // digits, the fractional digits, and the decimal separator.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// intRunes, fracRunes, decimalSeparatorRunes []rune, error
-// Returns the three rune slices on success, or empty rune slices
-// and an error if the receiver is nil or the object is invalid.
+// intRunes []rune
+// The integer digit absolute value rune slice.
+//
+// fracRunes []rune
+// The fractional digit absolute value rune slice.
+//
+// decimalSeparatorRunes []rune
+// The decimal separator rune slice.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRunes, decimalSeparatorRunes []rune, err error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -498,13 +506,11 @@ func (nsFloatDto *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRune
 // GetFracElementFloatDto returns a clone of the host's fractional
 // element.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // *NumStrFracDto
 // Returns a clone of the fractional element on success, or a
@@ -532,13 +538,11 @@ func (nsFloatDto *NumStrFloatDto) GetFracElementFloatDto() *NumStrFracDto {
 // GetIntElementFloatDto returns a clone of the host's integer
 // element.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // *NumStrIntDto
 // Returns a clone of the integer element on success, or a
@@ -566,17 +570,18 @@ func (nsFloatDto *NumStrFloatDto) GetIntElementFloatDto() *NumStrIntDto {
 // GetNumFractionalDigits returns the number of fractional digits
 // in the host floating point number.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// uint, error
-// Returns the number of fractional digits on success, or 0 and an
-// error if the receiver is nil or the object is invalid.
+// uint
+// The number of fractional digits.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) GetNumFractionalDigits() (uint, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -614,17 +619,18 @@ func (nsFloatDto *NumStrFloatDto) GetNumFractionalDigits() (uint, error) {
 // GetNumIntegerDigits returns the number of integer digits in the
 // host floating point number.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// uint, error
-// Returns the number of integer digits on success, or 0 and an
-// error if the receiver is nil or the object is invalid.
+// uint
+// The number of integer digits.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) GetNumIntegerDigits() (uint, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -662,18 +668,18 @@ func (nsFloatDto *NumStrFloatDto) GetNumIntegerDigits() (uint, error) {
 // GetNumSign returns the numeric sign of the host floating point
 // number.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// *NumericSignType, error
-// Returns a NumericSignType on success, or an invalid
-// NumericSignType and an error if the receiver is nil or the
-// object is invalid.
+// *NumericSignType
+// A NumericSignType clone of the host's numeric sign.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) GetNumSign() (numSignType *NumericSignType, err error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -719,17 +725,18 @@ func (nsFloatDto *NumStrFloatDto) GetNumSign() (numSignType *NumericSignType, er
 // GetSignedFloatNumStr returns the signed floating point number as
 // a string.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// string, error
-// Returns the signed number string on success, or an empty string
-// and an error if the receiver is nil or the object is invalid.
+// string
+// The signed number string.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) GetSignedFloatNumStr() (string, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -775,17 +782,17 @@ func (nsFloatDto *NumStrFloatDto) GetSignedFloatNumStr() (string, error) {
 // GetThousandsSeparatorStr returns the thousands separator of the
 // host floating point number as a string.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// string, error
-// Returns the thousands separator string on success, or an empty
-// string and an error if the receiver is nil or the object is
+// string
+// The thousands separator string.
+//
+// error
+// Returns an error if the receiver is nil or the object is
 // invalid.
 func (nsFloatDto *NumStrFloatDto) GetThousandsSeparatorStr() (string, error) {
 
@@ -931,17 +938,17 @@ func (nsFloatDto *NumStrFloatDto) IsValidOnError() (bool, error) {
 // ValueIsZero reports whether the host floating point number is
 // zero.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// bool, error
-// Returns 'true' if the value is zero; otherwise 'false'.  Returns
-// 'false' and an error if the receiver is nil or the object is
+// bool
+// Reports whether the floating point value is zero.
+//
+// error
+// Returns an error if the receiver is nil or the object is
 // invalid.
 func (nsFloatDto *NumStrFloatDto) ValueIsZero() (bool, error) {
 
@@ -980,18 +987,18 @@ func (nsFloatDto *NumStrFloatDto) ValueIsZero() (bool, error) {
 // ValueIsPlusOne reports whether the host floating point number is
 // plus one.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// bool, error
-// Returns 'true' if the value is plus one; otherwise 'false'.
-// Returns 'false' and an error if the receiver is nil or the
-// object is invalid.
+// bool
+// Reports whether the floating point value is plus one.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) ValueIsPlusOne() (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -1029,18 +1036,18 @@ func (nsFloatDto *NumStrFloatDto) ValueIsPlusOne() (bool, error) {
 // ValueIsMinusOne reports whether the host floating point number is
 // minus one.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// bool, error
-// Returns 'true' if the value is minus one; otherwise 'false'.
-// Returns 'false' and an error if the receiver is nil or the
-// object is invalid.
+// bool
+// Reports whether the floating point value is minus one.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) ValueIsMinusOne() (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -1078,18 +1085,18 @@ func (nsFloatDto *NumStrFloatDto) ValueIsMinusOne() (bool, error) {
 // HasLeadingMinusSign reports whether the host floating point
 // number has a leading minus sign.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// bool, error
-// Returns 'true' if the number has a leading minus sign; otherwise
-// 'false'.  Returns 'false' and an error if the receiver is nil or
-// the object is invalid.
+// bool
+// Reports whether the number has a leading minus sign.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) HasLeadingMinusSign() (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -1127,18 +1134,18 @@ func (nsFloatDto *NumStrFloatDto) HasLeadingMinusSign() (bool, error) {
 // LeadingAndTrailingParenSigns reports whether the host floating
 // point number has both leading and trailing parenthesis signs.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// bool, error
-// Returns 'true' if the number has both parenthesis signs;
-// otherwise 'false'.  Returns 'false' and an error if the receiver
-// is nil or the object is invalid.
+// bool
+// Reports whether the number has both parenthesis signs.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) LeadingAndTrailingParenSigns() (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -1176,18 +1183,18 @@ func (nsFloatDto *NumStrFloatDto) LeadingAndTrailingParenSigns() (bool, error) {
 // IsNegativeValue reports whether the host floating point number is
 // negative.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// bool, error
-// Returns 'true' if the value is negative; otherwise 'false'.
-// Returns 'false' and an error if the receiver is nil or the
-// object is invalid.
+// bool
+// Reports whether the floating point value is negative.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) IsNegativeValue() (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -1228,7 +1235,7 @@ func (nsFloatDto *NumStrFloatDto) IsNegativeValue() (bool, error) {
 //
 // # Input Parameters
 //
-// numStrFloat
+// numStrFloat string
 // The number string which will be parsed to extract integer and
 // fractional numeric digits used to construct a floating point
 // numerical value.
@@ -1320,8 +1327,7 @@ func (nsFloatDto *NumStrFloatDto) NewNumStrFloatDto() *NumStrFloatDto {
 // point number string, ensuring the fractional component contains
 // at least the required number of fractional digits.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // rawNumStr string
 // The raw floating point number string to normalize.
@@ -1330,16 +1336,25 @@ func (nsFloatDto *NumStrFloatDto) NewNumStrFloatDto() *NumStrFloatDto {
 // The decimal separator character sequence used to split
 // 'rawNumStr' into its integer and fractional components.
 //
+// thousandsSeparatorStr string
+// The character or characters used to separate thousands in
+// formatted text output or displays.
+//
 // requiredFracDigits uint
 // The minimum number of fractional digits required in the
 // normalized output.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// string, *NumericSignType, error
-// Returns the normalized number string, the numeric sign, and a
-// non-nil error if the receiver is nil or an operation fails.
+// string
+// The normalized, absolute-value number string.
+//
+// *NumericSignType
+// The numeric sign of the normalized value.
+//
+// error
+// Returns a non-nil error if the receiver is nil or an operation
+// fails.
 func (nsFloatDto *NumStrFloatDto) NormalizeRawNumStrWithReqFracDigits(
 	rawNumStr string,
 	decimalSeparatorStr string,
@@ -1368,8 +1383,7 @@ func (nsFloatDto *NumStrFloatDto) NormalizeRawNumStrWithReqFracDigits(
 // NormalizeSetNumStrFloatDto normalizes a raw floating point number
 // string and stores the result on the host.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // rawNumStr string
 // The raw floating point number string to normalize.
@@ -1378,12 +1392,15 @@ func (nsFloatDto *NumStrFloatDto) NormalizeRawNumStrWithReqFracDigits(
 // The decimal separator character sequence used to split
 // 'rawNumStr' into its integer and fractional components.
 //
+// thousandsSeparatorStr string
+// The character or characters used to separate thousands in
+// formatted text output or displays.
+//
 // requiredFracDigits uint
 // The minimum number of fractional digits required in the
 // normalized output.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1450,17 +1467,18 @@ func (nsFloatDto *NumStrFloatDto) NormalizeSetNumStrFloatDto(
 // NumIntegerDigits returns the number of integer digits in the
 // host floating point number.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
-// uint, error
-// Returns the number of integer digits on success, or 0 and an
-// error if the receiver is nil or the object is invalid.
+// uint
+// The number of integer digits.
+//
+// error
+// Returns an error if the receiver is nil or the object is
+// invalid.
 func (nsFloatDto *NumStrFloatDto) NumIntegerDigits() (uint, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -1498,14 +1516,12 @@ func (nsFloatDto *NumStrFloatDto) NumIntegerDigits() (uint, error) {
 // SetDecimalSeparator sets the decimal separator for the host
 // floating point number.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // decimalSeparatorStr string
 // The decimal separator string.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1556,14 +1572,12 @@ func (nsFloatDto *NumStrFloatDto) SetDecimalSeparator(decimalSeparatorStr string
 
 // SetFractionalPart sets the host's fractional element.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // fractionalPart *NumStrFracDto
 // The fractional element to assign to the host.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1625,14 +1639,12 @@ func (nsFloatDto *NumStrFloatDto) SetFractionalPart(fractionalPart *NumStrFracDt
 
 // SetIntegerPart sets the host's integer element.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // integerPart *NumStrIntDto
 // The integer element to assign to the host.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1695,8 +1707,7 @@ func (nsFloatDto *NumStrFloatDto) SetIntegerPart(integerPart *NumStrIntDto) erro
 // SetIntegerFractionalParts sets both the host's integer and
 // fractional elements.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // integerPart *NumStrIntDto
 // The integer element to assign to the host.
@@ -1704,8 +1715,7 @@ func (nsFloatDto *NumStrFloatDto) SetIntegerPart(integerPart *NumStrIntDto) erro
 // fractionalPart *NumStrFracDto
 // The fractional element to assign to the host.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1801,13 +1811,11 @@ func (nsFloatDto *NumStrFloatDto) SetIntegerFractionalParts(integerPart *NumStrI
 // - NumStrFloatDto.hasLeadingMinusSign = false
 // - NumStrFloatDto.hasLeadingAndTrailingParenSigns = false
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
-// (no parameters other than the receiver)
+// None.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1848,8 +1856,7 @@ func (nsFloatDto *NumStrFloatDto) SetInvalid() error {
 // resulting floating point numerical value in the host
 // NumStrFloatDto instance.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // numStrFloat string
 // The number string which will be parsed to extract integer and
@@ -1867,8 +1874,7 @@ func (nsFloatDto *NumStrFloatDto) SetInvalid() error {
 // formatted text output or displays. The USA thousands separator is
 // the comma (',').
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1908,14 +1914,12 @@ func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(numStrFloat string, decimalSepa
 // SetThousandsSeparator sets the thousands separator for the host
 // floating point number.
 //
-// Input Parameters
-// ----------------
+// # Input Parameters
 //
 // thousandsSeparatorStr string
 // The thousands separator string.
 //
-// Return Parameters
-// -----------------
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
