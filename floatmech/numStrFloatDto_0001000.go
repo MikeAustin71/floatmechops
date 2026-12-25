@@ -1262,7 +1262,7 @@ func (nsFloatDto *NumStrFloatDto) NewFromNumStr(
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0001000.go",
 		"NumStrFloatDto",
-		"SetNumStrFloat()")
+		"NewFromNumStr()")
 
 	newNumStrFloatDto := new(NumStrFloatDto)
 
@@ -1283,7 +1283,7 @@ func (nsFloatDto *NumStrFloatDto) NewFromNumStr(
 
 		return newNumStrFloatDto, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFloatUtil030",
-			"NewFromNumStr()",
+			"setNumStrFloat()",
 			fmt.Sprintf("numStrFloat = %s", numStrFloat),
 			"",
 			err)

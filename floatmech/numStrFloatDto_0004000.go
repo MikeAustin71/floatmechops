@@ -58,7 +58,7 @@ func (nsfU40 *numStrFloatUtil040) isValidOnErrorNumStrFloatDto(nsFloat *NumStrFl
 
 	if nsfU40 == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsfU40", "", "", "",
+			"numStrFloatUtil040", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}

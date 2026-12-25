@@ -52,7 +52,7 @@ func (nsfU20 *numStrFloatUtil020) normalizeRawNumStrWithReqFracDigits(
 		return "",
 			new(NumericSignType),
 			errGenericCfg.GetErrorInputParameterNilPointer(
-				"nsfU20", "", "", "",
+				"numStrFloatUtil020", "", "", "",
 				"Invalid method pointer receiver",
 				"Error: Pointer receiver is 'nil'")
 	}

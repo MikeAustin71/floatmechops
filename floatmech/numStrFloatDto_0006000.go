@@ -32,7 +32,7 @@ func (nsfDtoU60 *numStrFloatUtil060) setInvalid(nsFloat *NumStrFloatDto) error {
 
 	if nsfDtoU60 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsfU60", "", "", "",
+			"numStrFloatUtil060", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}

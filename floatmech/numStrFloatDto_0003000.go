@@ -47,7 +47,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 
 	if nsfU30 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsfU30", "", "", "",
+			"numStrFloatUtil030", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}
@@ -101,7 +101,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 		return errGenericCfg.GetErrorInputParameterOutOfRange(
 			"thousandsSeparatorStr", "", "", "",
 			"Thousands Separator runes exceeds maximum length",
-			fmt.Sprintf("Error: Maximum decimal separator runes length is %d",
+			fmt.Sprintf("Error: Maximum thousands separator runes length is %d",
 				maxThousandsSeparatorRunes))
 	}
 

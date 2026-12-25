@@ -61,7 +61,7 @@ func (nsfUtil080 *numStrFloatUtil080) cloneInto(
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"source", "", "", "",
-			"Invalid method input parameter 'source'",
+			"Invalid method input parameter",
 			"Error: Input parameter 'source' is a nil pointer")
 	}
 
@@ -69,7 +69,7 @@ func (nsfUtil080 *numStrFloatUtil080) cloneInto(
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
 			"dest", "", "", "",
-			"Invalid method input parameter 'dest'",
+			"Invalid method input parameter",
 			"Error: Input parameter 'dest' is a nil pointer")
 	}
 
@@ -106,14 +106,28 @@ func (nsfUtil080 *numStrFloatUtil080) cloneInto(
 		dest.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 	}
 
+	if source.fracElement == nil {
+
+		return errGenericCfg.GetErrorNativeToFunction(
+			"source.fracElement",
+			"",
+			"",
+			"",
+			"After passing validation test,\n"+
+				"source.fracElement is nil",
+			"Error: After passing validation test,\n"+
+				"source.fracElement is nil. 'source' is invalid")
+
+	}
+
 	err = source.fracElement.CopyOut(dest.fracElement)
 
 	if err != nil {
 
 		return errGenericCfg.GetErrorFromFunctionCall(
-			"NumStrIntDto",
+			"NumStrFracDto",
 			"CopyOut()",
-			"source.intElement.CopyOut(dest.intElement)",
+			"source.fracElement.CopyOut(dest.fracElement)",
 			"",
 			err)
 	}
@@ -121,11 +135,39 @@ func (nsfUtil080 *numStrFloatUtil080) cloneInto(
 	if source.numType != nil {
 
 		dest.numType = source.numType.CloneNoError()
+
+	} else {
+		// source.numType == nil
+
+		return errGenericCfg.GetErrorNativeToFunction(
+			"source.numType",
+			"",
+			"",
+			"",
+			"After passing validation test,\n"+
+				"source.numType is nil",
+			"Error: After passing validation test,\n"+
+				"source.numType is nil. 'source' is invalid")
+
 	}
 
 	if source.numericSign != nil {
 
 		dest.numericSign = source.numericSign.CloneNoError()
+
+	} else {
+		// source.numericSign == nil
+
+		return errGenericCfg.GetErrorNativeToFunction(
+			"source.numericSign",
+			"",
+			"",
+			"",
+			"After passing validation test,\n"+
+				"source.numericSign is nil",
+			"Error: After passing validation test,\n"+
+				"source.numericSign is nil. 'source' is invalid")
+
 	}
 
 	dest.isValid = source.isValid

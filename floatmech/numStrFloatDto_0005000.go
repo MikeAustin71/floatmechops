@@ -36,7 +36,7 @@ func (nsfU50 *numStrFloatUtil050) normalizeIntDigitStr(rawIntDigitStr string) (n
 
 	if nsfU50 == nil {
 		return &NumStrIntDto{}, errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsfU50", "", "", "",
+			"numStrFloatUtil050", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}
