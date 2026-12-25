@@ -149,14 +149,13 @@ func (nsIntDto *NumStrIntDto) CloneOnError() (*NumStrIntDto, error) {
 	}
 
 	if nsIntDto == nil {
-
 		return &NumStrIntDto{}, errGenericCfg.GetErrorInputParameterNilPointer(
 			"nsIntDto",
 			"",
 			"",
 			"",
-			"Pointer receiver 'nsIntDto' is nil",
-			"Invalid Pointer Receiver")
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	nsIntDto.mu.Lock()
@@ -1068,7 +1067,7 @@ func (nsIntDto *NumStrIntDto) GetNumericSignType() (*NumericSignType, error) {
 
 	if nsIntDto == nil {
 		return invalidNumSignType, errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsIntDto == nil", "", "", "",
+			"nsIntDto", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}

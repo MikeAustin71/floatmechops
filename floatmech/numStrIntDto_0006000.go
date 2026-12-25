@@ -48,7 +48,7 @@ func (nsiDtoUtil060 *numStrIntDtoUtil060) setEmptyAndInvalid(nsIntDto *NumStrInt
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0006000.go",
 		"numStrIntDtoUtil060",
-		"setEmptyAndValid()")
+		"setEmptyAndInvalid()")
 
 	if nsiDtoUtil060 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(

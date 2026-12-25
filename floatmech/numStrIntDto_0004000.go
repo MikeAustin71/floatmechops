@@ -115,7 +115,7 @@ func (nsiDtoUtil040 *numStrIntDtoUtil040) newZeroNumStrIntDto() (*NumStrIntDto, 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0004000.go",
 		"numStrIntDtoUtil040",
-		"setThousandsSeparatorRunes()")
+		"newZeroNumStrIntDto()")
 
 	newNumStrIntDto := new(NumStrIntDto)
 
@@ -124,7 +124,7 @@ func (nsiDtoUtil040 *numStrIntDtoUtil040) newZeroNumStrIntDto() (*NumStrIntDto, 
 	if nsiDtoUtil040 == nil {
 
 		err1 = errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsiUtil40", "", "", "",
+			"nsiDtoUtil040", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 

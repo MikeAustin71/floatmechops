@@ -1,8 +1,7 @@
 package floatmech
 
 import (
-	"errors"
-	"fmt"
+	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
 // numStrIntDtoUtil030 provides internal state-reset utilities for
@@ -45,36 +44,49 @@ type numStrIntDtoUtil030 struct{}
 // copy operation fails.
 func (nsiDtoUtil030 *numStrIntDtoUtil030) cloneInto(source *NumStrIntDto, dest *NumStrIntDto) error {
 
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrIntDto_0003000.go",
+		"numStrIntDtoUtil030",
+		"cloneInto()")
+
 	if nsiDtoUtil030 == nil {
-		return errors.New("nsiDtoUtil030.cloneInto()\n" +
-			"'nsiDtoUtil030' is a nil pointer receiver")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsiDtoUtil030", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsiDtoUtil030' is a 'nil' pointer")
 	}
 
 	if source == nil {
-		return errors.New("numStrIntDtoUtil030.cloneInto()\n" +
-			"Input parameter 'source' is a nil pointer")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"source", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'source' is a nil pointer")
 	}
 
 	if dest == nil {
-		return errors.New("numStrIntDtoUtil030.cloneInto()\n" +
-			"Output parameter 'dest' is a nil pointer")
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"dest", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'dest' is a nil pointer")
 	}
-
-	var err1, err2 error
 
 	isValid, err1 := new(numStrIntDtoUtil020).isValidOnErrorNumStrIntDto(source)
 
 	if err1 != nil {
-		return fmt.Errorf("numStrIntDtoUtil030.cloneInto()\n"+
-			"Input parameter 'source' failed testing and is invalid.\n"+
-			"Error return from numStrIntDtoUtil020).isValidOnErrorNumStrIntDto()\n"+
-			"Error = %v", err1)
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil020",
+			"isValidOnErrorNumStrIntDto(source)",
+			"Input parameter 'source' failed validation",
+			"",
+			err1)
 	}
 
 	if !isValid {
-		return errors.New("numStrIntDtoUtil030.cloneInto()\n" +
-			"Input parameter 'source' failed testing and is invalid.\n" +
-			"isValid = false - numStrIntDtoUtil020.isValidOnErrorNumStrIntDto()")
+		return errGenericCfg.GetErrorNativeToFunction(
+			"source", "", "", "",
+			"Input parameter 'source' failed validation",
+			"Error: Input parameter 'source' failed testing and is invalid.\n"+
+				"numStrIntDtoUtil020.isValidOnErrorNumStrIntDto() returned 'false'")
 	}
 
 	dest.isValid = source.isValid
@@ -83,22 +95,26 @@ func (nsiDtoUtil030 *numStrIntDtoUtil030) cloneInto(source *NumStrIntDto, dest *
 	dest.valueIsPlusOne = source.valueIsPlusOne
 	dest.valueIsMinusOne = source.valueIsMinusOne
 
-	err2 = dest.numType.CopyIn(source.numType)
+	err1 = dest.numType.CopyIn(source.numType)
 
-	if err2 != nil {
+	if err1 != nil {
 
-		return fmt.Errorf("numStrIntDtoUtil030.cloneInto()\n"+
-			"Error returned by dest.numType.CopyIn(source.numType)\n"+
-			"Error = %v", err2)
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumericValueType",
+			"CopyIn(source.numType)",
+			"", "",
+			err1)
 	}
 
-	err2 = dest.numericSign.CopyIn(source.numericSign)
+	err1 = dest.numericSign.CopyIn(source.numericSign)
 
-	if err2 != nil {
+	if err1 != nil {
 
-		return fmt.Errorf("numStrIntDtoUtil030.cloneInto()\n"+
-			"Error returned by dest.numericSign.CopyIn(source.numType)\n"+
-			"Error = %v", err2)
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumericSignType",
+			"CopyIn(source.numericSign)",
+			"", "",
+			err1)
 	}
 
 	dest.hasLeadingMinusSign = source.hasLeadingMinusSign
