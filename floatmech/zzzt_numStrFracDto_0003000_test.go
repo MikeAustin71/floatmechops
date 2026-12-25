@@ -352,25 +352,10 @@ func TestNumStrFracDto_GetFracDecimalSeparatorRunes_00040(t *testing.T) {
 
 	err := nsFracDto.SetPureFracDigits("123", "")
 
-	if err != nil {
-		t.Errorf("SetPureFracDigits() got error: %v", err)
-		return
-	}
-
-	decSepRunes, err := nsFracDto.GetFracDecimalSeparatorRunes()
-
-	if err != nil {
-		t.Errorf("GetFracDecimalSeparatorRunes() got error: %v", err)
-		return
-	}
-
-	if len(decSepRunes) != 1 {
-		t.Errorf("expected len(decSepRunes) = 1 (default '.'), got %d", len(decSepRunes))
-		return
-	}
-
-	if decSepRunes[0] != '.' {
-		t.Errorf("expected decSepRunes[0] = %q (default), got %q", '.', decSepRunes[0])
+	if err == nil {
+		t.Errorf("SetPureFracDigits() should have returned an error\n" +
+			"because the decimal separator was an empty string.\n" +
+			"HOWEVER, NO ERROR WAS RETURNED!!!\n")
 		return
 	}
 
@@ -581,20 +566,10 @@ func TestNumStrFracDto_GetFracDecimalSeparatorStr_00040(t *testing.T) {
 
 	err := nsFracDto.SetPureFracDigits("123", "")
 
-	if err != nil {
-		t.Errorf("SetPureFracDigits() got error: %v", err)
-		return
-	}
-
-	decSepStr, err := nsFracDto.GetFracDecimalSeparatorStr()
-
-	if err != nil {
-		t.Errorf("GetFracDecimalSeparatorStr() got error: %v", err)
-		return
-	}
-
-	if decSepStr != "." {
-		t.Errorf("expected decSepStr = %q (default), got %q", ".", decSepStr)
+	if err == nil {
+		t.Errorf("SetPureFracDigits() should have produced an error\n" +
+			"because decimal separator was an empty string.\n" +
+			"However, NO ERROR WAS RETURNED!!!\n")
 		return
 	}
 

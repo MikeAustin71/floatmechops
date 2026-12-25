@@ -43,16 +43,16 @@ func (nsFracDtoUtil50 *numStrFracDtoUtil050) setValidZeroNumStrFracDto(nsFracDto
 
 	if nsFracDtoUtil50 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsiUtil50", "", "", "",
+			"nsFracDtoUtil50", "", "", "",
 			"Invalid method pointer receiver",
-			"Error: 'nsiUtil50' Pointer receiver is 'nil'")
+			"Error: Pointer receiver is 'nil'")
 	}
 
 	if nsFracDto == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsIntDto", "", "", "",
+			"nsFracDto", "", "", "",
 			"Invalid method input parameter",
-			"Error: Input parameter 'nsIntDto' is a nil pointer")
+			"Error: Input parameter 'nsFracDto' is a nil pointer")
 	}
 
 	new(numStrFracDtoUtil100).setValidAndZeroNumStrFracDto(nsFracDto)

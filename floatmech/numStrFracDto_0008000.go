@@ -23,8 +23,8 @@ type numStrFracDtoUtil080 struct{}
 // always holds at least one fractional digit.
 //
 // The decimal separator character sequence is taken from the
-// 'decimalSeparatorStr' parameter.  An empty separator defaults to
-// a single '.' character.
+// 'decimalSeparatorStr' parameter.  An empty decimal separator
+// string will trigger an error.
 //
 // The method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.
@@ -41,9 +41,8 @@ type numStrFracDtoUtil080 struct{}
 //
 // decimalSeparatorStr string
 // The decimal separator character sequence to store on the host
-// object.  An empty string defaults to a single '.' separator
-// character.  The separator must contain no more than five
-// characters, inclusive.
+// object.  An empty string will trigger an error. The decimal
+// separator must contain no more than five characters, inclusive.
 //
 // # Return Parameters
 //
@@ -53,7 +52,10 @@ type numStrFracDtoUtil080 struct{}
 // pointer, if the input digit string is empty, if the decimal
 // separator exceeds the maximum rune length, or if post-parse
 // validation of the host fails.
-func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(nsFracDto *NumStrFracDto, pureFracDigitsStr string, decimalSeparatorStr string) error {
+func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
+	nsFracDto *NumStrFracDto,
+	pureFracDigitsStr string,
+	decimalSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0008000.go",
@@ -70,8 +72,8 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(nsFracDto *NumStr
 	if nsFracDto == nil {
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsFracDto == nil", "", "", "",
-			"Invalid method input parameter 'nsFracDto'",
+			"nsFracDto", "", "", "",
+			"Invalid method input parameter",
 			"Error: Input parameter 'nsFracDto' is a nil pointer")
 
 	}
@@ -85,6 +87,13 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(nsFracDto *NumStr
 			"pureFracDigitsStr", "", "", "",
 			"Invalid method input parameter",
 			"Error: Input parameter 'pureFracDigitsStr' is an empty string")
+	}
+
+	if len(decimalSeparatorStr) == 0 {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparatorStr", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'decimalSeparatorStr' is an empty string")
 	}
 
 	tempNSFracDto := new(NumStrFracDto).NewNumStrFracDto()
@@ -184,10 +193,6 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(nsFracDto *NumStr
 	tempNSFracDto.numType = new(NumericValueType)
 	tempNSFracDto.numType.SetFractionPart()
 	tempNSFracDto.numFractionalDigits = uint(lenFracDigitsAbsValueRunes)
-
-	if len(decimalSeparatorStr) == 0 {
-		decimalSeparatorStr = "."
-	}
 
 	tempNSFracDto.decimalSeparatorRunes = []rune(decimalSeparatorStr)
 

@@ -13,7 +13,7 @@ type numStrFracDtoUtil030 struct{}
 //
 // The method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.  A nil input
-// object passed as parameter nsIntDto is also rejected with an
+// object passed as parameter nsFracDto is also rejected with an
 // error.
 //
 // # Invalid State - Definition
@@ -29,7 +29,7 @@ type numStrFracDtoUtil030 struct{}
 //
 // # Input Parameters
 //
-// nsIntDto *NumStrFracDto
+// nsFracDto *NumStrFracDto
 // Pointer to the NumStrFracDto object to be placed into an
 // invalid state.  This parameter must be a non-nil pointer.
 //
@@ -48,7 +48,7 @@ func (nsFracDtoUtil30 *numStrFracDtoUtil030) setInvalid(nsFracDto *NumStrFracDto
 
 	if nsFracDtoUtil30 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsiUtil30", "", "", "",
+			"nsFracDtoUtil30", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}

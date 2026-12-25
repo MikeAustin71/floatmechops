@@ -48,7 +48,7 @@ func (nsFracDtoUtil40 *numStrFracDtoUtil040) setDecimalSeparatorRunes(
 
 	if nsFracDtoUtil40 == nil {
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsiUtil40", "", "", "",
+			"nsFracDtoUtil40", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}

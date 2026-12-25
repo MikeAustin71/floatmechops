@@ -47,14 +47,14 @@ func (nsFracDtoUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracD
 
 	if nsFracDtoUtil20 == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsfUtil20", "", "", "",
+			"nsFracDtoUtil20", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}
 
 	if nsFracDto == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsfUtil20", "", "", "",
+			"nsFracDto", "", "", "",
 			"Invalid method input parameter",
 			"Error: Input parameter 'nsFracDto' is a nil pointer")
 	}
@@ -115,7 +115,7 @@ func (nsFracDtoUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracD
 		err1 = new(numStrFracDtoUtil030).setInvalid(nsFracDto)
 
 		return false, errors.Join(errGenericCfg.GetErrorNativeToFunction(
-			"nsiDto.intDigitsAbsValueRunes",
+			"nsFracDto.fracDigitsAbsValueRunes",
 			"", "", "",
 			invalidErrMsg,
 			"Error: NumStrFracDto object is judged 'invalid'.\n"+

@@ -1433,6 +1433,11 @@ func (nsFracDto *NumStrFracDto) SetInvalid() error {
 // digit characters are found, a single '0' digit is stored so the
 // host always holds at least one fractional digit.
 //
+// The decimal separator character, or characters, is stored in the
+// host object for later use. If decimal separator is an empty
+// string, an error will be returned. If the decimal separator is
+// more than five (5) characters, an error will be returned.
+//
 // The method acquires the host mutex for the duration of the
 // operation, re-validates the host after parsing, and leaves the
 // host in an invalid state if parsing or validation fails.
@@ -1446,9 +1451,10 @@ func (nsFracDto *NumStrFracDto) SetInvalid() error {
 // decimalSeparatorStr string
 // The decimal separator string applied to the host object's
 // 'decimalSeparatorRunes' member variable.  Any string value is
-// accepted and is not required to appear within
-// 'pureFracDigitsStr'.  When this parameter is an empty string,
-// a default value of '.' is used.
+// accepted and is not required to appear within 'pureFracDigitsStr'.
+// If this parameter is an empty string, an error will be returned.
+// If the decimal separator string is more than five (5) characters,
+// an error will be returned.
 //
 // # Return Parameters
 //
@@ -1476,12 +1482,13 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string, deci
 
 	var err error
 
-	err = new(numStrFracDtoUtil080).setPureFracDigits(nsFracDto, pureFracDigitsStr, decimalSeparatorStr)
+	err = new(numStrFracDtoUtil080).setPureFracDigits(
+		nsFracDto, pureFracDigitsStr, decimalSeparatorStr)
 
 	if err != nil {
 
 		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrFracDtoUtil070",
+			"numStrFracDtoUtil080",
 			"setPureFracDigits()",
 			"",
 			"",

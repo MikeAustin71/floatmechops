@@ -1,8 +1,6 @@
 package floatmech
 
 import (
-	"errors"
-
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
@@ -62,16 +60,16 @@ func (nsFracDtoUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, de
 	if source == nil {
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"source == nil", "", "", "",
-			"Invalid method input parameter 'source'",
+			"source", "", "", "",
+			"Invalid method input parameter",
 			"Error: Input parameter 'source' is a nil pointer")
 	}
 
 	if dest == nil {
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"dest == nil", "", "", "",
-			"Invalid method input parameter 'dest'",
+			"dest", "", "", "",
+			"Invalid method input parameter",
 			"Error: Input parameter 'dest' is a nil pointer")
 	}
 
@@ -89,9 +87,6 @@ func (nsFracDtoUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, de
 	}
 
 	if !isValid {
-
-		err = errors.New("numStrFracDtoUtil020.isValidOnErrorNumStrFracDto(source)\n" +
-			"return 'false'")
 
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
