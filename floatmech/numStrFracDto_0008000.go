@@ -96,6 +96,24 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 			"Error: Input parameter 'decimalSeparatorStr' is an empty string")
 	}
 
+	decSepDigitsRunes := []rune(decimalSeparatorStr)
+
+	lenDecSepDigitsRunes := len(decSepDigitsRunes)
+
+	if lenDecSepDigitsRunes == 0 {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparatorStr", "", "", "",
+			"decimalSeparatorStr produced a zero length rune array",
+			"Error: Input parameter 'decimalSeparatorStr' is empty and invalid")
+	}
+
+	if lenDecSepDigitsRunes > maxDecimalSeparatorRunes {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparatorStr", "", "", "",
+			fmt.Sprintf("decimalSeparatorStr rune array length = %d", lenDecSepDigitsRunes),
+			fmt.Sprintf("Error: Input parameter 'decimalSeparatorStr' exceeded maximum rune array length of %d", maxDecimalSeparatorRunes))
+	}
+
 	tempNSFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
 	// Set all internal data elements to 'valid' and 'zero'
@@ -191,22 +209,15 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 	}
 
 	tempNSFracDto.numType = new(NumericValueType)
+
 	tempNSFracDto.numType.SetFractionPart()
+
 	tempNSFracDto.numFractionalDigits = uint(lenFracDigitsAbsValueRunes)
 
-	tempNSFracDto.decimalSeparatorRunes = []rune(decimalSeparatorStr)
+	tempNSFracDto.decimalSeparatorRunes = make([]rune, lenDecSepDigitsRunes)
 
-	if len(tempNSFracDto.decimalSeparatorRunes) > maxDecimalSeparatorRunes {
-		return errGenericCfg.GetErrorInputParameterOutOfRange(
-			"decimalSeparatorStr", "", "", "",
-			"Invalid method input parameter",
-			fmt.Sprintf("Error: Input parameter 'decimalSeparatorStr' exceeds maximum rune length of %d",
-				maxDecimalSeparatorRunes))
-	}
-
-	if len(tempNSFracDto.decimalSeparatorRunes) == 0 {
-		tempNSFracDto.decimalSeparatorRunes = make([]rune, 1)
-		tempNSFracDto.decimalSeparatorRunes[0] = '.'
+	for i := range lenDecSepDigitsRunes {
+		tempNSFracDto.decimalSeparatorRunes[i] = decSepDigitsRunes[i]
 	}
 
 	foundNoZeroDigit := false
@@ -268,12 +279,14 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 		}
 	} // End of is '1' test
 
-	_, err = new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(tempNSFracDto)
+	nStrFracDtoUtil020 := new(numStrFracDtoUtil020)
+
+	_, err = nStrFracDtoUtil020.isValidOnErrorNumStrFracDto(tempNSFracDto)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil020",
-			"isValidOnErrorNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto(tempNSFracDto)",
 			"", "",
 			err)
 	}
@@ -288,6 +301,17 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 			"numStrFracDtoUtil060",
 			"cloneInto()",
 			"cloneInto(tempNSFracDto, nsFracDto)",
+			"",
+			err)
+	}
+
+	_, err = nStrFracDtoUtil020.isValidOnErrorNumStrFracDto(nsFracDto)
+
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidOnErrorNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto(nsFracDto)",
 			"",
 			err)
 	}
