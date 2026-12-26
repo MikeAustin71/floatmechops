@@ -1911,13 +1911,18 @@ func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(numStrFloat string, decimalSepa
 	return nil
 }
 
-// SetThousandsSeparator sets the thousands separator for the host
-// floating point number.
+// SetThousandsSeparator sets the thousands separator character or
+// characters used to separate thousands in number strings formatted
+// for display. In the USA the thousands separator is the comma
+// character (','). Example: 1,000,000.23
 //
 // # Input Parameters
 //
 // thousandsSeparatorStr string
-// The thousands separator string.
+// This string contains the character or characters used to separate
+// thousands in number strings formatted for display. In the USA the
+// thousands separator is the comma character (',').
+// Example: 1,000,000.23
 //
 // # Return Parameters
 //
