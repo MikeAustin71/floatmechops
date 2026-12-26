@@ -2,6 +2,7 @@ package floatmech
 
 import (
 	"errors"
+	"fmt"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
@@ -1273,6 +1274,86 @@ func (nsFracDto *NumStrFracDto) IsValidOnError() (bool, error) {
 	defer nsFracDto.mu.Unlock()
 
 	return new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
+}
+
+// NewFromNumStr creates and returns a pointer to a newly allocated
+// NumStrFracDto object whose member variables have been initialized
+// based on the fractional numeric digits provided by input parameter
+// 'fracDigitsNumStr'.
+//
+// If this method is called with a nil pointer receiver an error will
+// be returned.
+//
+// If either of input parameters 'fracDigitsNumStr' or
+// 'decimalSeparatorStr' are empty strings, an error will be returned.
+//
+// # Input Parameters
+//
+// fracDigitsNumStr string
+// The fractional digit character sequence to parse into the new,
+// returned NumStrFracDto object.  This parameter must be a non-empty
+// string.
+//
+// decimalSeparatorStr string
+// The decimal separator string applied to the returned NumStrFracDto
+// object's 'decimalSeparatorRunes' member variable.  Any string
+// value is accepted and is not required to appear within
+// 'fracDigitsNumStr'. If 'decimalSeparatorStr' is an empty string,
+// an error will be returned. If 'decimalSeparatorStr' is more than
+// five (5) characters, an error will be returned.
+//
+// # Return Parameters
+//
+// *NumStrFracDto
+// Returns a pointer to a newly allocated NumStrFracDto object in
+// initialized with the fractional digits extracted from input
+// parameter, 'fracDigitsNumStr'.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if 'pureFracDigitsStr' is an empty
+// string, or if post-parse validation of the host fails.
+func (nsFracDto *NumStrFracDto) NewFromNumStr(fracDigitsNumStr string, decimalSeparatorStr string) (*NumStrFracDto, error) {
+
+	newNumStrFracDto := new(NumStrFracDto)
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"NewFromNumStr()")
+
+	// non-nil pointer receiver required
+	if nsFracDto == nil {
+		return newNumStrFracDto, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	var err error
+
+	new(numStrFracDtoUtil100).setValidAndZeroNumStrFracDto(newNumStrFracDto)
+
+	err = new(numStrFracDtoUtil080).setPureFracDigits(
+		newNumStrFracDto, fracDigitsNumStr, decimalSeparatorStr)
+
+	if err != nil {
+
+		return newNumStrFracDto, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil080",
+			"setPureFracDigits()",
+			fmt.Sprintf("fracDigitsNumStr = \"%s\\n"+
+				"decimalSeparatorStr = \"%s\"", fracDigitsNumStr, decimalSeparatorStr),
+			"",
+			err)
+
+	}
+
+	return newNumStrFracDto, nil
 }
 
 // NewNumStrFracDto creates and returns a pointer to a newly
