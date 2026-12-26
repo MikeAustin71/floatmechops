@@ -81,6 +81,31 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 			"Error: Input parameter 'thousandsSeparatorStr' is an empty string")
 	}
 
+	thousandsSeparatorRunes := []rune(thousandsSeparatorStr)
+
+	lenThousandsSeparatorRunes := len(thousandsSeparatorRunes)
+
+	if lenThousandsSeparatorRunes == 0 {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"thousandsSeparatorStr",
+			"",
+			"",
+			"",
+			"thousandsSeparatorStr = 0 runes",
+			"Error: Input parameter 'thousandsSeparatorStr' produced a zero rune array")
+	}
+
+	if lenThousandsSeparatorRunes > maxThousandsSeparatorRunes {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"thousandsSeparatorStr",
+			"",
+			"",
+			"",
+			fmt.Sprintf("thousandsSeparatorStr rune length = %d runes\n"+
+				"thousandsSeparatorStr = '%s'", lenThousandsSeparatorRunes, thousandsSeparatorStr),
+			fmt.Sprintf("Error: Input parameter 'thousandsSeparatorStr' exceeded the maximum rune length of %d characters", maxThousandsSeparatorRunes))
+	}
+
 	var err1, err2 error
 
 	tempNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
@@ -237,7 +262,13 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 		tempNumStrIntDto.numericSign.SetPositiveSign()
 	}
 
-	tempNumStrIntDto.thousandsSeparatorRunes = []rune(thousandsSeparatorStr)
+	tempNumStrIntDto.thousandsSeparatorRunes = make([]rune, lenThousandsSeparatorRunes)
+
+	for i := range lenThousandsSeparatorRunes {
+
+		tempNumStrIntDto.thousandsSeparatorRunes[i] = thousandsSeparatorRunes[i]
+
+	}
 
 	tempNumStrIntDto.isValid = true
 
