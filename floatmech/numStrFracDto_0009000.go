@@ -1,13 +1,15 @@
 package floatmech
 
+// numStrFracDtoUtil090 provides internal invalid-state reset
+// utilities for NumStrFracDto objects.
 type numStrFracDtoUtil090 struct{}
 
 // setInvalidNumStrFracDto receives a pointer to an instance of
 // NumStrFracDto and transforms that instance to an invalid state.
 //
 // # Invalid State - Definition
-// BE ADVISED, Creating an instance of NumStrFracDto (nsFracDto) in
-// an invalid state means that:
+// BE ADVISED, creating an instance of NumStrFracDto in an
+// invalid state means that:
 // - NumStrFracDto.isValid = false
 // - NumStrFracDto.isPopulated = false
 // - NumStrFracDto.numType (NumericValueType) = Invalid
@@ -21,8 +23,9 @@ type numStrFracDtoUtil090 struct{}
 // # Input Parameters
 //
 // numStrFracDto *NumStrFracDto
-// A pointer to an instance of NumStrFracDto. This instance will be
-// reconfigured as an invalid instance in an invalid state.
+// A pointer to an instance of NumStrFracDto. This instance will
+// be reconfigured into an invalid state.  A nil pointer is
+// silently ignored.
 //
 // # Return Parameters
 //

@@ -1751,13 +1751,23 @@ func (nsIntDto *NumStrIntDto) SetInvalid() error {
 // The integer digit character sequence to parse into the host
 // object.  This parameter must be a non-empty string.
 //
+// thousandsSeparatorStr string
+// This string contains the character or characters used to separate
+// thousands in number strings formatted for display. In the USA the
+// thousands separator is the comma character (',').
+// Example: 1,000,000.23
+//
+// If the 'thousandsSeparatorStr' is an empty string, it will be
+// an error will be returned.
+//
 // # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil, if the input string is empty, or if
 // post-parse validation of the host fails.
-func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
+func (nsIntDto *NumStrIntDto) SetPureIntDigits(
+	pureIntDigitsStr string, thousandsSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0001000.go",
@@ -1775,7 +1785,8 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(pureIntDigitsStr string) error {
 
 	defer nsIntDto.mu.Unlock()
 
-	err := new(numStrIntDtoUtil050).setPureIntDigits(nsIntDto, pureIntDigitsStr)
+	err := new(numStrIntDtoUtil050).setPureIntDigits(
+		nsIntDto, pureIntDigitsStr, thousandsSeparatorStr)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(

@@ -348,7 +348,7 @@ func (nsFracDto *NumStrFracDto) CopyOut(destinationNumStrFracDto *NumStrFracDto)
 // end of the host's 'fracDigitsAbsValueRunes' slice.  A value
 // of zero results in no modification of the host object.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -428,7 +428,7 @@ func (nsFracDto *NumStrFracDto) ExtendFracDigitsWithZero(deltaZerosToAdd uint) e
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // bool
 // Returns 'true' if the fractional numeric string has a leading
@@ -485,7 +485,7 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingMinusSign() (bool, error) {
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // bool
 // Returns 'true' if the fractional numeric string has a leading
@@ -542,7 +542,7 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingPlusSign() (bool, error) {
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // bool
 // Returns 'true' if the fractional numeric string has a leading
@@ -599,7 +599,7 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingParenSign() (bool, error) {
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // bool
 // Returns 'true' if both the leading and trailing parenthesis
@@ -661,7 +661,7 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingTrailingParenSigns() (bool, error) 
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // bool
 // Returns 'true' if the fractional numeric string has a trailing
@@ -703,6 +703,32 @@ func (nsFracDto *NumStrFracDto) GetHasTrailingParenSign() (bool, error) {
 	return nsFracDto.hasTrailingParenSign, nil
 }
 
+// GetFracDecimalSeparatorRunes returns a deep copy of the host
+// object's decimal separator characters as a slice of Go rune
+// characters.  The returned slice contains the character sequence
+// stored in the host's 'decimalSeparatorRunes' member variable.
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.  Before returning the member value, the
+// method re-validates the host object; if validation fails, an
+// error is returned.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// []rune
+// Returns a deep copy of the host's decimal separator rune
+// slice.  The returned slice is not aliased to the host's
+// internal rune slice, so mutating it does not affect the host
+// object.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetFracDecimalSeparatorRunes() ([]rune, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -746,6 +772,32 @@ func (nsFracDto *NumStrFracDto) GetFracDecimalSeparatorRunes() ([]rune, error) {
 	return runeArray, nil
 }
 
+// GetFracDecimalSeparatorStr returns the decimal separator
+// characters held by the host object as a Go string.  The
+// returned string is constructed from the host's
+// 'decimalSeparatorRunes' member variable, converted via
+// string().
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.  Before returning the member value, the
+// method re-validates the host object; if validation fails, an
+// error is returned.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// string
+// Returns the host's decimal separator characters as a string.
+// The returned string is a copy and is not aliased to the
+// host's internal rune slice.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil or if the host object is invalid.
 func (nsFracDto *NumStrFracDto) GetFracDecimalSeparatorStr() (string, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -793,7 +845,7 @@ func (nsFracDto *NumStrFracDto) GetFracDecimalSeparatorStr() (string, error) {
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // string
 // Returns the absolute value of the fractional digits as a
@@ -849,7 +901,7 @@ func (nsFracDto *NumStrFracDto) GetFracNumStrAbsValue() (string, error) {
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // []rune
 // Returns a deep copy of the host's fractional digit rune slice.
@@ -912,7 +964,7 @@ func (nsFracDto *NumStrFracDto) GetFracNumRunesAbsValue() ([]rune, error) {
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // uint
 // Returns the number of fractional digit characters held by the
@@ -969,10 +1021,12 @@ func (nsFracDto *NumStrFracDto) GetNumberOfFracDigits() (uint, error) {
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
-// *NumericSignType// Returns the host object's NumericSignType pointer on success.
-// On error, returns a newly created invalid NumericSignType.
+// *NumericSignType
+// Returns the host object's NumericSignType pointer on
+// success.  On error, returns a newly created invalid
+// NumericSignType.
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1028,7 +1082,7 @@ func (nsFracDto *NumStrFracDto) GetNumericSignType() (*NumericSignType, error) {
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // bool
 // Returns 'true' if the absolute value of the fractional numeric
@@ -1089,7 +1143,7 @@ func (nsFracDto *NumStrFracDto) GetValueIsOne() (bool, error) {
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // bool
 // Returns 'true' if the fractional numeric string's value is
@@ -1238,7 +1292,7 @@ func (nsFracDto *NumStrFracDto) IsValidOnError() (bool, error) {
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // *NumStrFracDto
 // Returns a pointer to a newly allocated NumStrFracDto object in
@@ -1269,7 +1323,7 @@ func (nsFracDto *NumStrFracDto) NewNumStrFracDto() *NumStrFracDto {
 // The decimal separator character sequence to store on the host
 // object.  This parameter must be a non-empty string.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1326,7 +1380,7 @@ func (nsFracDto *NumStrFracDto) SetDecimalSeparatorStr(decimalSeparatorStr strin
 // The decimal separator rune characters to store on the host
 // object.  This parameter must be a non-empty rune slice.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
@@ -1363,16 +1417,16 @@ func (nsFracDto *NumStrFracDto) SetDecimalSeparatorRunes(decimalSeparatorRunes [
 }
 
 // SetInvalid places the host object into an invalid state by
-// resetting its internal member variables, marking the object as
-// invalid.
+// resetting its internal member variables to empty and invalid
+// values.
 //
 // The method acquires the host mutex for the duration of the
 // operation so concurrent readers and writers of the host never
 // observe a partially-updated state.
 //
 // # Invalid State - Definition
-// BE ADVISED, Creating an instance of NumStrFracDto (nsFracDto) in
-// an invalid state means that:
+// BE ADVISED, creating an instance of NumStrFracDto in an
+// invalid state means that:
 // - NumStrFracDto.isValid = false
 // - NumStrFracDto.isPopulated = false
 // - NumStrFracDto.numType (NumericValueType) = Invalid
@@ -1385,7 +1439,7 @@ func (nsFracDto *NumStrFracDto) SetDecimalSeparatorRunes(decimalSeparatorRunes [
 //
 // None.
 //
-// # Input Parameters
+// # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the

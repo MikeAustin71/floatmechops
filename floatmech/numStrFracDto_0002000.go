@@ -10,8 +10,16 @@ import (
 // NumStrFracDto objects.
 type numStrFracDtoUtil020 struct{}
 
-// isValidOnErrorNumStrFracDto performs validation tests on a single
-// NumStrFracDto object passed as input parameter nsFracDto.
+// isValidOnErrorNumStrFracDto performs validation tests on the
+// NumStrFracDto object passed as input parameter nsFracDto,
+// refreshing that object's member variables and sign/value status
+// flags as a side effect.
+//
+// When the input object's fracDigitsAbsValueRunes slice holds at
+// least one non-zero digit, the validator recomputes the object's
+// valueIsZero, valueIsPlusOne, valueIsMinusOne and sign flag
+// members to match the parsed digits.  When every digit is '0',
+// the valueIsZero flag is set and all sign flags are cleared.
 //
 // If the NumStrFracDto object is invalid, a value of 'false' and
 // an error message describing the defect are returned.
@@ -62,7 +70,7 @@ func (nsFracDtoUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracD
 	if nsFracDto.isValid == false {
 
 		return false, errGenericCfg.GetErrorNativeToFunction(
-			"nsFracDto.isValid == false",
+			"nsFracDto.isValid",
 			"", "", "",
 			"isValid flag signals invalid NumStrFracDto object",
 			"Error: NumStrFracDto object nsFracDto is invalid.\n"+

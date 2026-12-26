@@ -1,5 +1,7 @@
 package floatmech
 
+// numStrFracDtoUtil100 provides internal valid zero-state
+// initialization utilities for NumStrFracDto objects.
 type numStrFracDtoUtil100 struct{}
 
 // setValidAndZeroNumStrFracDto receives a pointer to an instance of
@@ -13,9 +15,10 @@ type numStrFracDtoUtil100 struct{}
 // # Input Parameters
 //
 // numStrFracDto *NumStrFracDto
-// Pointer to an instance of NumStrFracDto which will be reconfigured
-// as a NumStrFracDto valid instance with a zero numeric value. The
-// decimal separator character will be reset to (".") .
+// Pointer to an instance of NumStrFracDto which will be
+// reconfigured as a valid instance with a zero numeric value.
+// The 'decimalSeparatorRunes' slice is reset to a single '.'
+// character.  A nil pointer is silently ignored.
 //
 // # Return Parameters
 //

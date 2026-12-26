@@ -2,8 +2,32 @@ package floatmech
 
 import ePref "github.com/MikeAustin71/errpref/v2"
 
+// numStrFracDtoUtil070 provides internal mutex locking and
+// unlocking utilities for pairs of NumStrFracDto objects.
 type numStrFracDtoUtil070 struct{}
 
+// lockPairNumStrFracDtoTypes acquires the mutexes of two
+// NumStrFracDto objects in globally consistent lock order
+// so deadlock conditions are eliminated.
+//
+// # Input Parameters
+//
+// a *NumStrFracDto
+// Pointer to the first NumStrFracDto object whose
+// mutex will be locked.  This parameter must be a
+// non-nil pointer.
+//
+// b *NumStrFracDto
+// Pointer to the second NumStrFracDto object whose
+// mutex will be locked.  This parameter must be a
+// non-nil pointer.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if
+// the pointer receiver is nil, if either input object is
+// a nil pointer, or if the lock operation fails.
 func (nsFracDtoUtil70 *numStrFracDtoUtil070) lockPairNumStrFracDtoTypes(
 	a *NumStrFracDto, b *NumStrFracDto) error {
 
@@ -52,6 +76,32 @@ func (nsFracDtoUtil70 *numStrFracDtoUtil070) lockPairNumStrFracDtoTypes(
 	return nil
 }
 
+// unlockPairNumStrFracDtoTypes releases the mutexes acquired
+// by lockPairNumStrFracDtoTypes() in the exact reverse
+// order of acquisition.
+//
+// This helper must only be called after a successful call to
+// lockPairNumStrFracDtoTypes() with the same two object
+// pointers.
+//
+// # Input Parameters
+//
+// a *NumStrFracDto
+// Pointer to the first NumStrFracDto object whose
+// mutex will be unlocked.  This parameter must be a
+// non-nil pointer.
+//
+// b *NumStrFracDto
+// Pointer to the second NumStrFracDto object whose
+// mutex will be unlocked.  This parameter must be a
+// non-nil pointer.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if
+// the pointer receiver is nil, if either input object is
+// a nil pointer, or if the unlock operation fails.
 func (nsFracDtoUtil70 *numStrFracDtoUtil070) unlockPairNumStrFracDtoTypes(
 	a *NumStrFracDto, b *NumStrFracDto) error {
 

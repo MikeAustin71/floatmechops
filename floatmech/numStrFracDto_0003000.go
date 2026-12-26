@@ -17,8 +17,8 @@ type numStrFracDtoUtil030 struct{}
 // error.
 //
 // # Invalid State - Definition
-// BE ADVISED, Creating an instance of NumStrFracDto (nsFracDto) in
-// an invalid state means that:
+// BE ADVISED, creating an instance of NumStrFracDto in an
+// invalid state means that:
 // - numStrFracDto.isValid = false
 // - numStrFracDto.isPopulated = false
 // - numStrFracDto.numType (NumericValueType) = Invalid

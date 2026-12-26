@@ -52,7 +52,7 @@ func (nsFracDtoUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, de
 	if nsFracDtoUtil60 == nil {
 
 		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsfUtil60", "", "", "",
+			"nsFracDtoUtil60", "", "", "",
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 	}
@@ -92,7 +92,7 @@ func (nsFracDtoUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, de
 			"numStrFracDtoUtil020",
 			"isValidOnErrorNumStrFracDto()",
 			"isValidOnErrorNumStrFracDto(source) == 'false'",
-			"Error: 'source' is not a valid numStrFracDto ",
+			"Error: 'source' is not a valid NumStrFracDto",
 			err)
 
 	}

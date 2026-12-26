@@ -104,7 +104,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil050",
-			"setValidZeroNumStrFracDto(nsFracDto)",
+			"setValidZeroNumStrFracDto(tempNSFracDto)",
 			"",
 			"",
 			err)
@@ -287,7 +287,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil060",
 			"cloneInto()",
-			"cloneInto(nsFracDto, newNumStrFracDto)",
+			"cloneInto(tempNSFracDto, nsFracDto)",
 			"",
 			err)
 	}
