@@ -1298,9 +1298,13 @@ func (nsFracDto *NumStrFracDto) IsValidOnError() (bool, error) {
 // The decimal separator string applied to the returned NumStrFracDto
 // object's 'decimalSeparatorRunes' member variable.  Any string
 // value is accepted and is not required to appear within
-// 'fracDigitsNumStr'. If 'decimalSeparatorStr' is an empty string,
-// an error will be returned. If 'decimalSeparatorStr' is more than
-// five (5) characters, an error will be returned.
+// 'fracDigitsNumStr'. The decimal separator is used to separate
+// integer and decimal digits in a floating point numerical value. In
+// the USA, the decimal separator is a period ('.'). Example: 57.44
+//
+// If 'decimalSeparatorStr' is an empty string, an error will be
+// returned. If 'decimalSeparatorStr' is more than five (5)
+// characters, an error will be returned.
 //
 // # Return Parameters
 //
@@ -1584,9 +1588,13 @@ func (nsFracDto *NumStrFracDto) SetInvalid() error {
 // object.  This parameter must be a non-empty string.
 //
 // decimalSeparatorStr string
-// The decimal separator string applied to the host object's
+// The decimal separator string is applied to the host object's
 // 'decimalSeparatorRunes' member variable.  Any string value is
 // accepted and is not required to appear within 'pureFracDigitsStr'.
+// The decimal separator is used to separate integer and decimal
+// digits in a floating point numerical value. In the USA, the
+// decimal separator is a period ('.'). Example: 57.44
+//
 // If this parameter is an empty string, an error will be returned.
 // If the decimal separator string is more than five (5) characters,
 // an error will be returned.
@@ -1615,9 +1623,7 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string, deci
 
 	defer nsFracDto.mu.Unlock()
 
-	var err error
-
-	err = new(numStrFracDtoUtil080).setPureFracDigits(
+	err := new(numStrFracDtoUtil080).setPureFracDigits(
 		nsFracDto, pureFracDigitsStr, decimalSeparatorStr)
 
 	if err != nil {
