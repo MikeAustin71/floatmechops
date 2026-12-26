@@ -67,12 +67,14 @@ func TestNumericStrIntDto_SetPureIntDigits_010(t *testing.T) {
 		},
 	}
 
+	thousandsSeparatorStr := ","
+
 	for _, tt := range tests {
 		t.Run(tt.baseStr, func(t *testing.T) {
 
 			numStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-			err := numStrIntDto.SetPureIntDigits(tt.baseStr)
+			err := numStrIntDto.SetPureIntDigits(tt.baseStr, thousandsSeparatorStr)
 
 			if err != nil {
 				t.Errorf("%v\n"+

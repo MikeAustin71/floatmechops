@@ -83,7 +83,7 @@ func (decIntUtil030 *decimalIntUtil030) getNumStrIntDtoFromNumStr(
 
 	numStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := numStrIntDto.SetPureIntDigits(pureIntNumStr)
+	err := numStrIntDto.SetPureIntDigits(pureIntNumStr, thousandsSeparatorStr)
 
 	if err != nil {
 

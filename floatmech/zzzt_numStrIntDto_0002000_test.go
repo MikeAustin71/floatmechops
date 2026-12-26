@@ -84,7 +84,9 @@ func TestNumStrIntDto_CloneNoError_00030(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits(baseStr)
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -160,7 +162,9 @@ func TestNumStrIntDto_CloneNoError_00040(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits(baseStr)
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -229,9 +233,11 @@ func TestNumStrIntDto_CloneNoError_00050(t *testing.T) {
 
 	baseStr := "0"
 
+	thousandsSeparatorStr := ","
+
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits(baseStr)
+	err := nsIntDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -300,7 +306,9 @@ func TestNumStrIntDto_CloneNoError_00060(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits(baseStr)
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -366,7 +374,9 @@ func TestNumStrIntDto_CloneOnError_00010(t *testing.T) {
 
 	origNumericDigits := "12345"
 
-	err := sourceDto.SetPureIntDigits(origNumericDigits)
+	thousandsSeparatorStr := ","
+
+	err := sourceDto.SetPureIntDigits(origNumericDigits, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -418,7 +428,9 @@ func TestNumStrIntDto_CopyIn_00010(t *testing.T) {
 
 	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := sourceDto.SetPureIntDigits("12345")
+	thousandsSeparatorStr := ","
+
+	err := sourceDto.SetPureIntDigits("12345", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -461,7 +473,9 @@ func TestNumStrIntDto_CopyIn_00030(t *testing.T) {
 
 	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := sourceDto.SetPureIntDigits(baseStr)
+	thousandsSeparatorStr := ","
+
+	err := sourceDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -515,7 +529,9 @@ func TestNumStrIntDto_CopyIn_00040(t *testing.T) {
 
 	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := sourceDto.SetPureIntDigits(baseStr)
+	thousandsSeparatorStr := ","
+
+	err := sourceDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -569,7 +585,9 @@ func TestNumStrIntDto_CopyIn_00050(t *testing.T) {
 
 	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := sourceDto.SetPureIntDigits(baseStr)
+	thousandsSeparatorStr := ","
+
+	err := sourceDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -610,7 +628,9 @@ func TestNumStrIntDto_CopyIn_00060(t *testing.T) {
 
 	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := sourceDto.SetPureIntDigits(baseStr)
+	thousandsSeparatorStr := ","
+
+	err := sourceDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -651,7 +671,9 @@ func TestNumStrIntDto_CopyIn_00070(t *testing.T) {
 
 	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := sourceDto.SetPureIntDigits(baseStr)
+	thousandsSeparatorStr := ","
+
+	err := sourceDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -693,7 +715,9 @@ func TestNumStrIntDto_CopyIn_00080(t *testing.T) {
 
 	sourceDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := sourceDto.SetPureIntDigits(baseStr)
+	thousandsSeparatorStr := ","
+
+	err := sourceDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -710,7 +734,7 @@ func TestNumStrIntDto_CopyIn_00080(t *testing.T) {
 		return
 	}
 
-	err = sourceDto.SetPureIntDigits("99999")
+	err = sourceDto.SetPureIntDigits("99999", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() on source returned error\nError = %v", err)
@@ -760,7 +784,9 @@ func TestNumStrIntDto_CopyOut_00020(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits("12345")
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -786,7 +812,9 @@ func TestNumStrIntDto_CopyOut_00030(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits(baseStr)
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -840,7 +868,9 @@ func TestNumStrIntDto_CopyOut_00040(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits(baseStr)
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -892,9 +922,11 @@ func TestNumStrIntDto_CopyOut_00050(t *testing.T) {
 
 	baseStr := "0"
 
+	thousandsSeparatorStr := ","
+
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits(baseStr)
+	err := nsIntDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -933,9 +965,11 @@ func TestNumStrIntDto_CopyOut_00060(t *testing.T) {
 
 	baseStr := "-1"
 
+	thousandsSeparatorStr := ","
+
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits(baseStr)
+	err := nsIntDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -974,9 +1008,11 @@ func TestNumStrIntDto_CopyOut_00070(t *testing.T) {
 
 	baseStr := "+1"
 
+	thousandsSeparatorStr := ","
+
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits(baseStr)
+	err := nsIntDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -1016,9 +1052,11 @@ func TestNumStrIntDto_CopyOut_00080(t *testing.T) {
 
 	baseStr := "-555"
 
+	thousandsSeparatorStr := ","
+
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits(baseStr)
+	err := nsIntDto.SetPureIntDigits(baseStr, thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\n"+
@@ -1035,7 +1073,7 @@ func TestNumStrIntDto_CopyOut_00080(t *testing.T) {
 		return
 	}
 
-	err = nsIntDto.SetPureIntDigits("99999")
+	err = nsIntDto.SetPureIntDigits("99999", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() on host returned error\nError = %v", err)

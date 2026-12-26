@@ -28,7 +28,7 @@ func TestOrderedMutex_FreshPairABBA(t *testing.T) {
 	go func() {
 		defer close(done)
 
-		for i := 0; i < iterations; i++ {
+		for i := range iterations {
 			var a, b orderedFloatMechMutex
 			var sharedA, sharedB int
 

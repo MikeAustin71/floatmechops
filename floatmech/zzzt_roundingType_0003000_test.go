@@ -26,12 +26,12 @@ func TestRoundingType_ConcurrentReadWrite_00030(t *testing.T) {
 
 	wg.Add(numGoroutines * 2)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				rtShared.SetToNearestEven()
 
@@ -52,7 +52,7 @@ func TestRoundingType_ConcurrentReadWrite_00030(t *testing.T) {
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				clone := rtShared.CloneNoError()
 
@@ -110,12 +110,12 @@ func TestRoundingType_ConcurrentCopy_00030(t *testing.T) {
 
 	wg.Add(numGoroutines * 2)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				err := rtA.CopyIn(rtB)
 
@@ -129,7 +129,7 @@ func TestRoundingType_ConcurrentCopy_00030(t *testing.T) {
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				err := rtB.CopyOut(rtA)
 
@@ -171,12 +171,12 @@ func TestRoundingType_ConcurrentStateTransition_00030(t *testing.T) {
 
 	wg.Add(numGoroutines)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				rtShared.SetInvalidRoundingType()
 
@@ -223,12 +223,12 @@ func TestRoundingType_ConcurrentEqualCopy_00030(t *testing.T) {
 
 	wg.Add(numGoroutines * 2)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				rtA.SetToNegativeInf()
 
@@ -255,7 +255,7 @@ func TestRoundingType_ConcurrentEqualCopy_00030(t *testing.T) {
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				rtB.SetToPositiveInf()
 

@@ -43,7 +43,7 @@ type numStrIntDtoUtil050 struct{}
 // pointer, if the input string is empty, or if post-parse
 // validation of the host fails.
 func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
-	nsIntDto *NumStrIntDto, pureIntDigitsStr string) error {
+	nsIntDto *NumStrIntDto, pureIntDigitsStr string, thousandsSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0005000.go",
@@ -69,6 +69,16 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 			"pureIntDigitsStr", "", "", "",
 			"Invalid method input parameter",
 			"Error: Input parameter 'pureIntDigitsStr' is an empty string")
+	}
+
+	if len(thousandsSeparatorStr) == 0 {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"thousandsSeparatorStr",
+			"",
+			"",
+			"",
+			"thousandsSeparatorStr = \"\"",
+			"Error: Input parameter 'thousandsSeparatorStr' is an empty string")
 	}
 
 	var err1, err2 error
@@ -226,6 +236,8 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 		tempNumStrIntDto.numericSign.SetPositiveSign()
 	}
+
+	tempNumStrIntDto.thousandsSeparatorRunes = []rune(thousandsSeparatorStr)
 
 	tempNumStrIntDto.isValid = true
 

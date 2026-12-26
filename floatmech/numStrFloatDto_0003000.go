@@ -127,7 +127,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 	nsFloat.hasLeadingMinusSign = false
 	nsFloat.hasLeadingAndTrailingParenSigns = false
 
-	err := nsFloat.intElement.SetPureIntDigits(strComponents[0])
+	err := nsFloat.intElement.SetPureIntDigits(strComponents[0], thousandsSeparatorStr)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(

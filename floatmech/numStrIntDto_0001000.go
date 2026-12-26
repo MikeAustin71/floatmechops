@@ -1757,8 +1757,8 @@ func (nsIntDto *NumStrIntDto) SetInvalid() error {
 // thousands separator is the comma character (',').
 // Example: 1,000,000.23
 //
-// If the 'thousandsSeparatorStr' is an empty string, it will be
-// an error will be returned.
+// If the 'thousandsSeparatorStr' parameter is an empty string, an
+// error will be returned.
 //
 // # Return Parameters
 //

@@ -60,7 +60,9 @@ func TestNumStrIntDto_GetThousandsSeparatorStr_00030(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits("1234567")
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits("1234567", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -181,7 +183,9 @@ func TestNumStrIntDto_GetThousandsSeparatorRunes_00030(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits("1234567")
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits("1234567", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -295,7 +299,9 @@ func TestNumStrIntDto_SetInvalid_00020(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits("12345")
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -355,7 +361,9 @@ func TestNumStrIntDto_SetInvalid_00030(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits("12345")
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -464,7 +472,9 @@ func TestNumStrIntDto_SetThousandsSeparatorStr_00030(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits("1234567")
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits("1234567", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -556,7 +566,9 @@ func TestNumStrIntDto_SetThousandsSeparatorRunes_00030(t *testing.T) {
 
 	nsIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-	err := nsIntDto.SetPureIntDigits("1234567")
+	thousandsSeparatorStr := ","
+
+	err := nsIntDto.SetPureIntDigits("1234567", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
