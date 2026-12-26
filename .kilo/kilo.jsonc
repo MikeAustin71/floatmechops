@@ -31,13 +31,13 @@
   "bash": {
     "*": "ask",
     "cd *": "allow",
-    "git status*": "allow",
-    "git diff*": "allow",
-    "git log*": "allow",
+    "git status *": "allow",
+    "git diff *": "allow",
+    "git log *": "allow",
     "gofmt *": "allow",
     "go fmt *": "allow",
     "go vet *": "allow",
-    "go version*": "allow",
+    "go version *": "allow",
     "go doc *": "allow",
     "go list *": "allow",
     "go test *": "allow",
@@ -45,7 +45,11 @@
     "go build ./..." : "allow",
     "go build .": "allow",
     "go mod tidy": "allow",
-    "go mod verify": "allow"
+    "go mod verify": "allow",
+    "go env GOMODCACHE *": "allow",
+    "Get-ChildItem *": "allow",
+    "Get-Content *": "allow",
+    "Select-Object *": "allow"
   },
 
   // 5. Safe local inspection & skill tools

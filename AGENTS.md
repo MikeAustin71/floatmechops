@@ -2,10 +2,14 @@
 
 # Project Workspace Rules
 
+## Go Coding Rules
+- Target Go 1.22+ `for range` syntax instead of `for i := 0; i < n; i++`.
+- Before writing or modifying `.go` files, always load and follow the `go-range-loops` skill.
+
 ## **Filesystem Boundary** 
 
 - Never create, modify, or delete files outside the active project root directory. Do not write temporary files to `%TEMP%` or `AppData`.
-- To Create temporary files -> load skill `go-coding-style-temporary-files`
+- To Create temporary files or directories -> load skill `go-coding-style-temporary-files`
 
 ## **Line Endings & Go Formatting**
 
@@ -15,10 +19,15 @@
  - **Verify before finishing**: Before concluding any task that created or modified `.go` files, run `gofmt -l .` and confirm it reports zero files.
 
 ## Skill Routing
-- **Go (`.go` / `go.mod`) tasks**: Load skill `go-127-standards` before writing or refactoring Go code.
+- **Go (`.go` / `go.mod`) tasks**: Load skill `go-127-standards` before creating, writing, refactoring, debugging, or reviewing Go code.
+- **Go (`.go` / `go.mod`) tasks: ** Load skill `go-range-loops` before creating, writing, refactoring, debugging, or reviewing ***loops*** in Go code.
 - **Go `math` or `math/big` tasks**: Load skill `go-math-packages` when importing or using the `math` or `math/big` packages.
 
 ## Skill Triggers
+
+-- Creating, , writing, refactoring, debugging, or reviewing ***go*** source code -> load skill `go-127-standards`
+
+-- Creating, , writing, refactoring, debugging, or reviewing ***loops*** in ***go*** functions or methods -> load skill `go-range-loops` 
 
 -- Creating, writing, modifying or reviewing ***go*** custom types or methods  -> load skill `go-coding-style-custom-types-and-methods`
 
