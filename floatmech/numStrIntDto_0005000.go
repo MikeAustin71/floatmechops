@@ -106,20 +106,18 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 			fmt.Sprintf("Error: Input parameter 'thousandsSeparatorStr' exceeded the maximum rune length of %d characters", maxThousandsSeparatorRunes))
 	}
 
-	var err1, err2 error
+	var err1 error
 
 	tempNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
 	err1 = new(numStrIntDtoUtil060).setEmptyAndInvalid(tempNumStrIntDto)
 
 	if err1 != nil {
-		err2 = errGenericCfg.GetErrorFromFunctionCall(
+		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrIntDtoUtil060",
 			"setEmptyAndInvalid()",
 			"", "",
 			err1)
-
-		return err2
 	}
 
 	numOfNonZeroDigits := 0
@@ -228,13 +226,11 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 		tempNumStrIntDto.numIntegerDigits = 0
 
-		err1 = errGenericCfg.GetErrorNativeToFunction(
+		return errGenericCfg.GetErrorNativeToFunction(
 			fmt.Sprintf("pureIntDigitsStr = %s", pureIntDigitsStr),
 			"", "", "",
 			"No integer digits parsed in 'pureIntDigitsStr'",
 			"Error: Input parameter 'pureIntDigitsStr' contained no valid integer digits.")
-
-		return err1
 	}
 
 	tempNumStrIntDto.isPopulated = true
@@ -272,32 +268,42 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 	tempNumStrIntDto.isValid = true
 
-	tempNumStrIntDto.isValid, err1 = new(numStrIntDtoUtil020).isValidOnErrorNumStrIntDto(tempNumStrIntDto)
+	nStrIntDtoU020 := new(numStrIntDtoUtil020)
+
+	tempNumStrIntDto.isValid, err1 = nStrIntDtoU020.isValidOnErrorNumStrIntDto(tempNumStrIntDto)
 
 	if err1 != nil {
 
-		err2 = errGenericCfg.GetErrorFromFunctionCall(
+		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrIntDtoUtil020",
 			"isValidOnErrorNumStrIntDto(tempNumStrIntDto)",
-			"The parsed number string was judged invalid",
+			"The parsed number string generated an invalid temp NumStrIntDto",
 			"",
 			err1)
-
-		return err2
 	}
 
 	err1 = new(numStrIntDtoUtil030).cloneInto(tempNumStrIntDto, nsIntDto)
 
 	if err1 != nil {
 
-		err2 = errGenericCfg.GetErrorFromFunctionCall(
+		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrIntDtoUtil030",
 			"cloneInto(tempNumStrIntDto, nsIntDto)",
 			"",
 			"",
 			err1)
+	}
 
-		return err2
+	_, err1 = nStrIntDtoU020.isValidOnErrorNumStrIntDto(nsIntDto)
+
+	if err1 != nil {
+
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil020",
+			"isValidOnErrorNumStrIntDto(nsIntDto)",
+			"The temporary NumStrIntDto converted to an invalid final NumStrIntDto",
+			"",
+			err1)
 	}
 
 	return nil
