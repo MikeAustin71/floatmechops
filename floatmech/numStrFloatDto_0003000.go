@@ -149,7 +149,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 			err)
 	}
 
-	err = nsFloat.fracElement.SetPureFracDigits(strComponents[1], ".")
+	err = nsFloat.fracElement.SetPureFracDigits(strComponents[1], decimalSeparatorStr)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
@@ -181,19 +181,6 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 	} else {
 		nsFloat.numericSign.SetPositiveSign()
 	}
-
-	err = nsFloat.fracElement.SetDecimalSeparatorRunes(decSepRunes)
-
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"NumStrFracDto",
-			"SetDecimalSeparatorRunes()",
-			"",
-			"",
-			err)
-	}
-
-	err = nsFloat.intElement.SetThousandsSeparatorRunes(thousandsSeparatorRunes)
 
 	if nsFloat.intElement.valueIsZero && nsFloat.fracElement.valueIsZero {
 		nsFloat.valueIsZero = true
