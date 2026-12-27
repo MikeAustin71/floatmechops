@@ -76,6 +76,7 @@ func (nsFracDtoUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, de
 	var err error
 	var isValid bool
 
+	// validate 'source'
 	isValid, err = new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(source)
 
 	if err != nil {
@@ -127,6 +128,29 @@ func (nsFracDtoUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, de
 
 	for i := range lenSrcDecSepRunes {
 		dest.decimalSeparatorRunes[i] = source.decimalSeparatorRunes[i]
+	}
+
+	// validate dest after configuration
+	isValid, err = new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(dest)
+
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidOnErrorNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto(dest)",
+			"'dest' is not a valid NumStrFracDto",
+			err)
+	}
+
+	if !isValid {
+
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidOnErrorNumStrFracDto()",
+			"isValidOnErrorNumStrFracDto(dest) == 'false'",
+			"Error: 'dest' is not a valid NumStrFracDto",
+			err)
+
 	}
 
 	return nil
