@@ -1638,6 +1638,84 @@ func (nsIntDto *NumStrIntDto) IsValidOnError() (bool, error) {
 	return new(numStrIntDtoUtil020).isValidOnErrorNumStrIntDto(nsIntDto)
 }
 
+// NewFromNumStr parses string input parameters, 'pureIntDigitsStr'
+// and 'thousandsSeparatorStr' before returning a new allocated
+// instance of NumStrIntDto. The new NumStrIntDto object's internal
+// member variables are populated based on the integer numeric digits
+// contained in 'pureIntDigitsStr'. The 'thousandsSeparatorStr'
+// character, or characters, is parsed and stored for later use in
+// displaying integer number strings.
+//
+// Leading '+' or '-' signs and a leading '(' sign are recorded in
+// the corresponding sign flag member variables; a trailing ')'
+// sign is recorded when it occurs after all integer digits.  If no
+// digit characters are found, a single '0' digit is stored so the
+// returned NumStrIntDto object always holds at least one integer
+// digit.
+//
+// # Input Parameters
+//
+// pureIntDigitsStr string
+// The integer digit character sequence to parse into the host
+// object.  This parameter must be a non-empty string.
+//
+// thousandsSeparatorStr string
+// This string contains the character or characters used to separate
+// thousands in number strings formatted for display. In the USA the
+// thousands separator is the comma character (',').
+// Example: 1,000,000.23
+//
+// If the 'thousandsSeparatorStr' parameter is an empty string, an
+// error will be returned.
+//
+// # Return Parameters
+//
+// *NumStrIntDto
+// If this method completes successfully, a pointer to a new and
+// valid instance of NumStrIntDto will be returned. In case of method
+// failure an error will be returned and this NumStrIntDto instance
+// should be treated as invalid.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if the input string is empty, or if
+// post-parse validation of the NumStrIntDto fails.
+func (nsIntDto *NumStrIntDto) NewFromNumStr(
+	pureIntDigitsStr string,
+	thousandsSeparatorStr string) (*NumStrIntDto, error) {
+
+	newNumStrIntDto := new(NumStrIntDto)
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrIntDto_0001000.go",
+		"NumStrIntDto",
+		"NewFromNumStr()")
+
+	if nsIntDto == nil {
+		return newNumStrIntDto, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsIntDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	nsIntDto.mu.Lock()
+
+	defer nsIntDto.mu.Unlock()
+
+	err := new(numStrIntDtoUtil050).setPureIntDigits(
+		newNumStrIntDto, pureIntDigitsStr, thousandsSeparatorStr)
+
+	if err != nil {
+		return newNumStrIntDto, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil050",
+			"setPureIntDigits()",
+			"", "",
+			err)
+	}
+
+	return newNumStrIntDto, nil
+}
+
 // NewNumStrIntDto creates and returns a pointer to a newly
 // allocated NumStrIntDto object whose member variables have been
 // initialized to a valid state with a numeric value of zero.
