@@ -294,18 +294,6 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 			err1)
 	}
 
-	_, err1 = nStrIntDtoU020.isValidOnErrorNumStrIntDto(nsIntDto)
-
-	if err1 != nil {
-
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil020",
-			"isValidOnErrorNumStrIntDto(nsIntDto)",
-			"The temporary NumStrIntDto converted to an invalid final NumStrIntDto",
-			"",
-			err1)
-	}
-
 	return nil
 }
 
