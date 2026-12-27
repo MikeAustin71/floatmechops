@@ -1,6 +1,7 @@
 package floatmech
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 
@@ -138,7 +139,9 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 			err)
 	}
 
-	_, err = nsFloat.intElement.IsValidOnError()
+	var isValid bool
+
+	isValid, err = nsFloat.intElement.IsValidOnError()
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
@@ -147,6 +150,15 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 			"Integer element of 'baseStr' is invalid",
 			"",
 			err)
+	}
+
+	if !isValid {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrIntDto",
+			"IsValidOnError()",
+			"isValid == 'false'",
+			"Integer element of 'baseStr' is invalid classified 'invalid'",
+			errors.New("nsFloat.intElement is invalid"))
 	}
 
 	err = nsFloat.fracElement.SetPureFracDigits(strComponents[1], decimalSeparatorStr)
@@ -160,15 +172,24 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 			err)
 	}
 
-	_, err = nsFloat.fracElement.IsValidOnError()
+	isValid, err = nsFloat.fracElement.IsValidOnError()
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"NumStrFracDto",
 			"IsValidOnError()",
+			"nsFloat.fracElement is invalid",
 			"Fraction part of floating point number string is invalid",
-			"",
 			err)
+	}
+
+	if !isValid {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrFracDto",
+			"IsValidOnError()",
+			"isValid == 'false'",
+			"Fraction part of floating point number string is invalid",
+			errors.New("nsFloat.fracElement is invalid"))
 	}
 
 	nsFloat.isValid = true
@@ -210,6 +231,32 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 		nsFloat.hasLeadingAndTrailingParenSigns = true
 	} else {
 		nsFloat.hasLeadingAndTrailingParenSigns = false
+	}
+
+	isValid, err = new(numStrFloatUtil040).
+		isValidOnErrorNumStrFloatDto(nsFloat)
+
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto(nsFloat)",
+			"",
+			"Error: After conversion, input parameter 'nsFloat'\n"+
+				"failed final validation test and is invalid.",
+			err)
+	}
+
+	if !isValid {
+
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto(nsFloat)",
+			"err == 'nil' isValid == 'false'",
+			"Error: After conversion, input parameter 'nsFloat'\n"+
+				"failed final validation test and is invalid.",
+			errors.New("numStrFloatDto.isValidOnErrorNumStrFloatDto(nsFloat)\n"+
+				"isValid == 'false'"))
+
 	}
 
 	return nil
