@@ -294,6 +294,8 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 	tempNSFracDto.isValid = true
 	tempNSFracDto.isPopulated = true
 
+	// cloneInto validates both incoming 'tempNSFracDto' and
+	// outgoing 'nsFracDto'
 	err = new(numStrFracDtoUtil060).cloneInto(tempNSFracDto, nsFracDto)
 
 	if err != nil {
@@ -301,17 +303,6 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 			"numStrFracDtoUtil060",
 			"cloneInto()",
 			"cloneInto(tempNSFracDto, nsFracDto)",
-			"",
-			err)
-	}
-
-	_, err = nStrFracDtoUtil020.isValidOnErrorNumStrFracDto(nsFracDto)
-
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrFracDtoUtil020",
-			"isValidOnErrorNumStrFracDto()",
-			"isValidOnErrorNumStrFracDto(nsFracDto)",
 			"",
 			err)
 	}
