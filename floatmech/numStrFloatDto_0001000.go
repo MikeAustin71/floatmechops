@@ -503,6 +503,89 @@ func (nsFloatDto *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRune
 	return intRunes, fracRunes, decSepRunes, nil
 }
 
+// GetAbsValueFractionRunes returns the fraction digits formatted as
+// a rune array along with the decimal separator character, or
+// characters, formatted as a rune array.
+//
+// If the host NumStrFloatDto instance is invalid, an error is
+// returned.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// fracRunes []rune
+// The fraction digits of the host floating point number formatted as
+// a rune array.
+//
+// decimalSeparator []rune
+// The character or characters comprising the original decimal separator
+// formatted as a rune array.
+//
+// error
+// Returns an error if the host NumStrFloatDto object is invalid.
+func (nsFloatDto *NumStrFloatDto) GetAbsValueFractionRunes() (fracRunes []rune, decimalSeparatorRunes []rune, err error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFloatDto_0001000.go",
+		"NumStrFloatDto",
+		"GetAbsValFractionRunes()")
+
+	fracRunes = make([]rune, 0)
+
+	decimalSeparatorRunes = make([]rune, 0)
+
+	if nsFloatDto == nil {
+
+		err = errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFloat", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+
+		return fracRunes, decimalSeparatorRunes, err
+	}
+
+	nsFloatDto.mu.Lock()
+
+	defer nsFloatDto.mu.Unlock()
+
+	var err2 error
+
+	nsFloatDto.isValid, err2 = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloatDto)
+
+	if err2 != nil {
+
+		err = errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"Validating host NumStrFloatDto",
+			"",
+			err2)
+
+		return fracRunes, decimalSeparatorRunes, err
+	}
+
+	lenActualFracRunes := len(nsFloatDto.fracElement.fracDigitsAbsValueRunes)
+
+	fracRunes = make([]rune, lenActualFracRunes)
+
+	for i := range lenActualFracRunes {
+		fracRunes[i] = nsFloatDto.fracElement.fracDigitsAbsValueRunes[i]
+	}
+
+	lenDecimalSepRunes := len(nsFloatDto.fracElement.decimalSeparatorRunes)
+
+	decimalSeparatorRunes = make([]rune, lenDecimalSepRunes)
+
+	for i := range lenDecimalSepRunes {
+		decimalSeparatorRunes[i] = nsFloatDto.fracElement.decimalSeparatorRunes[i]
+	}
+
+	return fracRunes, decimalSeparatorRunes, err
+}
+
 // GetFracElementFloatDto returns a clone of the host's fractional
 // element.
 //
