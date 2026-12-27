@@ -113,9 +113,9 @@ func TestNumStrIntDto_GetHasLeadingMinusSign_00040(t *testing.T) {
 		return
 	}
 
-	if actualValue != true {
-		t.Errorf("expected hasLeadingMinusSign = true (flag is set by parser\n"+
-			"even though zero is treated as positive)\ngot = %v", actualValue)
+	if actualValue != false {
+		t.Errorf("expected hasLeadingMinusSign = false (the parser\n"+
+			"converts -0 to 0 and classifies it as positive)\ngot = %v", actualValue)
 		return
 	}
 
@@ -440,9 +440,9 @@ func TestNumStrIntDto_GetHasLeadingTrailingParenSigns_00030(t *testing.T) {
 		return
 	}
 
-	if actualValue != false {
-		t.Errorf("expected hasLeadingTrailingParenSigns = false because\n"+
-			"parser does not set trailing paren after non-zero digits\ngot = %v", actualValue)
+	if actualValue != true {
+		t.Errorf("expected hasLeadingTrailingParenSigns = true because\n"+
+			"parser records leading and trailing parenthesis from '(12345)'. \ngot = %v", actualValue)
 		return
 	}
 
@@ -595,9 +595,9 @@ func TestNumStrIntDto_GetHasTrailingParenSign_00040(t *testing.T) {
 		return
 	}
 
-	if actualValue != false {
-		t.Errorf("expected hasTrailingParenSign = false because parser\n"+
-			"does not set it after non-zero digits\ngot = %v", actualValue)
+	if actualValue != true {
+		t.Errorf("expected hasTrailingParenSign = true because parser\n"+
+			"records leading and trailing parenthesis for value '(12345)' \ngot = %v", actualValue)
 		return
 	}
 
