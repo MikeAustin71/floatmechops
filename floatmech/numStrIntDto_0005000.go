@@ -25,6 +25,40 @@ type numStrIntDtoUtil050 struct{}
 // The method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.
 //
+// # Note
+//
+// By convention, '-0' will be automatically reset to '0' with number
+// sign set to 'positive'.
+//
+// By convention, '+0' will be automatically reset to '0' with number
+// sign set to 'positive'.
+//
+// By convention, a '0' value will set number sign to 'positive'.
+//
+// By convention, leading zeros will be automatically deleted from an
+// integer number string. Integer numeric values never begin with
+// zero unless they have a zero value. If the integer numeric value
+// is in fact zero, one zero will be preserved as the first an only
+// digit in the integer value zero.
+//   - Example 1: 00003 yields 3
+//   - Example 2: 00000 yields 0
+//   - Example 3: -01000 yields -1000
+//
+// By convention, when multiple leading plus signs and/or leading
+// minus signs appear in a number string before the first non-zero
+// digit, the last leading sign will be accepted and previous leading
+// signs will be ignored.
+//   - Example 1: -+345 yields a value of +345
+//   - Example 2: +-+-345 yields a value of -345
+//   - Example 3: (+345) yields a value of +345
+//
+// By convention, Leading and Trailing parenthesis will only be
+// recorded if both are present. There must be a Leading parenthesis
+// at the beginning of the integer number and a Trailing parenthesis
+// at the end of the integer number. Otherwise, both Leading and
+// Trailing parenthesis will be ignored and internal Leading and
+// Trailing parenthesis flags will be set to false.
+//
 // # Input Parameters
 //
 // nsIntDto *NumStrIntDto
@@ -162,13 +196,14 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 		if char == '+' {
 
-			if numOfNonZeroDigits == 0 &&
-				!tempNumStrIntDto.hasLeadingMinusSign &&
-				!tempNumStrIntDto.hasLeadingParenSign &&
-				!tempNumStrIntDto.hasTrailingParenSign &&
-				!tempNumStrIntDto.hasLeadingPlusSign {
+			if numOfNonZeroDigits == 0 {
 
 				tempNumStrIntDto.hasLeadingPlusSign = true
+
+				tempNumStrIntDto.hasLeadingMinusSign = false
+				tempNumStrIntDto.hasLeadingParenSign = false
+				tempNumStrIntDto.hasTrailingParenSign = false
+
 			}
 
 			continue
@@ -176,13 +211,14 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 		if char == '-' {
 
-			if numOfNonZeroDigits == 0 &&
-				!tempNumStrIntDto.hasLeadingMinusSign &&
-				!tempNumStrIntDto.hasLeadingParenSign &&
-				!tempNumStrIntDto.hasTrailingParenSign &&
-				!tempNumStrIntDto.hasLeadingPlusSign {
+			if numOfNonZeroDigits == 0 {
 
 				tempNumStrIntDto.hasLeadingMinusSign = true
+
+				tempNumStrIntDto.hasLeadingParenSign = false
+				tempNumStrIntDto.hasTrailingParenSign = false
+				tempNumStrIntDto.hasLeadingPlusSign = false
+
 			}
 
 			continue
@@ -190,13 +226,14 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 		if char == '(' {
 
-			if numOfNonZeroDigits == 0 &&
-				!tempNumStrIntDto.hasLeadingMinusSign &&
-				!tempNumStrIntDto.hasLeadingParenSign &&
-				!tempNumStrIntDto.hasTrailingParenSign &&
-				!tempNumStrIntDto.hasLeadingPlusSign {
+			if numOfNonZeroDigits == 0 {
 
 				tempNumStrIntDto.hasLeadingParenSign = true
+
+				tempNumStrIntDto.hasLeadingMinusSign = false
+				tempNumStrIntDto.hasTrailingParenSign = false
+				tempNumStrIntDto.hasLeadingPlusSign = false
+
 			}
 
 			continue
@@ -204,10 +241,14 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 		if char == ')' {
 
-			if numOfNonZeroDigits == 0 &&
-				!tempNumStrIntDto.hasTrailingParenSign {
+			if numOfNonZeroDigits > 0 &&
+				tempNumStrIntDto.hasLeadingParenSign == true {
 
 				tempNumStrIntDto.hasTrailingParenSign = true
+
+				tempNumStrIntDto.hasLeadingMinusSign = false
+				tempNumStrIntDto.hasLeadingPlusSign = false
+
 			}
 		}
 	} // End of 'for' loop
@@ -220,6 +261,14 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 			append(tempNumStrIntDto.intDigitsAbsValueRunes, '0')
 
 		tempNumStrIntDto.numIntegerDigits = uint(len(tempNumStrIntDto.intDigitsAbsValueRunes))
+
+		tempNumStrIntDto.valueIsZero = true
+
+		tempNumStrIntDto.hasLeadingParenSign = false
+		tempNumStrIntDto.hasLeadingMinusSign = false
+		tempNumStrIntDto.hasTrailingParenSign = false
+		tempNumStrIntDto.hasLeadingPlusSign = false
+
 	}
 
 	if len(tempNumStrIntDto.intDigitsAbsValueRunes) == 0 {
@@ -238,7 +287,16 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 	tempNumStrIntDto.numType.SetInteger()
 
 	if tempNumStrIntDto.hasLeadingParenSign && tempNumStrIntDto.hasTrailingParenSign {
+
 		tempNumStrIntDto.hasLeadingTrailingParenSigns = true
+
+	} else {
+		// Eliminate single leading parenthesis sign or
+		// single trailing parenthesis sign.
+		tempNumStrIntDto.hasLeadingTrailingParenSigns = false
+		tempNumStrIntDto.hasLeadingParenSign = false
+		tempNumStrIntDto.hasTrailingParenSign = false
+
 	}
 
 	if tempNumStrIntDto.hasLeadingPlusSign {
@@ -256,6 +314,24 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 	} else {
 
 		tempNumStrIntDto.numericSign.SetPositiveSign()
+	}
+
+	if tempNumStrIntDto.numIntegerDigits == 1 {
+
+		if tempNumStrIntDto.intDigitsAbsValueRunes[0] == '1' {
+
+			if tempNumStrIntDto.numericSign.IsPositive() {
+
+				tempNumStrIntDto.valueIsPlusOne = true
+				tempNumStrIntDto.valueIsMinusOne = false
+
+			} else if tempNumStrIntDto.numericSign.IsNegative() {
+
+				tempNumStrIntDto.valueIsMinusOne = true
+				tempNumStrIntDto.valueIsPlusOne = false
+			}
+
+		}
 	}
 
 	tempNumStrIntDto.thousandsSeparatorRunes = make([]rune, lenThousandsSeparatorRunes)

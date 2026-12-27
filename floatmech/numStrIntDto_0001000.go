@@ -1823,11 +1823,34 @@ func (nsIntDto *NumStrIntDto) SetInvalid() error {
 // By convention, '-0' will be automatically reset to '0' with number
 // sign set to 'positive'.
 //
+// By convention, '+0' will be automatically reset to '0' with number
+// sign set to 'positive'.
+//
+// By convention, a '0' value will set number sign to 'positive'.
+//
 // By convention, leading zeros will be automatically deleted from an
 // integer number string. Integer numeric values never begin with
-// zero. If the integer numeric value is in fact zero, one zero will
-// be preserved as the first an only digit in the integer value
-// ('0').
+// zero unless they have a zero value. If the integer numeric value
+// is in fact zero, one zero will be preserved as the first an only
+// digit in the integer value zero.
+//   - Example 1: 00003 yields 3
+//   - Example 2: 00000 yields 0
+//   - Example 3: -01000 yields -1000
+//
+// By convention, when multiple leading plus signs and/or leading
+// minus signs appear in a number string before the first non-zero
+// digit, the last leading sign will be accepted and previous leading
+// signs will be ignored.
+//   - Example 1: -+345 yields a value of +345
+//   - Example 2: +-+-345 yields a value of -345
+//   - Example 3: (+345) yields a value of +345
+//
+// By convention, Leading and Trailing parenthesis will only be
+// recorded if both are present. There must be a Leading parenthesis
+// at the beginning of the integer number and a Trailing parenthesis
+// at the end of the integer number. Otherwise, both Leading and
+// Trailing parenthesis will be ignored and internal Leading and
+// Trailing parenthesis flags will be set to false.
 //
 // # Input Parameters
 //
