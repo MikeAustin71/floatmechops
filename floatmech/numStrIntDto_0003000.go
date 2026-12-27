@@ -1,6 +1,8 @@
 package floatmech
 
 import (
+	"errors"
+
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
@@ -137,6 +139,26 @@ func (nsiDtoUtil030 *numStrIntDtoUtil030) cloneInto(source *NumStrIntDto, dest *
 
 	for i := range lenSourceRuneArray {
 		dest.thousandsSeparatorRunes[i] = source.thousandsSeparatorRunes[i]
+	}
+
+	isValid, err1 = new(numStrIntDtoUtil020).isValidOnErrorNumStrIntDto(dest)
+
+	if err1 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil020",
+			"isValidOnErrorNumStrIntDto(dest)",
+			"After cloning, 'dest' failed validation",
+			"",
+			err1)
+	}
+
+	if !isValid {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil020",
+			"isValidOnErrorNumStrIntDto(dest)",
+			"'dest' shows isValid == 'false'",
+			"After cloning, 'dest' failed validation",
+			errors.New("isValid == 'false')"))
 	}
 
 	return nil
