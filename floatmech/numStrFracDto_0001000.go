@@ -1357,6 +1357,22 @@ func (nsFracDto *NumStrFracDto) NewFromNumStr(fracDigitsNumStr string, decimalSe
 
 	}
 
+	err = new(numStrFracDtoUtil080).setPureFracDigits(
+		newNumStrFracDto, fracDigitsNumStr, decimalSeparatorStr)
+
+	if err != nil {
+
+		return newNumStrFracDto, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil080",
+			"setPureFracDigits()",
+			"Configuring newNumStrFracDto",
+			"",
+			err)
+
+	}
+
+	// newNumStrFracDto has been validated by
+	// numStrFracDtoUtil080.setPureFracDigits()
 	return newNumStrFracDto, nil
 }
 
