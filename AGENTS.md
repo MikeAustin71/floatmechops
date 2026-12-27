@@ -3,13 +3,16 @@
 # Project Workspace Rules
 
 ## Go Coding Rules
+- Before writing or modifying `.go` files, always load and follow skills `go-127-standards` and `go-range-loops`.
 - Target Go 1.22+ `for range` syntax instead of `for i := 0; i < n; i++`.
-- Before writing or modifying `.go` files, always load and follow the `go-range-loops` skill.
 
 ## **Filesystem Boundary** 
 
-- Never create, modify, or delete files outside the active project root directory. Do not write temporary files to `%TEMP%` or `AppData`.
-- To Create temporary files or directories -> load skill `go-coding-style-temporary-files`
+- The active project root directory is **`D:\GoProjects\MikeAustin71\floatmechops`**
+- The active, live go source code directory is **D:\GoProjects\MikeAustin71\floatmechops\floatmech**
+- For an overview of the standard ***go*** project directory structure, load skills `go-project-structure` and  `go-file-naming-conventions`.
+- **NEVER** create, modify, or delete files outside the active project root directory. 
+- Do not write temporary files to `%TEMP%` or `AppData`. To create temporary files or directories -> load skill `go-coding-style-temporary-files`
 
 ## **Line Endings & Go Formatting**
 
