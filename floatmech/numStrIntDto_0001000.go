@@ -1820,8 +1820,14 @@ func (nsIntDto *NumStrIntDto) SetInvalid() error {
 //
 // # Note
 //
-// By convention '-0' will be automatically reset to '0' with number
+// By convention, '-0' will be automatically reset to '0' with number
 // sign set to 'positive'.
+//
+// By convention, leading zeros will be automatically deleted from an
+// integer number string. Integer numeric values never begin with
+// zero. If the integer numeric value is in fact zero, one zero will
+// be preserved as the first an only digit in the integer value
+// ('0').
 //
 // # Input Parameters
 //
