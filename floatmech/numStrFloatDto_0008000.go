@@ -1,6 +1,10 @@
 package floatmech
 
-import ePref "github.com/MikeAustin71/errpref/v2"
+import (
+	"errors"
+
+	ePref "github.com/MikeAustin71/errpref/v2"
+)
 
 // numStrFloatUtil080 provides internal deep-copy
 // utilities for NumStrFloatDto objects.
@@ -73,15 +77,41 @@ func (nsfUtil080 *numStrFloatUtil080) cloneInto(
 			"Error: Input parameter 'dest' is a nil pointer")
 	}
 
-	_, err := new(numStrFloatUtil040).
+	isValid, err := new(numStrFloatUtil040).
 		isValidOnErrorNumStrFloatDto(source)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFloatUtil040",
-			"isValidOnErrorNumStrFloatDto()",
-			"", "",
+			"isValidOnErrorNumStrFloatDto(source)",
+			"", "Error: Input parameter 'source' failed testing and is invalid.",
 			err)
+	}
+
+	if !isValid {
+
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"err == 'nil' isValid == 'false'",
+			"Error: Input parameter 'source' failed testing and is invalid.",
+			errors.New("numStrFloatDto.isValidOnErrorNumStrFloatDto(source)\n"+
+				"isValid == 'false'"))
+
+	}
+
+	if source.intElement == nil {
+
+		return errGenericCfg.GetErrorNativeToFunction(
+			"source.intElement",
+			"",
+			"",
+			"",
+			"After passing validation test,\n"+
+				"source.intElement is nil",
+			"Error: After passing validation test,\n"+
+				"source.intElement is nil. 'source' is invalid")
+
 	}
 
 	if dest.intElement == nil {
@@ -176,6 +206,18 @@ func (nsfUtil080 *numStrFloatUtil080) cloneInto(
 	dest.valueIsMinusOne = source.valueIsMinusOne
 	dest.hasLeadingMinusSign = source.hasLeadingMinusSign
 	dest.hasLeadingAndTrailingParenSigns = source.hasLeadingAndTrailingParenSigns
+
+	isValid, err = new(numStrFloatUtil040).
+		isValidOnErrorNumStrFloatDto(dest)
+
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto(dest)",
+			"isValid == false",
+			"After cloning operation, 'dest' is invalid",
+			err)
+	}
 
 	return nil
 }
