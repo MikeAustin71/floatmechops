@@ -25,8 +25,8 @@ func TestOrderedMutex_LockIDConcurrentInit(t *testing.T) {
 	start := make(chan struct{})
 	var wg sync.WaitGroup
 
-	for o := 0; o < numObjects; o++ {
-		for c := 0; c < numCallers; c++ {
+	for o := range numObjects {
+		for c := range numCallers {
 			wg.Add(1)
 			go func(objIdx, callerIdx int) {
 				defer wg.Done()
@@ -40,7 +40,7 @@ func TestOrderedMutex_LockIDConcurrentInit(t *testing.T) {
 	wg.Wait()
 
 	seen := make(map[uint64]struct{}, numObjects)
-	for o := 0; o < numObjects; o++ {
+	for o := range numObjects {
 		first := results[o][0]
 		if first == 0 {
 			t.Fatalf("object %d received zero lockID", o)
@@ -77,14 +77,14 @@ func TestOrderedMutex_PairPoolNoDeadlockOrRace(t *testing.T) {
 	start := make(chan struct{})
 	var wg sync.WaitGroup
 
-	for w := 0; w < numWorkers; w++ {
+	for w := range numWorkers {
 		wg.Add(1)
 		go func(workerID int) {
 			defer wg.Done()
 			rng := rand.New(rand.NewSource(int64(workerID + 1)))
 			<-start
 
-			for iter := 0; iter < itersPerWork; iter++ {
+			for range itersPerWork {
 				i := rng.Intn(numMutexes)
 				j := rng.Intn(numMutexes)
 

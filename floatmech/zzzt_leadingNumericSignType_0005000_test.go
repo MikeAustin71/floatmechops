@@ -87,7 +87,7 @@ func TestLeadingNumericSignType_PairPoolNoDeadlockOrRace(t *testing.T) {
 	// Launch concurrent workers.
 	// ---------------------------------------------------------
 
-	for w := 0; w < numWorkers; w++ {
+	for w := range numWorkers {
 
 		wg.Add(1)
 
@@ -101,7 +101,7 @@ func TestLeadingNumericSignType_PairPoolNoDeadlockOrRace(t *testing.T) {
 			// All workers begin together.
 			<-start
 
-			for iter := 0; iter < itersPerWork; iter++ {
+			for iter := range itersPerWork {
 
 				i := rng.Intn(numObjects)
 				j := rng.Intn(numObjects)

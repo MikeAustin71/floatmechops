@@ -25,7 +25,7 @@ func leadingNumericSignTypeABBA0006000Run(
 	result := make(chan error, 1)
 
 	go func() {
-		for iteration := 0; iteration < iterations; iteration++ {
+		for iteration := range iterations {
 			// Alternate initial states so every enumerated
 			// sign state is tested as a copy source.
 			initialA, initialB := LeadingMinusSign, LeadingPlusSign

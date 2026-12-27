@@ -23,12 +23,12 @@ func TestNumericSignType_ConcurrentReadWrite_00030(t *testing.T) {
 
 	wg.Add(numGoroutines * 2)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				nstShared.SetNegativeSign()
 
@@ -49,7 +49,7 @@ func TestNumericSignType_ConcurrentReadWrite_00030(t *testing.T) {
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				clone := nstShared.CloneNoError()
 
@@ -103,12 +103,12 @@ func TestNumericSignType_ConcurrentCopy_00030(t *testing.T) {
 
 	wg.Add(numGoroutines)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				_ = nstA.CopyIn(nstB)
 
@@ -153,12 +153,12 @@ func TestNumericSignType_ConcurrentStateTransition_00030(t *testing.T) {
 
 	wg.Add(numGoroutines)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				nstShared.SetInvalidNumericSign()
 
@@ -203,12 +203,12 @@ func TestNumericSignType_ConcurrentEqualCopy_00030(t *testing.T) {
 
 	wg.Add(numGoroutines * 2)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				nstA.SetNegativeSign()
 
@@ -227,7 +227,7 @@ func TestNumericSignType_ConcurrentEqualCopy_00030(t *testing.T) {
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				_ = nstA.CopyOut(nstA)
 

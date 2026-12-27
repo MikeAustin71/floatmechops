@@ -24,12 +24,12 @@ func TestNumericValueType_ConcurrentReadWrite_00030(t *testing.T) {
 
 	wg.Add(numGoroutines * 2)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				nvtShared.SetInteger()
 
@@ -50,7 +50,7 @@ func TestNumericValueType_ConcurrentReadWrite_00030(t *testing.T) {
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				clone := nvtShared.CloneNoError()
 
@@ -104,12 +104,12 @@ func TestNumericValueType_ConcurrentCopy_00030(t *testing.T) {
 
 	wg.Add(numGoroutines)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				_ = nvtA.CopyIn(nvtB)
 
@@ -144,12 +144,12 @@ func TestNumericValueType_ConcurrentStateTransition_00030(t *testing.T) {
 
 	wg.Add(numGoroutines)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				nvtShared.SetInvalidNumericValueType()
 
@@ -194,12 +194,12 @@ func TestNumericValueType_ConcurrentEqualCopy_00030(t *testing.T) {
 
 	wg.Add(numGoroutines * 2)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				nvtA.SetInteger()
 
@@ -218,7 +218,7 @@ func TestNumericValueType_ConcurrentEqualCopy_00030(t *testing.T) {
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				_ = nvtA.CopyOut(nvtA)
 

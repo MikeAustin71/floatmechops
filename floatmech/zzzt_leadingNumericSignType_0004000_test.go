@@ -23,12 +23,12 @@ func TestLeadingNumericSignType_ConcurrentReadWrite_00030(t *testing.T) {
 
 	wg.Add(numGoroutines * 2)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				lnstShared.SetLeadingMinusSign()
 
@@ -49,7 +49,7 @@ func TestLeadingNumericSignType_ConcurrentReadWrite_00030(t *testing.T) {
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				clone := lnstShared.CloneNoError()
 
@@ -104,12 +104,12 @@ func TestLeadingNumericSignType_ConcurrentCopy_00030(t *testing.T) {
 
 	wg.Add(numGoroutines)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				_ = lnstA.CopyIn(lnstB)
 
@@ -154,12 +154,12 @@ func TestLeadingNumericSignType_ConcurrentStateTransition_00030(t *testing.T) {
 
 	wg.Add(numGoroutines)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				lnstShared.SetInvalidLeadingSign()
 
@@ -204,12 +204,12 @@ func TestLeadingNumericSignType_ConcurrentEqualCopy_00030(t *testing.T) {
 
 	wg.Add(numGoroutines * 2)
 
-	for i := 0; i < numGoroutines; i++ {
+	for range numGoroutines {
 
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				lnstA.SetLeadingMinusSign()
 
@@ -228,7 +228,7 @@ func TestLeadingNumericSignType_ConcurrentEqualCopy_00030(t *testing.T) {
 		go func() {
 			defer wg.Done()
 
-			for j := 0; j < numIterations; j++ {
+			for range numIterations {
 
 				_ = lnstA.CopyOut(lnstA)
 

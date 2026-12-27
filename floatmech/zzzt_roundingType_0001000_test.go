@@ -470,9 +470,9 @@ func TestRoundingType_CloneAndCopy_00010(t *testing.T) {
 			sourceCopyState, err)
 	}
 
-	source.CopyIn(source)
+	_ = source.CopyIn(source)
 
-	source.CopyOut(source)
+	_ = source.CopyOut(source)
 
 	_, err = nilRoundingType.CloneOnError()
 

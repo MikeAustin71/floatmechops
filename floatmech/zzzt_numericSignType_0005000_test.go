@@ -24,7 +24,7 @@ func numericSignTypeABBA0005000Run(
 	result := make(chan error, 1)
 
 	go func() {
-		for iteration := 0; iteration < iterations; iteration++ {
+		for iteration := range iterations {
 			// Alternate initial states so both signs are tested as sources.
 			initialA, initialB := PositiveSign, NegativeSign
 			if iteration%2 != 0 {
