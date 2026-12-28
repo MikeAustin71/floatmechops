@@ -36,6 +36,11 @@ func (nsFracDtoUtil100 *numStrFracDtoUtil100) setValidAndZeroNumStrFracDto(numSt
 	numStrFracDto.isPopulated = true
 	numStrFracDto.valueIsZero = true
 	numStrFracDto.valueIsPlusOne = false
+
+	numStrFracDto.actualNumStrSymbols = new(NumStrNumSymbolDto)
+
+	numStrFracDto.effectiveNumStrSymbols = new(NumStrNumSymbolDto)
+
 	numStrFracDto.valueIsMinusOne = false
 	numStrFracDto.numType = new(NumericValueType)
 	numStrFracDto.numType.SetFractionPart()

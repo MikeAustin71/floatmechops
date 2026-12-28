@@ -102,6 +102,11 @@ func (nsFracDtoUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, de
 	dest.isPopulated = source.isPopulated
 	dest.valueIsZero = source.valueIsZero
 	dest.valueIsPlusOne = source.valueIsPlusOne
+
+	dest.actualNumStrSymbols = source.actualNumStrSymbols.CloneNoError()
+
+	dest.effectiveNumStrSymbols = source.effectiveNumStrSymbols.CloneNoError()
+
 	dest.valueIsMinusOne = source.valueIsMinusOne
 
 	dest.numType = source.numType.CloneNoError()
