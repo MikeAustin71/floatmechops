@@ -29,6 +29,8 @@ type NumStrFracDto struct {
 	decimalSeparatorRunes   []rune
 	valueIsZero             bool
 	valueIsPlusOne          bool
+	actualNumStrSymbols     *NumStrNumSymbolDto
+	effectiveNumStrSymbols  *NumStrNumSymbolDto
 	valueIsMinusOne         bool
 	hasLeadingMinusSign     bool
 	hasLeadingParenSign     bool
