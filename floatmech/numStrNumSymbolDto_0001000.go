@@ -1,5 +1,7 @@
 package floatmech
 
+import ePref "github.com/MikeAustin71/errpref/v2"
+
 // NumStrNumSymbolDto consists of boolean flags designed to record
 // and track the number symbols in a number string. Number symbols
 // as defined here include:
@@ -57,13 +59,14 @@ package floatmech
 // Leading & Trailing Number Symbol Rules", shown below.
 //
 // Once this number string analysis is completed, execute method
-// NumStrNumSymbolDto.ReconcileLeadingTrailingParenthesis().
+// NumStrNumSymbolDto.ReconcileLeadingTrailingParentheses().
 //
 // Once this method has completed, the host instance of
 // NumStrNumSymbolDto will be in a consistent, meaningful and valid
 // state. Then, simply call the appropriate 'Getter' methods to
 // return the internal member variable values.
 type NumStrNumSymbolDto struct {
+	mu                           orderedFloatMechMutex
 	hasLeadingPlusSign           bool
 	hasLeadingMinusSign          bool
 	hasLeadingParenSign          bool
@@ -71,9 +74,8 @@ type NumStrNumSymbolDto struct {
 	hasLeadingTrailingParenSigns bool
 }
 
-// ClearReset resets all the internal boolean flags
-// in this instance of NumStrNumSymbolDto to their
-// original zero values ('false').
+// ClearReset resets all the internal boolean flags in this instance
+// of NumStrNumSymbolDto to their original zero values ('false').
 //
 // # Input Parameters
 //
@@ -82,24 +84,45 @@ type NumStrNumSymbolDto struct {
 // # Return Parameters
 //
 // None.
-func (nsSymDto *NumStrNumSymbolDto) ClearReset() {
+func (nsSymDto *NumStrNumSymbolDto) ClearReset() error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"ClearReset()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
 
 	nsSymDto.hasLeadingPlusSign = false
+
 	nsSymDto.hasLeadingMinusSign = false
+
 	nsSymDto.hasLeadingParenSign = false
+
 	nsSymDto.hasTrailingParenSign = false
+
 	nsSymDto.hasLeadingTrailingParenSigns = false
 
+	return nil
 }
 
-// ReconcileLeadingTrailingParenthesis will reconcile the state of
+// ReconcileLeadingTrailingParentheses will reconcile the state of
 // the host NumStrNumSymbolDto instance member variables for Leading
 // and Trailing parentheses. Before executing this method, users
 // should fully understand the implications.
 //
 // # Be Advised
 //
-// This method, ReconcileLeadingTrailingParenthesis(), may alter
+// This method, ReconcileLeadingTrailingParentheses(), may alter
 // internal member variable values for the host instance of
 // NumStrNumSymbolDto. In this case, the prior state of
 // NumStrNumSymbolDto cannot be recovered.
@@ -150,7 +173,7 @@ func (nsSymDto *NumStrNumSymbolDto) ClearReset() {
 // Leading & Trailing Number Symbol Rules", shown below.
 //
 // Once this number string analysis is completed, execute method
-// NumStrNumSymbolDto.ReconcileLeadingTrailingParenthesis().
+// NumStrNumSymbolDto.ReconcileLeadingTrailingParentheses().
 //
 // Once this method has completed, the host instance of
 // NumStrNumSymbolDto will be in a consistent, meaningful and valid
@@ -175,7 +198,23 @@ func (nsSymDto *NumStrNumSymbolDto) ClearReset() {
 // (3) Trailing Number Symbols will not be recognized before the
 // corresponding Leading Number Symbol has been discovered, validated and
 // recorded.
-func (nsSymDto *NumStrNumSymbolDto) ReconcileLeadingTrailingParenthesis() {
+func (nsSymDto *NumStrNumSymbolDto) ReconcileLeadingTrailingParentheses() error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"ReconcileLeadingTrailingParentheses()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
 
 	if nsSymDto.hasLeadingParenSign == true &&
 		nsSymDto.hasTrailingParenSign == true {
@@ -191,7 +230,7 @@ func (nsSymDto *NumStrNumSymbolDto) ReconcileLeadingTrailingParenthesis() {
 		nsSymDto.hasTrailingParenSign = false
 	}
 
-	return
+	return nil
 }
 
 // SetOverrideLeadingPlusSign arbitrarily sets the
@@ -210,11 +249,27 @@ func (nsSymDto *NumStrNumSymbolDto) ReconcileLeadingTrailingParenthesis() {
 // # Return Parameters
 //
 // None.
-func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingPlusSign(hasLeadingPlusSign bool) {
+func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingPlusSign(hasLeadingPlusSign bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetOverrideLeadingPlusSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
 
 	nsSymDto.hasLeadingPlusSign = hasLeadingPlusSign
 
-	return
+	return nil
 }
 
 // SetOverrideLeadingMinusSign arbitrarily sets the
@@ -233,11 +288,28 @@ func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingPlusSign(hasLeadingPlusSig
 // # Return Parameters
 //
 // None.
-func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingMinusSign(hasLeadingMinusSign bool) {
+func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingMinusSign(
+	hasLeadingMinusSign bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetOverrideLeadingMinusSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
 
 	nsSymDto.hasLeadingMinusSign = hasLeadingMinusSign
 
-	return
+	return nil
 }
 
 // SetOverrideLeadingParenSign arbitrarily sets the
@@ -258,11 +330,28 @@ func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingMinusSign(hasLeadingMinusS
 // # Return Parameters
 //
 // None.
-func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingParenSign(hasLeadingParenSign bool) {
+func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingParenSign(
+	hasLeadingParenSign bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetOverrideLeadingParenSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
 
 	nsSymDto.hasLeadingParenSign = hasLeadingParenSign
 
-	return
+	return nil
 }
 
 // SetOverrideTrailingParenSign arbitrarily sets the
@@ -283,11 +372,28 @@ func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingParenSign(hasLeadingParenS
 // # Return Parameters
 //
 // None.
-func (nsSymDto *NumStrNumSymbolDto) SetOverrideTrailingParenSign(hasTrailingParenSign bool) {
+func (nsSymDto *NumStrNumSymbolDto) SetOverrideTrailingParenSign(
+	hasTrailingParenSign bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetOverrideTrailingParenSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
 
 	nsSymDto.hasTrailingParenSign = hasTrailingParenSign
 
-	return
+	return nil
 }
 
 // SetOverrideLeadingTrailingParenSigns arbitrarily sets the
@@ -309,11 +415,28 @@ func (nsSymDto *NumStrNumSymbolDto) SetOverrideTrailingParenSign(hasTrailingPare
 // # Return Parameters
 //
 // None.
-func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingTrailingParenSigns(hasLeadingTrailingParenSigns bool) {
+func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingTrailingParenSigns(
+	hasLeadingTrailingParenSigns bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetOverrideLeadingTrailingParenSigns()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
 
 	nsSymDto.hasLeadingTrailingParenSigns = hasLeadingTrailingParenSigns
 
-	return
+	return nil
 }
 
 // SetConditionalLeadingPlusSign sets the 'hasLeadingPlusSign'
@@ -369,7 +492,24 @@ func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingTrailingParenSigns(hasLead
 // # Return Parameters
 //
 // None.
-func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingPlusSign(foundValidNumericDigitsInNumStr bool) {
+func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingPlusSign(
+	foundValidNumericDigitsInNumStr bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetConditionalLeadingPlusSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
 
 	if !foundValidNumericDigitsInNumStr {
 		nsSymDto.hasLeadingPlusSign = true
@@ -380,7 +520,7 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingPlusSign(foundValidNume
 		nsSymDto.hasLeadingTrailingParenSigns = false
 	}
 
-	return
+	return nil
 }
 
 // SetConditionalLeadingMinusSign sets the 'hasLeadingMinusSign'
@@ -436,7 +576,24 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingPlusSign(foundValidNume
 // # Return Parameters
 //
 // None.
-func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingMinusSign(foundValidNumericDigitsInNumStr bool) {
+func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingMinusSign(
+	foundValidNumericDigitsInNumStr bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetConditionalLeadingMinusSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
 
 	if !foundValidNumericDigitsInNumStr {
 		nsSymDto.hasLeadingMinusSign = true
@@ -447,7 +604,7 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingMinusSign(foundValidNum
 		nsSymDto.hasLeadingTrailingParenSigns = false
 	}
 
-	return
+	return nil
 }
 
 // SetConditionalLeadingParenSign sets the 'hasLeadingParenSign'
@@ -505,7 +662,24 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingMinusSign(foundValidNum
 // # Return Parameters
 //
 // None.
-func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingParenSign(foundValidNumericDigitsInNumStr bool) {
+func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingParenSign(
+	foundValidNumericDigitsInNumStr bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetConditionalLeadingParenSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
 
 	if !foundValidNumericDigitsInNumStr {
 		nsSymDto.hasLeadingParenSign = true
@@ -516,7 +690,7 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingParenSign(foundValidNum
 		nsSymDto.hasLeadingTrailingParenSigns = false
 	}
 
-	return
+	return nil
 }
 
 // SetConditionalTrailingParenSign sets the 'hasTrailingParenSign'
@@ -588,7 +762,7 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingParenSign(foundValidNum
 //     methods.
 //   - After the number string analysis is completed, call
 //     the NumStrNumSymbolDto method
-//     'NumStrNumSymbolDto.ReconcileLeadingTrailingParenthesis()'.
+//     'NumStrNumSymbolDto.ReconcileLeadingTrailingParentheses()'.
 //     This method will review and reset the internal member variables
 //     to a meaningful, consistent and valid state with respect to
 //     Leading and Trailing parentheses.
@@ -605,11 +779,28 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingParenSign(foundValidNum
 // # Return Parameters
 //
 // None.
-func (nsSymDto *NumStrNumSymbolDto) SetConditionalTrailingParenSign(foundValidNumericDigitsInNumStr bool) {
+func (nsSymDto *NumStrNumSymbolDto) SetConditionalTrailingParenSign(
+	foundValidNumericDigitsInNumStr bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetConditionalTrailingParenSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
 
 	if foundValidNumericDigitsInNumStr {
 		nsSymDto.hasTrailingParenSign = true
 	}
 
-	return
+	return nil
 }
