@@ -1,6 +1,10 @@
 package floatmech
 
-import ePref "github.com/MikeAustin71/errpref/v2"
+import (
+	"errors"
+
+	ePref "github.com/MikeAustin71/errpref/v2"
+)
 
 // NumStrNumSymbolDto consists of boolean flags designed to record
 // and track the number symbols in a number string. Number symbols
@@ -113,6 +117,515 @@ func (nsSymDto *NumStrNumSymbolDto) ClearReset() error {
 	nsSymDto.hasLeadingTrailingParenSigns = false
 
 	return nil
+}
+
+// CloneNoError returns a newly created *NumStrNumSymbolDto object
+// which is an exact clone of the host NumStrNumSymbolDto object.
+// This method differs from CloneOnError() in that this method does
+// not return an error.
+//
+// If errors are encountered, this method returns an invalid clone.
+// A NumStrNumSymbolDto object in an invalid state will return
+// 'false' when evaluated by the IsValid() method.
+//
+// The clone is created under the host's mutex so concurrent readers
+// and writers of the host never observe a partially copied value.
+// The returned clone is a brand-new object owned exclusively by the
+// caller and is not locked.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// *NumStrNumSymbolDto
+// Pointer to a newly created NumStrNumSymbolDto object containing
+// duplicate member variable values from the host NumStrNumSymbolDto
+// object.
+//
+// Note: If errors were encountered during processing, this
+// NumStrNumSymbolDto object will be returned in an invalid state.
+func (nsSymDto *NumStrNumSymbolDto) CloneNoError() *NumStrNumSymbolDto {
+
+	invalidNumStrNumSymbolDto := new(NumStrNumSymbolDto)
+
+	err := invalidNumStrNumSymbolDto.ClearReset()
+
+	if err != nil {
+		return invalidNumStrNumSymbolDto
+	}
+
+	if nsSymDto == nil {
+		return invalidNumStrNumSymbolDto
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	cloned := new(NumStrNumSymbolDto)
+
+	err = new(numStrNumSymbolDtoUtil020).cloneInto(nsSymDto, cloned)
+
+	if err != nil {
+		return invalidNumStrNumSymbolDto
+	}
+
+	return cloned
+}
+
+// CloneOnError returns a newly created *NumStrNumSymbolDto object
+// which is an exact clone of the host NumStrNumSymbolDto object,
+// together with an error describing the outcome of the operation.
+//
+// The clone is created under the host's mutex so concurrent readers
+// and writers of the host never observe a partially copied value.
+// The returned clone is a brand-new object owned exclusively by the
+// caller and is not locked.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// *NumStrNumSymbolDto
+// Pointer to a newly created NumStrNumSymbolDto object containing
+// duplicate member variable values from the host NumStrNumSymbolDto
+// object.
+//
+// error
+// If no errors are encountered during processing, this parameter
+// will be set to 'nil'.  Otherwise, an appropriate error message
+// will be returned in the error object.
+func (nsSymDto *NumStrNumSymbolDto) CloneOnError() (*NumStrNumSymbolDto, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"CloneOnError()")
+
+	if nsSymDto == nil {
+		return new(NumStrNumSymbolDto), errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is a nil pointer")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	cloned := new(NumStrNumSymbolDto)
+
+	err := new(numStrNumSymbolDtoUtil020).cloneInto(nsSymDto, cloned)
+
+	if err != nil {
+		return new(NumStrNumSymbolDto), errGenericCfg.GetErrorFromFunctionCall(
+			"numStrNumSymbolDtoUtil020",
+			"cloneInto(nsSymDto, cloned)",
+			"Copy nsSymDto (a.k.a. 'source') -> cloned (a.k.a. 'destination')",
+			"Copy operation failed",
+			err)
+	}
+
+	return cloned, nil
+}
+
+// CopyIn receives an incoming 'NumStrNumSymbolDto' object
+// (copySource) and copies that source object's structure member
+// variable values into the corresponding member variables of the
+// host, or receiving, 'NumStrNumSymbolDto' object (nsSymDto).
+//
+// Both the host mutex and the source object's mutex are acquired
+// in globally consistent lock order so concurrent readers and
+// writers never observe a partially-copied state and deadlock
+// conditions are eliminated.
+//
+// # Input Parameters
+//
+// copySource *NumStrNumSymbolDto
+// Member variable values from this NumStrNumSymbolDto object will
+// be copied into the corresponding member variables of the host,
+// or receiving, NumStrNumSymbolDto object.  This parameter must be
+// a non-nil pointer.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if the source is a nil pointer, or
+// if the copy operation fails.
+func (nsSymDto *NumStrNumSymbolDto) CopyIn(copySource *NumStrNumSymbolDto) (err error) {
+
+	err = nil
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"CopyIn()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is a nil pointer")
+	}
+
+	if copySource == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"copySource", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'copySource' is a nil pointer")
+	}
+
+	if copySource == nsSymDto {
+		return err
+	}
+
+	lockFuncPtr := new(numStrNumSymbolDtoUtil030)
+
+	err2 := lockFuncPtr.lockPairNumStrNumSymbolDtoTypes(nsSymDto, copySource)
+
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrNumSymbolDtoUtil030",
+			"lockPairNumStrNumSymbolDtoTypes()",
+			"",
+			"Lock operation failed",
+			err2)
+	}
+
+	var unlockErr error
+
+	defer func() {
+		unlockErr = lockFuncPtr.unlockPairNumStrNumSymbolDtoTypes(nsSymDto, copySource)
+		err = errors.Join(err, unlockErr)
+	}()
+
+	err2 = new(numStrNumSymbolDtoUtil020).cloneInto(copySource, nsSymDto)
+
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrNumSymbolDtoUtil020",
+			"cloneInto(copySource, nsSymDto)",
+			"Copy copySource -> nsSymDto (a.k.a. Copy Destination)",
+			"Copy operation failed",
+			err2)
+	}
+
+	return err
+}
+
+// CopyOut copies the host (source) NumStrNumSymbolDto object's
+// structure member variable values into the corresponding member
+// variables of the outgoing 'copyDestination' object.
+//
+// Both the host mutex and the destination object's mutex are
+// acquired in globally consistent lock order so concurrent readers
+// and writers never observe a partially-copied state and deadlock
+// conditions are eliminated.
+//
+// # Input Parameters
+//
+// copyDestination *NumStrNumSymbolDto
+// Member variable values from the host (source) NumStrNumSymbolDto
+// object will be copied into corresponding member variables
+// of this copyDestination object.  This parameter must be
+// a non-nil pointer.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil, if the destination is a nil pointer,
+// or if the copy operation fails.
+func (nsSymDto *NumStrNumSymbolDto) CopyOut(copyDestination *NumStrNumSymbolDto) (err error) {
+
+	err = nil
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"CopyOut()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is a nil pointer")
+	}
+
+	if copyDestination == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"copyDestination", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'copyDestination' is a nil pointer")
+	}
+
+	if copyDestination == nsSymDto {
+		return err
+	}
+
+	lockFuncPtr := new(numStrNumSymbolDtoUtil030)
+
+	err2 := lockFuncPtr.lockPairNumStrNumSymbolDtoTypes(nsSymDto, copyDestination)
+
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrNumSymbolDtoUtil030",
+			"lockPairNumStrNumSymbolDtoTypes()",
+			"",
+			"Lock operation failed",
+			err2)
+	}
+
+	var unlockErr error
+
+	defer func() {
+		unlockErr = lockFuncPtr.unlockPairNumStrNumSymbolDtoTypes(nsSymDto, copyDestination)
+		err = errors.Join(err, unlockErr)
+	}()
+
+	err2 = new(numStrNumSymbolDtoUtil020).cloneInto(nsSymDto, copyDestination)
+
+	if err2 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrNumSymbolDtoUtil020",
+			"cloneInto(nsSymDto, copyDestination)",
+			"Copy nsSymDto (a.k.a. 'source') -> copyDestination",
+			"Copy operation failed",
+			err2)
+	}
+
+	return err
+}
+
+// GetHasLeadingPlusSign returns the value of the host object's
+// 'hasLeadingPlusSign' member variable, which indicates whether
+// the number string represented by this object carries a leading
+// plus ('+') sign character.
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.  This method is nil receiver tolerant:
+// calling it on a nil pointer receiver returns an error instead of
+// panicking.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// bool
+// Returns 'true' if the number string has a leading plus sign
+// character; otherwise 'false'.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (nsSymDto *NumStrNumSymbolDto) GetHasLeadingPlusSign() (bool, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"GetHasLeadingPlusSign()")
+
+	if nsSymDto == nil {
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is a nil pointer")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	return nsSymDto.hasLeadingPlusSign, nil
+}
+
+// GetHasLeadingMinusSign returns the value of the host object's
+// 'hasLeadingMinusSign' member variable, which indicates whether
+// the number string represented by this object carries a leading
+// minus ('-') sign character.
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.  This method is nil receiver tolerant:
+// calling it on a nil pointer receiver returns an error instead of
+// panicking.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// bool
+// Returns 'true' if the number string has a leading minus sign
+// character; otherwise 'false'.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (nsSymDto *NumStrNumSymbolDto) GetHasLeadingMinusSign() (bool, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"GetHasLeadingMinusSign()")
+
+	if nsSymDto == nil {
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is a nil pointer")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	return nsSymDto.hasLeadingMinusSign, nil
+}
+
+// GetHasLeadingParenSign returns the value of the host object's
+// 'hasLeadingParenSign' member variable, which indicates whether
+// the number string represented by this object carries a leading
+// parenthesis ['('] sign character.
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.  This method is nil receiver tolerant:
+// calling it on a nil pointer receiver returns an error instead of
+// panicking.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// bool
+// Returns 'true' if the number string has a leading parenthesis
+// sign character; otherwise 'false'.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (nsSymDto *NumStrNumSymbolDto) GetHasLeadingParenSign() (bool, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"GetHasLeadingParenSign()")
+
+	if nsSymDto == nil {
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is a nil pointer")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	return nsSymDto.hasLeadingParenSign, nil
+}
+
+// GetHasTrailingParenSign returns the value of the host object's
+// 'hasTrailingParenSign' member variable, which indicates whether
+// the number string represented by this object carries a trailing
+// parenthesis [')'] sign character.
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.  This method is nil receiver tolerant:
+// calling it on a nil pointer receiver returns an error instead of
+// panicking.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// bool
+// Returns 'true' if the number string has a trailing parenthesis
+// sign character; otherwise 'false'.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (nsSymDto *NumStrNumSymbolDto) GetHasTrailingParenSign() (bool, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"GetHasTrailingParenSign()")
+
+	if nsSymDto == nil {
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is a nil pointer")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	return nsSymDto.hasTrailingParenSign, nil
+}
+
+// GetHasLeadingTrailingParenSigns returns the value of the host
+// object's 'hasLeadingTrailingParenSigns' member variable, which
+// indicates whether the number string represented by this object
+// carries both leading and trailing parenthesis ['()'] sign
+// characters.
+//
+// The method acquires the host mutex for the duration of the call
+// so concurrent readers and writers of the host never observe a
+// partially-updated state.  This method is nil receiver tolerant:
+// calling it on a nil pointer receiver returns an error instead of
+// panicking.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// bool
+// Returns 'true' if the number string has both leading and
+// trailing parenthesis sign characters; otherwise 'false'.
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (nsSymDto *NumStrNumSymbolDto) GetHasLeadingTrailingParenSigns() (bool, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"GetHasLeadingTrailingParenSigns()")
+
+	if nsSymDto == nil {
+		return false, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is a nil pointer")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	return nsSymDto.hasLeadingTrailingParenSigns, nil
 }
 
 // ReconcileLeadingTrailingParentheses will reconcile the state of
