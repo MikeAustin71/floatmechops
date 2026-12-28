@@ -81,6 +81,12 @@ type NumStrNumSymbolDto struct {
 // ClearReset resets all the internal boolean flags in this instance
 // of NumStrNumSymbolDto to their original zero values ('false').
 //
+// # Be Advised
+//
+// This method will overwrite and delete all previous values stored
+// in the internal member variable flags for the host
+// NumStrNumSymbolDto instance.
+//
 // # Input Parameters
 //
 // None.
@@ -1312,7 +1318,13 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalTrailingParenSign(
 	defer nsSymDto.mu.Unlock()
 
 	if foundValidNumericDigitsInNumStr {
+
 		nsSymDto.hasTrailingParenSign = true
+
+		if nsSymDto.hasLeadingParenSign == true {
+
+			nsSymDto.hasLeadingTrailingParenSigns = true
+		}
 	}
 
 	return nil
