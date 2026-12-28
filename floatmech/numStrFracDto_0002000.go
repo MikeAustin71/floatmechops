@@ -113,6 +113,18 @@ func (nsFracDtoUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracD
 
 		invalidErrMsg = "numericSign is invalid"
 
+	} else if nsFracDto.actualNumStrSymbols == nil {
+
+		isFracDtoInvalid = true
+
+		invalidErrMsg = "actualNumStrSymbols is invalid"
+
+	} else if nsFracDto.effectiveNumStrSymbols == nil {
+
+		isFracDtoInvalid = true
+
+		invalidErrMsg = "effectiveNumStrSymbols is invalid"
+
 	} else {
 
 		isFracDtoInvalid = false
