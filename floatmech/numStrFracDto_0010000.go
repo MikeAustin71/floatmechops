@@ -33,27 +33,35 @@ func (nsFracDtoUtil100 *numStrFracDtoUtil100) setValidAndZeroNumStrFracDto(numSt
 	}
 
 	numStrFracDto.isValid = true
+
 	numStrFracDto.isPopulated = true
+
 	numStrFracDto.valueIsZero = true
+
 	numStrFracDto.valueIsPlusOne = false
 
-	numStrFracDto.actualNumStrSymbols = new(NumStrNumSymbolDto)
+	numStrFracDto.rawNumStrSymbols = new(NumStrNumSymbolDto)
 
-	numStrFracDto.effectiveNumStrSymbols = new(NumStrNumSymbolDto)
+	numStrFracDto.validNumStrSymbols = new(NumStrNumSymbolDto)
 
 	numStrFracDto.valueIsMinusOne = false
+
 	numStrFracDto.numType = new(NumericValueType)
+
 	numStrFracDto.numType.SetFractionPart()
+
 	numStrFracDto.numericSign = new(NumericSignType)
+
 	numStrFracDto.numericSign.SetPositiveSign()
-	numStrFracDto.hasLeadingMinusSign = false
-	numStrFracDto.hasLeadingParenSign = false
-	numStrFracDto.hasTrailingParenSign = false
-	numStrFracDto.hasLeadingPlusSign = false
+
 	numStrFracDto.fracDigitsAbsValueRunes = make([]rune, 1)
+
 	numStrFracDto.fracDigitsAbsValueRunes[0] = '0'
+
 	numStrFracDto.numFractionalDigits = 1
+
 	numStrFracDto.decimalSeparatorRunes = make([]rune, 1)
+
 	numStrFracDto.decimalSeparatorRunes[0] = '.'
 
 	return

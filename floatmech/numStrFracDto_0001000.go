@@ -29,13 +29,9 @@ type NumStrFracDto struct {
 	decimalSeparatorRunes   []rune
 	valueIsZero             bool
 	valueIsPlusOne          bool
-	actualNumStrSymbols     *NumStrNumSymbolDto
-	effectiveNumStrSymbols  *NumStrNumSymbolDto
+	rawNumStrSymbols        *NumStrNumSymbolDto
+	validNumStrSymbols      *NumStrNumSymbolDto
 	valueIsMinusOne         bool
-	hasLeadingMinusSign     bool
-	hasLeadingParenSign     bool
-	hasTrailingParenSign    bool
-	hasLeadingPlusSign      bool
 }
 
 // CloneNoError returns a newly created *NumStrFracDto object
@@ -468,9 +464,30 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingMinusSign() (bool, error) {
 			err)
 	}
 
-	nsFracDto.isValid = isValid
+	if isValid == false {
 
-	return nsFracDto.hasLeadingMinusSign, nil
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidOnErrorNumStrFracDto()",
+			"isValid == false",
+			"",
+			errors.New("isValidOnErrorNumStrFracDto(nsFracDto) == false"))
+	}
+
+	var hasLeadingMinusSign bool
+
+	hasLeadingMinusSign, err = nsFracDto.validNumStrSymbols.GetHasLeadingMinusSign()
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasLeadingMinusSign()",
+			"nsFracDto.validNumStrSymbols.GetHasLeadingMinusSign()",
+			"",
+			err)
+	}
+
+	return hasLeadingMinusSign, nil
 }
 
 // GetHasLeadingPlusSign returns the value of the host object's
@@ -525,15 +542,36 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingPlusSign() (bool, error) {
 			err)
 	}
 
-	nsFracDto.isValid = isValid
+	if isValid == false {
 
-	return nsFracDto.hasLeadingPlusSign, nil
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidOnErrorNumStrFracDto()",
+			"isValid == false",
+			"",
+			errors.New("isValidOnErrorNumStrFracDto(nsFracDto) == false"))
+	}
+
+	var hasLeadingPlusSign bool
+
+	hasLeadingPlusSign, err = nsFracDto.validNumStrSymbols.GetHasLeadingPlusSign()
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasLeadingPlusSign()",
+			"nsFracDto.validNumStrSymbols.GetHasLeadingPlusSign()",
+			"",
+			err)
+	}
+
+	return hasLeadingPlusSign, nil
 }
 
 // GetHasLeadingParenSign returns the value of the host object's
 // 'hasLeadingParenSign' member variable, which indicates whether
 // the fractional numeric string represented by this object carries
-// a leading parenthesis ('(') sign character.
+// a leading parenthesis ['('] sign character.
 //
 // The method acquires the host mutex for the duration of the call
 // so concurrent readers and writers of the host never observe a
@@ -582,9 +620,30 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingParenSign() (bool, error) {
 			err)
 	}
 
-	nsFracDto.isValid = isValid
+	if isValid == false {
 
-	return nsFracDto.hasLeadingParenSign, nil
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidOnErrorNumStrFracDto()",
+			"isValid == false",
+			"",
+			errors.New("isValidOnErrorNumStrFracDto(nsFracDto) == false"))
+	}
+
+	var hasLeadingParenSign bool
+
+	hasLeadingParenSign, err = nsFracDto.validNumStrSymbols.GetHasLeadingParenSign()
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasLeadingParenSign()",
+			"nsFracDto.validNumStrSymbols.GetHasLeadingParenSign()",
+			"",
+			err)
+	}
+
+	return hasLeadingParenSign, nil
 }
 
 // GetHasLeadingTrailingParenSigns returns 'true' if the host
@@ -640,13 +699,30 @@ func (nsFracDto *NumStrFracDto) GetHasLeadingTrailingParenSigns() (bool, error) 
 			err)
 	}
 
-	nsFracDto.isValid = isValid
+	if isValid == false {
 
-	if nsFracDto.hasLeadingParenSign && nsFracDto.hasTrailingParenSign {
-		return true, nil
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidOnErrorNumStrFracDto()",
+			"isValid == false",
+			"",
+			errors.New("isValidOnErrorNumStrFracDto(nsFracDto) == false"))
 	}
 
-	return false, nil
+	var hasLeadingTrailingParenSigns bool
+
+	hasLeadingTrailingParenSigns, err = nsFracDto.validNumStrSymbols.GetHasLeadingTrailingParenSigns()
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasLeadingTrailingParenSigns()",
+			"nsFracDto.validNumStrSymbols.GetHasLeadingTrailingParenSigns()",
+			"",
+			err)
+	}
+
+	return hasLeadingTrailingParenSigns, nil
 }
 
 // GetHasTrailingParenSign returns the value of the host object's
@@ -701,9 +777,30 @@ func (nsFracDto *NumStrFracDto) GetHasTrailingParenSign() (bool, error) {
 			err)
 	}
 
-	nsFracDto.isValid = isValid
+	if isValid == false {
 
-	return nsFracDto.hasTrailingParenSign, nil
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidOnErrorNumStrFracDto()",
+			"isValid == false",
+			"",
+			errors.New("isValidOnErrorNumStrFracDto(nsFracDto) == false"))
+	}
+
+	var hasTrailingParenSign bool
+
+	hasTrailingParenSign, err = nsFracDto.validNumStrSymbols.GetHasTrailingParenSign()
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasTrailingParenSign()",
+			"nsFracDto.validNumStrSymbols.GetHasTrailingParenSign()",
+			"",
+			err)
+	}
+
+	return hasTrailingParenSign, nil
 }
 
 // GetFracDecimalSeparatorRunes returns a deep copy of the host
@@ -1069,6 +1166,62 @@ func (nsFracDto *NumStrFracDto) GetNumericSignType() (*NumericSignType, error) {
 	nsFracDto.isValid = isValid
 
 	return nsFracDto.numericSign, nil
+}
+
+func (nsFracDto *NumStrFracDto) GetRawNumStrNumSymbols() (*NumStrNumSymbolDto, error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFracDto_0001000.go",
+		"NumStrFracDto",
+		"GetRawNumStrNumSymbols()")
+
+	rawNumStrNumSymbolDto := new(NumStrNumSymbolDto)
+
+	if nsFracDto == nil {
+		return rawNumStrNumSymbolDto, errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFracDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver is 'nil'")
+	}
+
+	nsFracDto.mu.Lock()
+
+	defer nsFracDto.mu.Unlock()
+
+	isValid, err := new(numStrFracDtoUtil020).isValidOnErrorNumStrFracDto(nsFracDto)
+
+	if err != nil {
+		return rawNumStrNumSymbolDto, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidOnErrorNumStrFracDto()",
+			"", "",
+			err)
+	}
+
+	if isValid == false {
+
+		return rawNumStrNumSymbolDto, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil020",
+			"isValidOnErrorNumStrFracDto()",
+			"isValid == false",
+			"",
+			errors.New("isValidOnErrorNumStrFracDto(nsFracDto) == false"))
+	}
+
+	rawNumStrNumSymbolDto, err = nsFracDto.rawNumStrSymbols.CloneOnError()
+
+	if err != nil {
+
+		return rawNumStrNumSymbolDto, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"CloneOnError()",
+			"nsFracDto.rawNumStrSymbols.CloneOnError()",
+			"",
+			err)
+
+	}
+
+	return rawNumStrNumSymbolDto, nil
 }
 
 // GetValueIsOne returns 'true' if the fractional numeric string

@@ -116,7 +116,7 @@ func (nsfU40 *numStrFloatUtil040) isValidOnErrorNumStrFloatDto(nsFloat *NumStrFl
 	nsFloat.numType.SetFloatingPoint()
 
 	if nsFloat.intElement.hasLeadingMinusSign || (nsFloat.intElement.hasLeadingParenSign &&
-		nsFloat.fracElement.hasTrailingParenSign) {
+		nsFloat.fracElement.rawNumStrSymbols.hasTrailingParenSign) {
 
 		nsFloat.numericSign.SetNegativeSign()
 
@@ -156,10 +156,15 @@ func (nsfU40 *numStrFloatUtil040) isValidOnErrorNumStrFloatDto(nsFloat *NumStrFl
 		nsFloat.hasLeadingMinusSign = false
 	}
 
-	if nsFloat.intElement.hasLeadingParenSign && nsFloat.fracElement.hasTrailingParenSign {
+	if nsFloat.intElement.hasLeadingParenSign &&
+		nsFloat.fracElement.rawNumStrSymbols.hasTrailingParenSign {
+
 		nsFloat.hasLeadingAndTrailingParenSigns = true
+
 	} else {
+
 		nsFloat.hasLeadingAndTrailingParenSigns = false
+
 	}
 
 	return nsFloat.isValid, nil

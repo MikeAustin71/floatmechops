@@ -113,13 +113,13 @@ func (nsFracDtoUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracD
 
 		invalidErrMsg = "numericSign is invalid"
 
-	} else if nsFracDto.actualNumStrSymbols == nil {
+	} else if nsFracDto.rawNumStrSymbols == nil {
 
 		isFracDtoInvalid = true
 
 		invalidErrMsg = "actualNumStrSymbols is invalid"
 
-	} else if nsFracDto.effectiveNumStrSymbols == nil {
+	} else if nsFracDto.validNumStrSymbols == nil {
 
 		isFracDtoInvalid = true
 
@@ -162,9 +162,21 @@ func (nsFracDtoUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracD
 		nsFracDto.valueIsZero = true
 		nsFracDto.valueIsPlusOne = false
 		nsFracDto.valueIsMinusOne = false
-		nsFracDto.hasLeadingMinusSign = false
-		nsFracDto.hasLeadingParenSign = false
-		nsFracDto.hasTrailingParenSign = false
+
+		// Set all valid Number Symbol Flags to 'false'
+		err := nsFracDto.validNumStrSymbols.ClearReset()
+
+		if err != nil {
+
+			return false, errGenericCfg.GetErrorFromFunctionCall(
+				"NumStrNumSymbolDto",
+				"ClearReset()",
+				"nsFracDto.validNumStrSymbols.ClearReset()",
+				"",
+				err)
+
+		}
+
 		nsFracDto.numericSign.SetPositiveSign()
 
 	} else {
@@ -179,9 +191,12 @@ func (nsFracDtoUtil20 *numStrFracDtoUtil020) isValidOnErrorNumStrFracDto(nsFracD
 				nsFracDto.valueIsZero = false
 				nsFracDto.valueIsPlusOne = true
 				nsFracDto.valueIsMinusOne = false
-				nsFracDto.hasLeadingMinusSign = false
-				nsFracDto.hasLeadingParenSign = false
-				nsFracDto.hasTrailingParenSign = false
+
+				nsFracDto.validNumStrSymbols.hasLeadingMinusSign = false
+				nsFracDto.validNumStrSymbols.hasLeadingParenSign = false
+				nsFracDto.validNumStrSymbols.hasTrailingParenSign = false
+				nsFracDto.validNumStrSymbols.hasLeadingTrailingParenSigns = false
+
 			} else {
 				// Must be negative
 

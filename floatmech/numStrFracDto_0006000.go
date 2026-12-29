@@ -103,18 +103,15 @@ func (nsFracDtoUtil60 *numStrFracDtoUtil060) cloneInto(source *NumStrFracDto, de
 	dest.valueIsZero = source.valueIsZero
 	dest.valueIsPlusOne = source.valueIsPlusOne
 
-	dest.actualNumStrSymbols = source.actualNumStrSymbols.CloneNoError()
+	dest.rawNumStrSymbols = source.rawNumStrSymbols.CloneNoError()
 
-	dest.effectiveNumStrSymbols = source.effectiveNumStrSymbols.CloneNoError()
+	dest.validNumStrSymbols = source.validNumStrSymbols.CloneNoError()
 
 	dest.valueIsMinusOne = source.valueIsMinusOne
 
 	dest.numType = source.numType.CloneNoError()
+
 	dest.numericSign = source.numericSign.CloneNoError()
-	dest.hasLeadingMinusSign = source.hasLeadingMinusSign
-	dest.hasLeadingParenSign = source.hasLeadingParenSign
-	dest.hasTrailingParenSign = source.hasTrailingParenSign
-	dest.hasLeadingPlusSign = source.hasLeadingPlusSign
 
 	lenSrcFracDigitRunes := len(source.fracDigitsAbsValueRunes)
 

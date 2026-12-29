@@ -197,10 +197,14 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 	nsFloat.numType.SetFloatingPoint()
 
 	if nsFloat.intElement.hasLeadingMinusSign || (nsFloat.intElement.hasLeadingParenSign &&
-		nsFloat.fracElement.hasTrailingParenSign) {
+		nsFloat.fracElement.rawNumStrSymbols.hasTrailingParenSign) {
+
 		nsFloat.numericSign.SetNegativeSign()
+
 	} else {
+
 		nsFloat.numericSign.SetPositiveSign()
+
 	}
 
 	if nsFloat.intElement.valueIsZero && nsFloat.fracElement.valueIsZero {
@@ -227,10 +231,15 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 		nsFloat.hasLeadingMinusSign = false
 	}
 
-	if nsFloat.intElement.hasLeadingParenSign && nsFloat.fracElement.hasTrailingParenSign {
+	if nsFloat.intElement.hasLeadingParenSign &&
+		nsFloat.fracElement.rawNumStrSymbols.hasTrailingParenSign {
+
 		nsFloat.hasLeadingAndTrailingParenSigns = true
+
 	} else {
+
 		nsFloat.hasLeadingAndTrailingParenSigns = false
+
 	}
 
 	isValid, err = new(numStrFloatUtil040).

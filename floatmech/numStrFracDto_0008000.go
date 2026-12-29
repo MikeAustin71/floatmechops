@@ -132,6 +132,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 	foundValidFracDigits := false
 	tempNSFracDto.valueIsZero = false
 	tempNSFracDto.fracDigitsAbsValueRunes = make([]rune, 0)
+	foundNonZeroDigit := false
 
 	for _, char := range inputRunes {
 
@@ -144,14 +145,17 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 
 			foundValidFracDigits = true
 
-			tempNSFracDto.hasTrailingParenSign = false
+			if char > '0' {
+
+				foundNonZeroDigit = true
+			}
 
 			continue
 		}
 
 		if char == '+' {
 
-			err = tempNSFracDto.actualNumStrSymbols.SetConditionalLeadingPlusSign(foundValidFracDigits)
+			err = tempNSFracDto.rawNumStrSymbols.SetConditionalLeadingPlusSign(foundValidFracDigits)
 
 			if err != nil {
 				return errGenericCfg.GetErrorFromFunctionCall(
@@ -162,7 +166,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 					err)
 			}
 
-			err = tempNSFracDto.effectiveNumStrSymbols.SetConditionalLeadingPlusSign(foundValidFracDigits)
+			err = tempNSFracDto.validNumStrSymbols.SetConditionalLeadingPlusSign(foundValidFracDigits)
 
 			if err != nil {
 				return errGenericCfg.GetErrorFromFunctionCall(
@@ -171,15 +175,6 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 					"tempNSFracDto.effectiveNumStrSymbols",
 					"",
 					err)
-			}
-
-			if numFracDigitsFound == 0 &&
-				!tempNSFracDto.hasLeadingPlusSign &&
-				!tempNSFracDto.hasLeadingMinusSign &&
-				!tempNSFracDto.hasLeadingParenSign &&
-				!tempNSFracDto.hasTrailingParenSign {
-
-				tempNSFracDto.hasLeadingPlusSign = true
 			}
 
 			continue
@@ -187,7 +182,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 
 		if char == '-' {
 
-			err = tempNSFracDto.actualNumStrSymbols.SetConditionalLeadingMinusSign(foundValidFracDigits)
+			err = tempNSFracDto.rawNumStrSymbols.SetConditionalLeadingMinusSign(foundValidFracDigits)
 
 			if err != nil {
 				return errGenericCfg.GetErrorFromFunctionCall(
@@ -198,7 +193,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 					err)
 			}
 
-			err = tempNSFracDto.effectiveNumStrSymbols.SetConditionalLeadingMinusSign(foundValidFracDigits)
+			err = tempNSFracDto.validNumStrSymbols.SetConditionalLeadingMinusSign(foundValidFracDigits)
 
 			if err != nil {
 				return errGenericCfg.GetErrorFromFunctionCall(
@@ -207,15 +202,6 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 					"tempNSFracDto.effectiveNumStrSymbols",
 					"",
 					err)
-			}
-
-			if numFracDigitsFound == 0 &&
-				!tempNSFracDto.hasLeadingPlusSign &&
-				!tempNSFracDto.hasLeadingMinusSign &&
-				!tempNSFracDto.hasLeadingParenSign &&
-				!tempNSFracDto.hasTrailingParenSign {
-
-				tempNSFracDto.hasLeadingMinusSign = true
 			}
 
 			continue
@@ -223,7 +209,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 
 		if char == '(' {
 
-			err = tempNSFracDto.actualNumStrSymbols.SetConditionalLeadingParenSign(foundValidFracDigits)
+			err = tempNSFracDto.rawNumStrSymbols.SetConditionalLeadingParenSign(foundValidFracDigits)
 
 			if err != nil {
 				return errGenericCfg.GetErrorFromFunctionCall(
@@ -234,7 +220,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 					err)
 			}
 
-			err = tempNSFracDto.effectiveNumStrSymbols.SetConditionalLeadingParenSign(foundValidFracDigits)
+			err = tempNSFracDto.validNumStrSymbols.SetConditionalLeadingParenSign(foundValidFracDigits)
 
 			if err != nil {
 				return errGenericCfg.GetErrorFromFunctionCall(
@@ -243,16 +229,6 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 					"tempNSFracDto.effectiveNumStrSymbols",
 					"",
 					err)
-			}
-
-			if numFracDigitsFound == 0 &&
-				!tempNSFracDto.hasLeadingPlusSign &&
-				!tempNSFracDto.hasLeadingMinusSign &&
-				!tempNSFracDto.hasLeadingParenSign &&
-				!tempNSFracDto.hasTrailingParenSign {
-
-				tempNSFracDto.hasLeadingParenSign = true
-
 			}
 
 			continue
@@ -260,7 +236,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 
 		if char == ')' {
 
-			err = tempNSFracDto.actualNumStrSymbols.SetConditionalTrailingParenSign(foundValidFracDigits)
+			err = tempNSFracDto.rawNumStrSymbols.SetConditionalTrailingParenSign(foundValidFracDigits)
 
 			if err != nil {
 				return errGenericCfg.GetErrorFromFunctionCall(
@@ -271,7 +247,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 					err)
 			}
 
-			err = tempNSFracDto.effectiveNumStrSymbols.SetConditionalTrailingParenSign(foundValidFracDigits)
+			err = tempNSFracDto.validNumStrSymbols.SetConditionalTrailingParenSign(foundValidFracDigits)
 
 			if err != nil {
 				return errGenericCfg.GetErrorFromFunctionCall(
@@ -282,17 +258,11 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 					err)
 			}
 
-			if numFracDigitsFound > 0 &&
-				!tempNSFracDto.hasTrailingParenSign {
-
-				tempNSFracDto.hasTrailingParenSign = true
-
-			}
 		}
 
 	} // End of 'for' loop
 
-	err = tempNSFracDto.effectiveNumStrSymbols.ReconcileLeadingTrailingParentheses()
+	err = tempNSFracDto.validNumStrSymbols.ReconcileLeadingTrailingParentheses()
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
@@ -307,8 +277,12 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 	lenFracDigitsAbsValueRunes := len(tempNSFracDto.fracDigitsAbsValueRunes)
 
 	if lenFracDigitsAbsValueRunes == 0 {
+
 		tempNSFracDto.fracDigitsAbsValueRunes = append(tempNSFracDto.fracDigitsAbsValueRunes, '0')
+
 		lenFracDigitsAbsValueRunes = len(tempNSFracDto.fracDigitsAbsValueRunes)
+
+		foundNonZeroDigit = false
 	}
 
 	tempNSFracDto.numType = new(NumericValueType)
@@ -323,37 +297,39 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 		tempNSFracDto.decimalSeparatorRunes[i] = decSepDigitsRunes[i]
 	}
 
-	foundNoZeroDigit := false
-
-	for i := range tempNSFracDto.numFractionalDigits {
-		if tempNSFracDto.fracDigitsAbsValueRunes[i] > '0' &&
-			tempNSFracDto.fracDigitsAbsValueRunes[i] <= '9' {
-			foundNoZeroDigit = true
-		}
-	}
-
 	tempNSFracDto.numericSign = new(NumericSignType)
 
-	if tempNSFracDto.hasLeadingMinusSign ||
-		(tempNSFracDto.hasLeadingParenSign &&
-			tempNSFracDto.hasTrailingParenSign) {
+	if tempNSFracDto.validNumStrSymbols.hasLeadingMinusSign ||
+		(tempNSFracDto.validNumStrSymbols.hasLeadingParenSign &&
+			tempNSFracDto.validNumStrSymbols.hasTrailingParenSign) {
 
 		tempNSFracDto.numericSign.SetNegativeSign()
 
 	} else {
+
 		tempNSFracDto.numericSign.SetPositiveSign()
 	}
 
-	if !foundNoZeroDigit {
+	if !foundNonZeroDigit {
 
 		tempNSFracDto.valueIsZero = true
 
 		tempNSFracDto.valueIsPlusOne = false
 		tempNSFracDto.valueIsMinusOne = false
-		tempNSFracDto.hasLeadingMinusSign = false
-		tempNSFracDto.hasLeadingParenSign = false
-		tempNSFracDto.hasTrailingParenSign = false
-		tempNSFracDto.hasLeadingPlusSign = false
+
+		// Set all valid Number Symbol Flags to 'false'
+		err := nsFracDto.validNumStrSymbols.ClearReset()
+
+		if err != nil {
+
+			return errGenericCfg.GetErrorFromFunctionCall(
+				"NumStrNumSymbolDto",
+				"ClearReset()",
+				"nsFracDto.validNumStrSymbols.ClearReset()",
+				"",
+				err)
+
+		}
 
 	} else if tempNSFracDto.numFractionalDigits == 1 &&
 		tempNSFracDto.fracDigitsAbsValueRunes[0] == '1' {
@@ -364,10 +340,6 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 
 			tempNSFracDto.valueIsMinusOne = false
 			tempNSFracDto.valueIsZero = false
-			tempNSFracDto.hasLeadingMinusSign = false
-			tempNSFracDto.hasLeadingParenSign = false
-			tempNSFracDto.hasTrailingParenSign = false
-			tempNSFracDto.hasLeadingPlusSign = false
 
 		} else {
 
@@ -377,7 +349,6 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 
 			tempNSFracDto.valueIsPlusOne = false
 			tempNSFracDto.valueIsZero = false
-			tempNSFracDto.hasLeadingPlusSign = false
 
 		}
 	} // End of is '1' test

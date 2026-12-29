@@ -410,10 +410,17 @@ func TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00030(t *testing.T) {
 		return
 	}
 
-	hasLeadingParenSign, err := nsFracDto.GetHasLeadingParenSign()
+	rawNumStrNumSymbols, err := nsFracDto.GetRawNumStrNumSymbols()
 
 	if err != nil {
-		t.Errorf("GetHasLeadingParenSign() got error: %v", err)
+		t.Errorf("nsFracDto.GetRawNumStrNumSymbols() got error: %v", err)
+		return
+	}
+
+	hasLeadingParenSign, err := rawNumStrNumSymbols.GetHasLeadingParenSign()
+
+	if err != nil {
+		t.Errorf("rawNumStrNumSymbols.GetHasLeadingParenSign() got error: %v", err)
 		return
 	}
 
@@ -422,10 +429,10 @@ func TestNumStrFracDto_GetHasLeadingTrailingParenSigns_00030(t *testing.T) {
 		return
 	}
 
-	hasLeadingTrailingParenSigns, err := nsFracDto.GetHasLeadingTrailingParenSigns()
+	hasLeadingTrailingParenSigns, err := rawNumStrNumSymbols.GetHasLeadingTrailingParenSigns()
 
 	if err != nil {
-		t.Errorf("GetHasLeadingTrailingParenSigns() got error: %v", err)
+		t.Errorf("rawNumStrNumSymbols.GetHasLeadingTrailingParenSigns() got error: %v", err)
 		return
 	}
 

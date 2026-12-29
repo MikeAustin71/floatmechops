@@ -15,7 +15,7 @@ func TestNumStrFracDto_NumStrSymbolDto_00010(t *testing.T) {
 
 	var flagValue bool
 
-	flagValue, err = nsFracDto.effectiveNumStrSymbols.GetHasLeadingTrailingParenSigns()
+	flagValue, err = nsFracDto.validNumStrSymbols.GetHasLeadingTrailingParenSigns()
 
 	if err != nil {
 		t.Errorf("effectiveNumStrSymbols.GetHasLeadingTrailingParenSigns() got error:\n"+
@@ -47,7 +47,7 @@ func TestNumStrFracDto_NumStrSymbolDto_00020(t *testing.T) {
 
 	var flagValue bool
 
-	flagValue, err = nsFracDto.actualNumStrSymbols.GetHasLeadingMinusSign()
+	flagValue, err = nsFracDto.rawNumStrSymbols.GetHasLeadingMinusSign()
 
 	if err != nil {
 		t.Errorf("actualNumStrSymbols.GetHasLeadingMinusSign() got error:\n"+
@@ -63,7 +63,7 @@ func TestNumStrFracDto_NumStrSymbolDto_00020(t *testing.T) {
 		return
 	}
 
-	flagValue, err = nsFracDto.actualNumStrSymbols.GetHasTrailingParenSign()
+	flagValue, err = nsFracDto.rawNumStrSymbols.GetHasTrailingParenSign()
 
 	if err != nil {
 		t.Errorf("actualNumStrSymbols.GetHasTrailingParenSign() got error:\n"+
