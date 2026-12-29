@@ -93,7 +93,9 @@ type NumStrNumSymbolDto struct {
 //
 // # Return Parameters
 //
-// None.
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
 func (nsSymDto *NumStrNumSymbolDto) ClearReset() error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -717,6 +719,16 @@ func (nsSymDto *NumStrNumSymbolDto) GetHasLeadingTrailingParenSigns() (bool, err
 // (3) Trailing Number Symbols will not be recognized before the
 // corresponding Leading Number Symbol has been discovered, validated and
 // recorded.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
 func (nsSymDto *NumStrNumSymbolDto) ReconcileLeadingTrailingParentheses() error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -748,212 +760,6 @@ func (nsSymDto *NumStrNumSymbolDto) ReconcileLeadingTrailingParentheses() error 
 
 		nsSymDto.hasTrailingParenSign = false
 	}
-
-	return nil
-}
-
-// SetOverrideLeadingPlusSign arbitrarily sets the
-// 'hasLeadingPlusSign' internal member variable boolean flag for the
-// host instance of NumStrNumSymbolDto to the value passed as input
-// parameter 'hasLeadingPlusSign'.
-//
-// # Input Parameters
-//
-// hasLeadingPlusSign bool
-// This boolean flag is used to set the 'hasLeadingPlusSign' internal
-// member variable boolean flag for the host instance of
-// NumStrNumSymbolDto. This action is direct and arbitrary. No
-// validation is performed on input parameter 'hasLeadingPlusSign'.
-//
-// # Return Parameters
-//
-// None.
-func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingPlusSign(hasLeadingPlusSign bool) error {
-
-	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"numStrNumSymbolDto_0001000.go",
-		"NumStrNumSymbolDto",
-		"SetOverrideLeadingPlusSign()")
-
-	if nsSymDto == nil {
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsSymDto", "", "", "",
-			"Invalid method pointer receiver",
-			"Error: Pointer receiver 'nsSymDto' is 'nil'")
-	}
-
-	nsSymDto.mu.Lock()
-
-	defer nsSymDto.mu.Unlock()
-
-	nsSymDto.hasLeadingPlusSign = hasLeadingPlusSign
-
-	return nil
-}
-
-// SetOverrideLeadingMinusSign arbitrarily sets the
-// 'hasLeadingMinusSign' boolean flag for the host instance of
-// NumStrNumSymbolDto to the value passed as input parameter
-// 'hasLeadingMinusSign'.
-//
-// # Input Parameters
-//
-// hasLeadingMinusSign bool
-// This boolean flag is used to set the 'hasLeadingMinusSign'
-// internal member variable boolean flag for the host instance of
-// NumStrNumSymbolDto. This action is direct and arbitrary. No
-// validation is performed on input parameter 'hasLeadingMinusSign'.
-//
-// # Return Parameters
-//
-// None.
-func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingMinusSign(
-	hasLeadingMinusSign bool) error {
-
-	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"numStrNumSymbolDto_0001000.go",
-		"NumStrNumSymbolDto",
-		"SetOverrideLeadingMinusSign()")
-
-	if nsSymDto == nil {
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsSymDto", "", "", "",
-			"Invalid method pointer receiver",
-			"Error: Pointer receiver 'nsSymDto' is 'nil'")
-	}
-
-	nsSymDto.mu.Lock()
-
-	defer nsSymDto.mu.Unlock()
-
-	nsSymDto.hasLeadingMinusSign = hasLeadingMinusSign
-
-	return nil
-}
-
-// SetOverrideLeadingParenSign arbitrarily sets the
-// 'hasLeadingParenSign' boolean flag for the host instance of
-// NumStrNumSymbolDto to the value passed as input parameter
-// 'hasLeadingParenSign'.
-//
-// An example of the leading parenthesis character is ['('].
-//
-// # Input Parameters
-//
-// hasLeadingParenSign bool
-// This boolean flag is used to set the 'hasLeadingParenSign'
-// internal member variable boolean flag for the host instance of
-// NumStrNumSymbolDto. This action is direct and arbitrary. No
-// validation is performed on input parameter 'hasLeadingParenSign'.
-//
-// # Return Parameters
-//
-// None.
-func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingParenSign(
-	hasLeadingParenSign bool) error {
-
-	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"numStrNumSymbolDto_0001000.go",
-		"NumStrNumSymbolDto",
-		"SetOverrideLeadingParenSign()")
-
-	if nsSymDto == nil {
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsSymDto", "", "", "",
-			"Invalid method pointer receiver",
-			"Error: Pointer receiver 'nsSymDto' is 'nil'")
-	}
-
-	nsSymDto.mu.Lock()
-
-	defer nsSymDto.mu.Unlock()
-
-	nsSymDto.hasLeadingParenSign = hasLeadingParenSign
-
-	return nil
-}
-
-// SetOverrideTrailingParenSign arbitrarily sets the
-// 'hasTrailingParenSign' boolean flag for the host instance of
-// NumStrNumSymbolDto to the value passed as input parameter
-// 'hasTrailingParenSign'.
-//
-// An example of the leading parenthesis character is [')'].
-//
-// # Input Parameters
-//
-// hasTrailingParenSign bool
-// This boolean flag is used to set the 'hasTrailingParenSign'
-// internal member variable boolean flag for the host instance of
-// NumStrNumSymbolDto. This action is direct and arbitrary. No
-// validation is performed on input parameter 'hasTrailingParenSign'.
-//
-// # Return Parameters
-//
-// None.
-func (nsSymDto *NumStrNumSymbolDto) SetOverrideTrailingParenSign(
-	hasTrailingParenSign bool) error {
-
-	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"numStrNumSymbolDto_0001000.go",
-		"NumStrNumSymbolDto",
-		"SetOverrideTrailingParenSign()")
-
-	if nsSymDto == nil {
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsSymDto", "", "", "",
-			"Invalid method pointer receiver",
-			"Error: Pointer receiver 'nsSymDto' is 'nil'")
-	}
-
-	nsSymDto.mu.Lock()
-
-	defer nsSymDto.mu.Unlock()
-
-	nsSymDto.hasTrailingParenSign = hasTrailingParenSign
-
-	return nil
-}
-
-// SetOverrideLeadingTrailingParenSigns arbitrarily sets the
-// 'hasLeadingTrailingParenSigns' boolean flag for the host instance
-// of NumStrNumSymbolDto to the value passed as input parameter
-// 'hasLeadingTrailingParenSigns'.
-//
-// An example of the leading and trailing parentheses characters is
-// ['()'].
-//
-// # Input Parameters
-//
-// hasLeadingTrailingParenSigns bool
-// This boolean flag is used to set the 'hasLeadingTrailingParenSigns'
-// internal member variable boolean flag for the host instance of
-// NumStrNumSymbolDto. This action is direct and arbitrary. No
-// validation is performed on input parameter 'hasLeadingTrailingParenSigns'.
-//
-// # Return Parameters
-//
-// None.
-func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingTrailingParenSigns(
-	hasLeadingTrailingParenSigns bool) error {
-
-	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
-		"numStrNumSymbolDto_0001000.go",
-		"NumStrNumSymbolDto",
-		"SetOverrideLeadingTrailingParenSigns()")
-
-	if nsSymDto == nil {
-		return errGenericCfg.GetErrorInputParameterNilPointer(
-			"nsSymDto", "", "", "",
-			"Invalid method pointer receiver",
-			"Error: Pointer receiver 'nsSymDto' is 'nil'")
-	}
-
-	nsSymDto.mu.Lock()
-
-	defer nsSymDto.mu.Unlock()
-
-	nsSymDto.hasLeadingTrailingParenSigns = hasLeadingTrailingParenSigns
 
 	return nil
 }
@@ -1010,7 +816,9 @@ func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingTrailingParenSigns(
 //
 // # Return Parameters
 //
-// None.
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
 func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingPlusSign(
 	foundValidNumericDigitsInNumStr bool) error {
 
@@ -1094,7 +902,9 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingPlusSign(
 //
 // # Return Parameters
 //
-// None.
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
 func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingMinusSign(
 	foundValidNumericDigitsInNumStr bool) error {
 
@@ -1180,7 +990,9 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingMinusSign(
 //
 // # Return Parameters
 //
-// None.
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
 func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingParenSign(
 	foundValidNumericDigitsInNumStr bool) error {
 
@@ -1297,7 +1109,9 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalLeadingParenSign(
 //
 // # Return Parameters
 //
-// None.
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
 func (nsSymDto *NumStrNumSymbolDto) SetConditionalTrailingParenSign(
 	foundValidNumericDigitsInNumStr bool) error {
 
@@ -1326,6 +1140,310 @@ func (nsSymDto *NumStrNumSymbolDto) SetConditionalTrailingParenSign(
 			nsSymDto.hasLeadingTrailingParenSigns = true
 		}
 	}
+
+	return nil
+}
+
+// SetOverrideAllFlags receives boolean input parameters which will
+// effectively set all internal member variable flags in the host
+// instance if NumStrNumSymbolDto.
+//
+// If input parameters 'hasLeadingParenSign' and
+// 'hasTrailingParenSign' are set to 'true' internal member variable
+// flag 'hasLeadingTrailingParenSigns' will also be set to 'true'. If
+// either of the 'hasLeadingParenSign' or 'hasTrailingParenSign'
+// flags is set to 'false', 'hasLeadingTrailingParenSigns' will also
+// be automatically set to 'false'. If you wish to set
+// 'hasLeadingTrailingParenSigns' independently, see method:
+// NumStrNumSymbolDto.SetOverrideLeadingTrailingParenSigns()
+//
+// Setting internal flags 'hasLeadingPlusSign' and
+// 'hasLeadingMinusSign' is a direct and arbitrary action. No
+// validation is performed on these parameters.
+//
+// # Input Parameters
+//
+// hasLeadingPlusSign bool
+// This boolean flag is used to set the 'hasLeadingPlusSign' internal
+// member variable boolean flag for the host instance of
+// NumStrNumSymbolDto.
+//
+// hasLeadingMinusSign bool
+// This boolean flag is used to set the 'hasLeadingMinusSign'
+// internal member variable boolean flag for the host instance of
+// NumStrNumSymbolDto.
+//
+// hasLeadingParenSign bool
+// This boolean flag is used to set the 'hasLeadingParenSign'
+// internal member variable boolean flag for the host instance of
+// NumStrNumSymbolDto.
+//
+// hasTrailingParenSign bool
+// This boolean flag is used to set the 'hasTrailingParenSign'
+// internal member variable boolean flag for the host instance of
+// NumStrNumSymbolDto.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (nsSymDto *NumStrNumSymbolDto) SetOverrideAllFlags(
+	hasLeadingPlusSign bool,
+	hasLeadingMinusSign bool,
+	hasLeadingParenSign bool,
+	hasTrailingParenSign bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetOverrideAllFlags()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	nsSymDto.hasLeadingPlusSign = hasLeadingPlusSign
+
+	nsSymDto.hasLeadingMinusSign = hasLeadingMinusSign
+
+	nsSymDto.hasLeadingParenSign = hasLeadingParenSign
+
+	nsSymDto.hasTrailingParenSign = hasTrailingParenSign
+
+	if nsSymDto.hasLeadingParenSign == true &&
+		nsSymDto.hasTrailingParenSign == true {
+
+		nsSymDto.hasLeadingTrailingParenSigns = true
+
+	} else {
+
+		nsSymDto.hasLeadingTrailingParenSigns = false
+	}
+
+	return nil
+}
+
+// SetOverrideLeadingPlusSign arbitrarily sets the
+// 'hasLeadingPlusSign' internal member variable boolean flag for the
+// host instance of NumStrNumSymbolDto to the value passed as input
+// parameter 'hasLeadingPlusSign'.
+//
+// # Input Parameters
+//
+// hasLeadingPlusSign bool
+// This boolean flag is used to set the 'hasLeadingPlusSign' internal
+// member variable boolean flag for the host instance of
+// NumStrNumSymbolDto. This action is direct and arbitrary. No
+// validation is performed on input parameter 'hasLeadingPlusSign'.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingPlusSign(
+	hasLeadingPlusSign bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetOverrideLeadingPlusSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	nsSymDto.hasLeadingPlusSign = hasLeadingPlusSign
+
+	return nil
+}
+
+// SetOverrideLeadingMinusSign arbitrarily sets the
+// 'hasLeadingMinusSign' boolean flag for the host instance of
+// NumStrNumSymbolDto to the value passed as input parameter
+// 'hasLeadingMinusSign'.
+//
+// # Input Parameters
+//
+// hasLeadingMinusSign bool
+// This boolean flag is used to set the 'hasLeadingMinusSign'
+// internal member variable boolean flag for the host instance of
+// NumStrNumSymbolDto. This action is direct and arbitrary. No
+// validation is performed on input parameter 'hasLeadingMinusSign'.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingMinusSign(
+	hasLeadingMinusSign bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetOverrideLeadingMinusSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	nsSymDto.hasLeadingMinusSign = hasLeadingMinusSign
+
+	return nil
+}
+
+// SetOverrideLeadingParenSign arbitrarily sets the
+// 'hasLeadingParenSign' boolean flag for the host instance of
+// NumStrNumSymbolDto to the value passed as input parameter
+// 'hasLeadingParenSign'.
+//
+// An example of the leading parenthesis character is ['('].
+//
+// # Input Parameters
+//
+// hasLeadingParenSign bool
+// This boolean flag is used to set the 'hasLeadingParenSign'
+// internal member variable boolean flag for the host instance of
+// NumStrNumSymbolDto. This action is direct and arbitrary. No
+// validation is performed on input parameter 'hasLeadingParenSign'.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingParenSign(
+	hasLeadingParenSign bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetOverrideLeadingParenSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	nsSymDto.hasLeadingParenSign = hasLeadingParenSign
+
+	return nil
+}
+
+// SetOverrideTrailingParenSign arbitrarily sets the
+// 'hasTrailingParenSign' boolean flag for the host instance of
+// NumStrNumSymbolDto to the value passed as input parameter
+// 'hasTrailingParenSign'.
+//
+// An example of the leading parenthesis character is [')'].
+//
+// # Input Parameters
+//
+// hasTrailingParenSign bool
+// This boolean flag is used to set the 'hasTrailingParenSign'
+// internal member variable boolean flag for the host instance of
+// NumStrNumSymbolDto. This action is direct and arbitrary. No
+// validation is performed on input parameter 'hasTrailingParenSign'.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (nsSymDto *NumStrNumSymbolDto) SetOverrideTrailingParenSign(
+	hasTrailingParenSign bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetOverrideTrailingParenSign()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	nsSymDto.hasTrailingParenSign = hasTrailingParenSign
+
+	return nil
+}
+
+// SetOverrideLeadingTrailingParenSigns arbitrarily sets the
+// 'hasLeadingTrailingParenSigns' boolean flag for the host instance
+// of NumStrNumSymbolDto to the value passed as input parameter
+// 'hasLeadingTrailingParenSigns'.
+//
+// An example of the leading and trailing parentheses characters is
+// ['()'].
+//
+// # Input Parameters
+//
+// hasLeadingTrailingParenSigns bool
+// This boolean flag is used to set the 'hasLeadingTrailingParenSigns'
+// internal member variable boolean flag for the host instance of
+// NumStrNumSymbolDto. This action is direct and arbitrary. No
+// validation is performed on input parameter 'hasLeadingTrailingParenSigns'.
+//
+// # Return Parameters
+//
+// error
+// Returns 'nil' on success.  Returns a non-nil error if the
+// pointer receiver is nil.
+func (nsSymDto *NumStrNumSymbolDto) SetOverrideLeadingTrailingParenSigns(
+	hasLeadingTrailingParenSigns bool) error {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrNumSymbolDto_0001000.go",
+		"NumStrNumSymbolDto",
+		"SetOverrideLeadingTrailingParenSigns()")
+
+	if nsSymDto == nil {
+		return errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsSymDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsSymDto' is 'nil'")
+	}
+
+	nsSymDto.mu.Lock()
+
+	defer nsSymDto.mu.Unlock()
+
+	nsSymDto.hasLeadingTrailingParenSigns = hasLeadingTrailingParenSigns
 
 	return nil
 }

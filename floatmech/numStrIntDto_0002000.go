@@ -134,11 +134,8 @@ func (nsiDtoUtil20 *numStrIntDtoUtil020) isValidOnErrorNumStrIntDto(nsiDto *NumS
 
 	nsiDto.numType.SetInteger()
 
-	if nsiDto.hasLeadingParenSign && nsiDto.hasTrailingParenSign {
-		nsiDto.hasLeadingTrailingParenSigns = true
-	}
-
-	if nsiDto.hasLeadingMinusSign || nsiDto.hasLeadingTrailingParenSigns {
+	if nsiDto.validNumStrSymbols.hasLeadingMinusSign ||
+		nsiDto.validNumStrSymbols.hasLeadingTrailingParenSigns {
 
 		if nsiDto.valueIsZero {
 			nsiDto.numericSign.SetPositiveSign()
@@ -148,12 +145,15 @@ func (nsiDtoUtil20 *numStrIntDtoUtil020) isValidOnErrorNumStrIntDto(nsiDto *NumS
 
 	}
 
-	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '0' {
+	if lenIntDigits == 1 &&
+		nsiDto.intDigitsAbsValueRunes[0] == '0' {
+
 		nsiDto.valueIsZero = true
 		nsiDto.numericSign.SetPositiveSign()
 	}
 
-	if lenIntDigits == 1 && nsiDto.intDigitsAbsValueRunes[0] == '1' {
+	if lenIntDigits == 1 &&
+		nsiDto.intDigitsAbsValueRunes[0] == '1' {
 
 		if nsiDto.numericSign.IsNegative() {
 			nsiDto.valueIsMinusOne = true

@@ -115,8 +115,9 @@ func (nsfU40 *numStrFloatUtil040) isValidOnErrorNumStrFloatDto(nsFloat *NumStrFl
 
 	nsFloat.numType.SetFloatingPoint()
 
-	if nsFloat.intElement.hasLeadingMinusSign || (nsFloat.intElement.hasLeadingParenSign &&
-		nsFloat.fracElement.rawNumStrSymbols.hasTrailingParenSign) {
+	if nsFloat.intElement.validNumStrSymbols.hasLeadingMinusSign ||
+		(nsFloat.intElement.rawNumStrSymbols.hasLeadingParenSign &&
+			nsFloat.fracElement.rawNumStrSymbols.hasTrailingParenSign) {
 
 		nsFloat.numericSign.SetNegativeSign()
 
@@ -134,7 +135,8 @@ func (nsfU40 *numStrFloatUtil040) isValidOnErrorNumStrFloatDto(nsFloat *NumStrFl
 		nsFloat.valueIsZero = false
 	}
 
-	if nsFloat.intElement.valueIsPlusOne && nsFloat.fracElement.valueIsZero {
+	if nsFloat.intElement.valueIsPlusOne &&
+		nsFloat.fracElement.valueIsZero {
 
 		if nsFloat.numericSign.IsNegative() {
 
@@ -150,13 +152,13 @@ func (nsfU40 *numStrFloatUtil040) isValidOnErrorNumStrFloatDto(nsFloat *NumStrFl
 		}
 	}
 
-	if nsFloat.intElement.hasLeadingMinusSign {
+	if nsFloat.intElement.validNumStrSymbols.hasLeadingMinusSign {
 		nsFloat.hasLeadingMinusSign = true
 	} else {
 		nsFloat.hasLeadingMinusSign = false
 	}
 
-	if nsFloat.intElement.hasLeadingParenSign &&
+	if nsFloat.intElement.validNumStrSymbols.hasLeadingParenSign &&
 		nsFloat.fracElement.rawNumStrSymbols.hasTrailingParenSign {
 
 		nsFloat.hasLeadingAndTrailingParenSigns = true

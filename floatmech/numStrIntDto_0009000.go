@@ -50,11 +50,10 @@ func (nsiDtoUtil090 *numStrIntDtoUtil090) setValidAndZeroNumStrIntDto(numStrIntD
 	numStrIntDto.valueIsZero = true
 	numStrIntDto.valueIsPlusOne = false
 	numStrIntDto.valueIsMinusOne = false
-	numStrIntDto.hasLeadingMinusSign = false
-	numStrIntDto.hasLeadingParenSign = false
-	numStrIntDto.hasTrailingParenSign = false
-	numStrIntDto.hasLeadingTrailingParenSigns = false
-	numStrIntDto.hasLeadingPlusSign = false
+
+	numStrIntDto.rawNumStrSymbols = new(NumStrNumSymbolDto)
+
+	numStrIntDto.validNumStrSymbols = new(NumStrNumSymbolDto)
 
 	return
 }

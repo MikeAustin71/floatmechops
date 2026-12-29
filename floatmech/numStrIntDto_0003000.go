@@ -119,10 +119,30 @@ func (nsiDtoUtil030 *numStrIntDtoUtil030) cloneInto(source *NumStrIntDto, dest *
 			err1)
 	}
 
-	dest.hasLeadingMinusSign = source.hasLeadingMinusSign
-	dest.hasLeadingParenSign = source.hasLeadingParenSign
-	dest.hasTrailingParenSign = source.hasTrailingParenSign
-	dest.hasLeadingPlusSign = source.hasLeadingPlusSign
+	dest.rawNumStrSymbols, err1 = source.rawNumStrSymbols.CloneOnError()
+
+	if err1 != nil {
+
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"CloneOnError()",
+			"source.rawNumStrSymbols.CloneOnError()",
+			"",
+			err1)
+	}
+
+	dest.validNumStrSymbols, err1 = source.validNumStrSymbols.CloneOnError()
+
+	if err1 != nil {
+
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"CloneOnError()",
+			"source.validNumStrSymbols.CloneOnError()",
+			"",
+			err1)
+	}
+
 	dest.numIntegerDigits = source.numIntegerDigits
 
 	lenSourceRuneArray := len(source.intDigitsAbsValueRunes)

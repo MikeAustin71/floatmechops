@@ -10,22 +10,19 @@ import (
 // a number string, including the absolute value digit characters,
 // the numeric sign, and any thousands separator characters.
 type NumStrIntDto struct {
-	mu                           orderedFloatMechMutex
-	isValid                      bool
-	isPopulated                  bool // True when at least one integer digit has been parsed
-	numType                      *NumericValueType
-	numericSign                  *NumericSignType
-	numIntegerDigits             uint
-	intDigitsAbsValueRunes       []rune
-	thousandsSeparatorRunes      []rune
-	valueIsZero                  bool
-	valueIsPlusOne               bool
-	valueIsMinusOne              bool
-	hasLeadingMinusSign          bool
-	hasLeadingParenSign          bool
-	hasTrailingParenSign         bool
-	hasLeadingTrailingParenSigns bool
-	hasLeadingPlusSign           bool
+	mu                      orderedFloatMechMutex
+	isValid                 bool
+	isPopulated             bool // True when at least one integer digit has been parsed
+	numType                 *NumericValueType
+	numericSign             *NumericSignType
+	numIntegerDigits        uint
+	intDigitsAbsValueRunes  []rune
+	thousandsSeparatorRunes []rune
+	valueIsZero             bool
+	valueIsPlusOne          bool
+	valueIsMinusOne         bool
+	rawNumStrSymbols        *NumStrNumSymbolDto
+	validNumStrSymbols      *NumStrNumSymbolDto
 }
 
 // CloneNoError returns a newly created *NumStrIntDto object which is
@@ -424,7 +421,18 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingMinusSign() (bool, error) {
 			"The current NumStrDto instance is invalid.")
 	}
 
-	return nsIntDto.hasLeadingMinusSign, nil
+	hasLeadingMinusSign, err := nsIntDto.validNumStrSymbols.GetHasLeadingMinusSign()
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasLeadingMinusSign()",
+			"nsIntDto.validNumStrSymbols.GetHasLeadingMinusSign()",
+			"",
+			err)
+	}
+
+	return hasLeadingMinusSign, nil
 }
 
 // GetHasLeadingPlusSign returns the value of the host object's
@@ -489,7 +497,18 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingPlusSign() (bool, error) {
 			"The current NumStrDto instance is invalid.")
 	}
 
-	return nsIntDto.hasLeadingPlusSign, nil
+	hasLeadingPlusSign, err := nsIntDto.validNumStrSymbols.GetHasLeadingPlusSign()
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasLeadingPlusSign()",
+			"nsIntDto.validNumStrSymbols.GetHasLeadingPlusSign()",
+			"",
+			err)
+	}
+
+	return hasLeadingPlusSign, nil
 }
 
 // GetHasLeadingParenSign returns the value of the host object's
@@ -554,7 +573,18 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingParenSign() (bool, error) {
 			"The current NumStrDto instance is invalid.")
 	}
 
-	return nsIntDto.hasLeadingParenSign, nil
+	hasLeadingParenSign, err := nsIntDto.validNumStrSymbols.GetHasLeadingParenSign()
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasLeadingParenSign()",
+			"nsIntDto.validNumStrSymbols.GetHasLeadingParenSign()",
+			"",
+			err)
+	}
+
+	return hasLeadingParenSign, nil
 }
 
 // GetHasLeadingTrailingParenSigns returns 'true' if the host
@@ -620,11 +650,18 @@ func (nsIntDto *NumStrIntDto) GetHasLeadingTrailingParenSigns() (bool, error) {
 			"The current NumStrDto instance is invalid.")
 	}
 
-	if nsIntDto.hasLeadingParenSign && nsIntDto.hasTrailingParenSign {
-		return true, nil
+	hasLeadingTrailingParenSigns, err := nsIntDto.validNumStrSymbols.GetHasLeadingTrailingParenSigns()
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasLeadingTrailingParenSigns()",
+			"nsIntDto.validNumStrSymbols.GetHasLeadingTrailingParenSigns()",
+			"",
+			err)
 	}
 
-	return false, nil
+	return hasLeadingTrailingParenSigns, nil
 }
 
 // GetHasTrailingParenSign returns the value of the host object's
@@ -689,7 +726,18 @@ func (nsIntDto *NumStrIntDto) GetHasTrailingParenSign() (bool, error) {
 			"The current NumStrDto instance is invalid.")
 	}
 
-	return nsIntDto.hasTrailingParenSign, nil
+	hasTrailingParenSign, err := nsIntDto.validNumStrSymbols.GetHasTrailingParenSign()
+
+	if err != nil {
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasTrailingParenSign()",
+			"nsIntDto.validNumStrSymbols.GetHasTrailingParenSign()",
+			"",
+			err)
+	}
+
+	return hasTrailingParenSign, nil
 }
 
 // GetIntNumRunesAbsValue returns the absolute value of the host
