@@ -44,8 +44,6 @@ func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr st
 
 	numStrStatus = new(NumStrFloatDto).NewNumStrFloatDto()
 
-	// TODO - Refactor and send number string to numStrStatus
-
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"floatmech/numstrFloat_0002000.go", // sourceFile
 		"numStrFloatF0002000",              // parentType (leave "" if none)
@@ -63,18 +61,16 @@ func (nStrFloatHlpr *numStrFloatHelperUtil020) analyzeNumStrFloat(floatNumStr st
 				"ERROR: Input parameter 'floatNumStr' is an empty string")
 	}
 
-	err = numStrStatus.SetNumStrFloat(floatNumStr, ".", ",")
+	err = new(numStrFloatUtil030).setNumStrFloat(numStrStatus, floatNumStr, ".", ",")
 
 	if err != nil {
-
-		return &NumStrFloatDto{},
-			errGenericCfg.GetErrorFromFunctionCall(
-				"NumStrFloatDto",
-				"SetNumStrFloat",
-				"err = numStrStatus.SetNumStrFloat(floatNumStr, \".\")",
+		return &NumStrFloatDto{}, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil030",
+			"setNumStrFloat()",
+			"err = numStrStatus.SetNumStrFloat(floatNumStr, \".\", \",\")\n"+
 				fmt.Sprintf("floatNumStr= %s", floatNumStr),
-				err)
-
+			"",
+			err)
 	}
 
 	return numStrStatus, nil
