@@ -125,8 +125,8 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 	nsFloat.valueIsZero = false
 	nsFloat.valueIsPlusOne = false
 	nsFloat.valueIsMinusOne = false
-	nsFloat.hasLeadingMinusSign = false
-	nsFloat.hasLeadingAndTrailingParenSigns = false
+
+	nsFloat.numStrSymbols = new(NumStrNumSymbolDto)
 
 	err := nsFloat.intElement.SetPureIntDigits(strComponents[0], thousandsSeparatorStr)
 
@@ -227,19 +227,34 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 	}
 
 	if nsFloat.intElement.rawNumStrSymbols.hasLeadingMinusSign {
-		nsFloat.hasLeadingMinusSign = true
+
+		nsFloat.numStrSymbols.hasLeadingMinusSign = true
+
+		nsFloat.numStrSymbols.hasLeadingPlusSign = false
+		nsFloat.numStrSymbols.hasLeadingParenSign = false
+		nsFloat.numStrSymbols.hasTrailingParenSign = false
+
 	} else {
-		nsFloat.hasLeadingMinusSign = false
+
+		nsFloat.numStrSymbols.hasLeadingMinusSign = false
+
 	}
 
 	if nsFloat.intElement.rawNumStrSymbols.hasLeadingParenSign &&
 		nsFloat.fracElement.rawNumStrSymbols.hasTrailingParenSign {
 
-		nsFloat.hasLeadingAndTrailingParenSigns = true
+		nsFloat.numStrSymbols.hasLeadingParenSign = true
+		nsFloat.numStrSymbols.hasTrailingParenSign = true
+		nsFloat.numStrSymbols.hasLeadingTrailingParenSigns = true
+
+		nsFloat.numStrSymbols.hasLeadingPlusSign = false
+		nsFloat.numStrSymbols.hasLeadingMinusSign = false
 
 	} else {
 
-		nsFloat.hasLeadingAndTrailingParenSigns = false
+		nsFloat.numStrSymbols.hasLeadingParenSign = false
+		nsFloat.numStrSymbols.hasTrailingParenSign = false
+		nsFloat.numStrSymbols.hasLeadingTrailingParenSigns = false
 
 	}
 

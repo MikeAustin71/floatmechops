@@ -55,8 +55,7 @@ func (nsfDtoU60 *numStrFloatUtil060) setInvalid(nsFloat *NumStrFloatDto) error {
 	nsFloat.valueIsZero = false
 	nsFloat.valueIsPlusOne = false
 	nsFloat.valueIsMinusOne = false
-	nsFloat.hasLeadingMinusSign = false
-	nsFloat.hasLeadingAndTrailingParenSigns = false
+	nsFloat.numStrSymbols = new(NumStrNumSymbolDto)
 
 	return nil
 }

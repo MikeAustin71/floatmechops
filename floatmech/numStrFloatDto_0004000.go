@@ -78,6 +78,17 @@ func (nsfU40 *numStrFloatUtil040) isValidOnErrorNumStrFloatDto(nsFloat *NumStrFl
 		nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
 	}
 
+	if nsFloat.numStrSymbols == nil {
+
+		return false, errGenericCfg.GetErrorNativeToFunction(
+			"nsFloat.numStrSymbols",
+			"",
+			"",
+			"",
+			"nsFloat.numStrSymbols == nil",
+			"nsFloat.numStrSymbols is 'nil' and invalid")
+	}
+
 	isValidIntElement, errIntElement := nsFloat.intElement.IsValidOnError()
 
 	isValidFracElement, errFracElement := nsFloat.fracElement.IsValidOnError()
@@ -89,8 +100,8 @@ func (nsfU40 *numStrFloatUtil040) isValidOnErrorNumStrFloatDto(nsFloat *NumStrFl
 		nsFloat.valueIsZero = false
 		nsFloat.valueIsPlusOne = false
 		nsFloat.valueIsMinusOne = false
-		nsFloat.hasLeadingMinusSign = false
-		nsFloat.hasLeadingAndTrailingParenSigns = false
+
+		nsFloat.numStrSymbols = new(NumStrNumSymbolDto)
 
 		if !isValidIntElement && !isValidFracElement {
 			return false, errors.Join(errGenericCfg.GetErrorFromFunctionCall(
@@ -153,19 +164,34 @@ func (nsfU40 *numStrFloatUtil040) isValidOnErrorNumStrFloatDto(nsFloat *NumStrFl
 	}
 
 	if nsFloat.intElement.validNumStrSymbols.hasLeadingMinusSign {
-		nsFloat.hasLeadingMinusSign = true
+
+		nsFloat.numStrSymbols.hasLeadingMinusSign = true
+		nsFloat.numStrSymbols.hasLeadingParenSign = false
+		nsFloat.numStrSymbols.hasTrailingParenSign = false
+		nsFloat.numStrSymbols.hasLeadingTrailingParenSigns = false
+		nsFloat.numStrSymbols.hasLeadingPlusSign = false
+
 	} else {
-		nsFloat.hasLeadingMinusSign = false
+
+		nsFloat.numStrSymbols.hasLeadingMinusSign = false
+
 	}
 
 	if nsFloat.intElement.validNumStrSymbols.hasLeadingParenSign &&
 		nsFloat.fracElement.rawNumStrSymbols.hasTrailingParenSign {
 
-		nsFloat.hasLeadingAndTrailingParenSigns = true
+		nsFloat.numStrSymbols.hasLeadingParenSign = true
+		nsFloat.numStrSymbols.hasTrailingParenSign = true
+		nsFloat.numStrSymbols.hasLeadingTrailingParenSigns = true
+
+		nsFloat.numStrSymbols.hasLeadingMinusSign = false
+		nsFloat.numStrSymbols.hasLeadingPlusSign = false
 
 	} else {
 
-		nsFloat.hasLeadingAndTrailingParenSigns = false
+		nsFloat.numStrSymbols.hasLeadingParenSign = false
+		nsFloat.numStrSymbols.hasTrailingParenSign = false
+		nsFloat.numStrSymbols.hasLeadingTrailingParenSigns = false
 
 	}
 

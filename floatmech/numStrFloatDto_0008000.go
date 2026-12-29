@@ -204,8 +204,19 @@ func (nsfUtil080 *numStrFloatUtil080) cloneInto(
 	dest.valueIsZero = source.valueIsZero
 	dest.valueIsPlusOne = source.valueIsPlusOne
 	dest.valueIsMinusOne = source.valueIsMinusOne
-	dest.hasLeadingMinusSign = source.hasLeadingMinusSign
-	dest.hasLeadingAndTrailingParenSigns = source.hasLeadingAndTrailingParenSigns
+
+	dest.numStrSymbols, err = source.numStrSymbols.CloneOnError()
+
+	if err != nil {
+
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"CloneOnError",
+			"source.numStrSymbols.CloneOnError()",
+			"",
+			err)
+
+	}
 
 	isValid, err = new(numStrFloatUtil040).
 		isValidOnErrorNumStrFloatDto(dest)

@@ -44,8 +44,7 @@ func (nsFloatDtoU100 *numStrFloatUtil100) setValidAndZeroNumStrFloatDto(numStrFl
 	numStrFloatDto.valueIsZero = true
 	numStrFloatDto.valueIsPlusOne = false
 	numStrFloatDto.valueIsMinusOne = false
-	numStrFloatDto.hasLeadingMinusSign = false
-	numStrFloatDto.hasLeadingAndTrailingParenSigns = false
+	numStrFloatDto.numStrSymbols = new(NumStrNumSymbolDto)
 
 	return
 }

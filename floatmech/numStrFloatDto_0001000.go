@@ -11,17 +11,16 @@ import (
 // describe the elements of a number string representing a
 // floating point numeric value.
 type NumStrFloatDto struct {
-	mu                              orderedFloatMechMutex
-	isValid                         bool
-	numType                         *NumericValueType
-	numericSign                     *NumericSignType
-	intElement                      *NumStrIntDto
-	fracElement                     *NumStrFracDto
-	valueIsZero                     bool
-	valueIsPlusOne                  bool
-	valueIsMinusOne                 bool
-	hasLeadingMinusSign             bool
-	hasLeadingAndTrailingParenSigns bool
+	mu              orderedFloatMechMutex
+	isValid         bool
+	numType         *NumericValueType
+	numericSign     *NumericSignType
+	intElement      *NumStrIntDto
+	fracElement     *NumStrFracDto
+	valueIsZero     bool
+	valueIsPlusOne  bool
+	valueIsMinusOne bool
+	numStrSymbols   *NumStrNumSymbolDto
 }
 
 // CloneNoError returns a newly created *NumStrFloatDto object
@@ -1211,10 +1210,35 @@ func (nsFloatDto *NumStrFloatDto) HasLeadingMinusSign() (bool, error) {
 			err)
 	}
 
-	return nsFloatDto.hasLeadingMinusSign, nil
+	if nsFloatDto.isValid == false {
+
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
+	}
+
+	var hasLeadingMinusSign bool
+
+	hasLeadingMinusSign, err = nsFloatDto.numStrSymbols.GetHasLeadingMinusSign()
+
+	if err != nil {
+
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasLeadingMinusSign()",
+			"nsFloatDto.numStrSymbols.GetHasLeadingMinusSign()",
+			"",
+			err)
+	}
+
+	return hasLeadingMinusSign, nil
 }
 
-// LeadingAndTrailingParenSigns reports whether the host floating
+// HasLeadingAndTrailingParenSigns reports whether the host floating
 // point number has both leading and trailing parenthesis signs.
 //
 // # Input Parameters
@@ -1229,12 +1253,12 @@ func (nsFloatDto *NumStrFloatDto) HasLeadingMinusSign() (bool, error) {
 // error
 // Returns an error if the receiver is nil or the object is
 // invalid.
-func (nsFloatDto *NumStrFloatDto) LeadingAndTrailingParenSigns() (bool, error) {
+func (nsFloatDto *NumStrFloatDto) HasLeadingAndTrailingParenSigns() (bool, error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0001000.go",
 		"NumStrFloatDto",
-		"LeadingAndTrailingParenSigns()")
+		"HasLeadingAndTrailingParenSigns()")
 
 	if nsFloatDto == nil {
 		return false, errGenericCfg.GetErrorInputParameterNilPointer(
@@ -1260,7 +1284,33 @@ func (nsFloatDto *NumStrFloatDto) LeadingAndTrailingParenSigns() (bool, error) {
 			err)
 	}
 
-	return nsFloatDto.hasLeadingAndTrailingParenSigns, nil
+	if nsFloatDto.isValid == false {
+
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
+	}
+
+	var hasLeadingAndTrailingParenSigns bool
+
+	hasLeadingAndTrailingParenSigns, err =
+		nsFloatDto.numStrSymbols.GetHasLeadingTrailingParenSigns()
+
+	if err != nil {
+
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"NumStrNumSymbolDto",
+			"GetHasLeadingTrailingParenSigns()",
+			"nsFloatDto.numStrSymbols.GetHasLeadingTrailingParenSigns()",
+			"",
+			err)
+	}
+
+	return hasLeadingAndTrailingParenSigns, nil
 }
 
 // IsNegativeValue reports whether the host floating point number is

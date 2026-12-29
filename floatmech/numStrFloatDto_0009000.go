@@ -59,8 +59,8 @@ func (nsfDtoU90 *numStrFloatUtil090) setInvalidNumStrFloatDto(numStrFloatDto *Nu
 	numStrFloatDto.valueIsZero = false
 	numStrFloatDto.valueIsPlusOne = false
 	numStrFloatDto.valueIsMinusOne = false
-	numStrFloatDto.hasLeadingMinusSign = false
-	numStrFloatDto.hasLeadingAndTrailingParenSigns = false
+
+	numStrFloatDto.numStrSymbols = new(NumStrNumSymbolDto)
 
 	return
 }
