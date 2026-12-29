@@ -163,13 +163,24 @@ func (nsIntDto *NumStrIntDto) CloneOnError() (*NumStrIntDto, error) {
 
 	isValid, err := new(numStrIntDtoUtil020).isValidOnErrorNumStrIntDto(nsIntDto)
 
-	if !isValid {
+	if err != nil {
 
 		return newNumStrIntDto, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrIntDtoUtil020",
 			"isValidOnErrorNumStrIntDto(nsIntDto)",
 			"Host NumStrIntDto object is invalid",
 			"",
+			err)
+
+	}
+
+	if !isValid {
+
+		return newNumStrIntDto, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil020",
+			"isValidOnErrorNumStrIntDto(nsIntDto)",
+			"isValidOnErrorNumStrIntDto returned 'false'",
+			"Host 'NumStrIntDto' object is invalid",
 			err)
 	}
 
