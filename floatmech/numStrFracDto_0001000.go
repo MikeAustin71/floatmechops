@@ -8,9 +8,19 @@ import (
 )
 
 // NumStrFracDto holds the parsed components of a fractional
-// numeric string value: the absolute fractional digit characters,
-// the decimal separator characters, the numeric sign indicators,
-// and associated value status flags.
+// numeric string value.
+//
+// IMPORTANT: Unlike NumStrIntDto, this type preserves leading
+// zeros in the fractional part, as they are significant for
+// fractional precision. For example, "0005" remains "0005".
+//
+// Additionally, this type is more permissive in accepting
+// non-numeric input, returning "0" for invalid digit sequences
+// rather than returning an error.
+//
+// NumStrFracDto internal member variables store the absolute
+// fractional digit characters, the decimal separator characters,
+// the numeric sign indicators and associated value status flags.
 //
 // The object is guarded by a sync.Mutex so concurrent readers and
 // writers never observe a partially-updated state.  Member
