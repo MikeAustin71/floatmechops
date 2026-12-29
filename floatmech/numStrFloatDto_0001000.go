@@ -463,6 +463,20 @@ func (nsFloatDto *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRune
 				err)
 	}
 
+	if nsFloatDto.isValid == false {
+
+		return make([]rune, 0),
+			make([]rune, 0),
+			make([]rune, 0),
+			errGenericCfg.GetErrorFromFunctionCall(
+				"numStrFloatUtil040",
+				"isValidOnErrorNumStrFloatDto()",
+				"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+				"Host NumStrFloatDto (nsFloatDto) is invalid",
+				err)
+
+	}
+
 	intRunes, err = nsFloatDto.intElement.GetIntNumRunesAbsValue()
 
 	if err != nil {
@@ -564,6 +578,18 @@ func (nsFloatDto *NumStrFloatDto) GetAbsValueFractionRunes() (fracRunes []rune, 
 			err2)
 
 		return fracRunes, decimalSeparatorRunes, err
+	}
+
+	if nsFloatDto.isValid == false {
+
+		return fracRunes, decimalSeparatorRunes,
+			errGenericCfg.GetErrorFromFunctionCall(
+				"numStrFloatUtil040",
+				"isValidOnErrorNumStrFloatDto()",
+				"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+				"Host NumStrFloatDto (nsFloatDto) is invalid",
+				err)
+
 	}
 
 	lenActualFracRunes := len(nsFloatDto.fracElement.fracDigitsAbsValueRunes)
@@ -695,6 +721,17 @@ func (nsFloatDto *NumStrFloatDto) GetNumFractionalDigits() (uint, error) {
 			err)
 	}
 
+	if nsFloatDto.isValid == false {
+
+		return 0, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
+	}
+
 	return nsFloatDto.fracElement.numFractionalDigits, nil
 }
 
@@ -744,6 +781,17 @@ func (nsFloatDto *NumStrFloatDto) GetNumIntegerDigits() (uint, error) {
 			err)
 	}
 
+	if nsFloatDto.isValid == false {
+
+		return 0, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
+	}
+
 	return nsFloatDto.intElement.numIntegerDigits, nil
 }
 
@@ -791,6 +839,17 @@ func (nsFloatDto *NumStrFloatDto) GetNumSign() (numSignType *NumericSignType, er
 			"",
 			"",
 			err)
+	}
+
+	if nsFloatDto.isValid == false {
+
+		return numSignType, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
 	}
 
 	if nsFloatDto.numericSign.IsNegative() {
@@ -850,6 +909,17 @@ func (nsFloatDto *NumStrFloatDto) GetSignedFloatNumStr() (string, error) {
 			err)
 	}
 
+	if nsFloatDto.isValid == false {
+
+		return "", errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
+	}
+
 	baseStr := string(nsFloatDto.intElement.intDigitsAbsValueRunes) +
 		string(nsFloatDto.fracElement.decimalSeparatorRunes) +
 		string(nsFloatDto.fracElement.fracDigitsAbsValueRunes)
@@ -905,6 +975,17 @@ func (nsFloatDto *NumStrFloatDto) GetThousandsSeparatorStr() (string, error) {
 			"",
 			"",
 			err)
+	}
+
+	if nsFloatDto.isValid == false {
+
+		return "", errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
 	}
 
 	if nsFloatDto.intElement == nil {
@@ -1063,6 +1144,17 @@ func (nsFloatDto *NumStrFloatDto) ValueIsZero() (bool, error) {
 			err)
 	}
 
+	if nsFloatDto.isValid == false {
+
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
+	}
+
 	return nsFloatDto.valueIsZero, nil
 }
 
@@ -1112,6 +1204,17 @@ func (nsFloatDto *NumStrFloatDto) ValueIsPlusOne() (bool, error) {
 			err)
 	}
 
+	if nsFloatDto.isValid == false {
+
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
+	}
+
 	return nsFloatDto.valueIsPlusOne, nil
 }
 
@@ -1159,6 +1262,17 @@ func (nsFloatDto *NumStrFloatDto) ValueIsMinusOne() (bool, error) {
 			"",
 			"",
 			err)
+	}
+
+	if nsFloatDto.isValid == false {
+
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
 	}
 
 	return nsFloatDto.valueIsMinusOne, nil
@@ -1357,6 +1471,17 @@ func (nsFloatDto *NumStrFloatDto) IsNegativeValue() (bool, error) {
 			"",
 			"",
 			err)
+	}
+
+	if nsFloatDto.isValid == false {
+
+		return false, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
 	}
 
 	return nsFloatDto.numericSign.IsNegative(), nil
@@ -1643,6 +1768,17 @@ func (nsFloatDto *NumStrFloatDto) NumIntegerDigits() (uint, error) {
 			err)
 	}
 
+	if nsFloatDto.isValid == false {
+
+		return 0, errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
+	}
+
 	return nsFloatDto.intElement.numIntegerDigits, nil
 }
 
@@ -1755,6 +1891,7 @@ func (nsFloatDto *NumStrFloatDto) SetFractionalPart(fractionalPart *NumStrFracDt
 	nsFloatDto.fracElement = fractionalPart
 
 	if nsFloatDto.intElement != nil {
+
 		nsFloatDto.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloatDto)
 
 		if err != nil {
@@ -1764,6 +1901,17 @@ func (nsFloatDto *NumStrFloatDto) SetFractionalPart(fractionalPart *NumStrFracDt
 				"",
 				"",
 				err)
+		}
+
+		if nsFloatDto.isValid == false {
+
+			return errGenericCfg.GetErrorFromFunctionCall(
+				"numStrFloatUtil040",
+				"isValidOnErrorNumStrFloatDto()",
+				"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+				"Host NumStrFloatDto (nsFloatDto) is invalid",
+				err)
+
 		}
 	}
 
@@ -1822,6 +1970,7 @@ func (nsFloatDto *NumStrFloatDto) SetIntegerPart(integerPart *NumStrIntDto) erro
 	nsFloatDto.intElement = integerPart
 
 	if nsFloatDto.fracElement != nil {
+
 		nsFloatDto.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloatDto)
 
 		if err != nil {
@@ -1831,6 +1980,17 @@ func (nsFloatDto *NumStrFloatDto) SetIntegerPart(integerPart *NumStrIntDto) erro
 				"",
 				"",
 				err)
+		}
+
+		if nsFloatDto.isValid == false {
+
+			return errGenericCfg.GetErrorFromFunctionCall(
+				"numStrFloatUtil040",
+				"isValidOnErrorNumStrFloatDto()",
+				"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+				"Host NumStrFloatDto (nsFloatDto) is invalid",
+				err)
+
 		}
 	}
 
@@ -1912,7 +2072,7 @@ func (nsFloatDto *NumStrFloatDto) SetIntegerFractionalParts(integerPart *NumStrI
 
 	nsFloatDto.fracElement = fractionalPart
 
-	_, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloatDto)
+	nsFloatDto.isValid, err = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloatDto)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
@@ -1921,6 +2081,17 @@ func (nsFloatDto *NumStrFloatDto) SetIntegerFractionalParts(integerPart *NumStrI
 			"",
 			"",
 			err)
+	}
+
+	if nsFloatDto.isValid == false {
+
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFloatUtil040",
+			"isValidOnErrorNumStrFloatDto()",
+			"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
+			"Host NumStrFloatDto (nsFloatDto) is invalid",
+			err)
+
 	}
 
 	return nil
