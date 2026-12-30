@@ -147,16 +147,6 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 			"Input parameter 'numStrFloat' is invalid")
 	}
 
-	strComponents := strings.Split(numStrFloat, decimalSeparatorStr)
-
-	if len(strComponents) != 2 {
-		return errGenericCfg.GetErrorInputParameterOutOfRange(
-			"numStrFloat", "", "", "",
-			fmt.Sprintf("numStrFloat split on 'decimalSeparator' and\n"+
-				"produced %d separate components", len(strComponents)),
-			"Error: 'numStrFloat' must contain exactly one valid decimal separator")
-	}
-
 	nsFloat.intElement = new(NumStrIntDto).NewNumStrIntDto()
 
 	nsFloat.fracElement = new(NumStrFracDto).NewNumStrFracDto()
@@ -170,7 +160,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 
 	nsFloat.numStrSymbols = new(NumStrNumSymbolDto)
 
-	err := nsFloat.intElement.SetPureIntDigits(strComponents[0], "", thousandsSeparatorStr)
+	err := nsFloat.intElement.SetPureIntDigits(numStrFloat, decimalSeparatorStr, thousandsSeparatorStr)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
@@ -203,7 +193,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 			errors.New("nsFloat.intElement is invalid"))
 	}
 
-	err = nsFloat.fracElement.SetPureFracDigits(strComponents[1], decimalSeparatorStr)
+	err = nsFloat.fracElement.SetPureFracDigits(numStrFloat, decimalSeparatorStr)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
