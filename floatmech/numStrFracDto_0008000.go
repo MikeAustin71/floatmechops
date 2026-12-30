@@ -110,7 +110,9 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 
 	}
 
-	if len(numStrFloat) == 0 {
+	lenOriginalNumStrFloat := len(numStrFloat)
+
+	if lenOriginalNumStrFloat == 0 {
 		return errGenericCfg.GetErrorInputParameterOutOfRange(
 			"numStrFloat", "", "", "",
 			"Invalid method input parameter",
@@ -134,7 +136,13 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 				"The maximum allowed allowed characters is %d", lenDecSepString, maxDecimalSeparatorRunes))
 	}
 
+	idxLeadingParen := strings.Index(numStrFloat, "(")
+
+	deltaOriginalNumStrVsSplitNumStr := 0
+
 	if strings.Contains(numStrFloat, decimalSeparatorStr) {
+
+		idxLeadingParen = strings.Index(numStrFloat, "(")
 
 		numStrElements := strings.Split(numStrFloat, decimalSeparatorStr)
 
@@ -189,6 +197,10 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 		}
 	}
 
+	lenFinalNumStrFloat := len(numStrFloat)
+
+	deltaOriginalNumStrVsSplitNumStr = lenOriginalNumStrFloat - lenFinalNumStrFloat
+
 	inputRunes := []rune(numStrFloat)
 
 	lenInputIntDigitsRune := len(inputRunes)
@@ -237,8 +249,9 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 	tempNSFracDto.valueIsZero = false
 	tempNSFracDto.fracDigitsAbsValueRunes = make([]rune, 0)
 	foundNonZeroDigit := false
+	idxFirstNumericDigit := -1
 
-	for _, char := range inputRunes {
+	for idx, char := range inputRunes {
 
 		if char >= '0' && char <= '9' {
 
@@ -248,6 +261,10 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 			numFracDigitsFound++
 
 			foundValidFracDigits = true
+
+			if idxFirstNumericDigit == -1 {
+				idxFirstNumericDigit = idx
+			}
 
 			if char > '0' {
 
@@ -377,6 +394,12 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 			fmt.Sprintf("numStrFloat = %s ", numStrFloat),
 			"Input parameter 'numStrFloat' contains no valid\n"+
 				"numerical fractional digit characters. 'numStrFloat' is invalid")
+	}
+
+	if idxLeadingParen > -1 &&
+		idxLeadingParen < (idxFirstNumericDigit+deltaOriginalNumStrVsSplitNumStr) {
+		tempNSFracDto.validNumStrSymbols.hasLeadingParenSign = true
+		tempNSFracDto.rawNumStrSymbols.hasLeadingParenSign = true
 	}
 
 	err = tempNSFracDto.validNumStrSymbols.ReconcileLeadingTrailingParentheses()
