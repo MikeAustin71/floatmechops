@@ -9,8 +9,8 @@ import (
 
 // NumStrFracDto is designed to parse, extract and store the
 // fractional numeric digit characters from a number string. The
-// fractional numeric digit characters are stored internally as a
-// rune array of characters.
+// extracted fractional numeric digit characters are stored
+// internally as a rune array of characters.
 //
 // Other internal member variables track the number sign, zero or
 // one values, validity, populated state, and the valid number
@@ -36,7 +36,7 @@ import (
 // parsing, extracting and storing the fraction element of the
 // floating point number string.
 //
-// IMPORTANT: Unlike NumStrIntDto, the NumStrFracDto type preserves
+// IMPORTANT: Unlike [NumStrIntDto], the NumStrFracDto type preserves
 // leading zeros in the fractional part, as they are significant
 // for fractional precision. For example, "0005" remains "0005".
 //
@@ -1924,12 +1924,12 @@ func (nsFracDto *NumStrFracDto) SetInvalid() error {
 //     'numStrFloat'
 //
 // decimalSeparatorStr string
-// The decimal separator character or characters used to separate
-// integer digits from fractional digits in a floating point number
-// string. The USA decimal separator is the period or decimal point
-// ('.'). In addition to its use in parsing parameter 'numStrFloat',
-// the 'decimalSeparatorStr' will be stored internally for later use
-// and inspection. An error will be returned under the following
+// The decimal separator character(s) is used to separate integer
+// digits from fractional digits in a floating point number string.
+// The USA decimal separator is the period or decimal point ('.'). In
+// addition to its use in parsing parameter 'numStrFloat', the
+// 'decimalSeparatorStr' will be stored internally for later use and
+// inspection. An error will be returned under the following
 // conditions:
 //   - If 'decimalSeparatorStr' is an empty string.
 //   - If 'decimalSeparatorStr' contains more than 5-characters.
@@ -1940,7 +1940,8 @@ func (nsFracDto *NumStrFracDto) SetInvalid() error {
 // Returns 'nil' on success.  Returns a non-nil error if the
 // receiver is nil, the underlying set operation fails or if any of
 // the error conditions cited above are identified.
-func (nsFracDto *NumStrFracDto) SetPureFracDigits(numStrFloat string, decimalSeparatorStr string) error {
+func (nsFracDto *NumStrFracDto) SetPureFracDigits(
+	numStrFloat string, decimalSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0001000.go",

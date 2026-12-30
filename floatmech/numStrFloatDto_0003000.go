@@ -170,7 +170,7 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 
 	nsFloat.numStrSymbols = new(NumStrNumSymbolDto)
 
-	err := nsFloat.intElement.SetPureIntDigits(strComponents[0], thousandsSeparatorStr)
+	err := nsFloat.intElement.SetPureIntDigits(strComponents[0], "", thousandsSeparatorStr)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(

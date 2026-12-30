@@ -59,7 +59,7 @@ func (nsfU50 *numStrFloatUtil050) normalizeIntDigitStr(rawIntDigitStr string, th
 
 	normalizedIntDigitDto = new(NumStrIntDto).NewNumStrIntDto()
 
-	err = normalizedIntDigitDto.SetPureIntDigits(rawIntDigitStr, thousandsSeparator)
+	err = normalizedIntDigitDto.SetPureIntDigits(rawIntDigitStr, "", thousandsSeparator)
 
 	if err != nil {
 		return &NumStrIntDto{}, errGenericCfg.GetErrorFromFunctionCall(

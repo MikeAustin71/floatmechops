@@ -6,9 +6,40 @@ import (
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
-// NumStrIntDto encapsulates the integer numerical value portion of
-// a number string, including the absolute value digit characters,
-// the numeric sign, and any thousands separator characters.
+// NumStrIntDto is designed to parse, extract and store the integer
+// numeric digit characters from a number string. These extracted
+// integer numeric digit characters are stored internally as a rune
+// array of characters.
+//
+// Other internal member variables track the number sign, zero or
+// one values, validity, populated state, and the valid number
+// symbols - plus, minus, and leading and trailing parentheses '()',
+// if present in the original number string.
+//
+// NumStrIntDto is configured to operate in one of two modes.
+//
+// Stand-Alone Mode: NumStrIntDto can receive and process a full
+// integer or floating point number strings. In the case of a
+// floating point number string, fractional digits are discarded
+// and only integer digits are parsed and stored in NumStrIntDto
+// internal member variables.
+//
+// Orchestration Mode: NumStrIntDto is also capable of operating
+// in conjunction with other types to separate and extract the
+// integer components of floating point number strings. One example
+// of this is type [NumStrFloatDto] which includes both type
+// NumStrIntDto and [NumStrFracDto] as internal member variables
+// coordinated to process entire floating point number strings. In
+// this case, NumStrIntDto is responsible for parsing, extracting
+// and storing the integer element of the floating point number
+// string.
+//
+// IMPORTANT: Unlike [NumStrFracDto], NumStrIntDto does not allow
+// leading zeros. For example, a number string of "0005" will be
+// converted to its integer equivalent of "5".
+//
+// Each NumStrIntDto object is guarded by a sync.Mutex so concurrent
+// readers and writers never observe a partially-updated state.
 type NumStrIntDto struct {
 	mu                      orderedFloatMechMutex
 	isValid                 bool
@@ -1697,50 +1728,128 @@ func (nsIntDto *NumStrIntDto) IsValidOnError() (bool, error) {
 	return new(numStrIntDtoUtil020).isValidOnErrorNumStrIntDto(nsIntDto)
 }
 
-// NewFromNumStr parses string input parameters, 'pureIntDigitsStr'
-// and 'thousandsSeparatorStr' before returning a new allocated
-// instance of NumStrIntDto. The new NumStrIntDto object's internal
-// member variables are populated based on the integer numeric digits
-// contained in 'pureIntDigitsStr'. The 'thousandsSeparatorStr'
-// character, or characters, is parsed and stored for later use in
-// displaying integer number strings.
+// NewFromNumStr creates and returns a pointer to a newly allocated
+// NumStrIntDto object whose member variables have been initialized
+// based on the integer numeric digits extracted from input parameter
+// 'pureIntDigitsStr'. These extracted integer numeric digit
+// characters are stored in the returned NumStrFracDto object's
+// internal member variable 'intDigitsAbsValueRunes' rune array.
 //
-// Leading '+' or '-' signs and a leading '(' sign are recorded in
-// the corresponding sign flag member variables; a trailing ')'
-// sign is recorded when it occurs after all integer digits.  If no
-// digit characters are found, a single '0' digit is stored so the
-// returned NumStrIntDto object always holds at least one integer
-// digit.
+// 'decimalSeparatorStr' is an optional parameter used to parse
+// numerical integer digits from floating point number strings.
+//
+// The input parameter 'thousandsSeparatorStr' character(s) is parsed
+// and stored for later use in displaying integer number strings.
+//
+// Number symbols including '+', '-',  and leading and trailing
+// parentheses '()' characters extracted from the number string are
+// saved in internal member variables.
+//
+// Note:
+//
+// By convention, '-0' will be automatically reset to '0' with number
+// sign set to 'positive'.
+//
+// By convention, '+0' will be automatically reset to '0' with number
+// sign set to 'positive'.
+//
+// By convention, a '0' value will set number sign to 'positive'.
+//
+// By convention, leading zeros will be automatically deleted from an
+// integer number string. Integer numeric values never begin with
+// zero unless they have a zero value. If the integer numeric value
+// is in fact zero, one zero will be preserved as the first an only
+// digit in the integer value zero.
+//   - Example 1: 00003 yields 3
+//   - Example 2: 00000 yields 0
+//   - Example 3: -01000 yields -1000
+//
+// By convention, when multiple leading plus signs and/or leading
+// minus signs appear in a number string before the first non-zero
+// digit, the last leading sign will be accepted and previous leading
+// signs will be ignored.
+//   - Example 1: -+345 yields a value of +345
+//   - Example 2: +-+-345 yields a value of -345
+//   - Example 3: (+345) yields a value of +345
+//
+// By convention, Leading and Trailing parenthesis will only be
+// recorded if both are present. There must be a Leading parenthesis
+// at the beginning of the integer number and a Trailing parenthesis
+// at the end of the integer number. Otherwise, both Leading and
+// Trailing parentheses will be ignored.
 //
 // # Input Parameters
 //
 // pureIntDigitsStr string
 // The integer digit character sequence to parse into the host
-// object.  This parameter must be a non-empty string.
+// object. This method can process both pure integer number strings
+// and floating point number strings. If input parameter
+// "decimalSeparator" is a non-empty string, 'pureIntDigitsStr' will
+// be treated as a floating point number string and only integer
+// digits to the left of the decimal separator will be recognized,
+// parsed and stored as integer numeric digits.
+//
+//		Examples Of 'pureIntDigitsStr' Floating Point Parsing:
+//		Assume 'decimalSeparatorStr' = "."
+//		- pureIntDigitsStr = 123.456  Yields Integer: 123
+//		- pureIntDigitsStr = 123456   Yields Integer: 123456
+//		- pureIntDigitsStr = 0005.3   Yields Integer: 5
+//		- pureIntDigitsStr = 759621.  Yields Integer: 759621
+//
+//		Examples Of 'pureIntDigitsStr' Integer Number String Parsing:
+//		Assume 'decimalSeparatorStr' = ""
+//		- pureIntDigitsStr = 123.456  Yields Integer: 123456
+//		- pureIntDigitsStr = 123x456  Yields Integer: 123456
+//		- pureIntDigitsStr = 0005     Yields Integer: 5
+//	 - pureIntDigitsStr = 0000     Yields Integer: 0
+//
+//		An error will be returned under the following conditions:
+//		- If 'pureIntDigitsStr' is an empty string
+//		- If no valid integer numeric digits are contained in
+//		  'pureIntDigitsStr'.
+//
+// decimalSeparatorStr string
+// A 'decimalSeparator' is a character or characters used to separate
+// integer and fractional digits in a floating point number string.
+// In the USA, the period or decimal point ('.') is used to separate
+// integer and fractional digits. Example: 123.45
+//
+// IMPORTANT: The 'decimalSeparator' string is an 'optional'
+// parameter and NOT required. If 'decimalSeparatorStr' is passed as
+// an empty string, no error will be returned.
+//
+// The 'decimalSeparatorStr' determines whether input parameter
+// 'pureIntDigitsStr' will be processed as a floating point number
+// string with integer and fractional components, or as a pure
+// integer number string composed exclusively of integer numerical
+// digits. If 'decimalSeparatorStr' is an empty string,
+// 'pureIntDigitsStr' will be treated as pure integer number string.
+// If 'decimalSeparatorStr' is a non-empty string, 'pureIntDigitsStr'
+// will be treated as floating point number string and only integer
+// digits to the left of 'decimalSeparatorStr' will be parsed and
+// stored.
+//
+// An error will be returned if 'decimalSeparatorStr' contains more
+// than 5-characters.
 //
 // thousandsSeparatorStr string
 // This string contains the character or characters used to separate
 // thousands in number strings formatted for display. In the USA the
 // thousands separator is the comma character (',').
-// Example: 1,000,000.23
+// Example: 1,000,000
 //
 // If the 'thousandsSeparatorStr' parameter is an empty string, an
 // error will be returned.
 //
 // # Return Parameters
 //
-// *NumStrIntDto
-// If this method completes successfully, a pointer to a new and
-// valid instance of NumStrIntDto will be returned. In case of method
-// failure an error will be returned and this NumStrIntDto instance
-// should be treated as invalid.
-//
 // error
-// Returns 'nil' on success.  Returns a non-nil error if the
-// pointer receiver is nil, if the input string is empty, or if
-// post-parse validation of the NumStrIntDto fails.
+// Returns 'nil' on success.  Returns a non-nil error if the pointer
+// receiver is nil, if number string parsing operation fails or if
+// any of the error conditions cited above are identified.
 func (nsIntDto *NumStrIntDto) NewFromNumStr(
 	pureIntDigitsStr string,
+	decimalSeparatorStr string,
 	thousandsSeparatorStr string) (*NumStrIntDto, error) {
 
 	newNumStrIntDto := new(NumStrIntDto)
@@ -1762,7 +1871,7 @@ func (nsIntDto *NumStrIntDto) NewFromNumStr(
 	defer nsIntDto.mu.Unlock()
 
 	err := new(numStrIntDtoUtil050).setPureIntDigits(
-		newNumStrIntDto, pureIntDigitsStr, thousandsSeparatorStr)
+		newNumStrIntDto, pureIntDigitsStr, decimalSeparatorStr, thousandsSeparatorStr)
 
 	if err != nil {
 		return newNumStrIntDto, errGenericCfg.GetErrorFromFunctionCall(
@@ -1861,23 +1970,22 @@ func (nsIntDto *NumStrIntDto) SetInvalid() error {
 	return nil
 }
 
-// SetPureIntDigits resets the host object to an invalid state and
-// then parses the provided pure integer digit string, populating
-// the host's 'intDigitsAbsValueRunes' slice with the decimal digit
-// characters found and setting the corresponding sign flag member
-// variables.
+// SetPureIntDigits resets the host NumStrIntDto object values based
+// on the number string passed as input parameter 'pureIntDigitsStr'.
+// This number string is then parsed and the integer numeric digit
+// characters are extracted and stored in the host NumStrIntDto
+// internal member variable rune array,'intDigitsAbsValueRunes'.
 //
-// Leading '+' or '-' signs and a leading '(' sign are recorded in
-// the corresponding sign flag member variables; a trailing ')'
-// sign is recorded when it precedes any non-zero digit.  If no
-// digit characters are found, a single '0' digit is stored so the
-// host always holds at least one integer digit.
+// Number symbols including '+', '-',  leading and trailing
+// parentheses '()' characters extracted from the number string are
+// saved in internal member variables.
 //
-// The method acquires the host mutex for the duration of the
-// operation, re-validates the host after parsing, and leaves the
-// host in an invalid state if parsing or validation fails.
+// This method acquires the host mutex for the duration of the
+// parsing operation and re-validates the host NumStrIntDto object
+// after parsing. If parsing operation fails the original host
+// NumStrIntDto values are preserved, and not altered.
 //
-// # Note
+// Note:
 //
 // By convention, '-0' will be automatically reset to '0' with number
 // sign set to 'positive'.
@@ -1908,20 +2016,67 @@ func (nsIntDto *NumStrIntDto) SetInvalid() error {
 // recorded if both are present. There must be a Leading parenthesis
 // at the beginning of the integer number and a Trailing parenthesis
 // at the end of the integer number. Otherwise, both Leading and
-// Trailing parenthesis will be ignored and internal Leading and
-// Trailing parenthesis flags will be set to false.
+// Trailing parentheses will be ignored.
 //
 // # Input Parameters
 //
 // pureIntDigitsStr string
 // The integer digit character sequence to parse into the host
-// object.  This parameter must be a non-empty string.
+// object. This method can process both pure integer number strings
+// and floating point number strings. If input parameter
+// "decimalSeparator" is a non-empty string, 'pureIntDigitsStr' will
+// be treated as a floating point number string and only integer
+// digits to the left of the decimal separator will be recognized,
+// parsed and stored as integer numeric digits.
+//
+//		Examples Of 'pureIntDigitsStr' Floating Point Parsing:
+//		Assume 'decimalSeparatorStr' = "."
+//		- pureIntDigitsStr = 123.456  Yields Integer: 123
+//		- pureIntDigitsStr = 123456   Yields Integer: 123456
+//		- pureIntDigitsStr = 0005.3   Yields Integer: 5
+//		- pureIntDigitsStr = 759621.  Yields Integer: 759621
+//
+//		Examples Of 'pureIntDigitsStr' Integer Number String Parsing:
+//		Assume 'decimalSeparatorStr' = ""
+//		- pureIntDigitsStr = 123.456  Yields Integer: 123456
+//		- pureIntDigitsStr = 123x456  Yields Integer: 123456
+//		- pureIntDigitsStr = 0005     Yields Integer: 5
+//	 - pureIntDigitsStr = 0000     Yields Integer: 0
+//
+//		An error will be returned under the following conditions:
+//		- If 'pureIntDigitsStr' is an empty string
+//		- If no valid integer numeric digits are contained in
+//		  'pureIntDigitsStr'.
+//
+// decimalSeparatorStr string
+// A 'decimalSeparator' is a character or characters used to separate
+// integer and fractional digits in a floating point number string.
+// In the USA, the period or decimal point ('.') is used to separate
+// integer and fractional digits. Example: 123.45
+//
+// IMPORTANT: The 'decimalSeparator' string is an 'optional'
+// parameter and NOT required. If 'decimalSeparatorStr' is passed as
+// an empty string, no error will be returned.
+//
+// The 'decimalSeparatorStr' determines whether input parameter
+// 'pureIntDigitsStr' will be processed as a floating point number
+// string with integer and fractional components, or as a pure
+// integer number string composed exclusively of integer numerical
+// digits. If 'decimalSeparatorStr' is an empty string,
+// 'pureIntDigitsStr' will be treated as pure integer number string.
+// If 'decimalSeparatorStr' is a non-empty string, 'pureIntDigitsStr'
+// will be treated as floating point number string and only integer
+// digits to the left of 'decimalSeparatorStr' will be parsed and
+// stored.
+//
+// An error will be returned if 'decimalSeparatorStr' contains more
+// than 5-characters.
 //
 // thousandsSeparatorStr string
 // This string contains the character or characters used to separate
 // thousands in number strings formatted for display. In the USA the
 // thousands separator is the comma character (',').
-// Example: 1,000,000.23
+// Example: 1,000,000
 //
 // If the 'thousandsSeparatorStr' parameter is an empty string, an
 // error will be returned.
@@ -1929,11 +2084,11 @@ func (nsIntDto *NumStrIntDto) SetInvalid() error {
 // # Return Parameters
 //
 // error
-// Returns 'nil' on success.  Returns a non-nil error if the
-// pointer receiver is nil, if the input string is empty, or if
-// post-parse validation of the host fails.
+// Returns 'nil' on success.  Returns a non-nil error if the pointer
+// receiver is nil, if number string parsing operation fails or if
+// any of the error conditions cited above are identified.
 func (nsIntDto *NumStrIntDto) SetPureIntDigits(
-	pureIntDigitsStr string, thousandsSeparatorStr string) error {
+	pureIntDigitsStr string, decimalSeparatorStr string, thousandsSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0001000.go",
@@ -1952,7 +2107,7 @@ func (nsIntDto *NumStrIntDto) SetPureIntDigits(
 	defer nsIntDto.mu.Unlock()
 
 	err := new(numStrIntDtoUtil050).setPureIntDigits(
-		nsIntDto, pureIntDigitsStr, thousandsSeparatorStr)
+		nsIntDto, pureIntDigitsStr, decimalSeparatorStr, thousandsSeparatorStr)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(

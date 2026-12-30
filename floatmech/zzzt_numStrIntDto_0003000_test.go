@@ -35,7 +35,7 @@ func TestNumStrIntDto_GetHasLeadingMinusSign_00020(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -67,7 +67,7 @@ func TestNumStrIntDto_GetHasLeadingMinusSign_00030(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("-12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("-12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -99,7 +99,7 @@ func TestNumStrIntDto_GetHasLeadingMinusSign_00040(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("-0", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("-0", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -154,7 +154,7 @@ func TestNumStrIntDto_GetHasLeadingPlusSign_00020(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -186,7 +186,7 @@ func TestNumStrIntDto_GetHasLeadingPlusSign_00030(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("+12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("+12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -217,7 +217,7 @@ func TestNumStrIntDto_GetHasLeadingPlusSign_00040(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("-12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("-12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -272,7 +272,7 @@ func TestNumStrIntDto_GetHasLeadingParenSign_00020(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -304,7 +304,7 @@ func TestNumStrIntDto_GetHasLeadingParenSign_00030(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("(12345)", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("(12345)", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -336,7 +336,7 @@ func TestNumStrIntDto_GetHasLeadingParenSign_00040(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("-12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("-12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -392,7 +392,7 @@ func TestNumStrIntDto_GetHasLeadingTrailingParenSigns_00020(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -426,7 +426,7 @@ func TestNumStrIntDto_GetHasLeadingTrailingParenSigns_00030(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("(12345)", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("(12345)", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -458,7 +458,7 @@ func TestNumStrIntDto_GetHasLeadingTrailingParenSigns_00040(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("(12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("(12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -513,7 +513,7 @@ func TestNumStrIntDto_GetHasTrailingParenSign_00020(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -547,7 +547,7 @@ func TestNumStrIntDto_GetHasTrailingParenSign_00030(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345)", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345)", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -581,7 +581,7 @@ func TestNumStrIntDto_GetHasTrailingParenSign_00040(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("(12345)", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("(12345)", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)

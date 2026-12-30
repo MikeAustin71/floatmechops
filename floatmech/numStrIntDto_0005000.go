@@ -2,6 +2,7 @@ package floatmech
 
 import (
 	"fmt"
+	"strings"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
@@ -77,7 +78,7 @@ type numStrIntDtoUtil050 struct{}
 // pointer, if the input string is empty, or if post-parse
 // validation of the host fails.
 func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
-	nsIntDto *NumStrIntDto, pureIntDigitsStr string, thousandsSeparatorStr string) error {
+	nsIntDto *NumStrIntDto, pureIntDigitsStr string, decimalSeparatorStr string, thousandsSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrIntDto_0005000.go",
@@ -113,6 +114,87 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 			"",
 			"thousandsSeparatorStr = \"\"",
 			"Error: Input parameter 'thousandsSeparatorStr' is an empty string")
+	}
+
+	lenDecSepStr := len(decimalSeparatorStr)
+
+	var idxTrailParen int
+
+	if lenDecSepStr > 0 {
+
+		if lenDecSepStr > maxDecimalSeparatorRunes {
+			return errGenericCfg.GetErrorInputParameterOutOfRange(
+				"decimalSeparatorStr",
+				"",
+				"",
+				"",
+				fmt.Sprintf("'decimalSeparatorStr' = '%s'\n", decimalSeparatorStr),
+				fmt.Sprintf("Error: Input parameter 'decimalSeparatorStr' has %d characters.\n"+
+					"The maximum allowable length is %d\n"+
+					"'decimalSeparatorStr' is invalid", lenDecSepStr, maxDecimalSeparatorRunes))
+		}
+
+		idxTrailParen = strings.LastIndex(pureIntDigitsStr, ")")
+
+		var elementLen int
+
+		floatStrElements := strings.Split(pureIntDigitsStr, decimalSeparatorStr)
+
+		lenFloatStrElements := len(floatStrElements)
+
+		if lenFloatStrElements == 1 {
+
+			elementLen = len(floatStrElements[0])
+
+			if elementLen == 0 {
+				return errGenericCfg.GetErrorInputParameterOutOfRange(
+					"pureIntDigitsStr & decimalSeparatorStr",
+					"",
+					"",
+					"",
+					fmt.Sprintf("pureIntDigitsStr= \"%s\"\n"+
+						"decimalSeparatorStr = \"%s\"", pureIntDigitsStr, decimalSeparatorStr),
+					"A split of 'pureIntDigitsStr' on 'decimalSeparatorStr' produced\n"+
+						"a single element of zero string length. 'pureIntDigitsStr' is invalid")
+			}
+
+			pureIntDigitsStr = floatStrElements[0]
+
+		} else if lenFloatStrElements == 2 {
+
+			elementLen = len(floatStrElements[0])
+
+			if elementLen == 0 {
+				return errGenericCfg.GetErrorInputParameterOutOfRange(
+					"pureIntDigitsStr & decimalSeparatorStr",
+					"",
+					"",
+					"",
+					fmt.Sprintf("pureIntDigitsStr= \"%s\"\n"+
+						"decimalSeparatorStr = \"%s\"", pureIntDigitsStr, decimalSeparatorStr),
+					"A split of 'pureIntDigitsStr' on 'decimalSeparatorStr' produced\n"+
+						"a two elements. The integer element[0] has a zero string length.\n"+
+						"'pureIntDigitsStr' is invalid")
+
+			}
+
+			pureIntDigitsStr = floatStrElements[0]
+
+		} else {
+
+			return errGenericCfg.GetErrorInputParameterOutOfRange(
+				"pureIntDigitsStr & decimalSeparatorStr",
+				"",
+				"",
+				"",
+				fmt.Sprintf("pureIntDigitsStr= \"%s\"\n"+
+					"decimalSeparatorStr = \"%s\"", pureIntDigitsStr, decimalSeparatorStr),
+				"A split of 'pureIntDigitsStr' on 'decimalSeparatorStr' showed\n"+
+					"that 'pureIntDigitsStr' has multiple decimal separators.\n"+
+					"This means 'pureIntDigitsStr' is invalid")
+
+		}
+
 	}
 
 	thousandsSeparatorRunes := []rune(thousandsSeparatorStr)
@@ -329,6 +411,12 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 		} // End of 'char' test
 	} // End of 'for' loop
 
+	tempNumStrIntDto.numIntegerDigits = uint(len(tempNumStrIntDto.intDigitsAbsValueRunes))
+
+	if (idxTrailParen + 1) > int(tempNumStrIntDto.numIntegerDigits) {
+		tempNumStrIntDto.validNumStrSymbols.hasTrailingParenSign = true
+	}
+
 	err1 = tempNumStrIntDto.validNumStrSymbols.ReconcileLeadingTrailingParentheses()
 
 	if err1 != nil {
@@ -341,8 +429,6 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 			err1)
 
 	}
-
-	tempNumStrIntDto.numIntegerDigits = uint(len(tempNumStrIntDto.intDigitsAbsValueRunes))
 
 	if tempNumStrIntDto.numIntegerDigits == 0 && foundZeroDigit {
 

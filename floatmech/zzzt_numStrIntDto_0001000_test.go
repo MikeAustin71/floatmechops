@@ -6,75 +6,83 @@ import (
 
 func TestNumericStrIntDto_SetPureIntDigits_010(t *testing.T) {
 	tests := []struct {
-		baseStr              string
-		wantAbsValStr        string
-		numSignType          NumericSignState
-		valueIsZero          bool
-		valueIsPlusOne       bool
-		valueIsMinusOne      bool
-		hasLeadingMinusSign  bool
-		hasLeadingPlusSign   bool
-		hasLeadingParenSign  bool
-		hasTrailingParenSign bool
+		baseStr               string
+		wantAbsValStr         string
+		thousandsSeparatorStr string
+		decimalSeparatorStr   string
+		numSignType           NumericSignState
+		valueIsZero           bool
+		valueIsPlusOne        bool
+		valueIsMinusOne       bool
+		hasLeadingMinusSign   bool
+		hasLeadingPlusSign    bool
+		hasLeadingParenSign   bool
+		hasTrailingParenSign  bool
 	}{
 		{
-			baseStr:              "12345",
-			wantAbsValStr:        "12345",
-			numSignType:          NumericSignState(PositiveSign),
-			valueIsZero:          false,
-			valueIsPlusOne:       false,
-			valueIsMinusOne:      false,
-			hasLeadingMinusSign:  false,
-			hasLeadingPlusSign:   false,
-			hasLeadingParenSign:  false,
-			hasTrailingParenSign: false,
+			baseStr:               "12345",
+			wantAbsValStr:         "12345",
+			thousandsSeparatorStr: ",",
+			decimalSeparatorStr:   "",
+			numSignType:           NumericSignState(PositiveSign),
+			valueIsZero:           false,
+			valueIsPlusOne:        false,
+			valueIsMinusOne:       false,
+			hasLeadingMinusSign:   false,
+			hasLeadingPlusSign:    false,
+			hasLeadingParenSign:   false,
+			hasTrailingParenSign:  false,
 		},
 		{
-			baseStr:              "1",
-			wantAbsValStr:        "1",
-			numSignType:          NumericSignState(PositiveSign),
-			valueIsZero:          false,
-			valueIsPlusOne:       true,
-			valueIsMinusOne:      false,
-			hasLeadingMinusSign:  false,
-			hasLeadingPlusSign:   false,
-			hasLeadingParenSign:  false,
-			hasTrailingParenSign: false,
+			baseStr:               "1",
+			wantAbsValStr:         "1",
+			thousandsSeparatorStr: ",",
+			decimalSeparatorStr:   "",
+			numSignType:           NumericSignState(PositiveSign),
+			valueIsZero:           false,
+			valueIsPlusOne:        true,
+			valueIsMinusOne:       false,
+			hasLeadingMinusSign:   false,
+			hasLeadingPlusSign:    false,
+			hasLeadingParenSign:   false,
+			hasTrailingParenSign:  false,
 		},
 		{
-			baseStr:              "-123456",
-			wantAbsValStr:        "-123456",
-			numSignType:          NumericSignState(NegativeSign),
-			valueIsZero:          false,
-			valueIsPlusOne:       false,
-			valueIsMinusOne:      false,
-			hasLeadingMinusSign:  true,
-			hasLeadingPlusSign:   false,
-			hasLeadingParenSign:  false,
-			hasTrailingParenSign: false,
+			baseStr:               "-123456",
+			wantAbsValStr:         "-123456",
+			thousandsSeparatorStr: ",",
+			decimalSeparatorStr:   "",
+			numSignType:           NumericSignState(NegativeSign),
+			valueIsZero:           false,
+			valueIsPlusOne:        false,
+			valueIsMinusOne:       false,
+			hasLeadingMinusSign:   true,
+			hasLeadingPlusSign:    false,
+			hasLeadingParenSign:   false,
+			hasTrailingParenSign:  false,
 		},
 		{
-			baseStr:              "0",
-			wantAbsValStr:        "0",
-			numSignType:          NumericSignState(PositiveSign),
-			valueIsZero:          true,
-			valueIsPlusOne:       false,
-			valueIsMinusOne:      false,
-			hasLeadingMinusSign:  false,
-			hasLeadingPlusSign:   false,
-			hasLeadingParenSign:  false,
-			hasTrailingParenSign: false,
+			baseStr:               "0",
+			wantAbsValStr:         "0",
+			thousandsSeparatorStr: ",",
+			decimalSeparatorStr:   "",
+			numSignType:           NumericSignState(PositiveSign),
+			valueIsZero:           true,
+			valueIsPlusOne:        false,
+			valueIsMinusOne:       false,
+			hasLeadingMinusSign:   false,
+			hasLeadingPlusSign:    false,
+			hasLeadingParenSign:   false,
+			hasTrailingParenSign:  false,
 		},
 	}
-
-	thousandsSeparatorStr := ","
 
 	for _, tt := range tests {
 		t.Run(tt.baseStr, func(t *testing.T) {
 
 			numStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
 
-			err := numStrIntDto.SetPureIntDigits(tt.baseStr, thousandsSeparatorStr)
+			err := numStrIntDto.SetPureIntDigits(tt.baseStr, tt.decimalSeparatorStr, tt.thousandsSeparatorStr)
 
 			if err != nil {
 				t.Errorf("%v\n"+

@@ -36,7 +36,7 @@ func TestNumStrIntDto_GetIntNumStrAbsValue_00020(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -70,7 +70,7 @@ func TestNumStrIntDto_GetIntNumStrAbsValue_00030(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("-9876", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("-9876", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -103,7 +103,7 @@ func TestNumStrIntDto_GetIntNumStrAbsValue_00040(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("0", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("0", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -136,7 +136,7 @@ func TestNumStrIntDto_GetIntNumStrAbsValue_00050(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("+1", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("+1", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -170,7 +170,7 @@ func TestNumStrIntDto_GetIntNumStrAbsValue_00060(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("-1", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("-1", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -228,7 +228,7 @@ func TestNumStrIntDto_GetIntNumRunesAbsValue_00020(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -270,7 +270,7 @@ func TestNumStrIntDto_GetIntNumRunesAbsValue_00030(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("-9876", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("-9876", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -312,7 +312,7 @@ func TestNumStrIntDto_GetIntNumRunesAbsValue_00040(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("0", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("0", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -354,7 +354,7 @@ func TestNumStrIntDto_GetIntNumRunesAbsValue_00050(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("+1", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("+1", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -396,7 +396,7 @@ func TestNumStrIntDto_GetIntNumRunesAbsValue_00060(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -463,7 +463,7 @@ func TestNumStrIntDto_GetIsNegativeValue_00020(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -494,7 +494,7 @@ func TestNumStrIntDto_GetIsNegativeValue_00030(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("-12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("-12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -526,7 +526,7 @@ func TestNumStrIntDto_GetIsNegativeValue_00040(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("-0", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("-0", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -580,7 +580,7 @@ func TestNumStrIntDto_GetIsPositiveValue_00020(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -611,7 +611,7 @@ func TestNumStrIntDto_GetIsPositiveValue_00030(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("-12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("-12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -643,7 +643,7 @@ func TestNumStrIntDto_GetIsPositiveValue_00040(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("0", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("0", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -705,7 +705,7 @@ func TestNumStrIntDto_GetNumericSignType_00020(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -749,7 +749,7 @@ func TestNumStrIntDto_GetNumericSignType_00030(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("-12345", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("-12345", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
@@ -793,7 +793,7 @@ func TestNumStrIntDto_GetNumericSignType_00040(t *testing.T) {
 
 	thousandsSeparatorStr := ","
 
-	err := nsIntDto.SetPureIntDigits("0", thousandsSeparatorStr)
+	err := nsIntDto.SetPureIntDigits("0", "", thousandsSeparatorStr)
 
 	if err != nil {
 		t.Errorf("SetPureIntDigits() returned error\nError = %v", err)
