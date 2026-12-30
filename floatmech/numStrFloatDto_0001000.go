@@ -7,9 +7,26 @@ import (
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
-// NumStrFloatDto is a data transfer object designed to
-// describe the elements of a number string representing a
-// floating point numeric value.
+// NumStrFloatDto is a data transfer object designed to orchestrate
+// parsing and storage of number strings containing floating point
+// values. The parsed number string components are stored internally
+// in two separate rune arrays containing the integer and fractional
+// numeric digit characters which together, comprise the original
+// floating point numerical value.
+//
+// This storage architecture facilitates conversion of the numerical
+// digit characters to various floating point numerical formats for
+// use in mathematical calculations.
+//
+// Integer numerical digit characters are stored internally in an
+// instance of type [NumStrIntDto].
+//
+// Fractional numerical digit characters are stored internally in an
+// instance of type [NumStrFracDto].
+//
+// Other internal member variables track the number sign, zero or
+// one values, and the valid number symbols plus, minus, and leading
+// and trailing parentheses '()', if present in the original number string.
 type NumStrFloatDto struct {
 	mu              orderedFloatMechMutex
 	isValid         bool
@@ -1488,37 +1505,61 @@ func (nsFloatDto *NumStrFloatDto) IsNegativeValue() (bool, error) {
 }
 
 // NewFromNumStr receives a number string containing a floating point
-// value and returns a new and fully formatted instance of
-// NumStrFloatDto.
+// value formatted as a string of numeric character digits with
+// integer and fractional digit characters separated by a decimal
+// separator character or characters. This method then proceeds to
+// parse this number string and return a new and fully formatted
+// instance of NumStrFloatDto.
 //
 // # Input Parameters
 //
 // numStrFloat string
 // The number string which will be parsed to extract integer and
 // fractional numeric digits used to construct a floating point
-// numerical value.
+// numerical value. An error will be returned under the following
+// conditions:
+//   - If 'numStrFloat' is an empty string.
+//   - If 'numStrFloat' does not contain a decimal separator
+//     character as specified by input parameter
+//     'decimalSeparatorStr'.
+//   - If no valid integer numeric digits are contained in
+//     'numStrFloat'.
+//   - If no valid fractional numeric digits are contained in
+//     'numStrFloat'.
 //
 // decimalSeparatorStr string
 // The decimal separator character or characters used to separate
 // integer digits from fractional digits in a floating point number
 // string. The USA decimal separator is the period or decimal point
-// ('.').
+// ('.'). In addition to its use in parsing parameter 'numStrFloat',
+// the 'decimalSeparatorStr' will be stored internally for later use
+// and inspection. An error will be returned under the following
+// conditions:
+//   - If 'decimalSeparatorStr' is an empty string.
+//   - If 'decimalSeparatorStr' contains more than 5-characters.
 //
-// thousandsSeparator string
+// thousandsSeparatorStr string
 // The character or characters used to separate thousands in
 // formatted text output or displays. The USA thousands separator is
-// the comma (',').
+// the comma (','). While the 'thousandsSeparatorStr' is not used in
+// parsing the number string ('numStrFloat') it stored for later use
+// in formatting numerical values for display and is also available
+// for inspection. An error will be returned under the following
+// conditions:
+//   - If 'thousandsSeparatorStr' is an empty string.
+//   - If 'thousandsSeparatorStr' contains more than 5-characters.
 //
 // # Return Parameters
 //
 // *NumStrFloatDto
 // If this method completes successfully, this returned parameter will
 // contain a pointer to a valid NumStrFloatDto containing the numerical
-// floating point value represented by input parameter numStrFloat.
+// floating point value represented by input parameter 'numStrFloat'.
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
-// receiver is nil or the underlying conversion operation fails.
+// receiver is nil, the underlying set operation fails or if any of
+// the error conditions cited above are identified.
 func (nsFloatDto *NumStrFloatDto) NewFromNumStr(
 	numStrFloat string,
 	decimalSeparatorStr string,
@@ -2156,34 +2197,59 @@ func (nsFloatDto *NumStrFloatDto) SetInvalid() error {
 	return nil
 }
 
-// SetNumStrFloat parses a number string (numStrFloat) and stores the
-// resulting floating point numerical value in the host
-// NumStrFloatDto instance.
+// SetNumStrFloat receives a number string containing a floating
+// point value formatted as a string of numeric character digits
+// with integer and fractional digit characters separated by a
+// decimal separator character or characters. This method then
+// proceeds to parse this number string and reconfigure the host
+// NumStrFloatDto instance with this new floating point numerical
+// value.
 //
 // # Input Parameters
 //
 // numStrFloat string
 // The number string which will be parsed to extract integer and
 // fractional numeric digits used to construct a floating point
-// numerical value.
+// numerical value. An error will be returned under the following
+// conditions:
+//   - If 'numStrFloat' is an empty string.
+//   - If 'numStrFloat' does not contain a decimal separator
+//     character as specified by input parameter
+//     'decimalSeparatorStr'.
+//   - If no valid integer numeric digits are contained in
+//     'numStrFloat'.
+//   - If no valid fractional numeric digits are contained in
+//     'numStrFloat'.
 //
 // decimalSeparatorStr string
 // The decimal separator character or characters used to separate
 // integer digits from fractional digits in a floating point number
 // string. The USA decimal separator is the period or decimal point
-// ('.').
+// ('.'). In addition to its use in parsing parameter 'numStrFloat',
+// the 'decimalSeparatorStr' will be stored internally for later use
+// and inspection. An error will be returned under the following
+// conditions:
+//   - If 'decimalSeparatorStr' is an empty string.
+//   - If 'decimalSeparatorStr' contains more than 5-characters.
 //
-// thousandsSeparator string
+// thousandsSeparatorStr string
 // The character or characters used to separate thousands in
 // formatted text output or displays. The USA thousands separator is
-// the comma (',').
+// the comma (','). While the 'thousandsSeparatorStr' is not used in
+// parsing the number string ('numStrFloat') it stored for later use
+// in formatting numerical values for display and is also available
+// for inspection. An error will be returned under the following
+// conditions:
+//   - If 'thousandsSeparatorStr' is an empty string.
+//   - If 'thousandsSeparatorStr' contains more than 5-characters.
 //
 // # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
-// receiver is nil or the underlying set operation fails.
-func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(numStrFloat string, decimalSeparatorStr string, thousandsSeparator string) error {
+// receiver is nil, the underlying set operation fails or if any of
+// the error conditions cited above are identified.
+func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(numStrFloat string, decimalSeparatorStr string, thousandsSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0001000.go",
@@ -2201,7 +2267,7 @@ func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(numStrFloat string, decimalSepa
 
 	defer nsFloatDto.mu.Unlock()
 
-	err := new(numStrFloatUtil030).setNumStrFloat(nsFloatDto, numStrFloat, decimalSeparatorStr, thousandsSeparator)
+	err := new(numStrFloatUtil030).setNumStrFloat(nsFloatDto, numStrFloat, decimalSeparatorStr, thousandsSeparatorStr)
 
 	if err != nil {
 		return errGenericCfg.GetErrorFromFunctionCall(
