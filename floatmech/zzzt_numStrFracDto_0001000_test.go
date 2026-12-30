@@ -173,7 +173,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Alphabetic_only",
 			pureFracDigitsStr:   "abcXYZ",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Throws error for non-numeric input
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -182,7 +182,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Spaces_only",
 			pureFracDigitsStr:   "   ",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Throws Error for non-numeric input
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -200,7 +200,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Embedded_periods_in_digits",
 			pureFracDigitsStr:   "1.234.567",
 			decimalSeparatorStr: ".",
-			expectErr:           false,
+			expectErr:           true, // Throws Error for multiple decimal separators
 			expectedAbsValStr:   "1234567",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: false,
@@ -209,7 +209,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Embedded_spaces_in_digits",
 			pureFracDigitsStr:   "1 234 567",
 			decimalSeparatorStr: " ",
-			expectErr:           false,
+			expectErr:           true, // Throws Error on multiple decimal separators
 			expectedAbsValStr:   "1234567",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: false,
@@ -268,7 +268,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			pureFracDigitsStr:   "123.456",
 			decimalSeparatorStr: ".",
 			expectErr:           false,
-			expectedAbsValStr:   "123456",
+			expectedAbsValStr:   "456", // Correctly extracts fraction part
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: false,
 		},
@@ -285,7 +285,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Decimal_point_at_end",
 			pureFracDigitsStr:   "12345.",
 			decimalSeparatorStr: ".",
-			expectErr:           false,
+			expectErr:           true, // Throws error when no fractional digits are present
 			expectedAbsValStr:   "12345",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: false,
@@ -294,7 +294,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Decimal_point_only",
 			pureFracDigitsStr:   ".",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Throws error when no fractional digits found
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -303,7 +303,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Multiple_decimal_points",
 			pureFracDigitsStr:   "1.2.3.4.5",
 			decimalSeparatorStr: ".",
-			expectErr:           false,
+			expectErr:           true, // Throws an error when multiple fractional digits are present
 			expectedAbsValStr:   "12345",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: false,
@@ -356,7 +356,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Leading_paren_with_no_digits",
 			pureFracDigitsStr:   "(",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Accept but return '0' for non-numeric input
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -397,7 +397,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Trailing_paren_only_char",
 			pureFracDigitsStr:   ")",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Throws an error when no fractional digits are present
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -440,7 +440,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Leading_and_trailing_parens_only",
 			pureFracDigitsStr:   "()",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Throws an error when no fractional digits are present
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -483,7 +483,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Leading_plus_sign_only",
 			pureFracDigitsStr:   "+",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Throws an error when no fractional digits are present
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -526,7 +526,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Leading_minus_sign_only",
 			pureFracDigitsStr:   "-",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Throws an error when no fractional digits are present
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -855,7 +855,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Only_signs_and_parens",
 			pureFracDigitsStr:   "-+()",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Throws an error when no fractional digits are present
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -864,7 +864,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Only_parens",
 			pureFracDigitsStr:   "()",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Throws an error when no fractional digits are present
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -873,7 +873,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Only_commas",
 			pureFracDigitsStr:   ",,,",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Throws an error when no fractional digits are present
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -882,7 +882,7 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 			name:                "Only_periods",
 			pureFracDigitsStr:   "...",
 			decimalSeparatorStr: ".",
-			expectErr:           false, // Accept but return '0' for non-numeric input
+			expectErr:           true, // Throws an error when no fractional digits are present
 			expectedAbsValStr:   "0",
 			expectedSignState:   PositiveSign,
 			expectedValueIsZero: true,
@@ -1017,7 +1017,7 @@ func TestNumStrFracDto_SetPureFracDigits_ConcurrentAccess(t *testing.T) {
 		"(12345)",
 		"-0",
 		"+0",
-		"1.234.567",
+		"1.234567",
 	}
 
 	for i := range numGoroutines {

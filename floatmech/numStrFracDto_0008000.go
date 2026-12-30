@@ -2,6 +2,7 @@ package floatmech
 
 import (
 	"fmt"
+	"strings"
 
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
@@ -10,23 +11,24 @@ import (
 // NumStrFracDto objects.
 type numStrFracDtoUtil080 struct{}
 
-// setPureFracDigits parses the incoming pure fractional digit
-// string and populates the host NumStrFracDto object's
-// 'fracDigitsAbsValueRunes' slice with the decimal digit characters
-// found while recording leading and trailing sign characters in the
-// corresponding sign flag member variables.
+// setPureFracDigits parses an incoming number string, 'numStrFloat',
+// containing fractional numeric digit characters. These fractional
+// numeric digit characters are extracted and stored in the internal
+// member variable 'fracDigitsAbsValueRunes' rune array of the
+// NumStrFracDto object passed as input parameter, 'nsFracDto'.
 //
-// Leading '+', '-' and '(' sign characters are recorded only when
-// they precede any non-zero digit.  A trailing ')' character is
-// recorded once at least one digit has been seen.  If no digit
-// characters are found, a single '0' digit is stored so the host
-// always holds at least one fractional digit.
+// Number symbols found in 'numStrFloat' including '+', '-' and '()'
+// are recorded in the number symbols member variables.
 //
-// The decimal separator character sequence is taken from the
-// 'decimalSeparatorStr' parameter.  An empty decimal separator
-// string will trigger an error.
+// The decimal separator character(s) is stored in the 'nsFracDto'
+// object for use in number string parsing and later inspection.
 //
-// The method is nil receiver tolerant: calling it on a nil pointer
+// This method does not use a mutex protection for the parsing
+// operation. It is assumed that necessary mutex locks were applied
+// by the calling method. If the parsing operation fails the former
+// values of the 'nsFracDto' instance are preserved and unaltered.
+//
+// This method is nil receiver tolerant: calling it on a nil pointer
 // receiver returns an error instead of panicking.
 //
 // # Input Parameters
@@ -35,14 +37,44 @@ type numStrFracDtoUtil080 struct{}
 // Pointer to the host NumStrFracDto object receiving the parsed
 // fractional digits.  This parameter must be a non-nil pointer.
 //
-// pureFracDigitsStr string
-// The fractional digit character sequence to parse into the host
-// object.  This parameter must be a non-empty string.
+// numStrFloat string
+// The number string from which fractional numerical digit characters
+// will be parsed, extracted and stored in the host NumStrFracDto
+// instance. The presence of a 'decimalSeparatorStr' in 'numStrFloat'
+// is optional. If the 'decimalSeparatorStr' does not exist in
+// 'numStrFloat', all numeric digit characters in the string will be
+// classified as fractional numeric digit characters. If
+// 'numStrFloat' does contain the 'decimalSeparatorStr' character(s),
+// those integer digits to the left of the 'decimalSeparatorStr'
+// character(s) will be discarded, and only the numerical digits to
+// the right of the 'decimalSeparatorStr' character(s) will be
+// processed as fractional numerical digit characters.
+//
+// IMPORTANT: Unlike [NumStrIntDto], the NumStrFracDto type preserves
+// leading zeros in the fractional part, as they are significant
+// for fractional precision. For example, "0005" remains "0005".
+//
+// Examples Of 'numStrFloat' Fractional Digit Parsing:
+// Assume 'decimalSeparatorStr' = "."
+//   - numStrFloat = 123.456  Yields Fraction: 456
+//   - numStrFloat = 123456   Yields Fraction: 123456
+//   - numStrFloat = 0005     Yields Fraction: 0005
+//
+// An error will be returned under the following conditions:
+//   - If 'numStrFloat' is an empty string.
+//   - If no valid fractional numeric digits are contained in
+//     'numStrFloat'.
 //
 // decimalSeparatorStr string
-// The decimal separator character sequence to store on the host
-// object.  An empty string will trigger an error. The decimal
-// separator must contain no more than five characters, inclusive.
+// The decimal separator character or characters used to separate
+// integer digits from fractional digits in a floating point number
+// string. The USA decimal separator is the period or decimal point
+// ('.'). In addition to its use in parsing parameter 'numStrFloat',
+// the 'decimalSeparatorStr' will be stored internally for later use
+// and inspection. An error will be returned under the following
+// conditions:
+//   - If 'decimalSeparatorStr' is an empty string.
+//   - If 'decimalSeparatorStr' contains more than 5-characters.
 //
 // # Return Parameters
 //
@@ -54,7 +86,7 @@ type numStrFracDtoUtil080 struct{}
 // validation of the host fails.
 func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 	nsFracDto *NumStrFracDto,
-	pureFracDigitsStr string,
+	numStrFloat string,
 	decimalSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
@@ -78,22 +110,94 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 
 	}
 
-	inputRunes := []rune(pureFracDigitsStr)
+	if len(numStrFloat) == 0 {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"numStrFloat", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'numStrFloat' is an empty string")
+	}
+
+	lenDecSepString := len(decimalSeparatorStr)
+
+	if lenDecSepString == 0 {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparatorStr", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'decimalSeparatorStr' is an empty string")
+	}
+
+	if lenDecSepString > maxDecimalSeparatorRunes {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparatorStr", "", "", "",
+			"Invalid method input parameter",
+			fmt.Sprintf("Error: Input parameter 'decimalSeparatorStr' contains %d characters\n"+
+				"The maximum allowed allowed characters is %d", lenDecSepString, maxDecimalSeparatorRunes))
+	}
+
+	if strings.Contains(numStrFloat, decimalSeparatorStr) {
+
+		numStrElements := strings.Split(numStrFloat, decimalSeparatorStr)
+
+		lenNumStrElements := len(numStrElements)
+
+		if lenNumStrElements == 1 {
+
+			if len(numStrElements[0]) == 0 {
+
+				return errGenericCfg.GetErrorInputParameterOutOfRange(
+					"numStrFloat",
+					"",
+					"",
+					"",
+					fmt.Sprintf("numStrFloat = %s  decimal separator = '%s' ", numStrFloat, decimalSeparatorStr),
+					"After a split of 'numStrFloat' on decimal separator'\n"+
+						"'numStrFloat' has a length of zero fractinal digit characters.\n"+
+						"'numStrFloat' is invalid")
+			}
+
+			numStrFloat = numStrElements[0]
+
+		} else if lenNumStrElements == 2 {
+
+			if len(numStrElements[1]) == 0 {
+
+				return errGenericCfg.GetErrorInputParameterOutOfRange(
+					"numStrFloat",
+					"",
+					"",
+					"",
+					fmt.Sprintf("numStrFloat = %s  decimal separator = '%s' ", numStrFloat, decimalSeparatorStr),
+					"After a split of 'numStrFloat' on decimal separator'\n"+
+						"'numStrFloat' has a length of zero fractional digit characters.\n"+
+						"'numStrFloat' is invalid")
+
+			}
+
+			numStrFloat = numStrElements[1]
+
+		} else {
+
+			return errGenericCfg.GetErrorInputParameterOutOfRange(
+				"numStrFloat",
+				"",
+				"",
+				"",
+				fmt.Sprintf("numStrFloat = %s", numStrFloat),
+				fmt.Sprintf("After a split of 'numStrFloat' on decimal separator '%s'\n"+
+					"The number of split elements is %d\n"+
+					"Input parameter 'numStrFloat' is invalid", decimalSeparatorStr, lenNumStrElements))
+		}
+	}
+
+	inputRunes := []rune(numStrFloat)
 
 	lenInputIntDigitsRune := len(inputRunes)
 
 	if lenInputIntDigitsRune == 0 {
 		return errGenericCfg.GetErrorInputParameterOutOfRange(
-			"pureFracDigitsStr", "", "", "",
+			"numStrFloat", "", "", "",
 			"Invalid method input parameter",
-			"Error: Input parameter 'pureFracDigitsStr' is an empty string")
-	}
-
-	if len(decimalSeparatorStr) == 0 {
-		return errGenericCfg.GetErrorInputParameterOutOfRange(
-			"decimalSeparatorStr", "", "", "",
-			"Invalid method input parameter",
-			"Error: Input parameter 'decimalSeparatorStr' is an empty string")
+			"Error: Input parameter 'numStrFloat' is an empty string")
 	}
 
 	decSepDigitsRunes := []rune(decimalSeparatorStr)
@@ -262,6 +366,19 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 
 	} // End of 'for' loop
 
+	lenFracDigitsAbsValueRunes := len(tempNSFracDto.fracDigitsAbsValueRunes)
+
+	if lenFracDigitsAbsValueRunes == 0 {
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"numStrFloat",
+			"",
+			"",
+			"",
+			fmt.Sprintf("numStrFloat = %s ", numStrFloat),
+			"Input parameter 'numStrFloat' contains no valid\n"+
+				"numerical fractional digit characters. 'numStrFloat' is invalid")
+	}
+
 	err = tempNSFracDto.validNumStrSymbols.ReconcileLeadingTrailingParentheses()
 
 	if err != nil {
@@ -272,17 +389,6 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 				"tempNSFracDto.effectiveNumStrSymbols",
 			"",
 			err)
-	}
-
-	lenFracDigitsAbsValueRunes := len(tempNSFracDto.fracDigitsAbsValueRunes)
-
-	if lenFracDigitsAbsValueRunes == 0 {
-
-		tempNSFracDto.fracDigitsAbsValueRunes = append(tempNSFracDto.fracDigitsAbsValueRunes, '0')
-
-		lenFracDigitsAbsValueRunes = len(tempNSFracDto.fracDigitsAbsValueRunes)
-
-		foundNonZeroDigit = false
 	}
 
 	tempNSFracDto.numType = new(NumericValueType)
@@ -366,6 +472,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 	}
 
 	tempNSFracDto.isValid = true
+
 	tempNSFracDto.isPopulated = true
 
 	// cloneInto validates both incoming 'tempNSFracDto' and

@@ -7,27 +7,41 @@ import (
 	ePref "github.com/MikeAustin71/errpref/v2"
 )
 
-// NumStrFracDto holds the parsed components of a fractional
-// numeric string value.
+// NumStrFracDto is designed to parse, extract and store the
+// fractional numeric digit characters from a number string. The
+// fractional numeric digit characters are stored internally as a
+// rune array of characters.
 //
-// IMPORTANT: Unlike NumStrIntDto, this type preserves leading
-// zeros in the fractional part, as they are significant for
-// fractional precision. For example, "0005" remains "0005".
+// Other internal member variables track the number sign, zero or
+// one values, validity, populated state, and the valid number
+// symbols - plus, minus, and leading and trailing parentheses '()',
+// if present in the original number string.
 //
-// Additionally, this type is more permissive in accepting
-// non-numeric input, returning "0" for invalid digit sequences
-// rather than returning an error.
+// NumStrFracDto is configured to operate in one of two modes.
 //
-// NumStrFracDto internal member variables store the absolute
-// fractional digit characters, the decimal separator characters,
-// the numeric sign indicators and associated value status flags.
+// Stand-Alone Mode: NumStrFracDto can receive and process a full
+// floating point number string consisting of an integer and a
+// fraction component separated by a decimal separator character or
+// characters. In this case, the integer numerical digits are ignored
+// and discarded. Only the fractional numerical digits are parsed
+// extracted and stored in NumStrFracDto internal member variables.
 //
-// The object is guarded by a sync.Mutex so concurrent readers and
-// writers never observe a partially-updated state.  Member
-// variables track validity, populated state, whether the value is
-// zero, plus one, or minus one, and which sign characters
-// (leading minus, leading plus, leading parenthesis, trailing
-// parenthesis) were present on the parsed numeric string.
+// Orchestration Mode: NumStrFracDto is also capable of operating
+// in conjunction with other types to separate and extract the
+// integer and fractional components of floating point number
+// strings. One example of this is type [NumStrFloatDto] which
+// includes both type [NumStrIntDto] and NumStrFracDto as internal
+// member variables coordinated to process entire floating point
+// number strings. In this case, NumStrFracDto is responsible for
+// parsing, extracting and storing the fraction element of the
+// floating point number string.
+//
+// IMPORTANT: Unlike NumStrIntDto, the NumStrFracDto type preserves
+// leading zeros in the fractional part, as they are significant
+// for fractional precision. For example, "0005" remains "0005".
+//
+// Each NumStrFracDto object is guarded by a sync.Mutex so concurrent
+// readers and writers never observe a partially-updated state.
 type NumStrFracDto struct {
 	mu                      orderedFloatMechMutex
 	isValid                 bool
@@ -1526,45 +1540,78 @@ func (nsFracDto *NumStrFracDto) IsValidOnError() (bool, error) {
 // NewFromNumStr creates and returns a pointer to a newly allocated
 // NumStrFracDto object whose member variables have been initialized
 // based on the fractional numeric digits provided by input parameter
-// 'fracDigitsNumStr'.
+// 'numStrFloat'. These fractional numeric digit characters are
+// extracted and stored in the new, returned NumStrFracDto object's
+// internal member variable 'fracDigitsAbsValueRunes' rune array.
+//
+// Number symbols found in 'numStrFloat' including '+', '-' and '()',
+// are recorded in the number symbols member variables.
+//
+// The decimal separator character(s) is stored in the returned
+// NumStrFracDto object for use in number string parsing and later
+// inspection.
+//
+// This method acquires the host mutex for the duration of the
+// parsing operation and re-validates the host after parsing.
 //
 // If this method is called with a nil pointer receiver an error will
 // be returned.
 //
-// If either of input parameters 'fracDigitsNumStr' or
-// 'decimalSeparatorStr' are empty strings, an error will be returned.
-//
 // # Input Parameters
 //
-// fracDigitsNumStr string
-// The fractional digit character sequence to parse into the new,
-// returned NumStrFracDto object.  This parameter must be a non-empty
-// string.
+// numStrFloat string
+// The number string from which fractional numerical digit characters
+// will be parsed, extracted and stored in the returned NumStrFracDto
+// instance. The presence of a 'decimalSeparatorStr' in 'numStrFloat'
+// is optional. If the 'decimalSeparatorStr' does not exist in
+// 'numStrFloat', all numeric digit characters in the string will be
+// classified as fractional numeric digit characters. If
+// 'numStrFloat' does contain the 'decimalSeparatorStr' character(s),
+// those integer digits to the left of the 'decimalSeparatorStr'
+// character(s) will be discarded, and only the numerical digits to
+// the right of the 'decimalSeparatorStr' character(s) will be
+// processed as fractional numerical digit characters.
+//
+// IMPORTANT: Unlike [NumStrIntDto], the NumStrFracDto type preserves
+// leading zeros in the fractional part, as they are significant
+// for fractional precision. For example, "0005" remains "0005".
+//
+// Examples Of 'numStrFloat' Fractional Digit Parsing:
+// Assume 'decimalSeparatorStr' = "."
+//   - numStrFloat = 123.456  Yields Fraction: 456
+//   - numStrFloat = 123456   Yields Fraction: 123456
+//   - numStrFloat = 0005     Yields Fraction: 0005
+//
+// An error will be returned under the following conditions:
+//   - If 'numStrFloat' is an empty string.
+//   - If no valid fractional numeric digits are contained in
+//     'numStrFloat'.
+//   - If multiple decimal separators are present in
+//     'numStrFloat'
 //
 // decimalSeparatorStr string
-// The decimal separator string applied to the returned NumStrFracDto
-// object's 'decimalSeparatorRunes' member variable.  Any string
-// value is accepted and is not required to appear within
-// 'fracDigitsNumStr'. The decimal separator is used to separate
-// integer and decimal digits in a floating point numerical value. In
-// the USA, the decimal separator is a period ('.'). Example: 57.44
-//
-// If 'decimalSeparatorStr' is an empty string, an error will be
-// returned. If 'decimalSeparatorStr' is more than five (5)
-// characters, an error will be returned.
+// The decimal separator character or characters used to separate
+// integer digits from fractional digits in a floating point number
+// string. The USA decimal separator is the period or decimal point
+// ('.'). In addition to its use in parsing parameter 'numStrFloat',
+// the 'decimalSeparatorStr' will be stored internally for later use
+// and inspection. An error will be returned under the following
+// conditions:
+//   - If 'decimalSeparatorStr' is an empty string.
+//   - If 'decimalSeparatorStr' contains more than 5-characters.
 //
 // # Return Parameters
 //
 // *NumStrFracDto
 // Returns a pointer to a newly allocated NumStrFracDto object in
 // initialized with the fractional digits extracted from input
-// parameter, 'fracDigitsNumStr'.
+// parameter, 'numStrFloat'.
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
 // pointer receiver is nil, if 'pureFracDigitsStr' is an empty
 // string, or if post-parse validation of the host fails.
-func (nsFracDto *NumStrFracDto) NewFromNumStr(fracDigitsNumStr string, decimalSeparatorStr string) (*NumStrFracDto, error) {
+func (nsFracDto *NumStrFracDto) NewFromNumStr(numStrFloat string, decimalSeparatorStr string) (*NumStrFracDto, error) {
 
 	newNumStrFracDto := new(NumStrFracDto)
 
@@ -1590,22 +1637,22 @@ func (nsFracDto *NumStrFracDto) NewFromNumStr(fracDigitsNumStr string, decimalSe
 	new(numStrFracDtoUtil100).setValidAndZeroNumStrFracDto(newNumStrFracDto)
 
 	err = new(numStrFracDtoUtil080).setPureFracDigits(
-		newNumStrFracDto, fracDigitsNumStr, decimalSeparatorStr)
+		newNumStrFracDto, numStrFloat, decimalSeparatorStr)
 
 	if err != nil {
 
 		return newNumStrFracDto, errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFracDtoUtil080",
 			"setPureFracDigits()",
-			fmt.Sprintf("fracDigitsNumStr = \"%s\\n"+
-				"decimalSeparatorStr = \"%s\"", fracDigitsNumStr, decimalSeparatorStr),
+			fmt.Sprintf("numStrFloat = \"%s\\n"+
+				"decimalSeparatorStr = \"%s\"", numStrFloat, decimalSeparatorStr),
 			"",
 			err)
 
 	}
 
 	err = new(numStrFracDtoUtil080).setPureFracDigits(
-		newNumStrFracDto, fracDigitsNumStr, decimalSeparatorStr)
+		newNumStrFracDto, numStrFloat, decimalSeparatorStr)
 
 	if err != nil {
 
@@ -1824,51 +1871,76 @@ func (nsFracDto *NumStrFracDto) SetInvalid() error {
 	return nil
 }
 
-// SetPureFracDigits parses the provided pure fractional digit
-// string, populating the host's 'fracDigitsAbsValueRunes' slice
-// with the decimal digit characters found and setting the
-// corresponding sign flag member variables.
+// SetPureFracDigits parses an incoming number string, 'numStrFloat',
+// containing fractional numeric digit characters. These fractional
+// numeric digit characters are extracted and stored in the host
+// NumStrFracDto's internal member variable 'fracDigitsAbsValueRunes'
+// rune array.
 //
-// Leading '+' or '-' signs and a leading '(' sign are recorded in
-// the corresponding sign flag member variables; a trailing ')'
-// sign is recorded when it follows at least numerical digit.  If no
-// digit characters are found, a single '0' digit is stored so the
-// host always holds at least one fractional digit.
+// Number symbols found in 'numStrFloat' including '+', '-' and '()',
+// are recorded in the number symbols member variables.
 //
-// The decimal separator character, or characters, is stored in the
-// host object for later use. If decimal separator is an empty
-// string, an error will be returned. If the decimal separator is
-// more than five (5) characters, an error will be returned.
+// The decimal separator character(s) is stored in the host object
+// for use in number string parsing and later inspection.
 //
-// The method acquires the host mutex for the duration of the
-// operation, re-validates the host after parsing, and leaves the
-// host in an invalid state if parsing or validation fails.
+// This method acquires the host mutex for the duration of the
+// parsing operation and re-validates the host after parsing. If the
+// parsing operation fails the former values of the host NumStrFracDto
+// instance are preserved and unaltered.
+//
+// If this method is called with a nil pointer receiver an error will
+// be returned.
 //
 // # Input Parameters
 //
-// pureFracDigitsStr string
-// The fractional digit character sequence to parse into the host
-// object.  This parameter must be a non-empty string.
+// numStrFloat string
+// The number string from which fractional numerical digit characters
+// will be parsed, extracted and stored in the host NumStrFracDto
+// instance. The presence of a 'decimalSeparatorStr' in 'numStrFloat'
+// is optional. If the 'decimalSeparatorStr' does not exist in
+// 'numStrFloat', all numeric digit characters in the string will be
+// classified as fractional numeric digit characters. If
+// 'numStrFloat' does contain the 'decimalSeparatorStr' character(s),
+// those integer digits to the left of the 'decimalSeparatorStr'
+// character(s) will be discarded, and only the numerical digits to
+// the right of the 'decimalSeparatorStr' character(s) will be
+// processed as fractional numerical digit characters.
+//
+// IMPORTANT: Unlike [NumStrIntDto], the NumStrFracDto type preserves
+// leading zeros in the fractional part, as they are significant
+// for fractional precision. For example, "0005" remains "0005".
+//
+// Examples Of 'numStrFloat' Fractional Digit Parsing:
+// Assume 'decimalSeparatorStr' = "."
+//   - numStrFloat = 123.456  Yields Fraction: 456
+//   - numStrFloat = 123456   Yields Fraction: 123456
+//   - numStrFloat = 0005     Yields Fraction: 0005
+//
+// An error will be returned under the following conditions:
+//   - If 'numStrFloat' is an empty string.
+//   - If no valid fractional numeric digits are contained in
+//     'numStrFloat'.
+//   - If multiple decimal separators are present in
+//     'numStrFloat'
 //
 // decimalSeparatorStr string
-// The decimal separator string is applied to the host object's
-// 'decimalSeparatorRunes' member variable.  Any string value is
-// accepted and is not required to appear within 'pureFracDigitsStr'.
-// The decimal separator is used to separate integer and decimal
-// digits in a floating point numerical value. In the USA, the
-// decimal separator is a period ('.'). Example: 57.44
-//
-// If this parameter is an empty string, an error will be returned.
-// If the decimal separator string is more than five (5) characters,
-// an error will be returned.
+// The decimal separator character or characters used to separate
+// integer digits from fractional digits in a floating point number
+// string. The USA decimal separator is the period or decimal point
+// ('.'). In addition to its use in parsing parameter 'numStrFloat',
+// the 'decimalSeparatorStr' will be stored internally for later use
+// and inspection. An error will be returned under the following
+// conditions:
+//   - If 'decimalSeparatorStr' is an empty string.
+//   - If 'decimalSeparatorStr' contains more than 5-characters.
 //
 // # Return Parameters
 //
 // error
 // Returns 'nil' on success.  Returns a non-nil error if the
-// pointer receiver is nil, if 'pureFracDigitsStr' is an empty
-// string, or if post-parse validation of the host fails.
-func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string, decimalSeparatorStr string) error {
+// receiver is nil, the underlying set operation fails or if any of
+// the error conditions cited above are identified.
+func (nsFracDto *NumStrFracDto) SetPureFracDigits(numStrFloat string, decimalSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFracDto_0001000.go",
@@ -1887,7 +1959,7 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string, deci
 	defer nsFracDto.mu.Unlock()
 
 	err := new(numStrFracDtoUtil080).setPureFracDigits(
-		nsFracDto, pureFracDigitsStr, decimalSeparatorStr)
+		nsFracDto, numStrFloat, decimalSeparatorStr)
 
 	if err != nil {
 
@@ -1899,6 +1971,9 @@ func (nsFracDto *NumStrFracDto) SetPureFracDigits(pureFracDigitsStr string, deci
 			err)
 
 	}
+
+	// nsFracDto has been re-validated by
+	// numStrFracDtoUtil080.setPureFracDigits()
 
 	return nil
 }

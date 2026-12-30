@@ -25,8 +25,9 @@ import (
 // instance of type [NumStrFracDto].
 //
 // Other internal member variables track the number sign, zero or
-// one values, and the valid number symbols plus, minus, and leading
-// and trailing parentheses '()', if present in the original number string.
+// one values, validity, populated state, and the valid number
+// symbols - plus, minus, and leading and trailing parentheses '()',
+// if present in the original number string.
 type NumStrFloatDto struct {
 	mu              orderedFloatMechMutex
 	isValid         bool
