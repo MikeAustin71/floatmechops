@@ -396,9 +396,12 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 				"numerical fractional digit characters. 'numStrFloat' is invalid")
 	}
 
-	if idxLeadingParen > -1 &&
+	if deltaOriginalNumStrVsSplitNumStr > 0 &&
+		idxLeadingParen > -1 &&
 		idxLeadingParen < (idxFirstNumericDigit+deltaOriginalNumStrVsSplitNumStr) {
+
 		tempNSFracDto.validNumStrSymbols.hasLeadingParenSign = true
+
 		tempNSFracDto.rawNumStrSymbols.hasLeadingParenSign = true
 	}
 

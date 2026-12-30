@@ -415,6 +415,7 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 	if (idxTrailParen + 1) > int(tempNumStrIntDto.numIntegerDigits) {
 		tempNumStrIntDto.validNumStrSymbols.hasTrailingParenSign = true
+		tempNumStrIntDto.rawNumStrSymbols.hasTrailingParenSign = true
 	}
 
 	err1 = tempNumStrIntDto.validNumStrSymbols.ReconcileLeadingTrailingParentheses()

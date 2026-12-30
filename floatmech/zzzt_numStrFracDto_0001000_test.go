@@ -889,7 +889,50 @@ func TestNumStrFracDto_SetPureFracDigits_ScenarioTable(t *testing.T) {
 		},
 
 		// ----------------------------------------------------------------
-		// 20. Nil receiver scenario.
+		// 21. leading parenthesis on floating point string scenario
+		// ----------------------------------------------------------------
+		{
+			name:                         "Leading_paren_float_string",
+			pureFracDigitsStr:            "(123.456)",
+			decimalSeparatorStr:          ".",
+			expectErr:                    false,
+			expectedAbsValStr:            "456",
+			expectedSignState:            NegativeSign,
+			expectedValueIsZero:          false,
+			expectedValueIsPlusOne:       false,
+			expectedHasLeadingPlusSign:   false,
+			expectedHasLeadingParenSign:  true,
+			expectedHasTrailingParenSign: true,
+		},
+		{
+			name:                         "Leading_paren_float_string",
+			pureFracDigitsStr:            "123.456)",
+			decimalSeparatorStr:          ".",
+			expectErr:                    false,
+			expectedAbsValStr:            "456",
+			expectedSignState:            PositiveSign,
+			expectedValueIsZero:          false,
+			expectedValueIsPlusOne:       false,
+			expectedHasLeadingPlusSign:   false,
+			expectedHasLeadingParenSign:  false,
+			expectedHasTrailingParenSign: true,
+		},
+		{
+			name:                         "Leading_plus_sign_float_string",
+			pureFracDigitsStr:            "+123.456",
+			decimalSeparatorStr:          ".",
+			expectErr:                    false,
+			expectedAbsValStr:            "456",
+			expectedSignState:            PositiveSign,
+			expectedValueIsZero:          false,
+			expectedValueIsPlusOne:       false,
+			expectedHasLeadingPlusSign:   true,
+			expectedHasLeadingParenSign:  false,
+			expectedHasTrailingParenSign: false,
+		},
+
+		// ----------------------------------------------------------------
+		// 22. Nil receiver scenario.
 		// ----------------------------------------------------------------
 		{
 			name:                "Nil_receiver",
