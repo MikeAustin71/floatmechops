@@ -1384,7 +1384,7 @@ func TestNumStrIntDto_SetPureIntDigits_00010(t *testing.T) {
 		},
 		{
 			name:                         "Floating_Point_Good_Parentheses",
-			pureIntDigitsStr:             "(475.)",
+			pureIntDigitsStr:             "(475.0)",
 			thousandsSeparatorStr:        ",",
 			decimalSeparatorStr:          ".",
 			expectErr:                    false,

@@ -120,6 +120,28 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 	var idxTrailParen int
 
+	var err1 error
+
+	tempNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
+
+	err1 = new(numStrIntDtoUtil060).setEmptyAndInvalid(tempNumStrIntDto)
+
+	if err1 != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrIntDtoUtil060",
+			"setEmptyAndInvalid()",
+			"", "",
+			err1)
+	}
+
+	foundValidDigits := false
+
+	var elementLen int
+
+	var lenFloatStrElements int
+
+	var floatStrElements []string
+
 	if lenDecSepStr > 0 {
 
 		if lenDecSepStr > maxDecimalSeparatorRunes {
@@ -134,13 +156,9 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 					"'decimalSeparatorStr' is invalid", lenDecSepStr, maxDecimalSeparatorRunes))
 		}
 
-		idxTrailParen = strings.LastIndex(pureIntDigitsStr, ")")
+		floatStrElements = strings.Split(pureIntDigitsStr, decimalSeparatorStr)
 
-		var elementLen int
-
-		floatStrElements := strings.Split(pureIntDigitsStr, decimalSeparatorStr)
-
-		lenFloatStrElements := len(floatStrElements)
+		lenFloatStrElements = len(floatStrElements)
 
 		if lenFloatStrElements == 1 {
 
@@ -222,23 +240,9 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 			fmt.Sprintf("Error: Input parameter 'thousandsSeparatorStr' exceeded the maximum rune length of %d characters", maxThousandsSeparatorRunes))
 	}
 
-	var err1 error
-
-	tempNumStrIntDto := new(NumStrIntDto).NewNumStrIntDto()
-
-	err1 = new(numStrIntDtoUtil060).setEmptyAndInvalid(tempNumStrIntDto)
-
-	if err1 != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrIntDtoUtil060",
-			"setEmptyAndInvalid()",
-			"", "",
-			err1)
-	}
-
 	numOfNonZeroDigits := 0
 
-	foundValidDigits := false
+	foundValidDigits = false
 
 	inputRunes := []rune(pureIntDigitsStr)
 
@@ -260,6 +264,30 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 				tempNumStrIntDto.isPopulated = true
 
+			}
+
+			err1 = tempNumStrIntDto.rawNumStrSymbols.SetOverrideTrailingParenSign(false)
+
+			if err1 != nil {
+
+				return errGenericCfg.GetErrorFromFunctionCall(
+					"NumStrNumSymbolDto",
+					"SetOverrideTrailingParenSign(false)",
+					"tempNumStrIntDto.rawNumStrSymbols.SetOverrideTrailingParenSign()",
+					"Error while screening integer digit number symbols for integer parsing",
+					err1)
+			}
+
+			err1 = tempNumStrIntDto.validNumStrSymbols.SetOverrideTrailingParenSign(false)
+
+			if err1 != nil {
+
+				return errGenericCfg.GetErrorFromFunctionCall(
+					"NumStrNumSymbolDto",
+					"SetOverrideTrailingParenSign(false)",
+					"tempNumStrIntDto.validNumStrSymbols.SetOverrideTrailingParenSign()",
+					"Error while screening integer digit number symbols for integer parsing",
+					err1)
 			}
 
 			continue
@@ -410,6 +438,56 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 			} // End of err1 test
 		} // End of 'char' test
 	} // End of 'for' loop
+
+	// Screen Frac Runes for Number Symbols
+
+	if lenFloatStrElements == 2 {
+
+		fracRunes := []rune(floatStrElements[1])
+
+		foundValidDigits = false
+
+		for _, char := range fracRunes {
+
+			if char >= '0' && char <= '9' {
+
+				foundValidDigits = true
+
+				err1 = tempNumStrIntDto.validNumStrSymbols.SetOverrideTrailingParenSign(
+					false)
+
+				if err1 != nil {
+
+					return errGenericCfg.GetErrorFromFunctionCall(
+						"NumStrNumSymbolDto",
+						"SetOverrideTrailingParenSign(false)",
+						"tempNumStrIntDto.validNumStrSymbols.SetOverrideTrailingParenSign()",
+						"Error while screening fractional digit number symbols for integer parsing",
+						err1)
+
+				}
+
+				continue
+			}
+
+			if char == ')' {
+
+				err1 = tempNumStrIntDto.validNumStrSymbols.SetConditionalTrailingParenSign(
+					foundValidDigits)
+
+				if err1 != nil {
+
+					return errGenericCfg.GetErrorFromFunctionCall(
+						"NumStrNumSymbolDto",
+						"SetConditionalTrailingParenSign(foundValidDigits)",
+						"tempNumStrIntDto.validNumStrSymbols.SetConditionalTrailingParenSign()",
+						"Error while screening fractional digit number symbols for integer parsing",
+						err1)
+
+				}
+			}
+		} // End of fracRunes := []rune(floatStrElements[1]) loop
+	} // End of if lenFloatStrElements == 2
 
 	tempNumStrIntDto.numIntegerDigits = uint(len(tempNumStrIntDto.intDigitsAbsValueRunes))
 
