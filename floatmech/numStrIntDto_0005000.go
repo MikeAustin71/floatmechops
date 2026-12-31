@@ -441,34 +441,14 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 	// Screen Frac Runes for Number Symbols
 
+	// If there is a second Float String
+	// Element containing fractional digits,
+	// search for a trailing parenthesis.
 	if lenFloatStrElements == 2 {
 
 		fracRunes := []rune(floatStrElements[1])
 
-		foundValidDigits = false
-
 		for _, char := range fracRunes {
-
-			if char >= '0' && char <= '9' {
-
-				foundValidDigits = true
-
-				err1 = tempNumStrIntDto.validNumStrSymbols.SetOverrideTrailingParenSign(
-					false)
-
-				if err1 != nil {
-
-					return errGenericCfg.GetErrorFromFunctionCall(
-						"NumStrNumSymbolDto",
-						"SetOverrideTrailingParenSign(false)",
-						"tempNumStrIntDto.validNumStrSymbols.SetOverrideTrailingParenSign()",
-						"Error while screening fractional digit number symbols for integer parsing",
-						err1)
-
-				}
-
-				continue
-			}
 
 			if char == ')' {
 
