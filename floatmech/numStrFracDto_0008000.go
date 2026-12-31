@@ -110,9 +110,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 
 	}
 
-	lenOriginalNumStrFloat := len(numStrFloat)
-
-	if lenOriginalNumStrFloat == 0 {
+	if len(numStrFloat) == 0 {
 		return errGenericCfg.GetErrorInputParameterOutOfRange(
 			"numStrFloat", "", "", "",
 			"Invalid method input parameter",
@@ -136,13 +134,23 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 				"The maximum allowed allowed characters is %d", lenDecSepString, maxDecimalSeparatorRunes))
 	}
 
-	idxLeadingParen := strings.Index(numStrFloat, "(")
+	tempNSFracDto := new(NumStrFracDto).NewNumStrFracDto()
 
-	deltaOriginalNumStrVsSplitNumStr := 0
+	// Set all internal data elements to 'valid' and 'zero'
+	err := new(numStrFracDtoUtil050).setValidZeroNumStrFracDto(tempNSFracDto)
+
+	if err != nil {
+		return errGenericCfg.GetErrorFromFunctionCall(
+			"numStrFracDtoUtil050",
+			"setValidZeroNumStrFracDto(tempNSFracDto)",
+			"",
+			"",
+			err)
+	}
+
+	var foundNonZeroDigit = false
 
 	if strings.Contains(numStrFloat, decimalSeparatorStr) {
-
-		idxLeadingParen = strings.Index(numStrFloat, "(")
 
 		numStrElements := strings.Split(numStrFloat, decimalSeparatorStr)
 
@@ -159,7 +167,7 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 					"",
 					fmt.Sprintf("numStrFloat = %s  decimal separator = '%s' ", numStrFloat, decimalSeparatorStr),
 					"After a split of 'numStrFloat' on decimal separator'\n"+
-						"'numStrFloat' has a length of zero fractinal digit characters.\n"+
+						"'numStrFloat' has a length of zero fractional digit characters.\n"+
 						"'numStrFloat' is invalid")
 			}
 
@@ -181,6 +189,91 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 
 			}
 
+			zeroElementRunes := []rune(numStrElements[0])
+
+			for _, char := range zeroElementRunes {
+
+				if char >= '0' && char <= '9' {
+
+					foundNonZeroDigit = true
+
+					err = tempNSFracDto.validNumStrSymbols.SetOverrideTrailingParenSign(false)
+
+					if err != nil {
+						return errGenericCfg.GetErrorFromFunctionCall(
+							"NumStrSymbolDto",
+							"SetOverrideTrailingParenSign(false)",
+							"tempNSFracDto.effectiveNumStrSymbols",
+							"Error while processing numStrElements[0] (integer part)",
+							err)
+					}
+
+					continue
+				}
+
+				if char == '+' {
+
+					err = tempNSFracDto.validNumStrSymbols.SetConditionalLeadingPlusSign(foundNonZeroDigit)
+
+					if err != nil {
+						return errGenericCfg.GetErrorFromFunctionCall(
+							"NumStrSymbolDto",
+							"SetConditionalLeadingPlusSign(foundValidFracDigits)",
+							"tempNSFracDto.effectiveNumStrSymbols",
+							"Error while processing numStrElements[0] (integer part)",
+							err)
+					}
+
+				}
+
+				if char == '-' {
+
+					err = tempNSFracDto.validNumStrSymbols.SetConditionalLeadingMinusSign(foundNonZeroDigit)
+
+					if err != nil {
+						return errGenericCfg.GetErrorFromFunctionCall(
+							"NumStrSymbolDto",
+							"SetConditionalLeadingMinusSign(foundValidFracDigits)",
+							"tempNSFracDto.effectiveNumStrSymbols",
+							"Error while processing numStrElements[0] (integer digits)",
+							err)
+					}
+
+					continue
+				}
+
+				if char == '(' {
+
+					err = tempNSFracDto.validNumStrSymbols.SetConditionalLeadingParenSign(foundNonZeroDigit)
+
+					if err != nil {
+						return errGenericCfg.GetErrorFromFunctionCall(
+							"NumStrSymbolDto",
+							"SetConditionalLeadingParenSign(foundValidFracDigits)",
+							"tempNSFracDto.effectiveNumStrSymbols",
+							"Error while processing numStrElements[0] (integer digits)",
+							err)
+					}
+
+					continue
+				}
+
+				if char == ')' {
+
+					err = tempNSFracDto.validNumStrSymbols.SetConditionalTrailingParenSign(foundNonZeroDigit)
+
+					if err != nil {
+						return errGenericCfg.GetErrorFromFunctionCall(
+							"NumStrSymbolDto",
+							"SetConditionalLeadingParenSign(foundValidFracDigits)",
+							"tempNSFracDto.effectiveNumStrSymbols",
+							"Error while processing numStrElements[0] (integer digits)",
+							err)
+					}
+				}
+
+			} // End of numStrElements[0] runes loop
+
 			numStrFloat = numStrElements[1]
 
 		} else {
@@ -196,10 +289,6 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 					"Input parameter 'numStrFloat' is invalid", decimalSeparatorStr, lenNumStrElements))
 		}
 	}
-
-	lenFinalNumStrFloat := len(numStrFloat)
-
-	deltaOriginalNumStrVsSplitNumStr = lenOriginalNumStrFloat - lenFinalNumStrFloat
 
 	inputRunes := []rune(numStrFloat)
 
@@ -230,25 +319,11 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 			fmt.Sprintf("Error: Input parameter 'decimalSeparatorStr' exceeded maximum rune array length of %d", maxDecimalSeparatorRunes))
 	}
 
-	tempNSFracDto := new(NumStrFracDto).NewNumStrFracDto()
-
-	// Set all internal data elements to 'valid' and 'zero'
-	err := new(numStrFracDtoUtil050).setValidZeroNumStrFracDto(tempNSFracDto)
-
-	if err != nil {
-		return errGenericCfg.GetErrorFromFunctionCall(
-			"numStrFracDtoUtil050",
-			"setValidZeroNumStrFracDto(tempNSFracDto)",
-			"",
-			"",
-			err)
-	}
-
+	foundNonZeroDigit = false
 	numFracDigitsFound := 0
 	foundValidFracDigits := false
 	tempNSFracDto.valueIsZero = false
 	tempNSFracDto.fracDigitsAbsValueRunes = make([]rune, 0)
-	foundNonZeroDigit := false
 	idxFirstNumericDigit := -1
 
 	for idx, char := range inputRunes {
@@ -269,6 +344,17 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 			if char > '0' {
 
 				foundNonZeroDigit = true
+			}
+
+			err = tempNSFracDto.validNumStrSymbols.SetOverrideTrailingParenSign(false)
+
+			if err != nil {
+				return errGenericCfg.GetErrorFromFunctionCall(
+					"NumStrSymbolDto",
+					"SetOverrideTrailingParenSign(false)",
+					"tempNSFracDto.effectiveNumStrSymbols",
+					"Error while processing Fractional Digits",
+					err)
 			}
 
 			continue
@@ -394,15 +480,6 @@ func (nsFracDtoUtil80 *numStrFracDtoUtil080) setPureFracDigits(
 			fmt.Sprintf("numStrFloat = %s ", numStrFloat),
 			"Input parameter 'numStrFloat' contains no valid\n"+
 				"numerical fractional digit characters. 'numStrFloat' is invalid")
-	}
-
-	if deltaOriginalNumStrVsSplitNumStr > 0 &&
-		idxLeadingParen > -1 &&
-		idxLeadingParen < (idxFirstNumericDigit+deltaOriginalNumStrVsSplitNumStr) {
-
-		tempNSFracDto.validNumStrSymbols.hasLeadingParenSign = true
-
-		tempNSFracDto.rawNumStrSymbols.hasLeadingParenSign = true
 	}
 
 	err = tempNSFracDto.validNumStrSymbols.ReconcileLeadingTrailingParentheses()
