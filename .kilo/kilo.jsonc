@@ -51,8 +51,13 @@
     "Get-Content *": "allow",
     "Select-Object *": "allow",
     "Write-Host *": "allow",
+    "Write-Output *": "allow",
     "Select-String *": "allow",
-    "ForEach-Object *": "allow"
+    "ForEach-Object *": "allow",
+    "New-Item -ItemType Directory *": "allow",
+    "Test-Path *": "allow",
+    "if *": "allow",
+    "cd D:\\GoProjects\\MikeAustin71\\floatmechops *": "allow"
   },
 
   // 5. Safe local inspection & skill tools
