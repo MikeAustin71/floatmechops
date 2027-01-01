@@ -20,7 +20,7 @@ import (
 //   - Empty and too-long thousands separators
 //   - Missing decimal separators in the number string
 //   - Multiple decimal separators embedded in the number string
-//   - Alphabetic, unicode and special characters mixed into the
+//   - Alphabetic, Unicode and special characters mixed into the
 //     number string
 //   - Very large digit strings (150-300 digits)
 //   - Thousands separator stored and retrievable after parsing
@@ -277,6 +277,18 @@ func TestNumStrFloatDto_SetNumStrFloat_ScenarioTable_00010(t *testing.T) {
 			expectedIsMinusOne: false,
 		},
 		{
+			name:               "Minus_leading_zeros_int_0000",
+			numStrFloat:        "-0000.5678",
+			decSep:             ".",
+			thouSep:            ",",
+			expectErr:          false,
+			expectedSignedStr:  "-0.5678",
+			expectedSignState:  NegativeSign,
+			expectedIsZero:     false,
+			expectedIsPlusOne:  false,
+			expectedIsMinusOne: false,
+		},
+		{
 			name:               "Leading_zeros_frac_0005",
 			numStrFloat:        "1234.0005",
 			decSep:             ".",
@@ -481,6 +493,7 @@ func TestNumStrFloatDto_SetNumStrFloat_ScenarioTable_00010(t *testing.T) {
 			thouSep:     ",",
 			expectErr:   true,
 		},
+		// This is not an error. The decimal separator is 'abcde'
 		{
 			name:               "Decimal_separator_5_char",
 			numStrFloat:        "12345abcde6789",
@@ -497,8 +510,20 @@ func TestNumStrFloatDto_SetNumStrFloat_ScenarioTable_00010(t *testing.T) {
 			name:               "Decimal_separator_comma",
 			numStrFloat:        "12345,6789",
 			decSep:             ",",
-			thouSep:            ",",
+			thouSep:            " ",
 			expectErr:          false,
+			expectedSignedStr:  "12345,6789",
+			expectedSignState:  PositiveSign,
+			expectedIsZero:     false,
+			expectedIsPlusOne:  false,
+			expectedIsMinusOne: false,
+		},
+		{
+			name:               "Decimal_separator_thousands_sep_equal_comma",
+			numStrFloat:        "12345,6789",
+			decSep:             ",",
+			thouSep:            ",",
+			expectErr:          true,
 			expectedSignedStr:  "12345,6789",
 			expectedSignState:  PositiveSign,
 			expectedIsZero:     false,
@@ -573,7 +598,7 @@ func TestNumStrFloatDto_SetNumStrFloat_ScenarioTable_00010(t *testing.T) {
 			numStrFloat:        "(12345,6789)",
 			decSep:             ",",
 			thouSep:            ",",
-			expectErr:          false,
+			expectErr:          true,
 			expectedSignedStr:  "-12345,6789",
 			expectedSignState:  NegativeSign,
 			expectedIsZero:     false,

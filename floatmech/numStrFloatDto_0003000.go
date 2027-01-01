@@ -103,6 +103,24 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 			"Error: Input parameter 'decimalSeparatorStr' is an empty string")
 	}
 
+	if len(thousandsSeparatorStr) == 0 {
+
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"thousandsSeparatorStr", "", "", "",
+			"Invalid method input parameter",
+			"Error: Input parameter 'thousandsSeparatorStr' is an empty string")
+
+	}
+
+	if decimalSeparatorStr == thousandsSeparatorStr {
+
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparatorStr,thousandsSeparatorStr", "", "", "",
+			"decimalSeparatorStr = thousandsSeparatorStr",
+			"Error: Input parameters 'decimalSeparatorStr' cannot equal 'thousandsSeparatorStr'")
+
+	}
+
 	decSepRunes := []rune(decimalSeparatorStr)
 
 	lenDecSepRunes := len(decSepRunes)
@@ -112,15 +130,6 @@ func (nsfU30 *numStrFloatUtil030) setNumStrFloat(
 			"decimalSeparatorStr", "", "", "",
 			"Decimal separator runes exceeds maximum length",
 			fmt.Sprintf("Error: Maximum decimal separator runes length is %d", maxDecimalSeparatorRunes))
-	}
-
-	if len(thousandsSeparatorStr) == 0 {
-
-		return errGenericCfg.GetErrorInputParameterOutOfRange(
-			"thousandsSeparatorStr", "", "", "",
-			"Invalid method input parameter",
-			"Error: Input parameter 'thousandsSeparatorStr' is an empty string")
-
 	}
 
 	thousandsSeparatorRunes := []rune(thousandsSeparatorStr)

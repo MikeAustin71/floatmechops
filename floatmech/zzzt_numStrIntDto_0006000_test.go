@@ -1338,6 +1338,8 @@ func TestNumStrIntDto_SetPureIntDigits_00010(t *testing.T) {
 			expectedValueIsPlusOne:  false,
 			expectedValueIsMinusOne: false,
 		},
+		// Remember this is being processed as an integer -
+		// NOT as floating point number.
 		{
 			name:                    "Parse_Floating_Point_Zero_Integer",
 			pureIntDigitsStr:        "0.69456",
@@ -1353,7 +1355,7 @@ func TestNumStrIntDto_SetPureIntDigits_00010(t *testing.T) {
 		{
 			name:                         "Floating_Point_Wrong_Dec_Sep",
 			pureIntDigitsStr:             "-475.69456",
-			thousandsSeparatorStr:        ",",
+			thousandsSeparatorStr:        " ",
 			decimalSeparatorStr:          ",",
 			expectErr:                    false,
 			expectedAbsValStr:            "47569456",

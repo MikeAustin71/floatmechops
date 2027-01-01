@@ -2232,6 +2232,7 @@ func (nsFloatDto *NumStrFloatDto) SetInvalid() error {
 // conditions:
 //   - If 'decimalSeparatorStr' is an empty string.
 //   - If 'decimalSeparatorStr' contains more than 5-characters.
+//   - If 'decimalSeparatorStr' equals 'thousandsSeparatorStr'
 //
 // thousandsSeparatorStr string
 // The character or characters used to separate thousands in
@@ -2243,6 +2244,7 @@ func (nsFloatDto *NumStrFloatDto) SetInvalid() error {
 // conditions:
 //   - If 'thousandsSeparatorStr' is an empty string.
 //   - If 'thousandsSeparatorStr' contains more than 5-characters.
+//   - If 'thousandsSeparatorStr' equals 'decimalSeparatorStr'
 //
 // # Return Parameters
 //
@@ -2250,7 +2252,8 @@ func (nsFloatDto *NumStrFloatDto) SetInvalid() error {
 // Returns 'nil' on success.  Returns a non-nil error if the
 // receiver is nil, the underlying set operation fails or if any of
 // the error conditions cited above are identified.
-func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(numStrFloat string, decimalSeparatorStr string, thousandsSeparatorStr string) error {
+func (nsFloatDto *NumStrFloatDto) SetNumStrFloat(
+	numStrFloat string, decimalSeparatorStr string, thousandsSeparatorStr string) error {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0001000.go",

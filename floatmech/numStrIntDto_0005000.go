@@ -118,7 +118,19 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 	lenDecSepStr := len(decimalSeparatorStr)
 
-	var idxTrailParen int
+	if lenDecSepStr > 0 &&
+		decimalSeparatorStr == thousandsSeparatorStr {
+
+		return errGenericCfg.GetErrorInputParameterOutOfRange(
+			"decimalSeparator, thousandsSeparatorStr",
+			"",
+			"",
+			"",
+			"decimalSeparator = thousandsSeparatorStr",
+			"Error: Input parameters 'decimalSeparator' and 'thousandsSeparatorStr'\n"+
+				"cannot be equal")
+
+	}
 
 	var err1 error
 
@@ -444,11 +456,20 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 	// If there is a second Float String
 	// Element containing fractional digits,
 	// search for a trailing parenthesis.
+
+	foundNonZeroFracDigits := false
+
 	if lenFloatStrElements == 2 {
 
 		fracRunes := []rune(floatStrElements[1])
 
 		for _, char := range fracRunes {
+
+			if char > '0' && char <= '9' {
+
+				foundNonZeroFracDigits = true
+
+			}
 
 			if char == ')' {
 
@@ -470,11 +491,6 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 	} // End of if lenFloatStrElements == 2
 
 	tempNumStrIntDto.numIntegerDigits = uint(len(tempNumStrIntDto.intDigitsAbsValueRunes))
-
-	if (idxTrailParen + 1) > int(tempNumStrIntDto.numIntegerDigits) {
-		tempNumStrIntDto.validNumStrSymbols.hasTrailingParenSign = true
-		tempNumStrIntDto.rawNumStrSymbols.hasTrailingParenSign = true
-	}
 
 	err1 = tempNumStrIntDto.validNumStrSymbols.ReconcileLeadingTrailingParentheses()
 
@@ -498,20 +514,23 @@ func (nsiDtoUtil050 *numStrIntDtoUtil050) setPureIntDigits(
 
 		tempNumStrIntDto.valueIsZero = true
 
-		// Reset all internal flags to 'false'
-		err1 = tempNumStrIntDto.validNumStrSymbols.ClearReset()
+		if !foundNonZeroFracDigits {
 
-		if err1 != nil {
+			// Reset all internal flags to 'false'
+			err1 = tempNumStrIntDto.validNumStrSymbols.ClearReset()
 
-			return errGenericCfg.GetErrorFromFunctionCall(
-				"NumStrNumSymbolDto",
-				"ClearReset()",
-				"tempNumStrIntDto.validNumStrSymbols.ClearReset()",
-				"",
-				err1)
+			if err1 != nil {
 
+				return errGenericCfg.GetErrorFromFunctionCall(
+					"NumStrNumSymbolDto",
+					"ClearReset()",
+					"tempNumStrIntDto.validNumStrSymbols.ClearReset()",
+					"",
+					err1)
+
+			}
 		}
-	}
+	} // End of if tempNumStrIntDto.numIntegerDigits == 0 && foundZeroDigit
 
 	if len(tempNumStrIntDto.intDigitsAbsValueRunes) == 0 {
 
