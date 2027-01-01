@@ -34,6 +34,7 @@
     "git status *": "allow",
     "git diff *": "allow",
     "git log *": "allow",
+    "git -C D:\\GoProjects\\MikeAustin71\\floatmechops *" : "allow",
     "gofmt *": "allow",
     "go fmt *": "allow",
     "go vet *": "allow",
@@ -54,7 +55,9 @@
     "Write-Output *": "allow",
     "Select-String *": "allow",
     "ForEach-Object *": "allow",
-    "New-Item -ItemType Directory *": "allow",
+    "Measure-Object *": "allow",
+    "Where-Object *": "allow",
+    "New-Item *": "allow",
     "Test-Path *": "allow",
     "if *": "allow",
     "cd D:\\GoProjects\\MikeAustin71\\floatmechops *": "allow"
