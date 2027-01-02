@@ -547,9 +547,9 @@ func (nsFloatDto *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRune
 //
 // # Return Parameters
 //
-// fracRunes []rune
+// absFracRunes []rune
 // The fraction digits of the host floating point number formatted as
-// a rune array.
+// a rune array expressed as an absolute value.
 //
 // decimalSeparator []rune
 // The character or characters comprising the original decimal separator
@@ -557,14 +557,17 @@ func (nsFloatDto *NumStrFloatDto) GetAbsValueFloatNumRunes() (intRunes, fracRune
 //
 // error
 // Returns an error if the host NumStrFloatDto object is invalid.
-func (nsFloatDto *NumStrFloatDto) GetAbsValueFractionRunes() (fracRunes []rune, decimalSeparatorRunes []rune, err error) {
+func (nsFloatDto *NumStrFloatDto) GetAbsValueFractionRunes() (
+	absValueFracRunes []rune,
+	decimalSeparatorRunes []rune,
+	err error) {
 
 	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
 		"numStrFloatDto_0001000.go",
 		"NumStrFloatDto",
 		"GetAbsValFractionRunes()")
 
-	fracRunes = make([]rune, 0)
+	absValueFracRunes = make([]rune, 0)
 
 	decimalSeparatorRunes = make([]rune, 0)
 
@@ -575,58 +578,173 @@ func (nsFloatDto *NumStrFloatDto) GetAbsValueFractionRunes() (fracRunes []rune, 
 			"Invalid method pointer receiver",
 			"Error: Pointer receiver is 'nil'")
 
-		return fracRunes, decimalSeparatorRunes, err
+		return absValueFracRunes, decimalSeparatorRunes, err
 	}
 
 	nsFloatDto.mu.Lock()
 
 	defer nsFloatDto.mu.Unlock()
 
-	var err2 error
+	absValueFracRunes, decimalSeparatorRunes, err =
+		new(numStrFloatUtil020).getAbsValueFractionRunes(
+			nsFloatDto,
+			"Host NumStrFloatDto (nsFloatDto)")
 
-	nsFloatDto.isValid, err2 = new(numStrFloatUtil040).isValidOnErrorNumStrFloatDto(nsFloatDto)
+	if err != nil {
 
-	if err2 != nil {
-
-		err = errGenericCfg.GetErrorFromFunctionCall(
-			"numStrFloatUtil040",
-			"isValidOnErrorNumStrFloatDto()",
-			"Validating host NumStrFloatDto",
-			"",
-			err2)
-
-		return fracRunes, decimalSeparatorRunes, err
-	}
-
-	if nsFloatDto.isValid == false {
-
-		return fracRunes, decimalSeparatorRunes,
+		return absValueFracRunes, decimalSeparatorRunes,
 			errGenericCfg.GetErrorFromFunctionCall(
-				"numStrFloatUtil040",
-				"isValidOnErrorNumStrFloatDto()",
-				"isValidOnErrorNumStrFloatDto(nsFloatDto) == false",
-				"Host NumStrFloatDto (nsFloatDto) is invalid",
+				"numStrFloatUtil020",
+				"getAbsValueFractionRunes()",
+				"",
+				"",
 				err)
-
 	}
 
-	lenActualFracRunes := len(nsFloatDto.fracElement.fracDigitsAbsValueRunes)
+	return absValueFracRunes, decimalSeparatorRunes, err
+}
 
-	fracRunes = make([]rune, lenActualFracRunes)
+func (nsFloatDto *NumStrFloatDto) GetAbsValueFractionString() (
+	absValueFractionStr string,
+	decimalSeparatorStr string,
+	err error) {
 
-	for i := range lenActualFracRunes {
-		fracRunes[i] = nsFloatDto.fracElement.fracDigitsAbsValueRunes[i]
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFloatDto_0001000.go",
+		"NumStrFloatDto",
+		"GetAbsValFractionRunes()")
+
+	if nsFloatDto == nil {
+
+		err = errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFloatDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsFloatDto' is 'nil'")
+
+		return absValueFractionStr, decimalSeparatorStr, err
 	}
 
-	lenDecimalSepRunes := len(nsFloatDto.fracElement.decimalSeparatorRunes)
+	var absValueFracRunes []rune
 
-	decimalSeparatorRunes = make([]rune, lenDecimalSepRunes)
+	var decimalSeparatorRunes []rune
 
-	for i := range lenDecimalSepRunes {
-		decimalSeparatorRunes[i] = nsFloatDto.fracElement.decimalSeparatorRunes[i]
+	absValueFracRunes, decimalSeparatorRunes, err =
+		new(numStrFloatUtil020).getAbsValueFractionRunes(
+			nsFloatDto,
+			"Host NumStrFloatDto (nsFloatDto)")
+
+	if err != nil {
+
+		return absValueFractionStr, decimalSeparatorStr,
+			errGenericCfg.GetErrorFromFunctionCall(
+				"numStrFloatUtil020",
+				"getAbsValueFractionRunes()",
+				"",
+				"",
+				err)
 	}
 
-	return fracRunes, decimalSeparatorRunes, err
+	absValueFractionStr = string(absValueFracRunes)
+	decimalSeparatorStr = string(decimalSeparatorRunes)
+
+	return absValueFractionStr, decimalSeparatorStr, err
+}
+
+func (nsFloatDto *NumStrFloatDto) GetAbsValueIntegerRunes() (
+	absValueIntegerRunes []rune,
+	thousandsSeparatorRunes []rune,
+	err error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFloatDto_0001000.go",
+		"NumStrFloatDto",
+		"GetAbsValueIntegerRunes()")
+
+	absValueIntegerRunes = make([]rune, 0)
+
+	thousandsSeparatorRunes = make([]rune, 0)
+
+	if nsFloatDto == nil {
+
+		err = errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFloatDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsFloatDto' is 'nil'")
+
+		return absValueIntegerRunes, thousandsSeparatorRunes, err
+	}
+
+	nsFloatDto.mu.Lock()
+
+	defer nsFloatDto.mu.Unlock()
+
+	absValueIntegerRunes, thousandsSeparatorRunes, err =
+		new(numStrFloatUtil020).getAbsValueIntegerRunes(
+			nsFloatDto,
+			"Host NumStrFloatDto (nsFloatDto)")
+
+	if err != nil {
+
+		return absValueIntegerRunes, thousandsSeparatorRunes,
+			errGenericCfg.GetErrorFromFunctionCall(
+				"numStrFloatUtil020",
+				"getAbsValueIntegerRunes()",
+				"",
+				"",
+				err)
+	}
+
+	return absValueIntegerRunes, thousandsSeparatorRunes, err
+}
+
+func (nsFloatDto *NumStrFloatDto) GetAbsValueIntegerStr() (
+	absValueIntegerStr string,
+	thousandsSeparatorStr string,
+	err error) {
+
+	errGenericCfg := new(ePref.ErrorGenericFactory).NewErrorGenericConfig(
+		"numStrFloatDto_0001000.go",
+		"NumStrFloatDto",
+		"GetAbsValueIntegerRunes()")
+
+	var absValueIntegerRunes []rune
+
+	var thousandsSeparatorRunes []rune
+
+	if nsFloatDto == nil {
+
+		err = errGenericCfg.GetErrorInputParameterNilPointer(
+			"nsFloatDto", "", "", "",
+			"Invalid method pointer receiver",
+			"Error: Pointer receiver 'nsFloatDto' is 'nil'")
+
+		return absValueIntegerStr, thousandsSeparatorStr, err
+	}
+
+	nsFloatDto.mu.Lock()
+
+	defer nsFloatDto.mu.Unlock()
+
+	absValueIntegerRunes, thousandsSeparatorRunes, err =
+		new(numStrFloatUtil020).getAbsValueIntegerRunes(
+			nsFloatDto,
+			"Host NumStrFloatDto (nsFloatDto)")
+
+	if err != nil {
+
+		return absValueIntegerStr, thousandsSeparatorStr,
+			errGenericCfg.GetErrorFromFunctionCall(
+				"numStrFloatUtil020",
+				"getAbsValueIntegerRunes()",
+				"",
+				"",
+				err)
+	}
+
+	absValueIntegerStr = string(absValueIntegerRunes)
+	thousandsSeparatorStr = string(thousandsSeparatorRunes)
+
+	return absValueIntegerStr, thousandsSeparatorStr, err
 }
 
 // GetFracElementFloatDto returns a clone of the host's fractional
