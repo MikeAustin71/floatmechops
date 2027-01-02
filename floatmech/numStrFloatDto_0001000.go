@@ -604,6 +604,35 @@ func (nsFloatDto *NumStrFloatDto) GetAbsValueFractionRunes() (
 	return absValueFracRunes, decimalSeparatorRunes, err
 }
 
+// GetAbsValueFractionString returns the absolute value fraction
+// digits of the host floating point number formatted as a string
+// along with the decimal separator character or characters, also
+// formatted as a string.
+//
+// The fraction digits are returned expressed as an absolute value.
+// The original decimal separator characters are returned alongside
+// the fraction digits so callers can reconstruct the complete
+// numeric string if desired.
+//
+// If the host NumStrFloatDto instance is invalid, an error is
+// returned.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// absValueFractionStr string
+// The fraction digits of the host floating point number formatted
+// as a string expressed as an absolute value.
+//
+// decimalSeparatorStr string
+// The character or characters comprising the original decimal
+// separator formatted as a string.
+//
+// error
+// Returns an error if the host NumStrFloatDto object is invalid.
 func (nsFloatDto *NumStrFloatDto) GetAbsValueFractionString() (
 	absValueFractionStr string,
 	decimalSeparatorStr string,
@@ -650,6 +679,35 @@ func (nsFloatDto *NumStrFloatDto) GetAbsValueFractionString() (
 	return absValueFractionStr, decimalSeparatorStr, err
 }
 
+// GetAbsValueIntegerRunes returns the absolute value integer digits
+// of the host floating point number formatted as a rune array along
+// with the thousands separator character or characters, also formatted
+// as a rune array.
+//
+// The integer digits are returned expressed as an absolute value.
+// The original thousands separator characters are returned alongside
+// the integer digits so callers can reconstruct the complete numeric
+// string if desired.
+//
+// If the host NumStrFloatDto instance is invalid, an error is
+// returned.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// absValueIntegerRunes []rune
+// The integer digits of the host floating point number formatted as
+// a rune array expressed as an absolute value.
+//
+// thousandsSeparatorRunes []rune
+// The character or characters comprising the original thousands
+// separator formatted as a rune array.
+//
+// error
+// Returns an error if the host NumStrFloatDto object is invalid.
 func (nsFloatDto *NumStrFloatDto) GetAbsValueIntegerRunes() (
 	absValueIntegerRunes []rune,
 	thousandsSeparatorRunes []rune,
@@ -697,6 +755,35 @@ func (nsFloatDto *NumStrFloatDto) GetAbsValueIntegerRunes() (
 	return absValueIntegerRunes, thousandsSeparatorRunes, err
 }
 
+// GetAbsValueIntegerStr returns the absolute value integer digits
+// of the host floating point number formatted as a string along
+// with the thousands separator character or characters, also
+// formatted as a string.
+//
+// The integer digits are returned expressed as an absolute value.
+// The original thousands separator characters are returned alongside
+// the integer digits so callers can reconstruct the complete numeric
+// string if desired.
+//
+// If the host NumStrFloatDto instance is invalid, an error is
+// returned.
+//
+// # Input Parameters
+//
+// None.
+//
+// # Return Parameters
+//
+// absValueIntegerStr string
+// The integer digits of the host floating point number formatted
+// as a string expressed as an absolute value.
+//
+// thousandsSeparatorStr string
+// The character or characters comprising the original thousands
+// separator formatted as a string.
+//
+// error
+// Returns an error if the host NumStrFloatDto object is invalid.
 func (nsFloatDto *NumStrFloatDto) GetAbsValueIntegerStr() (
 	absValueIntegerStr string,
 	thousandsSeparatorStr string,

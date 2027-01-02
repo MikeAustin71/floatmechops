@@ -10,6 +10,43 @@ import (
 // raw floating point number strings.
 type numStrFloatUtil020 struct{}
 
+// getAbsValueFractionRunes returns the absolute value fraction
+// digits of the specified NumStrFloatDto object formatted as a rune
+// array along with the decimal separator character or characters,
+// also formatted as a rune array.
+//
+// The fraction digits are returned expressed as an absolute value.
+// The original decimal separator characters are returned alongside
+// the fraction digits so callers can reconstruct the complete numeric
+// string if desired.
+//
+// If the specified NumStrFloatDto instance is invalid, an error is
+// returned.
+//
+// # Input Parameters
+//
+// nsFloatDto *NumStrFloatDto
+// A pointer to the NumStrFloatDto object whose absolute value fraction
+// digits and decimal separator characters will be returned as rune
+// arrays. This parameter must be a non-nil pointer.
+//
+// nsFloatDtoDescription string
+// A descriptive label for the nsFloatDto parameter used in error
+// messages. If an empty string is provided, a default description
+// of 'nsFloatDto' will be used.
+//
+// # Return Parameters
+//
+// absFracRunes []rune
+// The fraction digits of the specified NumStrFloatDto object formatted
+// as a rune array expressed as an absolute value.
+//
+// decimalSeparatorRunes []rune
+// The character or characters comprising the original decimal separator
+// formatted as a rune array.
+//
+// error
+// Returns an error if the specified NumStrFloatDto object is invalid.
 func (nsfU20 *numStrFloatUtil020) getAbsValueFractionRunes(
 	nsFloatDto *NumStrFloatDto,
 	nsFloatDtoDescription string) (
@@ -110,6 +147,43 @@ func (nsfU20 *numStrFloatUtil020) getAbsValueFractionRunes(
 	return absFracRunes, decimalSeparatorRunes, err
 }
 
+// getAbsValueIntegerRunes returns the absolute value integer digits
+// of the specified NumStrFloatDto object formatted as a rune array
+// along with the thousands separator character or characters, also
+// formatted as a rune array.
+//
+// The integer digits are returned expressed as an absolute value.
+// The original thousands separator characters are returned alongside
+// the integer digits so callers can reconstruct the complete numeric
+// string if desired.
+//
+// If the specified NumStrFloatDto instance is invalid, an error is
+// returned.
+//
+// # Input Parameters
+//
+// nsFloatDto *NumStrFloatDto
+// A pointer to the NumStrFloatDto object whose absolute value integer
+// digits and thousands separator characters will be returned as rune
+// arrays. This parameter must be a non-nil pointer.
+//
+// nsFloatDtoDescription string
+// A descriptive label for the nsFloatDto parameter used in error
+// messages. If an empty string is provided, a default description
+// of 'nsFloatDto' will be used.
+//
+// # Return Parameters
+//
+// absValueIntRunes []rune
+// The integer digits of the specified NumStrFloatDto object formatted
+// as a rune array expressed as an absolute value.
+//
+// thousandsSeparatorRunes []rune
+// The character or characters comprising the original thousands
+// separator formatted as a rune array.
+//
+// error
+// Returns an error if the specified NumStrFloatDto object is invalid.
 func (nsfU20 *numStrFloatUtil020) getAbsValueIntegerRunes(
 	nsFloatDto *NumStrFloatDto,
 	nsFloatDtoDescription string) (
