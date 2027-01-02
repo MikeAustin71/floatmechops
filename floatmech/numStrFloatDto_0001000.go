@@ -1953,14 +1953,21 @@ func (nsFloatDto *NumStrFloatDto) NormalizeSetNumStrFloatDto(
 
 	defer nsFloatDto.mu.Unlock()
 
-	baseNumStr, numSignType, err := new(numStrFloatUtil020).normalizeRawNumStrWithReqFracDigits(rawNumStr, decimalSeparatorStr, thousandsSeparatorStr, requiredFracDigits)
+	baseNumStr, numSignType, err := new(numStrFloatUtil020).
+		normalizeRawNumStrWithReqFracDigits(
+			rawNumStr, decimalSeparatorStr, thousandsSeparatorStr, requiredFracDigits)
 
 	if err != nil {
+
 		return errGenericCfg.GetErrorFromFunctionCall(
 			"numStrFloatUtil020",
 			"normalizeRawNumStrWithReqFracDigits()",
-			"",
-			"",
+			fmt.Sprintf("rawNumStr = \"%s\"\n"+
+				"decimalSeparatorStr = \"%s\"\n"+
+				"thousandsSeparatorStr = \"%s\"\n"+
+				"requiredFracDigits = %d",
+				rawNumStr, decimalSeparatorStr, thousandsSeparatorStr, requiredFracDigits),
+			"Normalization operation failed",
 			err)
 	}
 
