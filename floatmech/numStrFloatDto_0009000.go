@@ -18,8 +18,7 @@ type numStrFloatUtil090 struct{}
 // - NumStrFloatDto.valueIsZero = false
 // - NumStrFloatDto.valueIsPlusOne = false
 // - NumStrFloatDto.valueIsMinusOne = false
-// - NumStrFloatDto.hasLeadingMinusSign = false
-// - NumStrFloatDto.hasLeadingAndTrailingParenSigns = false
+// - numStrFloatDto.numStrSymbols = new(NumStrNumSymbolDto)
 //
 // # Input Parameters
 //
