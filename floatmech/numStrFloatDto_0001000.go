@@ -1882,7 +1882,27 @@ func (nsFloatDto *NumStrFloatDto) NormalizeRawNumStrWithReqFracDigits(
 
 	defer nsFloatDto.mu.Unlock()
 
-	return new(numStrFloatUtil020).normalizeRawNumStrWithReqFracDigits(rawNumStr, decimalSeparatorStr, thousandsSeparatorStr, requiredFracDigits)
+	normalizedNumStr, numericSignType, err := new(numStrFloatUtil020).
+		normalizeRawNumStrWithReqFracDigits(
+			rawNumStr, decimalSeparatorStr, thousandsSeparatorStr, requiredFracDigits)
+
+	if err != nil {
+
+		return "", new(NumericSignType),
+			errGenericCfg.GetErrorFromFunctionCall(
+				"numStrFloatUtil020",
+				"normalizeRawNumStrWithReqFracDigits()",
+				fmt.Sprintf("rawNumStr = \"%s\"\n"+
+					"decimalSeparatorStr = \"%s\"\n"+
+					"thousandsSeparatorStr = \"%s\"\n"+
+					"requiredFracDigits = %d",
+					rawNumStr, decimalSeparatorStr, thousandsSeparatorStr, requiredFracDigits),
+				"Normalization operation failed",
+				err)
+
+	}
+
+	return normalizedNumStr, numericSignType, nil
 }
 
 // NormalizeSetNumStrFloatDto normalizes a raw floating point number
