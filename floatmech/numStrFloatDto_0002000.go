@@ -274,7 +274,7 @@ func (nsfU20 *numStrFloatUtil020) getAbsValueIntegerRunes(
 	thousandsSeparatorRunes = make([]rune, lenThousandsSepRunes)
 
 	for i := range lenThousandsSepRunes {
-		thousandsSeparatorRunes[i] = nsFloatDto.fracElement.decimalSeparatorRunes[i]
+		thousandsSeparatorRunes[i] = nsFloatDto.intElement.thousandsSeparatorRunes[i]
 	}
 
 	err = nil
